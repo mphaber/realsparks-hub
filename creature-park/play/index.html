@@ -4964,7 +4964,8 @@ var NARRATION_CLIPS = [
           ["nest", "N"], ["nose", "N"], ["nut", "N"],
           ["octopus", "O"], ["orange", "O"], ["otter", "O"],
           ["umbrella", "U"], ["up", "U"], ["under", "U"],
-          ["rat", "R"], ["red", "R"], ["run", "R"]
+          ["rat", "R"], ["red", "R"], ["run", "R"],
+          ["jam", "J"], ["jet", "J"], ["jump", "J"]
         ];
         var HUD_WORDS_HARD = [
           ["giraffe", "G"], ["zebra", "Z"], ["queen", "Q"], ["umbrella", "U"], ["tiger", "T"],
@@ -4972,7 +4973,7 @@ var NARRATION_CLIPS = [
           ["whale", "W"], ["orange", "O"], ["vase", "V"], ["yo-yo", "Y"],
           ["igloo", "I"], ["panda", "P"], ["snake", "S"], ["mango", "M"], ["cactus", "C"], ["donut", "D"], ["eagle", "E"]
         ];
-        var HUD_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "M", "N", "O", "P", "R", "S", "T", "U"];
+        var HUD_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "M", "N", "O", "P", "R", "S", "T", "U"];
         var HUD_COUNT_OBJECTS = [
           { name: "star", plural: "stars", svg: STAR_SVG },
           { name: "heart", plural: "hearts", svg: shapeSVG("heart", "#e14b73") },
@@ -5182,9 +5183,14 @@ var NARRATION_CLIPS = [
              Theme and plot deepen the story parts bank served by the
              language flex below, and multiplication as a comparison
              ("times as many") joins the maths variety flex below.
+             The Nov 20, 2026 school topics join this same school slot:
+             hurricanes (a weather-science bank, from the class reader
+             Hurricanes: A Force of Nature) and point of view in
+             reading; adages and proverbs deepen the figurative
+             language bank below.
              Demo grades 2-5 use this same plan; Hudson and demo
              Kindergarten/1st use hudsonPlan and never see these kinds. */
-          plan.push(pickOf(["senses", "opinion", "adjectives", "structures", "maps", "figurative", "tails", "citizenship", "geography", "plants"]));
+          plan.push(pickOf(["senses", "opinion", "adjectives", "structures", "maps", "figurative", "tails", "citizenship", "geography", "plants", "hurricanes", "point-of-view"]));
           /* Core maths anchor: one of compare / place-value / addition /
              standard form in every round. (The two older anchors now share
              this one slot, so all four still turn up regularly alongside
@@ -5193,12 +5199,12 @@ var NARRATION_CLIPS = [
           /* Fifth slot: with wonder, fire safety, school and the core
              maths anchor taking the first four slots, the last slot
              flexes - about a third of rounds get a language question
-             (vocab, spelling, grammar, reading, story parts or
-             figurative language), the rest get a maths variety
-             question (new types plus core types). */
+             (vocab, spelling, grammar, reading, story parts,
+             figurative language or point of view), the rest get a
+             maths variety question (new types plus core types). */
           var flexRoll = Math.random();
           if (flexRoll < 0.34) {
-            plan.push(pickOf(["vocab", "spelling", "grammar", "reading", "story", "figurative"]));
+            plan.push(pickOf(["vocab", "spelling", "grammar", "reading", "story", "figurative", "point-of-view"]));
           } else if (L <= 3) {
             plan.push(pickOf(["division", "estimation", "addition", "compare", "place-value", "standard-form", "mult", "word", "mult-compare", "money", "missing"]));
           } else if (L <= 5) {
@@ -5563,7 +5569,11 @@ var NARRATION_CLIPS = [
            levels); at L >= 4 the full bank, LOW + HIGH, is served.
            Wired into Hazel's school slot and language flex slot in
            hazelPlan, so the demo grades 2-5 meet it the same way.
-           Hudson's rounds and demo Kindergarten/1st never include it. */
+           Hudson's rounds and demo Kindergarten/1st never include it.
+           Deepened Nov 20, 2026 (Glidden Friday Email, "discussed
+           idioms and adages") with adages and proverbs: what an
+           adage (proverb) is, and what common ones mean - the
+           best-known sayings in LOW, the trickier ones in HIGH. */
         var FIGURATIVE_LOW = [
           { q: "What is a simile?", a: "A comparison using the words like or as", d: ["A word that rhymes with another word", "A very loud sound in a story"] },
           { q: "Which sentence is a simile?", a: "She is as fast as a cheetah.", d: ["She is a cheetah on the track team.", "She runs at the park every day."] },
@@ -5577,7 +5587,10 @@ var NARRATION_CLIPS = [
           { q: "Which sentence uses personification, giving something non-human a human action?", a: "The wind whispered through the trees.", d: ["The wind blew through the trees.", "The wind was cold last night."] },
           { q: "Which sentence uses hyperbole, a big exaggeration?", a: "I have a million things to do today!", d: ["I have three things to do today.", "I wrote my jobs on a list today."] },
           { q: "What is the tone of a story or poem?", a: "The feeling an author creates for the reader", d: ["The place where the story happens", "The names of the characters"] },
-          { p: "Sunlight danced on the lake, the picnic basket was full, and everyone was laughing.", q: "What is the tone (feeling) of this passage?", a: "Happy and cheerful", d: ["Dark and scary", "Sad and lonely"] }
+          { p: "Sunlight danced on the lake, the picnic basket was full, and everyone was laughing.", q: "What is the tone (feeling) of this passage?", a: "Happy and cheerful", d: ["Dark and scary", "Sad and lonely"] },
+          { q: "What is an adage, also called a proverb?", a: "A short, well-known saying that gives advice or teaches a lesson", d: ["A word that means the opposite of another word", "The name of the person who wrote a story"] },
+          { q: "What does the adage \u201Cpractice makes perfect\u201D mean?", a: "The more you practise something, the better you get at it", d: ["You only need to practise something once", "Perfect people never need to practise"] },
+          { q: "What does the proverb \u201Cbetter safe than sorry\u201D mean?", a: "It is wiser to be careful than to take a risk and feel sorry later", d: ["It is best to rush and finish first", "Saying sorry fixes every mistake"] }
         ];
         var FIGURATIVE_HIGH = [
           { q: "What does the metaphor \u201CHis mind is a computer\u201D mean?", a: "He thinks quickly and remembers a lot", d: ["He is made of metal and wires", "He only plays computer games"] },
@@ -5591,7 +5604,12 @@ var NARRATION_CLIPS = [
           { q: "What does the hyperbole \u201CI'm so hungry I could eat a horse\u201D really mean?", a: "I am very, very hungry - it is an exaggeration", d: ["I really plan to eat a horse", "I am not hungry at all"] },
           { p: "The old house groaned in the storm. Shadows crept along the walls, and no one had smiled there for years.", q: "What is the tone (feeling) of this passage?", a: "Gloomy and spooky", d: ["Joyful and silly", "Calm and cosy"] },
           { q: "An author wants to create a silly, playful tone. Which words would help most?", a: "Giggled, wobbled and bounced", d: ["Whispered, trembled and crept", "Measured, recorded and counted"] },
-          { q: "Which sentence is a simile, not a metaphor?", a: "Her voice was like music.", d: ["Her voice was music.", "Her voice filled the hall."] }
+          { q: "Which sentence is a simile, not a metaphor?", a: "Her voice was like music.", d: ["Her voice was music.", "Her voice filled the hall."] },
+          { q: "What does the adage \u201Clook before you leap\u201D mean?", a: "Think carefully before you act or jump into something", d: ["Always jump as high as you possibly can", "Never look where you are going"] },
+          { q: "What does the proverb \u201Cdon't count your chickens before they hatch\u201D mean?", a: "Do not count on something good happening before it really does", d: ["Always count your eggs twice to be sure", "Chickens are the easiest animals to count"] },
+          { q: "What does the adage \u201Cthe early bird catches the worm\u201D mean?", a: "People who start early have the best chance of success", d: ["Birds must wake up before the sun rises", "Worms only come out in the morning"] },
+          { q: "Which of these sayings is an adage (a proverb)?", a: "\u201CActions speak louder than words\u201D", d: ["\u201CIt's raining cats and dogs\u201D", "\u201CThe wind whispered through the trees\u201D"] },
+          { q: "How is an adage different from an idiom?", a: "An adage gives advice or a life lesson; an idiom's meaning is not what its words say", d: ["An adage is always about animals; an idiom never is", "They are two names for exactly the same thing"] }
         ];
         var FIGURATIVE_BANK = FIGURATIVE_LOW.concat(FIGURATIVE_HIGH);
         /* Animal tails, from Glidden's Friday Email, Nov 6, 2026
@@ -5696,6 +5714,73 @@ var NARRATION_CLIPS = [
           { q: "Which list names only parts (structures) of a plant?", a: "Roots, stem, leaves, flower and seeds", d: ["Roots, feathers, leaves and beak", "Stem, tail, flower and fur"] },
           { q: "Leaves are a plant's food-making structure. What do leaves need to make food?", a: "Sunlight, along with air and water", d: ["Darkness all day long", "Snow and ice"] }
         ];
+        /* Hurricanes, from Glidden's Friday Email, Nov 20, 2026
+           (the class read Hurricanes: A Force of Nature): what a
+           hurricane is, how it forms and grows over warm ocean
+           water, the wind and heavy rain it brings, the calm eye
+           at its centre, the 1-to-5 category scale, storm surge
+           and flooding, and how to stay safe. Wired into Hazel's
+           school slot in hazelPlan in the same school/science
+           style, so the demo grades 2-5 meet it the same way.
+           Hudson's rounds and demo Kindergarten/1st never include
+           it, and no new activity type is added for Hudson. */
+        var HURRICANE_BANK = [
+          { q: "What is a hurricane?", a: "A huge storm with powerful swirling winds that forms over the ocean", d: ["A snowstorm that happens in the middle of winter", "A small, gentle rain shower"] },
+          { q: "Where does a hurricane form?", a: "Over warm ocean water", d: ["Over cold, frozen lakes", "Over dry desert sand"] },
+          { q: "What does a growing hurricane take from the ocean?", a: "Energy from the warm water, which makes it stronger", d: ["Cold water, which slows it down", "Ice floating on the surface"] },
+          { q: "What kind of weather does a hurricane bring?", a: "Very strong winds and heavy, flooding rain", d: ["Gentle breezes and sunshine", "Snow and freezing cold"] },
+          { q: "What is the eye of a hurricane?", a: "The calm centre of the storm, with light winds and clearer skies", d: ["The strongest, windiest part of the storm", "A hole in the clouds made by aeroplanes"] },
+          { q: "Where are a hurricane's winds the strongest?", a: "In the wall of clouds right around the eye", d: ["In the calm eye at the centre", "Far away from the storm"] },
+          { q: "How are hurricanes sorted into categories?", a: "By how fast their winds blow, from Category 1 to Category 5", d: ["By how tall their clouds are", "By the colour of the sky around them"] },
+          { q: "What is a Category 5 hurricane?", a: "The strongest kind, with the fastest, most dangerous winds", d: ["The weakest kind of hurricane", "A storm with no wind at all"] },
+          { q: "What is a storm surge?", a: "Ocean water pushed onto the land by a hurricane's winds, causing flooding", d: ["A giant wave that surfers ride at the beach", "Rain falling straight down from clouds"] },
+          { q: "Why can a hurricane cause flooding?", a: "It drops huge amounts of rain and pushes ocean water onto the land", d: ["It melts all the ice in the ocean in one day", "It makes rivers flow uphill"] },
+          { q: "What usually happens to a hurricane when it moves over land?", a: "It weakens, because it loses the warm ocean water that feeds it", d: ["It grows stronger and stronger", "It turns into a snowstorm"] },
+          { q: "What should you do to stay safe during a hurricane?", a: "Stay indoors away from windows and listen to weather warnings", d: ["Go outside to watch the storm roll in", "Stand under the tallest tree you can find"] },
+          { q: "Before a hurricane arrives, what is a smart thing for a family to do?", a: "Stock up on water, food and batteries, and know where to go if they must leave", d: ["Plan a picnic at the beach", "Leave all the windows wide open"] },
+          { q: "Who tracks hurricanes and warns people that one is coming?", a: "Weather forecasters who watch the storm as it moves", d: ["Lifeguards at the beach", "The captain of the nearest ship"] }
+        ];
+        /* Point of view, from Glidden's Friday Email, Nov 20, 2026
+           ("discussed point of view and sources in reading"): who
+           is telling the story - first person, where a character
+           narrates with I, me and we, and third person, where an
+           outside narrator uses he, she and they - and how the
+           point of view changes what the reader gets to know,
+           including whose thoughts and feelings are shared. The
+           sources half of that lesson closes the bank: in
+           nonfiction, telling whether information came from the
+           main text, a caption, a diagram or an outside source,
+           and why checking a source matters before trusting it.
+           Wired into Hazel's school slot and language flex in
+           hazelPlan, so the demo grades 2-5 meet it the same
+           way. Hudson's rounds and demo Kindergarten/1st never
+           include it. */
+        var POV_BANK = [
+          { q: "What is the point of view of a story?", a: "Who is telling the story", d: ["Where the story takes place", "How many pages the story has"] },
+          { q: "In first-person point of view, who tells the story?", a: "A character in the story", d: ["A narrator outside the story", "The reader of the story"] },
+          { q: "Which words are a clue to first-person point of view?", a: "I, me and my", d: ["He, she and they", "Once upon a time"] },
+          { q: "In third-person point of view, who tells the story?", a: "A narrator who is outside the story", d: ["The main character", "The reader"] },
+          { q: "Which words are a clue to third-person point of view?", a: "He, she and they", d: ["I, me and we", "My and mine"] },
+          { p: "I held my breath as I pushed open the old gate. My heart was pounding so loudly I was sure someone would hear it.", q: "What point of view is this passage told from?", a: "First person - a character tells it, using I and my", d: ["Third person - an outside narrator tells it", "It is told by the reader"] },
+          { p: "Maya gripped the rope tightly with both hands. She was determined not to let go, no matter how high she climbed.", q: "This passage is told from which point of view?", a: "Third person - the narrator calls the character she", d: ["First person - the character says I", "It has no point of view at all"] },
+          { q: "Which sentence is written in first person?", a: "\u201CI can't wait for the field trip tomorrow!\u201D", d: ["\u201CShe can't wait for the field trip tomorrow.\u201D", "\u201CThey went on a field trip last spring.\u201D"] },
+          { q: "When a story is told in first person, whose thoughts and feelings do we learn?", a: "Only the thoughts and feelings of the character telling it", d: ["Every character's secret thoughts", "No one's thoughts or feelings at all"] },
+          { q: "How can point of view change what the reader knows?", a: "A first-person narrator can only share what that character sees and knows; a third-person narrator can tell us more", d: ["It changes how big the words on the page are", "It changes the colour of the book's cover"] },
+          { q: "A narrator tells you what three different characters are each thinking. Which point of view is that?", a: "Third person", d: ["First person", "A list of instructions"] },
+          { q: "Why might an author choose first-person point of view?", a: "So readers feel close to the character who is telling the story", d: ["So the story does not need any characters", "So readers never learn how anyone feels"] },
+          { q: "Two classmates read the same event in a story, one told in first person and one in third person. What is the biggest difference?", a: "Who is telling it, and how much the reader gets to know", d: ["How many chapters the story has", "Whether the story has a setting"] },
+          { p: "We watched the dark clouds roll in over the ocean. I grabbed my brother's hand and held on tight as the wind began to howl.", q: "What point of view is this passage told from?", a: "First person - the narrator is in the story and uses we and I", d: ["Third person - an outside narrator tells it", "It is a diagram, not a story"] },
+          { q: "Which words tell you the narrator is inside the story, not outside it?", a: "We and us - the narrator is one of the people it happened to", d: ["He and him - the narrator watches from outside", "Once and then - words about the time"] },
+          { q: "In reading, what does it mean to think about the source of a text?", a: "Thinking about who wrote it and where it came from, to judge if it can be trusted", d: ["Counting how many pictures it has", "Reading only the last page first"] },
+          { q: "In a nonfiction book, what is a caption?", a: "The words beside or under a photo or picture that explain what it shows", d: ["The title on the front cover", "The list of chapters at the front"] },
+          { q: "What is a diagram in a nonfiction text?", a: "A labelled drawing that shows the parts of something, or how it works", d: ["A made-up story at the end of the book", "The number printed on the page corner"] },
+          { p: "Under a photo of a hurricane seen from space, the book says: \u201CA hurricane's winds spin around its calm centre, called the eye.\u201D", q: "Where did that piece of information come from?", a: "The caption under the photo", d: ["The diagram on the next page", "An outside source - a friend told me"] },
+          { p: "A drawing in the hurricane book shows the eye in the middle, with arrows curving around it. Labels name the eye, the eyewall and the rain bands.", q: "What kind of source is that drawing?", a: "A diagram - it shows the parts of the hurricane", d: ["A caption - it is words under a photo", "The main text of the book"] },
+          { p: "\u201CHurricanes form over warm ocean water. As they take energy from the warm sea, their winds grow faster and faster.\u201D You read those sentences in the paragraphs of the hurricane book itself.", q: "Where did that information come from?", a: "The main text of the book", d: ["A caption under a photo", "An outside source - a friend told me"] },
+          { q: "Your classmate says a website he found on his own claims hurricanes can talk. That claim is not in your class text. What is that website?", a: "An outside source - information that did not come from the text", d: ["A caption from the book", "A diagram from the book"] },
+          { q: "Why does it matter where information in a nonfiction text comes from?", a: "Some sources can be trusted more than others, so checking the source helps you know if a fact is true", d: ["It does not matter - every source is always right", "Longer sources are always the true ones"] },
+          { q: "Before you share a surprising fact from your reading, what is a smart thing to do?", a: "Check its source - ask who wrote it and whether it can be trusted", d: ["Share it as fast as you can", "Change the words so it sounds more exciting"] }
+        ];
         var SCHOOL_BANKS = {
           story: { bank: STORY_PARTS_BANK, cat: "Story Parts" },
           senses: { bank: SENSES_BANK, cat: "Our Five Senses" },
@@ -5708,7 +5793,9 @@ var NARRATION_CLIPS = [
           tails: { bank: TAILS_BANK, cat: "Animal Tails" },
           citizenship: { bank: CITIZENSHIP_BANK, cat: "Citizenship" },
           geography: { bank: NORTH_AMERICA_BANK, cat: "North America" },
-          plants: { bank: PLANT_BANK, cat: "Plant Structures" }
+          plants: { bank: PLANT_BANK, cat: "Plant Structures" },
+          hurricanes: { bank: HURRICANE_BANK, cat: "Hurricanes" },
+          "point-of-view": { bank: POV_BANK, cat: "Point of View" }
         };
         function makeHazelQuestion(kind, L) {
           L = L || 1;
@@ -6114,10 +6201,11 @@ var NARRATION_CLIPS = [
           "senses": "Our Five Senses", "opinion": "Opinion Writing", "adjectives": "Adjectives",
           "structures": "Animal Structures", "maps": "Maps", "fire-safety": "Fire Safety", "story": "Story Parts",
           "figurative": "Figurative Language", "tails": "Animal Tails", "citizenship": "Citizenship",
-          "mult-compare": "Times as Many", "geography": "North America", "plants": "Plant Structures"
+          "mult-compare": "Times as Many", "geography": "North America", "plants": "Plant Structures",
+          "hurricanes": "Hurricanes", "point-of-view": "Point of View"
         };
         window.__hhWonder = { space: SPACE_BANK, science: SCIENCE_BANK, nature: NATURE_BANK, plan: hazelPlan, make: makeHazelQuestion };
-        window.__hhSchool = { senses: SENSES_BANK, opinion: OPINION_BANK, adjectives: ADJECTIVE_BANK, structures: STRUCTURE_BANK, maps: MAP_BANK, fireSafety: FIRE_SAFETY_BANK, story: STORY_PARTS_BANK, figurative: FIGURATIVE_BANK, figurativeLow: FIGURATIVE_LOW, figurativeHigh: FIGURATIVE_HIGH, tails: TAILS_BANK, citizenship: CITIZENSHIP_BANK, geography: NORTH_AMERICA_BANK, plants: PLANT_BANK };
+        window.__hhSchool = { senses: SENSES_BANK, opinion: OPINION_BANK, adjectives: ADJECTIVE_BANK, structures: STRUCTURE_BANK, maps: MAP_BANK, fireSafety: FIRE_SAFETY_BANK, story: STORY_PARTS_BANK, figurative: FIGURATIVE_BANK, figurativeLow: FIGURATIVE_LOW, figurativeHigh: FIGURATIVE_HIGH, tails: TAILS_BANK, citizenship: CITIZENSHIP_BANK, geography: NORTH_AMERICA_BANK, plants: PLANT_BANK, hurricanes: HURRICANE_BANK, pointOfView: POV_BANK };
         /* ---------- No-repeat question memory ----------
            Every served question gets a stable signature (its type plus its
            exact content: numbers, word, passage). Signatures are saved per
