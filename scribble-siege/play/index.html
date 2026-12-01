@@ -42,14 +42,14 @@ button{font-family:inherit; cursor:pointer;}
 .card{background:var(--panel);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 rgba(0,0,0,.25);padding:16px;}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;
   border:2.5px solid var(--ink);border-radius:12px;background:var(--btn);color:var(--ink);
-  font-size:17px;font-weight:700;box-shadow:var(--shadow);transition:transform .06s, box-shadow .06s;}
+  font-size:16px;font-weight:700;box-shadow:var(--shadow);transition:transform .06s, box-shadow .06s;}
 .btn:active{transform:translateY(3px);box-shadow:0 0 0 rgba(0,0,0,0);}
 .btn.primary{background:var(--accent);color:#fff;}
 .btn.blue{background:var(--accent2);color:#fff;}
 .btn.gold{background:var(--gold);color:#3a2a08;}
-.btn.small{min-height:44px;padding:6px 12px;font-size:15px;}
+.btn.small{min-height:44px;padding:6px 12px;font-size:16px;}
 .btn:disabled{opacity:.45;pointer-events:none;}
-.btn.big{min-height:62px;font-size:20px;padding:14px 28px;border-radius:14px;}
+.btn.big{min-height:62px;font-size:16px;padding:14px 28px;border-radius:14px;}
 /* ---------- ☰ menu (How to Play / Practice / Settings / Dev Log live here) ---------- */
 .menuWrap{position:relative;display:inline-block;}
 .menuPanel{position:absolute;right:0;top:calc(100% + 6px);background:var(--panel);border:2.5px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 rgba(0,0,0,.3);padding:6px;display:none;z-index:60;min-width:238px;}
@@ -57,29 +57,28 @@ button{font-family:inherit; cursor:pointer;}
 .menuPanel button{display:flex;align-items:center;width:100%;min-height:48px;padding:10px 12px;background:none;border:0;border-radius:8px;font-size:16px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;}
 .menuPanel button:hover,.menuPanel button:active{background:#f3e9cd;}
 .chip{display:inline-block;padding:8px 14px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;
-  font-weight:700;font-size:15px;cursor:pointer;min-height:44px;line-height:26px;user-select:none;}
+  font-weight:700;font-size:16px;cursor:pointer;min-height:44px;line-height:26px;user-select:none;}
 .chip.sel{background:var(--ink);color:#fff;}
 .chip.sel.blue{background:var(--accent2);}
 .chip.sel.red{background:var(--accent);}
 .swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);cursor:pointer;display:inline-block;}
 .swatch.sel{outline:4px solid var(--gold);outline-offset:2px;}
 h1{font-size:34px;margin:4px 0 2px;letter-spacing:.5px;}
-h2{font-size:22px;margin:0 0 8px;}
-h3{font-size:17px;margin:14px 0 6px;}
+h2{font-size:19px;margin:0 0 8px;}
+h3{font-size:16px;margin:14px 0 6px;}
 p{margin:6px 0;line-height:1.45;}
 .small{font-size:13.5px;color:var(--muted);}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;}
 label.lbl{font-weight:700;font-size:14px;display:block;margin:10px 0 4px;}
 select,input[type=range]{font-family:inherit;}
-select{width:100%;min-height:48px;font-size:16px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;padding:6px 10px;}
-input[type=text].nameInput{width:100%;min-height:44px;font-size:16px;font-family:inherit;border:2.5px solid var(--ink);border-radius:10px;background:#fff;padding:6px 10px;margin:2px 0 6px;}
+select{width:100%;min-height:48px;font-size:16px;font-weight:700;border:2.5px solid var(--ink);border-radius:10px;background:#fff;padding:6px 10px;}
 input[type=range]{width:100%;height:36px;accent-color:var(--accent);}
 /* ---------- setup wizard ---------- */
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;}
-.stepdot{flex:1;min-width:86px;text-align:center;padding:7px 4px;border:2px solid var(--ink);border-radius:10px;background:#e9e2cf;font-size:13px;font-weight:700;}
+.stepdot{flex:1;min-width:86px;text-align:center;padding:7px 4px;border:2px solid var(--ink);border-radius:10px;background:#e9e2cf;font-size:16px;font-weight:700;}
 .stepdot.on{background:var(--gold);}
-.themeCard{border:3px solid var(--ink);border-radius:14px;padding:14px;background:#fff;cursor:pointer;text-align:left;width:100%;}
+.themeCard{border:3px solid var(--ink);border-radius:14px;padding:14px;background:#fff;cursor:pointer;text-align:left;width:100%;font-size:16px;}
 .themeCard.sel{background:#ffefc9;box-shadow:4px 4px 0 rgba(0,0,0,.3);}
 .themeCard .big{font-size:30px;}
 .paperPrev{height:64px;border:2px solid var(--ink);border-radius:8px;margin-bottom:6px;}
@@ -92,31 +91,31 @@ input[type=range]{width:100%;height:36px;accent-color:var(--accent);}
 #gameLayout{flex:1 1 auto;min-height:0;display:flex;}
 #boardCol{flex:1 1 auto;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;}
 #turnBar{background:var(--panel);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 rgba(0,0,0,.25);padding:10px 12px;margin-top:8px;}
-#turnBar .seg button{min-height:52px;padding:8px 4px;font-size:18px;}
+#turnBar .seg button{min-height:52px;padding:8px 4px;font-size:16px;}
 #btnLaunch{display:none !important;} /* production lives ON the base now (drawn, tappable); this stays in the DOM as the shared trigger the CPU and the base button both fire */
 #canvasWrap{position:relative;border:3px solid #3a3428;border-radius:6px;box-shadow:6px 8px 0 rgba(0,0,0,.35);background:#fdfdf8;overflow:hidden;}
 #paperCv{display:none;}
 canvas#cv{display:block;width:100%;height:auto;touch-action:none;}
 .hudbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;}
-.turnBadge{font-size:18px;font-weight:800;padding:8px 14px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;}
+.turnBadge{font-size:16px;font-weight:700;padding:8px 14px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;}
 /* 2P turn indicator at the CURRENT player's end of the stage (screen chrome, never on the paper) */
 .turnEdge{display:none;justify-content:center;padding:2px 0 6px;}
-.turnEdgePill{display:inline-block;padding:7px 22px;border:3px solid var(--ink);border-radius:999px;color:#fff;font-size:19px;font-weight:800;box-shadow:var(--shadow);letter-spacing:.3px;white-space:nowrap;}
+.turnEdgePill{display:inline-block;padding:7px 22px;border:3px solid var(--ink);border-radius:999px;color:#fff;font-size:16px;font-weight:700;box-shadow:var(--shadow);letter-spacing:.2px;white-space:nowrap;}
 .turnEdgeFlip{transform:rotate(180deg);}
 .turnEdgeSide{flex:0 0 42px;position:relative;display:none;align-items:center;justify-content:center;}
 .turnEdgeSide .turnEdgePill{position:absolute;left:50%;top:50%;}
 .turnEdgeL{transform:translate(-50%,-50%) rotate(90deg);}
 .turnEdgeR{transform:translate(-50%,-50%) rotate(-90deg);}
-.hpPips{font-size:15px;font-weight:700;}
+.hpPips{font-size:16px;font-weight:700;}
 .seg{display:flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow);}
-.seg button{flex:1 1 0;border:0;background:#fff;padding:14px 4px;font-size:20px;font-weight:800;min-height:66px;color:var(--muted);letter-spacing:.4px;}
+.seg button{flex:1 1 0;border:0;background:#fff;padding:14px 4px;font-size:16px;font-weight:700;min-height:66px;color:var(--muted);letter-spacing:0;}
 .seg button.on{background:var(--accent2);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6);}
 .seg button[data-act="shoot"].on{background:var(--accent);}
 .seg button.locked{cursor:default;}
 #actionModeNote{font-weight:700;color:var(--ink);margin-top:6px;}
-.logBox{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:13.5px;max-height:150px;overflow:auto;line-height:1.5;}
+.logBox{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:14.5px;max-height:150px;overflow:auto;line-height:1.5;}
 /* stalemate countdown in the turn bar (UI chrome — never on the paper) */
-#clockPips{font-weight:800;display:inline-block;}
+#clockPips{font-weight:700;display:inline-block;}
 #clockPips.hot{color:#c1271b !important;font-size:17px;animation:clockPulse .85s ease-in-out infinite;}
 @keyframes clockPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.14);}}
 @media (prefers-reduced-motion: reduce){ #clockPips.hot{animation:none;} }
@@ -129,7 +128,7 @@ canvas#cv{display:block;width:100%;height:auto;touch-action:none;}
 .pickBtn:hover,.pickBtn:focus-visible{background:#fdf3d0;outline:none;}
 .pickBtn svg{display:block;margin:0 auto 6px;}
 .pickBtn b{display:block;font-size:16px;margin-bottom:2px;}
-.pickBtn span{display:block;font-size:12.5px;color:#5a5344;line-height:1.35;}
+.pickBtn span{display:block;font-size:13.5px;color:#5a5344;line-height:1.35;}
 .modal{background:var(--panel);border:3px solid var(--ink);border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-shadow:8px 8px 0 rgba(0,0,0,.4);}
 .coinWrap{perspective:640px;height:116px;display:flex;align-items:center;justify-content:center;}
 .coin{position:relative;width:118px;height:118px;transform-style:preserve-3d;}
@@ -143,13 +142,13 @@ canvas#cv{display:block;width:100%;height:auto;touch-action:none;}
 .coinBack{transform:rotateY(180deg);}
 @media (prefers-reduced-motion: reduce){ .coin.spin,.coin.spinT{animation-duration:.15s;} }
 .modal h2{margin-top:0;}
-#coach{position:absolute;left:8px;bottom:8px;max-width:290px;background:#fffbe8;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:14.5px;box-shadow:4px 4px 0 rgba(0,0,0,.3);display:none;z-index:5;}
+#coach{position:absolute;left:8px;bottom:8px;max-width:290px;background:#fffbe8;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:13.5px;box-shadow:4px 4px 0 rgba(0,0,0,.3);display:none;z-index:5;}
 #coach .face{font-size:22px;}
 footer{ text-align:center; padding:14px 8px 20px; color:#f3ead2; font-size:14px; }
-.kbdNote{background:#fff3d6;border:2px dashed var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;}
+.kbdNote{background:#fff3d6;border:2px dashed var(--ink);border-radius:10px;padding:8px 12px;font-size:13.5px;}
 .vTabs,.howTabs{display:none;gap:6px;}
-.devlog{white-space:pre-wrap;font-size:13.5px;line-height:1.55;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px;}
-table.spec{border-collapse:collapse;width:100%;font-size:14px;}
+.devlog{white-space:pre-wrap;font-size:14.5px;line-height:1.55;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px;}
+table.spec{border-collapse:collapse;width:100%;font-size:13.5px;}
 table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;}
 
 /* ---------- LANDSCAPE PANELS (Oct 26, 2026): in landscape every menu
@@ -168,7 +167,7 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
   #howBody{columns:3; column-gap:26px; font-size:13.5px;}
   #howBody p, #howBody h3{break-inside:avoid;}
   #devModal .modal{max-width:1180px;}
-  #devBody{columns:3; column-gap:20px; font-size:11.5px; line-height:1.45; max-height:60vh; overflow:hidden;}
+  #devBody{columns:3; column-gap:20px; font-size:12.5px; line-height:1.45; max-height:60vh; overflow:hidden;}
   #varModal .modal{max-width:1200px;}
   #variantsBody{columns:3; column-gap:18px;}
   #variantsBody>*{break-inside:avoid; margin-bottom:8px;}
@@ -188,8 +187,7 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
   #viewSetup .themeCard .big{font-size:22px;}
   #viewSetup .chip{min-height:38px; line-height:20px; padding:5px 12px;}
   #viewSetup select{min-height:40px;}
-  #viewSetup input[type=text].nameInput{min-height:38px;}
-  #viewSetup .btn.big{min-height:50px; font-size:18px; padding:8px 20px;}
+  #viewSetup .btn.big{min-height:50px; font-size:16px; padding:8px 20px;}
   #viewSetup footer, footer{padding:4px 8px 6px; font-size:12px;}
   /* practice sheet sized by height so it never outgrows a short screen */
   #viewPractice #canvasWrap2{max-width:none; width:calc((var(--ss-avail,100dvh) - 140px)*0.79); margin:0 auto;}
@@ -200,29 +198,29 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
   #variantsBody>*{break-inside:avoid; margin-bottom:6px;}
   #variantsBody>.grid, #variantsBody>div:has(>div){break-inside:auto;}
   #variantsBody select{min-height:40px; font-size:14px;}
-  #variantsBody label.lbl{font-size:12px; margin:5px 0 2px;}
+  #variantsBody label.lbl{font-size:12.5px; margin:5px 0 2px;}
   #variantsBody .themeCard{padding:7px 9px;}
-  #variantsBody h3{font-size:15px; margin:8px 0 4px;}
+  #variantsBody h3{font-size:14px; margin:8px 0 4px;}
   #variantsBody .card{padding:10px;}
   #variantsBody .chip{min-height:34px; line-height:20px; padding:4px 10px; font-size:13px;}
   #howBody{columns:4; column-gap:22px; font-size:12.5px; line-height:1.42;}
   #howBody p{margin:4px 0;}
-  #howBody h3{font-size:15px; margin:8px 0 3px;}
+  #howBody h3{font-size:14px; margin:8px 0 3px;}
 }
 @media (orientation: landscape) and (max-height: 520px){
   .modal{padding:10px 14px;}
-  .modal h2{font-size:18px; margin-bottom:4px;}
+  .modal h2{font-size:14px; margin-bottom:4px;}
   #howBody{columns:4; font-size:10.5px; line-height:1.36; column-gap:16px;}
   #devBody{max-height:54vh; font-size:10.5px; line-height:1.4;}
-  #variantsBody{columns:5; column-gap:10px; font-size:11.5px;}
+  #variantsBody{columns:5; column-gap:10px; font-size:10.5px;}
   #variantsBody select{min-height:33px; font-size:12.5px;}
-  #variantsBody label.lbl{font-size:11px; margin:3px 0 1px;}
+  #variantsBody label.lbl{font-size:12px; margin:3px 0 1px;}
   #variantsBody .themeCard{padding:4px 7px; font-size:12.5px;}
   #variantsBody .chip{min-height:29px; line-height:17px; padding:2px 8px; font-size:12px;}
   #variantsBody .card{padding:7px;}
   #variantsBody .swatch{width:32px; height:32px;}
-  #variantsBody h3{font-size:13.5px; margin:5px 0 2px;}
-  #setModal label.lbl{margin:4px 0 2px; font-size:12.5px;}
+  #variantsBody h3{font-size:12.5px; margin:5px 0 2px;}
+  #setModal label.lbl{margin:4px 0 2px; font-size:12px;}
   #setModal input[type=range]{height:26px;}
   #logModal .logBox{max-height:42vh;}
   /* setup in a short landscape: three card columns */
@@ -252,7 +250,7 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
   #varModal.vPage3 #variantsBody>*{display:none;}
   #varModal.vPage3 #variantsBody .vToolsStart, #varModal.vPage3 #variantsBody .vToolsStart ~ *{display:block;}
   #varModal.vPage3 #variantsBody .vToolsStart ~ .row{display:flex;}
-  #howBody{font-size:9.8px; line-height:1.33;}
+  #howBody{font-size:10.5px; line-height:1.33;}
   #howBody p{margin:2px 0;}
   #howBody h3{font-size:12.5px; margin:5px 0 2px;}
   #howModal:not(.howPage2) #howBody .howPage2, #howModal:not(.howPage2) #howBody .howPage2 ~ *{display:none;}
@@ -264,11 +262,10 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
   #viewSetup .themeCard .big{display:block; font-size:15px;}
   #viewSetup .themeCard b{font-size:12.5px;}
   #viewSetup #modeChips .row{flex-wrap:nowrap;}
-  #viewSetup #modeChips .chip{font-size:12.5px; padding:4px 8px; min-height:34px; line-height:18px; white-space:nowrap;}
+  #viewSetup #modeChips .chip{font-size:14px; padding:4px 8px; min-height:34px; line-height:18px; white-space:nowrap;}
   #viewSetup h2 .small{display:none;}
   #viewSetup h2{margin:2px 0;}
   #viewSetup .card{padding:10px 12px;}
-  #viewSetup input[type=text].nameInput{min-height:32px;}
   #viewSetup label.lbl{margin:2px 0 1px;}
 }
 
@@ -303,7 +300,7 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
 }
 @media (orientation: landscape) and (max-height: 520px){
   #varModal .modal{padding:10px 12px;}
-  #variantsBody{font-size:12px;}
+  #variantsBody{font-size:10.5px;}
   #variantsBody select{min-height:32px;}
   #variantsBody label.lbl{margin:2px 0 1px;}
   #variantsBody .chip{font-size:11.5px; padding:2px 6px; min-height:26px;}
@@ -325,8 +322,8 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
 }
 
 @media (orientation: landscape){
-  #variantsBody label.lbl{font-size:12px; line-height:1.25;}
-  #variantsBody .card h3{font-size:13px;}
+  #variantsBody label.lbl{font-size:12.5px; line-height:1.25;}
+  #variantsBody .card h3{font-size:14px;}
   #variantsBody .swatch{width:26px; height:26px;}
   #variantsBody>.row{grid-column:1/-1;}
 }
@@ -360,7 +357,7 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
   #variantsBody .card h3{margin:0 0 4px;}
 }
 @media (orientation: landscape) and (max-height: 520px){
-  #variantsBody .card h3{font-size:12px;}
+  #variantsBody .card h3{font-size:12.5px;}
   #variantsBody .card{padding:5px 8px;}
   #varModal .modal{padding:8px 12px;}
   #varModal .btn{min-height:33px;}
@@ -375,7 +372,7 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
 
 @media (orientation: landscape) and (max-height: 520px){
   #variantsBody{row-gap:4px;}
-  #varModal h2{font-size:17px;}
+  #varModal h2{font-size:14px;}
 }
 
 @media (orientation: portrait) and (max-width: 520px){
@@ -386,9 +383,8 @@ table.spec td{border:1.5px solid var(--line);padding:5px 8px;vertical-align:top;
   h1{font-size:27px;}
   h2{font-size:19px;}
   .card{padding:12px;}
-  .btn.big{min-height:50px; font-size:17px; padding:9px 14px;}
+  .btn.big{min-height:50px; font-size:16px; padding:9px 14px;}
   select{min-height:42px;}
-  input[type=text].nameInput{min-height:38px;}
   footer{padding:8px 8px 12px;}
 }
 
@@ -465,7 +461,7 @@ body.onEntrance footer{display:none;}
 #viewSetup .entCard h2:first-of-type{margin-top:2px;}
 #viewSetup #themeGrid{grid-template-columns:repeat(3,1fr);gap:8px;}
 /* doodle controls: wobbly pencil outlines, crayon washes when picked */
-#viewSetup .themeCard,#viewSetup .chip,#viewSetup .btn,#viewSetup select,#viewSetup input[type=text].nameInput{
+#viewSetup .themeCard,#viewSetup .chip,#viewSetup .btn,#viewSetup select{
   border:2.5px solid var(--ink);background:rgba(255,255,255,.55);color:var(--ink);
   border-radius:255px 16px 225px 16px/16px 225px 16px 255px;
   box-shadow:2px 3px 0 rgba(43,43,51,.5);
@@ -473,7 +469,7 @@ body.onEntrance footer{display:none;}
 #viewSetup .themeCard{box-shadow:2px 3px 0 rgba(43,43,51,.5);}
 #viewSetup .themeCard.sel{background:#ffdf9e;background-image:repeating-linear-gradient(45deg, rgba(226,73,47,.07) 0 7px, rgba(255,255,255,0) 7px 14px);}
 #viewSetup .chip.sel{background:var(--accent2);color:#fff;}
-#viewSetup select,#viewSetup input[type=text].nameInput{background-color:rgba(255,255,255,.65);}
+#viewSetup select{background-color:rgba(255,255,255,.65);}
 #viewSetup .btn.primary{background:var(--accent);background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 7px, rgba(255,255,255,0) 7px 14px);color:#fff;}
 #viewSetup .btn:active,#viewSetup .themeCard:active{transform:translateY(3px);box-shadow:0 0 0 rgba(0,0,0,0);}
 #viewSetup .swatch{border:3px solid var(--ink);box-shadow:2px 2px 0 rgba(43,43,51,.5);}
@@ -496,7 +492,6 @@ body.onEntrance footer{display:none;}
   #viewSetup .entCard>#paperExtra{grid-row:3;}
   #viewSetup .entCard>h2:nth-of-type(2){grid-row:1;}
   #viewSetup .entCard>#modeChips{grid-row:2;}
-  #viewSetup .entCard>#nameFields{grid-row:3;}
   #viewSetup .entCard>h2:nth-of-type(4){grid-row:4;}
   #viewSetup .entCard>#fighterSel{grid-row:5;}
   #viewSetup .entCard>#motherLbl{grid-column:3;grid-row:6;}
@@ -505,13 +500,12 @@ body.onEntrance footer{display:none;}
 @media (orientation: landscape) and (max-height: 520px){
   #viewSetup{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(6px + env(safe-area-inset-bottom));}
   #viewSetup .entLogo{width:min(230px,40svh,58vw);}
-  #viewSetup .entCard h2{font-size:15px;margin:4px 0 2px;}
+  #viewSetup .entCard h2{font-size:14px;margin:4px 0 2px;}
   #viewSetup .themeCard{padding:5px 8px;text-align:center;}
   #viewSetup .themeCard .big{font-size:15px;}
   #viewSetup .themeCard b{font-size:12.5px;}
   #viewSetup .chip{min-height:32px;line-height:18px;padding:4px 9px;font-size:13px;}
   #viewSetup select{min-height:36px;}
-  #viewSetup input[type=text].nameInput{min-height:34px;}
   #viewSetup label.lbl{margin:2px 0 1px;font-size:12.5px;}
   #viewSetup .btn.big{min-height:42px;font-size:16px;padding:7px 16px;}
   #viewSetup .entActions{margin-top:6px;}
@@ -521,11 +515,11 @@ body.onEntrance footer{display:none;}
   #viewSetup .themeCard{padding:8px 4px;text-align:center;}
   #viewSetup .themeCard .big{display:block;font-size:19px;}
   #viewSetup .themeCard b{font-size:13.5px;}
-  #viewSetup .btn.big{min-height:50px;font-size:17px;}
+  #viewSetup .btn.big{min-height:50px;font-size:16px;}
 }
 @media (min-width: 900px) and (min-height: 700px){
   #viewSetup .entLogo{width:min(480px,50svh);}
-  #viewSetup .entCard h2{font-size:21px;}
+  #viewSetup .entCard h2{font-size:19px;}
 }
 
 
@@ -543,7 +537,7 @@ body{ font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive; backgr
 button,select,input,textarea,.chip,.btn{ font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive; }
 h2,h3,.lbl,.turnBadge{ font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive; letter-spacing:.2px; }
 #viewSetup .entTitle, #overTitle{ font-family:"Segoe Print","Bradley Hand","Comic Sans MS",ui-rounded,system-ui,sans-serif; }
-.btn,.chip,.themeCard,.card,select,input[type=text].nameInput,input[type=number]{ border:2.5px solid var(--ink); border-radius:var(--doodle-radius); box-shadow:2px 3px 0 rgba(43,43,51,.5); }
+.btn,.chip,.themeCard,.card,select,input[type=number]{ border:2.5px solid var(--ink); border-radius:var(--doodle-radius); box-shadow:2px 3px 0 rgba(43,43,51,.5); }
 .btn.primary{ background:var(--accent); background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 7px, rgba(255,255,255,0) 7px 14px); }
 .btn.blue{ background:var(--accent2); background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 7px, rgba(255,255,255,0) 7px 14px); }
 .btn.gold{ background:var(--gold); background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.10) 0 7px, rgba(255,255,255,0) 7px 14px); }
@@ -560,7 +554,6 @@ h2,h3,.lbl,.turnBadge{ font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS
    color still cascades exactly as before; only the chevron is pinned. */
 select{ appearance:none; -webkit-appearance:none; background-color:rgba(255,255,255,.65); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 6 L10 14 L17 6' fill='none' stroke='%232b2b33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-position:right 12px center !important; background-size:16px 16px !important; padding-right:38px !important; }
 input[type=number]{ background:rgba(255,255,255,.65); font-family:inherit; }
-input[type=text].nameInput{ background:rgba(255,255,255,.65); }
 /* modals become paper sheets on a paper-tinted scrim */
 .modalBack{ background:rgba(90,74,44,.38); background-image:repeating-linear-gradient(180deg, rgba(84,124,184,0) 0 27px, rgba(84,124,184,.12) 27px, rgba(84,124,184,.12) 28px); }
 .modal{ background:#FAEED6; background-image:repeating-linear-gradient(180deg, rgba(84,124,184,0) 0 27px, rgba(84,124,184,.20) 27px, rgba(84,124,184,.20) 28px); border:2.5px solid var(--ink); border-radius:18px 6px 20px 8px/8px 20px 6px 18px; box-shadow:5px 6px 0 rgba(43,43,51,.45); }
@@ -572,7 +565,7 @@ input[type=text].nameInput{ background:rgba(255,255,255,.65); }
 #variantsBody .themeCard{ background:rgba(255,255,255,.55); text-align:center; }
 #variantsBody .themeCard.sel{ background:#ffdf9e; background-image:repeating-linear-gradient(45deg, rgba(226,73,47,.07) 0 7px, rgba(255,255,255,0) 7px 14px); }
 /* roll summary as a pencil note */
-#viewSetup #setupRollSummary{ color:#5a4a2a !important; background:rgba(255,255,255,.5); border:2px dashed rgba(43,43,51,.65); border-radius:var(--doodle-radius); padding:7px 12px; transform:rotate(-.6deg); font-size:14.5px; line-height:1.35; }
+#viewSetup #setupRollSummary{ color:#5a4a2a !important; background:rgba(255,255,255,.5); border:2px dashed rgba(43,43,51,.65); border-radius:var(--doodle-radius); padding:7px 12px; transform:rotate(-.6deg); font-size:13.5px; line-height:1.35; }
 /* in-match chrome on the sheet */
 #viewGame{ background:#FAEED6; background-image:linear-gradient(90deg, rgba(226,84,72,0) 0 44px, rgba(226,84,72,.35) 44px, rgba(226,84,72,.35) 46px, rgba(226,84,72,0) 46px), repeating-linear-gradient(180deg, rgba(84,124,184,0) 0 27px, rgba(84,124,184,.28) 27px, rgba(84,124,184,.28) 28px); }
 #turnBar{ background:rgba(255,255,255,.62); border:2.5px solid var(--ink); border-radius:var(--doodle-radius); box-shadow:3px 4px 0 rgba(43,43,51,.45); }
@@ -586,20 +579,20 @@ input[type=text].nameInput{ background:rgba(255,255,255,.65); }
 /* results: big crayon lettering, Rematch the single primary */
 #overModal .modal{ text-align:center; }
 #overTitle{ font-size:38px; line-height:1.1; color:var(--accent); text-shadow:2px 2px 0 rgba(233,161,59,.55); margin-bottom:6px; }
-#overText{ font-size:17px; }
-#overRematch{ min-height:58px; font-size:19px; padding:12px 26px; }
+#overText{ font-size:14.5px; }
+#overRematch{ min-height:58px; font-size:16px; padding:12px 26px; }
 /* How to Play: hand-drawn section marks, copy untouched */
 #howBody h3{ color:var(--ink); border-bottom:3px solid var(--gold); padding-bottom:2px; }
 #howBody h3::before{ content:"✎ "; color:var(--accent); }
 /* footer: pencil small print on the paper */
-footer{ color:#6d675a; font-size:12.5px; letter-spacing:.2px; background:transparent; }
+footer{ color:#6d675a; font-size:13.5px; background:transparent; }
 /* Random fix: glyph and word are separate flex items with a real gap,
    and the button claims a fair share of the bottom row */
 #viewSetup #btnRandom{ gap:10px; padding-left:18px; padding-right:18px; }
 #viewSetup .entActions{ gap:10px; }
 @media (orientation: portrait) and (max-width: 520px){
   #viewSetup .entActions{ gap:8px; }
-  #viewSetup .entActions .btn.big{ padding:9px 10px; font-size:16.5px; }
+  #viewSetup .entActions .btn.big{ padding:9px 10px; font-size:16px; }
   #viewSetup #btnStart{ flex:1.15 1 0; }
   #viewSetup #btnRandom{ flex:1 1 0; min-width:118px; gap:8px; padding-left:12px; padding-right:12px; }
   #viewSetup #btnVariants{ flex:.92 1 0; }
@@ -624,20 +617,20 @@ footer{ color:#6d675a; font-size:12.5px; letter-spacing:.2px; background:transpa
    stays inside the border. Landscape and wider screens are
    untouched by this block.
    ================================================================ */
-#roundBadge{height:52px;display:inline-flex;align-items:center;flex:0 1 auto;min-width:0;margin-left:auto;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;padding:0 10px;}
+#roundBadge{height:52px;display:inline-flex;align-items:center;flex:0 1 auto;min-width:0;margin-left:auto;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 10px;}
 @media (orientation: portrait) and (max-width: 520px){
   #viewGame{padding:calc(6px + env(safe-area-inset-top)) 0 calc(6px + env(safe-area-inset-bottom));overflow:hidden;}
   #viewGame #paperCv{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
   #viewGame #editorSlot{position:relative;z-index:6;}
   #viewGame .hudbar{flex-wrap:nowrap;margin:0 6px 4px;gap:6px;position:relative;z-index:6;}
-  #viewGame .hudbar .turnBadge{font-size:15px;padding:5px 10px;white-space:nowrap;}
-  #viewGame #mirrorTag{font-size:13px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
-  #viewGame #clockPips{font-size:13px;white-space:nowrap;overflow:hidden;min-width:0;}
+  #viewGame .hudbar .turnBadge{font-size:14px;padding:5px 10px;white-space:nowrap;}
+  #viewGame #mirrorTag{font-size:14px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  #viewGame #clockPips{font-size:14px;white-space:nowrap;overflow:hidden;min-width:0;}
   #viewGame #roundBadge{height:40px;}  #viewGame .hudbar .btn.small{min-height:38px;padding:4px 9px;font-size:14px;white-space:nowrap;}
   #viewGame .hudbar .row{flex-wrap:nowrap;gap:6px;}
   #viewGame #viewBoardBar{position:relative;z-index:6;margin:0 6px 4px;}
   #viewGame .turnEdge{padding:0 0 2px;position:relative;z-index:6;}
-  #viewGame .turnEdgePill{font-size:16px;padding:5px 16px;}
+  #viewGame .turnEdgePill{font-size:14px;padding:5px 16px;}
   #viewGame #turnBar{margin:4px 6px 0;padding:6px 8px;position:relative;z-index:6;}
   #viewGame #turnBar .seg button{min-height:42px;font-size:16px;padding:6px 2px;}
   #viewGame #turnBar .btn.small{min-height:38px;}
@@ -683,7 +676,6 @@ footer{ color:#6d675a; font-size:12.5px; letter-spacing:.2px; background:transpa
   #viewSetup .themeCard b{font-size:13px;}
   #viewSetup .chip{min-height:38px;line-height:20px;padding:5px 11px;font-size:14.5px;}
   #viewSetup label.lbl{margin:4px 0 2px;font-size:13px;}
-  #viewSetup input[type=text].nameInput{min-height:36px;margin:1px 0 4px;}
   #viewSetup select{min-height:38px;font-size:15px;}
   #viewSetup .btn.big{min-height:47px;font-size:16.5px;padding:8px 14px;}
   #viewSetup .entActions{margin-top:7px;}
@@ -696,11 +688,10 @@ footer{ color:#6d675a; font-size:12.5px; letter-spacing:.2px; background:transpa
   #viewSetup .themeCard b{font-size:12.5px;}
   #viewSetup .chip{min-height:34px;line-height:18px;padding:3px 10px;font-size:14px;}
   #viewSetup label.lbl{margin:2px 0 1px;font-size:12.5px;}
-  #viewSetup input[type=text].nameInput{min-height:32px;margin:0 0 3px;font-size:15px;}
   #viewSetup select{min-height:34px;font-size:15px;}
   #viewSetup .swatch{width:34px;height:34px;}
   #viewSetup .btn.big{min-height:43px;font-size:16px;padding:6px 12px;}
-  #viewSetup #btnMenuTop{min-height:38px;padding:4px 10px;font-size:14px;}
+  #viewSetup #btnMenuTop{min-height:38px;padding:4px 10px;font-size:15px;}
   #viewSetup .entActions{margin-top:5px;}
 }
 
@@ -759,7 +750,6 @@ html.ss-av780 #viewSetup .themeCard .big{font-size:17px;}
 html.ss-av780 #viewSetup .themeCard b{font-size:13px;}
 html.ss-av780 #viewSetup .chip{min-height:38px;line-height:20px;padding:5px 11px;font-size:14.5px;}
 html.ss-av780 #viewSetup label.lbl{margin:4px 0 2px;font-size:13px;}
-html.ss-av780 #viewSetup input[type=text].nameInput{min-height:36px;margin:1px 0 4px;}
 html.ss-av780 #viewSetup select{min-height:38px;font-size:15px;}
 html.ss-av780 #viewSetup .btn.big{min-height:47px;font-size:16.5px;padding:8px 14px;}
 html.ss-av780 #viewSetup .entActions{margin-top:7px;}
@@ -770,11 +760,10 @@ html.ss-av700 #viewSetup .themeCard .big{font-size:15px;}
 html.ss-av700 #viewSetup .themeCard b{font-size:12.5px;}
 html.ss-av700 #viewSetup .chip{min-height:34px;line-height:18px;padding:3px 10px;font-size:14px;}
 html.ss-av700 #viewSetup label.lbl{margin:2px 0 1px;font-size:12.5px;}
-html.ss-av700 #viewSetup input[type=text].nameInput{min-height:32px;margin:0 0 3px;font-size:15px;}
 html.ss-av700 #viewSetup select{min-height:34px;font-size:15px;}
 html.ss-av700 #viewSetup .swatch{width:34px;height:34px;}
 html.ss-av700 #viewSetup .btn.big{min-height:43px;font-size:16px;padding:6px 12px;}
-html.ss-av700 #viewSetup #btnMenuTop{min-height:38px;padding:4px 10px;font-size:14px;}
+html.ss-av700 #viewSetup #btnMenuTop{min-height:38px;padding:4px 10px;font-size:15px;}
 html.ss-av700 #viewSetup .entActions{margin-top:5px;}
 html.ss-avshort #viewSetup{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom));}
 html.ss-avshort #viewSetup .entLogo{width:min(96px,20vw,calc(var(--ss-avail,100svh)*0.36));}
@@ -794,10 +783,9 @@ html.ss-avshort #viewSetup .themeCard .big{font-size:14px;}
 html.ss-avshort #viewSetup .themeCard b{font-size:11.5px;}
 html.ss-avshort #viewSetup .chip{min-height:28px;line-height:16px;padding:2px 8px;font-size:12.5px;}
 html.ss-avshort #viewSetup select{min-height:30px;font-size:13.5px;}
-html.ss-avshort #viewSetup input[type=text].nameInput{min-height:28px;font-size:13.5px;margin:0 0 2px;}
 html.ss-avshort #viewSetup label.lbl{margin:1px 0 0;font-size:11.5px;}
 html.ss-avshort #viewSetup .btn.big{min-height:36px;font-size:14.5px;padding:5px 10px;}
-html.ss-avshort #viewSetup #btnMenuTop{min-height:34px;padding:3px 9px;font-size:13px;}
+html.ss-avshort #viewSetup #btnMenuTop{min-height:34px;padding:3px 9px;font-size:14px;}
 html.ss-avshort #viewSetup .entActions{margin-top:4px;}
 html.ss-avshort #viewGame{padding:6px;}
 html.ss-avshort #viewGame #roundBadge{height:36px;}
@@ -830,11 +818,10 @@ html.ss-av560 #viewSetup .themeCard .big{font-size:14px;}
 html.ss-av560 #viewSetup .themeCard b{font-size:11.5px;}
 html.ss-av560 #viewSetup .chip{min-height:40px;line-height:18px;padding:3px 9px;font-size:13px;}
 html.ss-av560 #viewSetup select{min-height:40px;font-size:14px;}
-html.ss-av560 #viewSetup input[type=text].nameInput{min-height:40px;font-size:14px;margin:0 0 2px;}
 html.ss-av560 #viewSetup label.lbl{margin:1px 0 0;font-size:11.5px;}
 html.ss-av560 #viewSetup .btn.big{min-height:44px;font-size:15px;padding:5px 10px;}
 html.ss-av560 #viewSetup #btnResume{min-height:44px;}
-html.ss-av560 #viewSetup #btnMenuTop{min-height:40px;padding:3px 9px;font-size:13px;}
+html.ss-av560 #viewSetup #btnMenuTop{min-height:40px;padding:3px 9px;font-size:14px;}
 html.ss-av560 #viewSetup .entActions{margin-top:4px;}
 html.ss-rows #viewSetup .entLogo{width:min(320px,74vw,calc(var(--ss-avail,100svh)*0.34));}
 html.ss-rows #viewSetup .entCard{padding-top:2px;}
@@ -847,16 +834,12 @@ html.ss-rows #viewSetup #recordRow{margin-top:4px !important;}
 html.ss-rows #viewSetup .entActions{margin-top:5px;}
 @media (orientation: portrait){
   html.ss-rows #viewSetup .entLogo{width:min(300px,74vw,calc(var(--ss-avail,100svh)*0.22));}
-  /* Deep tier, portrait: the Ships and Mothership selects pair up
-     side by side (each still under its own label) and the theme
-     cards go inline, so the whole card fits the shortest screens
-     without any control dropping under a 40px target. */
-  html.ss-av560 #viewSetup .entCard{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start;}
-  html.ss-av560 #viewSetup .entCard>*{grid-column:1/-1;align-self:start;justify-self:stretch;}
-  html.ss-av560 #viewSetup .entCard>h2:nth-of-type(4){grid-column:1;grid-row:9;}
-  html.ss-av560 #viewSetup .entCard>#fighterSel{grid-column:1;grid-row:10;}
-  html.ss-av560 #viewSetup .entCard>#motherLbl{grid-column:2;grid-row:9;}
-  html.ss-av560 #viewSetup .entCard>#motherSel{grid-column:2;grid-row:10;}
+  /* Deep tier, portrait: the theme cards go inline and every row
+     stacks in the one column. (Until Dec 1, 2026 the Ships and
+     Mothership selects paired up side by side here to save height;
+     the menu tidy retired the Name row, which freed more height
+     than the pairing saved, so the selects stack like everywhere
+     else.) */
   html.ss-av560 #viewSetup .themeCard .big{display:inline;}
   html.ss-av560 #viewSetup .entCard{padding-top:0;}
   html.ss-av560 #viewSetup .entCard h2{font-size:13px;margin:1px 0 1px;}
@@ -869,8 +852,38 @@ html.ss-rows #viewSetup .entActions{margin-top:5px;}
   html.ss-av560 #viewSetup .entCard>#motherLbl{grid-row:4;}
   html.ss-av560 #viewSetup .entCard>#motherSel{grid-row:5;}
 }
-html.ss-av560 #viewSetup #nameFields{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-html.ss-av560 #viewSetup #nameFields .nameInput{flex:1 1 120px;}
+
+/* ---------- Entrance menu tidy (Dec 1, 2026) ----------
+   Matthew, from the live entrance on desktop: the setup options
+   felt scattered all over the place, and Paper, Ships and
+   Mothership should stack. The setup card is now ONE centered
+   column of sensible width in every orientation: War cards,
+   Players chips, then the three selects stacked full-width under
+   their labels (Mothership's label is an h2 now, matching the
+   other section labels). The Name row is gone (see customName).
+   One exception: deep-tier landscape (ss-av560 — a phone sideways
+   or a very short window) cannot fit a single column at 40px
+   targets, so there the card keeps its three-column grid, but
+   the three selects stack together in the right-hand column. */
+#viewSetup .entCard{display:flex;flex-direction:column;width:100%;max-width:640px;margin-left:auto;margin-right:auto;}
+@media (orientation: landscape){
+  html.ss-av560 #viewSetup .entCard{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:26px;width:auto;max-width:none;margin-left:0;margin-right:0;}
+  html.ss-av560 #viewSetup .entCard>h2:nth-of-type(4){grid-column:3;grid-row:4;}
+  html.ss-av560 #viewSetup .entCard>#fighterSel{grid-column:3;grid-row:5;}
+  html.ss-av560 #viewSetup .entCard>#motherLbl{grid-column:3;grid-row:6;}
+  html.ss-av560 #viewSetup .entCard>#motherSel{grid-column:3;grid-row:7;}
+}
+
+@media (orientation: portrait){
+  /* Deep tier + Resume/record rows, portrait (hub 390x664 is the
+     measured case): with the selects stacked the card ran about
+     15px over its slot in this one state, so the logo cap and the
+     heading margins give the difference back here, and only here.
+     Selects stay at the tier's 40px. */
+  html.ss-av560.ss-rows #viewSetup .entLogo{width:min(240px,70vw,calc(var(--ss-avail,100svh)*0.14));}
+  html.ss-av560.ss-rows #viewSetup .entCard h2{margin:0 0 1px;}
+  html.ss-av560.ss-rows #viewSetup .themeCard{padding:2px 3px;}
+}
 
 /* ---------- Real Sparks sharing + footer social row (Oct 31, 2026) ---------- */
 .shareIco{width:18px;height:18px;flex:0 0 auto;}
@@ -880,7 +893,7 @@ html.ss-av560 #viewSetup #nameFields .nameInput{flex:1 1 120px;}
 .moveIco{width:24px;height:24px;display:inline-block;}
 #actionSeg .moveIco{width:25px;height:25px;vertical-align:-7px;margin-right:6px;}
 #howBody .moveIco{width:19px;height:19px;vertical-align:-4px;}
-#shareToast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink,#2b2b33);color:#fdf6dd;font-size:15px;font-weight:700;padding:10px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:200;}
+#shareToast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink,#2b2b33);color:#fdf6dd;font-size:16px;font-weight:700;padding:10px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:200;}
 #shareToast.show{opacity:1;transform:translate(-50%,0);}
 .socialRow{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 8px 2px;}
 .socialRow a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;color:#5a5344;text-decoration:none;-webkit-tap-highlight-color:transparent;}
@@ -889,8 +902,67 @@ html.ss-av560 #viewSetup #nameFields .nameInput{flex:1 1 120px;}
 
 /* ---------- Mid-match resume (Oct 31, 2026) ---------- */
 #resumeRow{flex-wrap:nowrap;}
-#btnResume{flex:1 1 auto;font-size:16.5px;min-height:48px;white-space:normal;}
+#btnResume{flex:1 1 auto;font-size:16px;min-height:48px;white-space:normal;}
 
+/* ================================================================
+   TYPOGRAPHY SCALE (Dec 1, 2026 — Matthew: "make sure all of the
+   fonts, weights, etc are consistent"). One family for all UI text
+   (Patrick Hand; the results title keeps its stage-1 display
+   lettering, like the logo keeps its artwork). Two weights, both
+   explicit: 700 for emphasis roles, 400 for body roles — Patrick
+   Hand ships only 400, so 700 is the one deliberate faux-bold and
+   the old 800 tier is gone. One size per role per tier:
+     heading (setup h2, modal h2)   19 / av780 17 / av700 16 / av560 14 (portrait 13)
+     subheading (h3)                16 / landscape 14 / short landscape 12.5
+     label (.lbl)                   14 / landscape 12.5 / short landscape 12
+     control (btn, chip, select, menu buttons, theme cards, seg)
+                                    16 / av780 15 / av700 15 / av560 14
+     modal control (Variants, Settings chips and selects)
+                                    16 / landscape 14 / short landscape 12.5
+     HUD (turn badges, edge pill, clock pips)
+                                    16 / phone portrait 14
+     secondary (record line, notes, footer)  13.5 everywhere
+     modal body (How, Variants, Dev Log, Battle Log)
+                                    14.5 / landscape 12.5 / short landscape 10.5
+   Letter-spacing: .2px on headings, labels and HUD; 0 elsewhere.
+   The pins below settle the roles whose sizes were set by stacked
+   per-pass rules; the base rules above carry the same values. */
+b,strong{font-weight:700;}
+h2,h3{font-weight:700;}
+#flipText{font-size:16px;font-weight:700;}
+#clockPips{letter-spacing:.2px;}
+html.ss-av780 .modal h2{font-size:17px;}
+html.ss-av700 .modal h2{font-size:16px;}
+html.ss-avshort .modal h2{font-size:14px;}
+html.ss-av560 .modal h2{font-size:14px;}
+@media (orientation: portrait){ html.ss-av560 .modal h2{font-size:13px;} }
+html.ss-av780 #viewSetup .btn.big, html.ss-av780 #viewSetup .chip, html.ss-av780 #viewSetup .btn.small{font-size:15px;}
+html.ss-av700 #viewSetup .btn.big, html.ss-av700 #viewSetup .chip, html.ss-av700 #viewSetup .btn.small{font-size:15px;}
+html.ss-avshort #viewSetup .btn.big, html.ss-avshort #viewSetup .chip, html.ss-avshort #viewSetup .btn.small, html.ss-avshort #viewSetup select{font-size:14px;}
+html.ss-av560 #viewSetup .btn.big, html.ss-av560 #viewSetup .chip, html.ss-av560 #viewSetup .btn.small{font-size:14px;}
+#viewSetup .themeCard b{font-size:16px !important;}
+html.ss-av780 #viewSetup .themeCard b{font-size:15px !important;}
+html.ss-av700 #viewSetup .themeCard b{font-size:15px !important;}
+html.ss-avshort #viewSetup .themeCard b{font-size:14px !important;}
+html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
+#howBody,#variantsBody{font-size:14.5px;}
+@media (orientation: landscape){
+  #setModal label.lbl{font-size:12.5px;}
+  #variantsBody .chip,#setModal .chip{font-size:14px;}
+  #variantsBody .themeCard{font-size:14px;}
+  #howBody,#variantsBody,.logBox,#overText{font-size:12.5px;}
+}
+@media (orientation: landscape) and (max-height: 520px){
+  #setModal label.lbl{font-size:12px;}
+  #variantsBody label.lbl{font-size:12px;}
+  #variantsBody .chip,#setModal .chip{font-size:12.5px;}
+  #howBody,#variantsBody,.logBox,#overText{font-size:10.5px;}
+  #variantsBody .themeCard{font-size:12.5px;}
+}
+@media (orientation: portrait) and (max-width: 520px){
+  #viewPractice .hudbar .turnBadge{font-size:14px;}
+  #viewGame #turnBar .btn.small{font-size:14px;}
+}
 </style>
 <style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:92px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
 </head>
@@ -923,18 +995,12 @@ html.ss-av560 #viewSetup #nameFields .nameInput{flex:1 1 120px;}
       <div class="grid" id="themeGrid"></div>
       <h2>Players</h2>
       <div id="modeChips"></div>
-      <div id="nameFields">
-        <label class="lbl" id="name1Label" for="name1Input">Name</label>
-        <input type="text" class="nameInput" id="name1Input" maxlength="18" placeholder="Optional" autocomplete="off">
-        <label class="lbl" id="name2Label" for="name2Input" style="display:none;">Player 2</label>
-        <input type="text" class="nameInput" id="name2Input" maxlength="18" placeholder="Optional" autocomplete="off" style="display:none;">
-      </div>
       <h2>Paper</h2>
       <select id="paperSel" aria-label="Paper surface"></select>
       <div id="paperExtra"></div>
       <h2>Ships</h2>
       <select id="fighterSel" aria-label="Fighter style"></select>
-      <label class="lbl" id="motherLbl" for="motherSel">Mothership</label>
+      <h2 id="motherLbl">Mothership</h2>
       <select id="motherSel" aria-label="Mothership style"></select>
     </div>
     <div class="row" id="resumeRow" style="display:none;margin-top:8px;">
@@ -946,7 +1012,7 @@ html.ss-av560 #viewSetup #nameFields .nameInput{flex:1 1 120px;}
       <button class="btn big" id="btnRandom" style="flex:0 1 auto;"><span aria-hidden="true">🎲</span><span>Random</span></button>
       <button class="btn big" id="btnVariants" style="flex:0 1 auto;">Variants</button>
     </div>
-    <p class="small" id="setupRollSummary" style="display:none;color:#8a5a12;font-weight:700;"></p>
+    <p class="small" id="setupRollSummary" style="display:none;"></p>
    </div>
   </section>
 
@@ -1037,7 +1103,7 @@ html.ss-av560 #viewSetup #nameFields .nameInput{flex:1 1 120px;}
 <div class="modalBack" id="flipModal"><div class="modal" style="text-align:center;max-width:420px;">
   <h2>🪙 Coin flip!</h2>
   <div class="coinWrap"><div class="coin" id="flipCoin"><div class="coinFace" id="flipFaceA"><img id="flipImgA" alt="1985 quarter — heads, George Washington"></div><div class="coinFace coinBack" id="flipFaceB"><img id="flipImgB" alt="1985 quarter — tails, the eagle"></div></div></div>
-  <p id="flipText" style="font-size:19px;font-weight:700;">Flipping…</p>
+  <p id="flipText">Flipping…</p>
 
 </div></div>
 
@@ -1436,7 +1502,7 @@ function buildMatchSave(){
   return {
     v:MATCH_SAVE_VERSION, savedAt:Date.now(),
     cfg:JSON.parse(JSON.stringify(CFG)),
-    names:{ name1:SETTINGS.name1||"", name2:SETTINGS.name2||"" },
+    names:{ name1:"", name2:"" }, // name fields retired Dec 1, 2026: the v2 payload keeps the field, always empty now
     matchStyle:MATCH_STYLE, fw:FW, fh:FH, mirror:!!MIRROR_THIS_MATCH,
     bgeom:(CFG && saveNeedsBaseGeom(CFG)) ? BASE_GEOM_STAMP : null, // BASE SEPARATION ALIGNMENT: drawn face-layout saves carry the base-geometry stamp (additive v2 field; see saveNeedsBaseGeom)
     g:{
@@ -1541,7 +1607,7 @@ function resumeMatch(){
   try{
     audioInit();
     CFG=JSON.parse(JSON.stringify(d.cfg));
-    if(d.names){ SETTINGS.name1=d.names.name1||""; SETTINGS.name2=d.names.name2||""; } // in memory only — the settings key itself is never written by a resume, so saved names speak on the results screen exactly as they did when the match was saved
+    // d.names is ignored since Dec 1, 2026 (the entrance name fields are retired); old saves carrying names still load, the values are simply never read.
     MATCH_STYLE=d.matchStyle||"triangles";
     FW=d.fw||760; FH=d.fh||960; MIRROR_THIS_MATCH=!!d.mirror;
     MATCH={ rounds:(d.match.rounds||[0,0]).slice(), round:d.match.round||1, cpuEsc:d.match.cpuEsc||0, starter:(d.match.starter==null?0:d.match.starter), mirror:!!d.mirror, fieldObs:(d.match.fieldObs===undefined?null:d.match.fieldObs), hulls:(d.match.hulls||["classic","classic"]).slice() }; // TIER 2: the match frame comes back before anything reads it (badge, tallies, next round)
@@ -2145,22 +2211,13 @@ function renderHome(){
    ["tanks","🛡️","TANKS","Bunker HQ + sandbags. Light Cannon (fast, straight shots) and Heavy Mortar (slow, lobs over cover). Heavier tank wins a ram."]]
   .forEach(function(t){
     var b=document.createElement("button"); b.className="themeCard"+(CFG.theme===t[0]?" sel":"");
-    b.innerHTML='<span class="big">'+t[1]+'</span> <b style="font-size:19px;">'+t[2]+'</b>';
+    b.innerHTML='<span class="big">'+t[1]+'</span> <b>'+t[2]+'</b>';
     b.addEventListener("click", function(){ audioInit(); CFG.theme=t[0]; refreshUI(); });
     grid.appendChild(b);
   });
   // PLAYERS
   var mc=document.getElementById("modeChips"); mc.innerHTML="";
   mc.appendChild(chipRow([{v:"1p",t:"🤖 1P vs CPU"},{v:"2p",t:"👥 2P Pass-and-Play"}], CFG.mode, function(v){ CFG.mode=v; }));
-  // NAMES (optional, Oct 26 2026): persisted with the other setup
-  // choices; used only on the results screen and the coin-flip card.
-  var twoP=CFG.mode==="2p";
-  document.getElementById("name1Label").textContent = twoP ? "Player 1" : "Name";
-  var n2l=document.getElementById("name2Label"), n2i=document.getElementById("name2Input");
-  n2l.style.display = twoP ? "" : "none"; n2i.style.display = twoP ? "" : "none";
-  var n1i=document.getElementById("name1Input");
-  if(document.activeElement!==n1i) n1i.value=SETTINGS.name1||"";
-  if(document.activeElement!==n2i) n2i.value=SETTINGS.name2||"";
   // PAPER — a compact dropdown now (Matthew, Oct 26 2026); Construction
   // paper still reveals its color swatches in the row right under it.
   var ps=document.getElementById("paperSel"); ps.innerHTML="";
@@ -2360,8 +2417,6 @@ document.addEventListener("pointerdown", function(e){
   var hit=e.target.closest("#viewSetup button, #viewSetup .chip, #viewSetup .swatch, .modalBack button, .modalBack .chip, .modalBack .swatch, .menuPanel button");
   if(hit){ if(window.AC) SFX.tap(); if(!e.target.closest("#viewSetup")) haptic(8); }
 }, {passive:true});
-document.getElementById("name1Input").addEventListener("input", function(e){ SETTINGS.name1=e.target.value; saveSettings(); });
-document.getElementById("name2Input").addEventListener("input", function(e){ SETTINGS.name2=e.target.value; saveSettings(); });
 
 /* ============================================================
    ROLL RANDOM RULES (Oct 26, 2026): the variant menu grew big
@@ -2490,8 +2545,16 @@ function playerName(p){
    base damage (2-0) and take the match.", "Your base"); everyone
    else — the CPU, Player 1 / Player 2, and anyone who gave a name
    ("Matthew wins!", "Matthew ... takes the match.") — is third
-   person. Every results string is built through these helpers. */
-function customName(p){ return ((p===0?SETTINGS.name1:SETTINGS.name2)||"").trim(); }
+   person. Every results string is built through these helpers.
+   NAME FIELDS RETIRED (Dec 1, 2026 — Matthew: the entrance Name
+   field "is not necessary at this stage", and filled in it
+   appeared to do nothing): the inputs are gone from the entrance,
+   and customName now always returns "" so every subject takes the
+   empty-name fallback exactly as it did before (You / CPU /
+   Player 1 / Player 2, second person for the unnamed 1P human).
+   The name1 / name2 keys stay in the settings shape and in old
+   match saves, present but unread. */
+function customName(p){ return ""; }
 function subjectName(p){ var nm=customName(p); return nm ? nm : playerName(p); }
 function secondPerson(p){ return CFG.mode==="1p" && p===0 && !customName(0); }
 function badgeName(p){ if(CFG.mode==="1p") return p===0?"You":"CPU"; return playerName(p); } // TIER 2: the chrome round badge's short side names (1P is literally You / CPU)
