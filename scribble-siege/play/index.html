@@ -1273,6 +1273,7 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
    ever set when something was measured above the game. */
 function ssMeasureAbove(){
   try{
+    var prevTop=window.__SS_TOP;
     var top=0, wrap=document.querySelector(".wrap");
     if(wrap){
       var el=wrap.previousElementSibling;
@@ -1298,6 +1299,21 @@ function ssMeasureAbove(){
     root.classList.toggle("ss-avshort", top>0 && !port && avail<=330);
     root.classList.toggle("ss-offset", top>0);
     window.__SS_TOP=top;
+    /* DESKTOP FIRST-MATCH FIX (Dec 1, 2026): if the measured offset
+       CHANGED while a match is live, the stage just grew or shrank
+       under a board that was fitted against the old offset — refit
+       against the new one at once. The chrome above the game can
+       settle after a match has already started (hub logo image and
+       webfonts arriving on a cold cache, the subnav unwrapping):
+       the boot-time re-measures (120/700ms, load) all fire before
+       Play! is ever tapped, so without this the FIRST match of a
+       session kept the pre-settle fit — a phone-sized board on a
+       desktop screen — until the player exited to setup, whose
+       showView re-measure was the first corrected one. */
+    if(top!==prevTop && window.G && typeof refreshPresentation==="function"){
+      var vgNow=document.getElementById("viewGame");
+      if(vgNow && vgNow.style.display!=="none") refreshPresentation();
+    }
   }catch(e){}
 }
 ssMeasureAbove();
@@ -1307,6 +1323,46 @@ window.addEventListener("load", ssMeasureAbove);
 if(window.visualViewport) window.visualViewport.addEventListener("resize", ssMeasureAbove);
 if(window.ResizeObserver){ try{ new ResizeObserver(ssMeasureAbove).observe(document.body); }catch(e){} }
 setTimeout(ssMeasureAbove, 120); setTimeout(ssMeasureAbove, 700);
+if(document.fonts && document.fonts.ready){ try{ document.fonts.ready.then(function(){ ssMeasureAbove(); }); }catch(e){} } // DESKTOP FIRST-MATCH FIX: a late webfont changes chrome heights — re-measure (and, on change, refit a live match) when fonts settle
+/* DESKTOP FIRST-MATCH FIX (Dec 1, 2026): watch the measured chrome
+   itself. The body ResizeObserver above cannot be trusted to report
+   the header's settling (the wrap's viewport-driven height masks
+   in-flow changes above it), so observe every in-flow sibling above
+   .wrap — the exact elements ssMeasureAbove sums — and re-measure
+   the moment any of them changes size; a MutationObserver re-arms
+   the watch (and re-measures) if siblings are added or removed.
+   This is the trigger that fires when the hub header finishes
+   settling after a match has already started. */
+if(window.ResizeObserver){ try{
+  var _ssChromeRO=new ResizeObserver(function(){ ssMeasureAbove(); });
+  var _ssWatched=new Set();
+  function ssWatchChrome(){
+    var wrapEl=document.querySelector(".wrap"); if(!wrapEl) return;
+    var el=wrapEl.previousElementSibling;
+    while(el){ if(!_ssWatched.has(el)){ _ssWatched.add(el); try{ _ssChromeRO.observe(el); }catch(e){} } el=el.previousElementSibling; }
+  }
+  ssWatchChrome();
+  if(window.MutationObserver){ new MutationObserver(function(){ ssWatchChrome(); ssMeasureAbove(); }).observe(document.body, {childList:true}); }
+}catch(e){} }
+/* DESKTOP FIRST-MATCH FIX (Dec 1, 2026): the board column is the
+   one box whose size IS the stage the board must fit — watch IT.
+   Any post-entry geometry change (chrome above the game settling,
+   the in-match chrome collapse landing, the turn bar growing, a
+   fullscreen change) resizes the column; refit the presentation
+   whenever it does while the game view is up. fitBoard reads the
+   column's live size, and the column's flex size never depends on
+   the canvas inside it, so this cannot chase its own tail. */
+if(window.ResizeObserver){ try{
+  var _ssColEl=document.getElementById("boardCol"), _ssColW=-1, _ssColH=-1;
+  if(_ssColEl) new ResizeObserver(function(){
+    var vgObs=document.getElementById("viewGame");
+    if(!vgObs || vgObs.style.display==="none") return;
+    var w=_ssColEl.clientWidth, h=_ssColEl.clientHeight;
+    if(w===_ssColW && h===_ssColH) return;
+    _ssColW=w; _ssColH=h;
+    if(typeof refreshPresentation==="function") refreshPresentation();
+  }).observe(_ssColEl);
+}catch(e){} }
 /* ============================================================
    SCRIBBLE SIEGE — Build 1 (Oct 26, 2026)
    Paper flick-combat: Space / Knights / Tanks.
