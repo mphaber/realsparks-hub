@@ -742,9 +742,13 @@ html.ss-fsmatch .rs-nav{display:none;}
    the MEASURED remaining height; these blocks repeat the two
    portrait tiers against that measure (logo caps computed from
    --ss-avail instead of svh) and add one deeper landscape tier for
-   a phone turned sideways under a header. The classes are only ever
-   set when a header is present, so the standalone game sizes itself
-   by the viewport tiers exactly as before. */
+   a phone turned sideways under a header. Since Nov 30, 2026 the
+   ss-av780 / ss-av700 / ss-av560 tiers key on the measured available
+   height alone (either orientation, header or not): the entrance's
+   rows outgrew the raw viewport tiers once the Mothership row, the
+   Resume bar and the record line all rode it, so a short standalone
+   window compacts the same way a hub window of the same remaining
+   height does. ss-avshort still requires a measured header. */
 html.ss-av780 #viewSetup{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(6px + env(safe-area-inset-bottom));}
 html.ss-av780 #viewSetup .entLogo{width:min(292px,78vw,calc(var(--ss-avail,100svh)*0.38));}
 html.ss-av780 #viewSetup .entCard{padding-top:4px;gap:0;}
@@ -801,6 +805,72 @@ html.ss-avshort #viewGame .hudbar{margin-bottom:5px;}
 html.ss-avshort #viewGame .hudbar .btn.small{min-height:36px;}
 html.ss-avshort #viewGame #turnBar{padding:6px 8px;margin-top:5px;}
 html.ss-avshort #viewGame #turnBar .seg button{min-height:40px;font-size:15px;padding:5px 2px;}
+
+/* ---------- Entrance fit: deep tier + rows-present compaction (Nov 30, 2026) ----------
+   Matthew's playtest photos: with the Mothership row (last pass), the
+   Resume bar and the record line all riding the entrance, the sheet's
+   natural height outgrew the space under the hub chrome and short
+   desktop windows. The setup card is the sheet's only flexible row
+   (flex:1, min-height:0, overflow:hidden), so it absorbed the
+   difference by clipping its last rows: the Ships select sliced to a
+   strip on desktop, the Mothership select hidden under the Resume bar
+   on the phone. The ss-av tiers now key on the MEASURED available
+   height in both orientations, standalone included (see
+   ssMeasureAbove), a deeper ss-av560 tier covers short screens, and
+   ss-rows (kept in sync by the Resume / record refresh) compacts the
+   entrance by roughly what those two extra rows cost, exactly when
+   they are present. Layout only: no copy, behavior or settings. */
+html.ss-av560 #viewSetup{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom));}
+html.ss-av560 #viewSetup .entLogo{width:min(190px,56vw,calc(var(--ss-avail,100svh)*0.30));}
+html.ss-av560 #viewSetup .entCard{gap:0;padding-top:2px;}
+html.ss-av560 #viewSetup .entCard h2{font-size:14px;margin:2px 0 1px;}
+html.ss-av560 #viewSetup .entCard h2:first-of-type{margin-top:0;}
+html.ss-av560 #viewSetup .themeCard{padding:3px 3px;}
+html.ss-av560 #viewSetup .themeCard .big{font-size:14px;}
+html.ss-av560 #viewSetup .themeCard b{font-size:11.5px;}
+html.ss-av560 #viewSetup .chip{min-height:40px;line-height:18px;padding:3px 9px;font-size:13px;}
+html.ss-av560 #viewSetup select{min-height:40px;font-size:14px;}
+html.ss-av560 #viewSetup input[type=text].nameInput{min-height:40px;font-size:14px;margin:0 0 2px;}
+html.ss-av560 #viewSetup label.lbl{margin:1px 0 0;font-size:11.5px;}
+html.ss-av560 #viewSetup .btn.big{min-height:44px;font-size:15px;padding:5px 10px;}
+html.ss-av560 #viewSetup #btnResume{min-height:44px;}
+html.ss-av560 #viewSetup #btnMenuTop{min-height:40px;padding:3px 9px;font-size:13px;}
+html.ss-av560 #viewSetup .entActions{margin-top:4px;}
+html.ss-rows #viewSetup .entLogo{width:min(320px,74vw,calc(var(--ss-avail,100svh)*0.34));}
+html.ss-rows #viewSetup .entCard{padding-top:2px;}
+html.ss-rows #viewSetup .entCard h2{margin:3px 0 2px;}
+html.ss-rows #viewSetup .entCard h2:first-of-type{margin-top:0;}
+html.ss-rows #viewSetup .themeCard{padding:4px 3px;}
+html.ss-rows #viewSetup #btnResume{min-height:44px;}
+html.ss-rows #viewSetup #resumeRow{margin-top:4px !important;}
+html.ss-rows #viewSetup #recordRow{margin-top:4px !important;}
+html.ss-rows #viewSetup .entActions{margin-top:5px;}
+@media (orientation: portrait){
+  html.ss-rows #viewSetup .entLogo{width:min(300px,74vw,calc(var(--ss-avail,100svh)*0.22));}
+  /* Deep tier, portrait: the Ships and Mothership selects pair up
+     side by side (each still under its own label) and the theme
+     cards go inline, so the whole card fits the shortest screens
+     without any control dropping under a 40px target. */
+  html.ss-av560 #viewSetup .entCard{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start;}
+  html.ss-av560 #viewSetup .entCard>*{grid-column:1/-1;align-self:start;justify-self:stretch;}
+  html.ss-av560 #viewSetup .entCard>h2:nth-of-type(4){grid-column:1;grid-row:9;}
+  html.ss-av560 #viewSetup .entCard>#fighterSel{grid-column:1;grid-row:10;}
+  html.ss-av560 #viewSetup .entCard>#motherLbl{grid-column:2;grid-row:9;}
+  html.ss-av560 #viewSetup .entCard>#motherSel{grid-column:2;grid-row:10;}
+  html.ss-av560 #viewSetup .themeCard .big{display:inline;}
+  html.ss-av560 #viewSetup .entCard{padding-top:0;}
+  html.ss-av560 #viewSetup .entCard h2{font-size:13px;margin:1px 0 1px;}
+  html.ss-av560.ss-rows #viewSetup .entLogo{width:min(240px,70vw,calc(var(--ss-avail,100svh)*0.18));}
+}
+@media (orientation: landscape){
+  html.ss-av560 #viewSetup .entLogo{width:min(170px,40vw,calc(var(--ss-avail,100svh)*0.24));}
+  /* Deep tier, landscape: the Mothership pair pulls up beside the
+     Ships pair instead of stacking two rows lower in its column. */
+  html.ss-av560 #viewSetup .entCard>#motherLbl{grid-row:4;}
+  html.ss-av560 #viewSetup .entCard>#motherSel{grid-row:5;}
+}
+html.ss-av560 #viewSetup #nameFields{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+html.ss-av560 #viewSetup #nameFields .nameInput{flex:1 1 120px;}
 
 /* ---------- Real Sparks sharing + footer social row (Oct 31, 2026) ---------- */
 .shareIco{width:18px;height:18px;flex:0 0 auto;}
@@ -1156,8 +1226,9 @@ function ssMeasureAbove(){
     root.style.setProperty("--ss-top", top+"px");
     root.style.setProperty("--ss-avail", avail+"px");
     var port=window.innerWidth<=window.innerHeight;
-    root.classList.toggle("ss-av780", top>0 && port && avail<=780);
-    root.classList.toggle("ss-av700", top>0 && port && avail<=700);
+    root.classList.toggle("ss-av780", avail<=780);
+    root.classList.toggle("ss-av700", avail<=700);
+    root.classList.toggle("ss-av560", avail<=560);
     root.classList.toggle("ss-avshort", top>0 && !port && avail<=330);
     root.classList.toggle("ss-offset", top>0);
     window.__SS_TOP=top;
@@ -1282,6 +1353,16 @@ try{
   if(_recRaw){ var _rec=JSON.parse(_recRaw); if(_rec && isFinite(_rec.wins) && _rec.wins>=0 && isFinite(_rec.streak) && _rec.streak>=0){ RECORD.wins=Math.floor(_rec.wins); RECORD.streak=Math.floor(_rec.streak); } }
 }catch(e){}
 function saveRecord(){ try{ localStorage.setItem(RECORD_KEY, JSON.stringify({v:1, wins:RECORD.wins, streak:RECORD.streak})); }catch(e){} }
+/* RESUME-FIT (Nov 30, 2026): the Resume bar and the record line take
+   real vertical room on the entrance; the ss-rows class on <html> lets
+   the entrance compact for exactly those rows while either is shown
+   (see the fit tiers in the stylesheet). Kept in sync here and in
+   refreshResumeUI, the two places that show or hide the rows. */
+function syncRowsClass(){
+  var r=document.getElementById("resumeRow"), rec=document.getElementById("recordRow");
+  var on=(r && r.style.display==="flex") || (rec && rec.style.display==="flex");
+  document.documentElement.classList.toggle("ss-rows", !!on);
+}
 function refreshRecordUI(){
   var row=document.getElementById("recordRow"), tx=document.getElementById("recordText");
   if(!row||!tx) return;
@@ -1289,6 +1370,7 @@ function refreshRecordUI(){
     tx.textContent="🏆 Against the CPU: "+RECORD.wins+" match win"+(RECORD.wins===1?"":"s")+" · win streak "+RECORD.streak;
     row.style.display="flex";
   } else row.style.display="none";
+  syncRowsClass();
 }
 refreshRecordUI(); // once at boot, so a returning player's record shows before any view change (after that it rides showView's refresh, beside the Resume row)
 
@@ -1356,6 +1438,7 @@ function buildMatchSave(){
     cfg:JSON.parse(JSON.stringify(CFG)),
     names:{ name1:SETTINGS.name1||"", name2:SETTINGS.name2||"" },
     matchStyle:MATCH_STYLE, fw:FW, fh:FH, mirror:!!MIRROR_THIS_MATCH,
+    bgeom:(CFG && saveNeedsBaseGeom(CFG)) ? BASE_GEOM_STAMP : null, // BASE SEPARATION ALIGNMENT: drawn face-layout saves carry the base-geometry stamp (additive v2 field; see saveNeedsBaseGeom)
     g:{
       turn:G.turn, phase:G.phase||"select", action:G.action||"move",
       fastPhase:G.fastPhase||"move", movedId:(G.movedId==null?null:G.movedId),
@@ -1394,6 +1477,35 @@ function clearMatchSave(){
   try{ localStorage.removeItem(MATCH_SAVE_KEY); }catch(e){}
   _matchSaveLast="";
 }
+/* FIELD UNIFICATION (Nov 30, 2026): the field a save was dealt on,
+   derived from the save's own setup. Face-layout boards all play
+   760x1520 now, plate and drawn alike; the side layout keeps its
+   960x760 sheet. A save carrying any other field (a pre-unification
+   drawn-board save at 760x960) was dealt on geometry this build no
+   longer plays, so readMatchSave discards it quietly — the same
+   treatment v1 saves get — rather than resuming a board whose
+   invariants no longer hold. Plate saves are unaffected: the plate
+   always played 760x1520. */
+function expectedFieldFor(cfg){
+  if(!cfg) return null;
+  return cfg.layout==="side" ? {fw:960, fh:760} : {fw:760, fh:1520};
+}
+/* BASE SEPARATION ALIGNMENT (Dec 1, 2026): drawn face-layout bases moved
+   inboard onto the plate anchors (separation 1,338 -> 979/1,047/1,067 by
+   theme). A drawn save dealt under the old end-band bases stores unit,
+   turret and obstacle positions from that geometry, so it must not
+   resume into this one: buildMatchSave stamps drawn face-layout saves
+   with BASE_GEOM_STAMP and readMatchSave quietly voids unstamped ones —
+   the same quiet-discard treatment as the field guard above. Plate
+   saves need no stamp (the plate anchors never moved) and side-layout
+   saves need none (that placement is untouched). */
+var BASE_GEOM_STAMP="plateAnchors1";
+function saveIsPlateCfg(cfg){
+  return !!(cfg && PLATES[cfg.theme] && cfg.paper==="looseleaf" && cfg.battlefield==="preset" && cfg.layout!=="side");
+}
+function saveNeedsBaseGeom(cfg){
+  return !!(cfg && cfg.layout!=="side" && !saveIsPlateCfg(cfg));
+}
 function readMatchSave(){
   var raw=null;
   try{ raw=localStorage.getItem(MATCH_SAVE_KEY); }catch(e){ return null; }
@@ -1408,6 +1520,8 @@ function readMatchSave(){
     && (d.g.turn===0||d.g.turn===1) && isFinite(d.g.turnCount)
     && !!d.match && Array.isArray(d.match.rounds) && d.match.rounds.length===2
     && isFinite(d.match.round) && d.match.round>=1 && d.match.round<=9;
+  if(ok){ var ef=expectedFieldFor(d.cfg); if(!ef || d.fw!==ef.fw || d.fh!==ef.fh) ok=false; } // FIELD UNIFICATION guard: a field mismatch quietly voids the save (see expectedFieldFor)
+  if(ok && saveNeedsBaseGeom(d.cfg) && d.bgeom!==BASE_GEOM_STAMP) ok=false; // BASE SEPARATION guard: a drawn save dealt before the bases moved inboard quietly voids (see saveNeedsBaseGeom)
   if(!ok){ clearMatchSave(); return null; }
   return d;
 }
@@ -1415,10 +1529,11 @@ function refreshResumeUI(){
   var row=document.getElementById("resumeRow"), btn=document.getElementById("btnResume");
   if(!row||!btn) return;
   var d=readMatchSave();
-  if(!d){ row.style.display="none"; return; }
+  if(!d){ row.style.display="none"; syncRowsClass(); return; }
   var themeNames={space:"🚀 SPACE", knights:"🏰 KNIGHTS", tanks:"🛡️ TANKS"};
   btn.textContent="▶ Resume — "+(themeNames[d.cfg.theme]||"🚀 SPACE")+" · "+(d.cfg.mode==="2p" ? "2P Pass-and-Play" : "1P vs CPU")+" · Round "+(d.match?d.match.round:1)+" · Turn "+((d.g.turnCount||0)+1);
   row.style.display="flex";
+  syncRowsClass();
 }
 function resumeMatch(){
   var d=readMatchSave();
@@ -2347,11 +2462,11 @@ var MIRROR_THIS_MATCH=false;
 function mirrorX(x){ return MIRROR_THIS_MATCH ? FW-x : x; }
 function baseCenter(p){ // p: 0 or 1
   if(plateCfg()) return {x:mirrorX(PL().base[p].x*FW), y:PL().base[p].y*FH}; // centered on the drawn hull / keep / HQ
-  if(isFaceLayout()) return p===0 ? {x:FW/2, y:FH-FH*0.06} : {x:FW/2, y:FH*0.06};
+  if(isFaceLayout()){ var pa=(PLATES[CFG.theme]||PLATES.space).base[p]; return {x:pa.x*FW, y:pa.y*FH}; } // BASE SEPARATION ALIGNMENT (Dec 1, 2026 — Matthew's ruling after the density soak): drawn bases sit ON the plate anchors, so drawn separation matches the plate's per theme (Space 979, Knights 1,047, Tanks 1,067 on the 1520 sheet) instead of the old end-band 1,338. Everything that derives from baseCenter (spawns, turrets, production disc, shield bubble, prizes, coin, CPU sims) follows on its own. The side layout has no plate counterpart and keeps its end anchors below.
   return p===0 ? {x:FW*0.06, y:FH/2} : {x:FW-FW*0.06, y:FH/2};
 }
 function baseZoneRect(p){
-  if(isFaceLayout()) return p===0 ? {x:0,y:FH*(1-BASE_ZONE),w:FW,h:FH*BASE_ZONE} : {x:0,y:0,w:FW,h:FH*BASE_ZONE};
+  if(isFaceLayout()){ var bc=baseCenter(p), zh=FH*BASE_ZONE, zy=Math.max(0, Math.min(FH-zh, bc.y-zh/2)); return {x:0, y:zy, w:FW, h:zh}; } // BASE SEPARATION ALIGNMENT: the tint band rides with the base (drawn boards only — the plate draws its own paper and never reaches this)
   return p===0 ? {x:0,y:0,w:FW*BASE_ZONE,h:FH} : {x:FW*(1-BASE_ZONE),y:0,w:FW*BASE_ZONE,h:FH};
 }
 function midZone(){ // obstacles allowed only here
@@ -2391,6 +2506,55 @@ function makeObstacles(kind){
   var obs=[], mz=midZone();
   function pt(fx,fy){ return {x:mz.x+mz.w*fx, y:mz.y+mz.h*fy}; }
   function add(type,x,y,r){ obs.push({type:type,x:x,y:y,r:r,rot:Math.random()*6.28,hp:999,carved:0,points:null}); }
+  function addE(type,x,y,rx,ry){ obs.push({type:type,x:x,y:y,r:0,rx:rx,ry:ry,rot:Math.random()*6.28,hp:999,carved:0,points:null,holes:[]}); } // ellipse, the plate obstacles' own shape (see the plate branch below)
+  /* BASE SEPARATION ALIGNMENT (Dec 1, 2026): with drawn bases on the
+     plate anchors, the spawn rows and the freestanding defense
+     structures stand inside the mid-zone's y-extent, so drawn
+     generation must keep obstacles clear of the base ground
+     explicitly — the same tests the density audit applies (base
+     footprint rect, spawn discs at +26, structure discs at +24),
+     computed from the same formulas spawnUnits / makeTurrets use
+     (G does not exist yet while the field is being dealt). Preset
+     groups that intrude are shifted whole, as exact rotational
+     pairs, by the smallest offset that clears; random pairs re-roll.
+     Face layout only: the side layout's base geometry never moved,
+     so its generation runs exactly as before. */
+  var FACE_GEN=isFaceLayout() && !plateCfg();
+  function genSpawnPos(p){
+    var bc=baseCenter(p), d=dirToEnemy(p), sd={x:-d.y,y:d.x}, out=[];
+    var n=CFG.fighterCount, dc=CFG.deployment==="launchbay"?Math.ceil(n/2):n;
+    for(var gi=0;gi<dc;gi++){
+      var goff=(gi-(dc-1)/2)*74;
+      out.push({x:bc.x+sd.x*goff+d.x*spawnFwd(p), y:bc.y+sd.y*goff+d.y*spawnFwd(p)});
+    }
+    return out;
+  }
+  function genTurretPos(p){
+    if(CFG.defense==="none") return [];
+    var bc=baseCenter(p), d=dirToEnemy(p), sd={x:-d.y,y:d.x}, out=[];
+    [-1,1].forEach(function(s){ out.push({x:bc.x+d.x*(BASE_H+112)+sd.x*s*40, y:bc.y+d.y*(BASE_H+112)+sd.y*s*40}); });
+    return out;
+  }
+  function genRectHit(o, cx, cy, hw, hh){
+    if(Math.abs(o.x-cx)<hw && Math.abs(o.y-cy)<hh) return true;
+    var corners=[[cx-hw,cy-hh],[cx+hw,cy-hh],[cx-hw,cy+hh],[cx+hw,cy+hh]];
+    for(var ci2=0;ci2<4;ci2++) if(obsContains(o,{x:corners[ci2][0],y:corners[ci2][1]},0)) return true;
+    for(var k=0;k<48;k++){
+      var a=k/48*Math.PI*2, px, py;
+      if(o.rx){ px=o.x+Math.cos(a)*o.rx; py=o.y+Math.sin(a)*o.ry; } else { px=o.x+Math.cos(a)*o.r; py=o.y+Math.sin(a)*o.r; }
+      if(Math.abs(px-cx)<hw && Math.abs(py-cy)<hh) return true;
+    }
+    return false;
+  }
+  function genClear(o){
+    for(var p=0;p<2;p++){
+      var bc=baseCenter(p);
+      if(genRectHit(o, bc.x, bc.y, baseFootW()/2, baseFootH()/2)) return false;
+      var sp=genSpawnPos(p); for(var i=0;i<sp.length;i++) if(obsContains(o, sp[i], 26)) return false;
+      var tp=genTurretPos(p); for(var j=0;j<tp.length;j++) if(obsContains(o, tp[j], 24)) return false;
+    }
+    return true;
+  }
   if(kind==="empty") return obs;
   if(kind==="preset" && plateCfg()){
     // The plate's own drawn obstacles (asteroids / rocks & forests / hills
@@ -2400,18 +2564,151 @@ function makeObstacles(kind){
     });
     return obs;
   }
-  var types = CFG.theme==="space" ? ["asteroid"] : CFG.theme==="knights" ? ["forest","rock"] : ["hill","ruin"];
+  /* DENSITY PASS (Nov 30, 2026 — Matthew's ruling after the field-
+     unification soak): drawn boards at the unified 760x1520 played
+     far less decisive than the plate at the same length (Space 82%
+     of rounds tied, Knights 91%) because the drawn fields kept their
+     sparse 960-era obstacle counts (preset 7 obstacles, 3.7% field
+     coverage) while the plate's ready-made battlefield is dense —
+     measured off PLATES above: Space 9 asteroids / 6.9% coverage,
+     Knights 24 rocks + 14 forests / 9.8%, Tanks 4 hills + 6 ruins /
+     8.9%. Drawn generation now targets the plate's per-theme profile:
+     comparable counts, sizes, type mix and coverage, spread across
+     the whole mid-zone. The fairness rules are unchanged: preset
+     layouts and random fields keep their exact 180-degree rotational
+     symmetry, obstacles stay inside the mid-zone (base zones, spawn
+     rows and the freestanding defense structures all sit outside
+     it), and prize placement still runs against the final field
+     under its clearance discipline. DS scales the design (authored
+     for the 760x1520 sheet, DS=1 there) down for smaller sheets —
+     the side layout's 960x760 — so coverage, not raw count, is what
+     carries from sheet to sheet. */
+  var DS=Math.min(1, Math.max(0.55, (FW*FH)/(760*1520)));
+  function addSpot(s){ var p=pt(s[0],s[1]); if(s[4]) addE(s[2], p.x, p.y, s[3], s[4]); else add(s[2], p.x, p.y, s[3]); }
   if(kind==="preset"){
-    var spots=[[0.5,0.5,58],[0.22,0.3,44],[0.78,0.3,44],[0.22,0.7,44],[0.78,0.7,44],[0.5,0.18,36],[0.5,0.82,36]];
-    spots.forEach(function(s,i){ var p=pt(s[0],s[1]); add(types[i%types.length], p.x, p.y, s[2]); });
+    // Authored groups in priority order; a group is a center single
+    // or a rotational pair, dealt whole or not at all when DS trims
+    // the board for a smaller sheet. Spot: [fx, fy, type, r] for a
+    // circle, [fx, fy, type, rx, ry] for an ellipse (mid-zone fractions).
+    var groups = CFG.theme==="space" ? [
+      [[0.5,0.5,"asteroid",64]],
+      [[0.24,0.30,"asteroid",56],[0.76,0.70,"asteroid",56]],
+      [[0.76,0.30,"asteroid",52],[0.24,0.70,"asteroid",52]],
+      [[0.5,0.14,"asteroid",44],[0.5,0.86,"asteroid",44]],
+      [[0.36,0.55,"asteroid",48],[0.64,0.45,"asteroid",48]]
+    ] : CFG.theme==="knights" ? [
+      [[0.30,0.30,"forest",66,44],[0.70,0.70,"forest",66,44]],
+      [[0.14,0.20,"rock",24],[0.86,0.80,"rock",24]],
+      [[0.70,0.26,"forest",60,42],[0.30,0.74,"forest",60,42]],
+      [[0.26,0.12,"rock",16],[0.74,0.88,"rock",16]],
+      [[0.70,0.38,"rock",20],[0.30,0.62,"rock",20]],
+      [[0.46,0.44,"forest",52,36],[0.54,0.56,"forest",52,36]],
+      [[0.26,0.44,"rock",12],[0.74,0.56,"rock",12]],
+      [[0.86,0.32,"rock",26],[0.14,0.68,"rock",26]],
+      [[0.20,0.52,"forest",60,40],[0.80,0.48,"forest",60,40]],
+      [[0.84,0.16,"rock",18],[0.16,0.84,"rock",18]],
+      [[0.10,0.62,"rock",14],[0.90,0.38,"rock",14]],
+      [[0.58,0.16,"forest",44,30],[0.42,0.84,"forest",44,30]],
+      [[0.80,0.58,"rock",22],[0.20,0.42,"rock",22]],
+      [[0.36,0.66,"forest",56,38],[0.64,0.34,"forest",56,38]],
+      [[0.33,0.80,"rock",10],[0.67,0.20,"rock",10]],
+      [[0.72,0.86,"rock",19],[0.28,0.14,"rock",19]],
+      [[0.82,0.64,"forest",48,32],[0.18,0.36,"forest",48,32]],
+      [[0.30,0.70,"rock",15],[0.70,0.30,"rock",15]],
+      [[0.90,0.58,"rock",23],[0.10,0.42,"rock",23]]
+    ] : [
+      [[0.26,0.34,"hill",84,36],[0.74,0.66,"hill",84,36]],
+      [[0.38,0.52,"ruin",96,44],[0.62,0.48,"ruin",96,44]],
+      [[0.74,0.30,"hill",80,34],[0.26,0.70,"hill",80,34]],
+      [[0.60,0.14,"ruin",88,38],[0.40,0.86,"ruin",88,38]],
+      [[0.16,0.60,"ruin",92,40],[0.84,0.40,"ruin",92,40]]
+    ];
+    var total=0; groups.forEach(function(g){ total+=g.length; });
+    var budget=Math.round(total*DS);
+    groups.forEach(function(g){ if(obs.length===0 || obs.length+g.length<=budget) g.forEach(addSpot); });
+    if(FACE_GEN){
+      // BASE SEPARATION ALIGNMENT: shift any group that intrudes on the
+      // base ground (bases / spawn rows / turret spots at the new
+      // anchors) clear, as an exact rotational pair, by the smallest
+      // offset that clears both members; a group with no clearing
+      // offset is dropped rather than dealt intruding (not expected —
+      // the protected ground is a small fraction of the mid-zone).
+      var drop=[];
+      for(var oi=0; oi<obs.length; oi++){
+        var A=obs[oi]; if(drop.indexOf(A)>=0) continue;
+        var B=null;
+        for(var oj=0; oj<obs.length; oj++){
+          var q=obs[oj];
+          if(q!==A && drop.indexOf(q)<0 && Math.abs(q.x-(FW-A.x))<1.5 && Math.abs(q.y-(FH-A.y))<1.5 && q.type===A.type && Math.abs((q.r||0)-(A.r||0))<1.5 && Math.abs((q.rx||0)-(A.rx||0))<1.5 && Math.abs((q.ry||0)-(A.ry||0))<1.5){ B=q; break; }
+        }
+        if(genClear(A) && (!B || genClear(B))) continue;
+        var moved=false;
+        for(var ring=8; ring<=184 && !moved; ring+=8){
+          var steps=Math.max(12, Math.round(2*Math.PI*ring/10));
+          for(var sj=0; sj<steps && !moved; sj++){
+            var ang=(sj/steps)*Math.PI*2, ax=A.x+Math.cos(ang)*ring, ay=A.y+Math.sin(ang)*ring;
+            if(ax<mz.x||ax>mz.x+mz.w||ay<mz.y||ay>mz.y+mz.h) continue;
+            if(!genClear({type:A.type,x:ax,y:ay,r:A.r||0,rx:A.rx||0,ry:A.ry||0})) continue;
+            if(B && !genClear({type:B.type,x:FW-ax,y:FH-ay,r:B.r||0,rx:B.rx||0,ry:B.ry||0})) continue;
+            A.x=ax; A.y=ay; if(B){ B.x=FW-ax; B.y=FH-ay; } moved=true;
+          }
+        }
+        if(!moved){ drop.push(A); if(B) drop.push(B); }
+      }
+      if(drop.length) obs=obs.filter(function(o){ return drop.indexOf(o)<0; });
+    }
     return obs;
   }
-  // random mirrored
-  var n=6+Math.floor(Math.random()*3);
-  for(var i=0;i<n;i++){
-    var fx=0.15+Math.random()*0.7, fy=0.12+Math.random()*0.34, r=32+Math.random()*30;
-    var p1=pt(fx,fy); add(types[i%types.length], p1.x, p1.y, r);
-    var p2=pt(1-fx, 1-fy); add(types[(i+1)%types.length], p2.x, p2.y, r);
+  // random mirrored pairs, plate-profiled per theme
+  var pairs, i, fx, fy, p1, p2;
+  if(CFG.theme==="space"){
+    pairs=Math.max(2, Math.round((5+Math.floor(Math.random()*3))*DS)); // 5-7 pairs: 10-14 asteroids
+    for(i=0;i<pairs;i++){
+      for(var tr=0; tr<60; tr++){
+        fx=0.15+Math.random()*0.7; fy=0.12+Math.random()*0.34;
+        var ar=34+Math.random()*26; // the plate's asteroids run r 36-65
+        p1=pt(fx,fy); p2=pt(1-fx, 1-fy);
+        if(FACE_GEN && !(genClear({type:"asteroid",x:p1.x,y:p1.y,r:ar,rx:0,ry:0}) && genClear({type:"asteroid",x:p2.x,y:p2.y,r:ar,rx:0,ry:0}))) continue; // BASE SEPARATION ALIGNMENT: re-roll pairs that land on the base ground
+        add("asteroid", p1.x, p1.y, ar); add("asteroid", p2.x, p2.y, ar); break;
+      }
+    }
+  } else if(CFG.theme==="knights"){
+    pairs=Math.max(2, Math.round((14+Math.floor(Math.random()*4))*DS)); // 14-17 pairs: 28-34 obstacles
+    for(i=0;i<pairs;i++){
+      for(var tr2=0; tr2<60; tr2++){
+        fx=0.15+Math.random()*0.7; fy=0.12+Math.random()*0.34;
+        p1=pt(fx,fy); p2=pt(1-fx, 1-fy);
+        if(Math.random()<0.63){ // the plate's mix: 24 rocks to 14 forests
+          var kr=11+Math.random()*16; // the plate's rocks run r 9-27
+          if(fx>0.352 && fx<0.648 && kr>13) kr=13; // central charge lane carries pebbles only: full-size rocks there strangled castle charges in the density soak
+          if(FACE_GEN && !(genClear({type:"rock",x:p1.x,y:p1.y,r:kr,rx:0,ry:0}) && genClear({type:"rock",x:p2.x,y:p2.y,r:kr,rx:0,ry:0}))) continue; // BASE SEPARATION ALIGNMENT: re-roll pairs that land on the base ground
+          add("rock", p1.x, p1.y, kr); add("rock", p2.x, p2.y, kr);
+        } else {
+          var kx=42+Math.random()*36, ky=26+Math.random()*30; // the plate's forests run rx 24-76, ry 20-58
+          if(FACE_GEN && !(genClear({type:"forest",x:p1.x,y:p1.y,r:0,rx:kx,ry:ky}) && genClear({type:"forest",x:p2.x,y:p2.y,r:0,rx:kx,ry:ky}))) continue; // BASE SEPARATION ALIGNMENT: re-roll pairs that land on the base ground
+          addE("forest", p1.x, p1.y, kx, ky); addE("forest", p2.x, p2.y, kx, ky);
+        }
+        break;
+      }
+    }
+  } else {
+    pairs=Math.max(2, Math.round((5+Math.floor(Math.random()*2))*DS)); // 5-6 pairs: 10-12 obstacles
+    for(i=0;i<pairs;i++){
+      for(var tr3=0; tr3<60; tr3++){
+        fx=0.15+Math.random()*0.7; fy=0.12+Math.random()*0.34;
+        p1=pt(fx,fy); p2=pt(1-fx, 1-fy);
+        if(Math.random()<0.4){ // the plate's mix: 4 hills to 6 ruins
+          var hx=72+Math.random()*20, hy=28+Math.random()*10; // the plate's hills run rx 77-87, ry 33-35
+          if(FACE_GEN && !(genClear({type:"hill",x:p1.x,y:p1.y,r:0,rx:hx,ry:hy}) && genClear({type:"hill",x:p2.x,y:p2.y,r:0,rx:hx,ry:hy}))) continue; // BASE SEPARATION ALIGNMENT: re-roll pairs that land on the base ground
+          addE("hill", p1.x, p1.y, hx, hy); addE("hill", p2.x, p2.y, hx, hy);
+        } else {
+          var ux=74+Math.random()*24, uy=28+Math.random()*16; // the plate's ruins run rx 78-100, ry 32-50
+          if(FACE_GEN && !(genClear({type:"ruin",x:p1.x,y:p1.y,r:0,rx:ux,ry:uy}) && genClear({type:"ruin",x:p2.x,y:p2.y,r:0,rx:ux,ry:uy}))) continue; // BASE SEPARATION ALIGNMENT: re-roll pairs that land on the base ground
+          addE("ruin", p1.x, p1.y, ux, uy); addE("ruin", p2.x, p2.y, ux, uy);
+        }
+        break;
+      }
+    }
   }
   return obs;
 }
@@ -2467,7 +2764,7 @@ function makeTurrets(p){
 }
 function baseMaxHp(){ return (CFG.theme==="space"&&CFG.spaceBase==="extra") ? 4 : 3; }
 function newGame(obstacles, roundStart){
-  if(isFaceLayout()){ FW=760; FH= plateCfg() ? 1520 : 960; } else { FW=960; FH=760; } // plate mode: the field takes the plate's own 1:2 aspect, contain fit with no stretching
+  if(isFaceLayout()){ FW=760; FH=1520; } else { FW=960; FH=760; } // FIELD UNIFICATION (Nov 30, 2026 — Matthew: "Unify all boards to looseleaf's full length"): EVERY face-layout board, plate or drawn, now plays on the plate's full 1:2 field (760x1520) — drawn boards used to play on a shorter 760x960 field, which squeezed their battles into the middle of landscape stages. Every placement in the game derives from FW/FH fractionally (bases, zones, obstacles, prizes, spawns), so the drawn boards take the plate's geometry whole; ranges and absolute guard distances (turret stand-off, spawn step) are NOT field-derived and stay as they were. The side layout has no plate counterpart and keeps its own 960x760 sheet. Contain fit with no stretching, as always.
   PRES_ROT=computePresRot(); applyCanvasSize(); // landscape presentation swaps the canvas's displayed axes; board coordinates (FW×FH) never change
   // BOARD MIRROR decision, made once per match before any geometry is
   // built: plate boards only (never an editor/custom field — those
@@ -4010,7 +4307,583 @@ function fitArt(img, bw, bh){
 }
 function sr(n){ var x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); } // stable pseudo-random (no shimmer between frames)
 
+/* ================================================================
+   PAPER REWORK — integrated Nov 30, 2026 (approved by Matthew)
+   ================================================================
+   Matthew's verdict from playtesting (Nov 30, 2026): "All of the
+   newspaper versions (ripped paper, old newspaper, newspaper +
+   comic) don't look like how they are described." The Nov 13, 2026
+   paper audit found the same: the ripped sheet's "torn edge" was a
+   dashed tan border inside a rectangle (a stitched frame, not a
+   tear), the newspaper's print was wavy squiggle rows with no
+   letterforms, headline or columns, and the comic panels held
+   placeholder crayon starbursts instead of a strip.
+
+   This section reworks ONLY the three renderers. The original
+   drawPaper survives verbatim below as drawPaper_ORIG and still
+   serves every other paper; the dispatcher here routes the three
+   reworked papers to the new painters. Everything is art: no
+   layout, geometry, gameplay or save code is touched, all marks
+   are seeded through the game's own sr() so the sheet never
+   shimmers between frames, and the fills are unchanged (#f8f1da
+   ripped, #f1ead9 newsprint) so the papers stay in the cream
+   family and never qualify for light ink.
+
+   READABILITY BUDGET (the audit's rule): print and artwork stay
+   faded so game ink remains the darkest thing on the page. The
+   audit measured the old newspaper's darkest 1% of pixels at
+   luminance 0.825 and a fresh trace at 0.408. These painters keep
+   body print at alpha 0.15, headlines at 0.26, the masthead at
+   0.30 and comic ink at 0.36, and the harness measures every
+   prototype against the same yardstick.
+   ================================================================ */
 function drawPaper(c){
+  if(CFG.paper==="ripped"){ PR_ripped(c); return; }
+  if(CFG.paper==="newspaper"){ PR_news(c,false); return; }
+  if(CFG.paper==="comic"){ PR_news(c,true); return; }
+  drawPaper_ORIG(c);
+}
+
+/* ---------- shared bits, copied from the original painter ---------- */
+function PR_grain(c){
+  for(var i=0;i<170;i++){
+    c.globalAlpha=0.04+sr(i*3)*0.05; c.fillStyle= i%5? "#8a7a5f":"#6d5c40";
+    c.fillRect(sr(i*7+1)*FW, sr(i*13+2)*FH, 1.6+sr(i)*2.4, 1.4);
+  }
+  for(var fi=0;fi<42;fi++){
+    c.globalAlpha=0.07; c.strokeStyle="#7a6a4d"; c.lineWidth=0.8;
+    var fx=sr(fi*17+3)*FW, fy=sr(fi*23+5)*FH, fa=sr(fi*29)*3.14;
+    c.beginPath(); c.moveTo(fx,fy); c.lineTo(fx+Math.cos(fa)*7, fy+Math.sin(fa)*7); c.stroke();
+  }
+  c.globalAlpha=1;
+}
+function PR_smudges(c){
+  c.globalAlpha=0.05; c.fillStyle="#555";
+  c.beginPath(); c.ellipse(FW*0.3,FH*0.6,70,16,0.4,0,6.29); c.fill();
+  c.beginPath(); c.ellipse(FW*0.75,FH*0.3,55,12,-0.3,0,6.29); c.fill();
+  c.globalAlpha=1;
+}
+function PR_doodles(c){
+  c.save(); c.strokeStyle="rgba(80,80,95,0.20)"; c.lineWidth=1.3;
+  for(var di=0;di<14;di++){
+    var dxp=sr(di*31+7)*FW, dyp=sr(di*37+11)*FH, kind=di%3;
+    if(kind===0){
+      c.beginPath(); c.moveTo(dxp,dyp-7); c.quadraticCurveTo(dxp,dyp,dxp+7,dyp); c.quadraticCurveTo(dxp,dyp,dxp,dyp+7);
+      c.quadraticCurveTo(dxp,dyp,dxp-7,dyp); c.quadraticCurveTo(dxp,dyp,dxp-7,dyp); c.stroke();
+    } else if(kind===1){
+      c.beginPath(); for(var sa=0;sa<9;sa+=0.5){ var srr=sa*0.75, sxx=dxp+Math.cos(sa+di)*srr, syy=dyp+Math.sin(sa+di)*srr; sa===0?c.moveTo(sxx,syy):c.lineTo(sxx,syy); } c.stroke();
+    } else {
+      c.beginPath(); c.moveTo(dxp-6,dyp+3); c.lineTo(dxp-2,dyp-4); c.lineTo(dxp+5,dyp-2); c.lineTo(dxp+6,dyp+3); c.closePath(); c.stroke();
+    }
+  }
+  c.restore();
+}
+
+/* ================================================================
+   RIPPED PAPER — a sheet actually torn out of a notebook.
+   The silhouette itself is jagged: the sheet edge wanders a few
+   pixels in from the canvas edge all the way round, one corner
+   (top right) is torn clean off across a jagged diagonal so the
+   table shows through, and a smaller nick is bitten out of the
+   bottom-left corner. The torn-off corner piece lies on the table
+   beside the sheet. Ruled lines and the red margin run right up
+   to the tear and stop there (everything is clipped to the
+   silhouette), binder holes sit down the left side with the top
+   one clipped by the tear, and pale fibers stick out of the edge,
+   thickest along the fresh tears. Tears stay in the margin band:
+   the deepest bite is ~26px and the play field is untouched.
+   ================================================================ */
+function PR_sheetPts(){
+  var pts=[];
+  function jit(seed, amt){ return (sr(seed)-0.5)*2*amt; }
+  function P(x,y,tear){ pts.push({x:x, y:y, t:tear?1:0}); }
+  var tearTopX=FW-124, tearRightY=96;   // the big corner tear
+  var nickBotX=78, nickLeftY=FH-58;     // the smaller corner nick
+  var x, y, i, t;
+  P(7+jit(1,2), 9+jit(2,2), 0);
+  for(x=44;x<tearTopX;x+=26) P(x+jit(x,3), 7+sr(x*1.31)*9+jit(x+9,1.5), 0);
+  P(tearTopX, 8+jit(3,2), 1);
+  for(i=1;i<=6;i++){ t=i/6; P(tearTopX+(FW-6-tearTopX)*t+jit(100+i,7), 8+(tearRightY-8)*t+jit(200+i,6), 1); }
+  for(y=tearRightY+30;y<FH-40;y+=30) P(FW-6-sr(y*1.17)*9+jit(y,1.5), y+jit(y+4,3), 0);
+  P(FW-8+jit(5,2), FH-10+jit(6,2), 0);
+  for(x=FW-50;x>nickBotX;x-=28) P(x+jit(x+31,3), FH-7-sr(x*1.43)*9+jit(x+7,1.5), 0);
+  P(nickBotX, FH-9+jit(8,2), 1);
+  for(i=1;i<=4;i++){ t=i/4; P(nickBotX+(6-nickBotX)*t+jit(300+i,5), (FH-9)+(nickLeftY-(FH-9))*t+jit(400+i,5), 1); }
+  for(y=nickLeftY-28;y>44;y-=28) P(5+sr(y*1.53)*7+jit(y+2,1.5), y+jit(y+8,3), 0);
+  return pts;
+}
+function PR_tracePts(c, pts){
+  c.beginPath();
+  pts.forEach(function(p,i){ i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y); });
+  c.closePath();
+}
+function PR_edgeFibers(c, pts){
+  c.save(); c.lineWidth=0.7; c.lineCap="round";
+  for(var i=0;i<pts.length;i++){
+    var a=pts[i], b=pts[(i+1)%pts.length];
+    var density=(a.t||b.t)? 0.95 : 0.45;
+    var segLen=Math.hypot(b.x-a.x, b.y-a.y), n=Math.max(1, Math.round(segLen/6));
+    for(var j=0;j<n;j++){
+      var seed=a.x*3.7+a.y*1.3+j*13.1+i*7.7;
+      if(sr(seed)>density) continue;
+      var tt=(j+sr(seed+1))/n, px=a.x+(b.x-a.x)*tt, py=a.y+(b.y-a.y)*tt;
+      var dx=px-FW/2, dy=py-FH/2, dl=Math.hypot(dx,dy)||1; dx/=dl; dy/=dl;
+      var len=1.6+sr(seed+2)*3.8, wob=(sr(seed+3)-0.5)*1.8;
+      c.strokeStyle= sr(seed+4)>0.4 ? "rgba(252,246,226,0.75)" : "rgba(196,174,128,0.65)";
+      c.beginPath(); c.moveTo(px,py); c.lineTo(px+dx*len-dy*wob, py+dy*len+dx*wob); c.stroke();
+    }
+  }
+  c.restore();
+}
+function PR_scrap(c){
+  // the torn-off corner, lying on the table where it fell
+  var sp=[[-30,-16],[-6,-21],[16,-15],[31,-4],[26,12],[4,18],[-18,15],[-32,2]];
+  c.save(); c.translate(FW-62, 36); c.rotate(0.5);
+  c.save(); c.translate(4,6);
+  c.beginPath(); sp.forEach(function(p,i){ i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); }); c.closePath();
+  c.fillStyle="rgba(38,28,14,0.28)"; c.fill(); c.restore();
+  c.beginPath(); sp.forEach(function(p,i){ i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); }); c.closePath();
+  c.fillStyle="#f3ead2"; c.fill();
+  c.save(); c.clip();
+  c.strokeStyle="rgba(90,140,210,0.55)"; c.lineWidth=1.4;
+  c.beginPath(); c.moveTo(-34,-3); c.lineTo(34,-3); c.stroke();
+  c.beginPath(); c.moveTo(-34,10); c.lineTo(34,10); c.stroke();
+  c.restore();
+  c.beginPath(); sp.forEach(function(p,i){ i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); }); c.closePath();
+  c.strokeStyle="rgba(255,250,232,0.9)"; c.lineWidth=1.8; c.stroke();
+  c.restore();
+}
+function PR_ripped(c){
+  c.save();
+  // the table beneath, in the stage's own wood tones
+  var tg=c.createRadialGradient(FW*0.2, FH*0.08, 60, FW*0.2, FH*0.08, FH*0.95);
+  tg.addColorStop(0,"#8a7a5f"); tg.addColorStop(0.55,"#77664e"); tg.addColorStop(1,"#66563f");
+  c.fillStyle=tg; c.fillRect(0,0,FW,FH);
+  c.save(); c.globalAlpha=0.05; c.strokeStyle="#3d3222"; c.lineWidth=2;
+  for(var wi=0; wi<7; wi++){ var wy=sr(wi*7.3+3)*FH; c.beginPath(); c.moveTo(0,wy); c.bezierCurveTo(FW*0.3, wy+8, FW*0.6, wy-8, FW, wy+4); c.stroke(); }
+  c.restore();
+  var pts=PR_sheetPts();
+  // the sheet's soft shadow on the table
+  c.save(); c.translate(7,10); PR_tracePts(c,pts); c.fillStyle="rgba(38,28,14,0.30)"; c.fill(); c.restore();
+  c.save(); c.translate(3,4);  PR_tracePts(c,pts); c.fillStyle="rgba(38,28,14,0.18)"; c.fill(); c.restore();
+  // the sheet itself, everything clipped to the torn silhouette
+  PR_tracePts(c,pts);
+  c.save(); c.clip();
+  c.fillStyle="#f8f1da"; c.fillRect(0,0,FW,FH);
+  PR_grain(c);
+  c.strokeStyle="rgba(90,140,210,0.55)"; c.lineWidth=1.4;
+  for(var y=44;y<FH;y+=34){ c.beginPath(); c.moveTo(0,y); c.lineTo(FW,y); c.stroke(); }
+  c.strokeStyle="rgba(225,110,110,0.6)"; c.beginPath(); c.moveTo(52,0); c.lineTo(52,FH); c.stroke();
+  c.fillStyle="#e8e2d2";
+  [[20,120],[26,FH/2],[26,FH-120]].forEach(function(h){
+    c.beginPath(); c.arc(h[0],h[1],13,0,6.29); c.fill();
+    c.strokeStyle="#b9b09a"; c.lineWidth=1.2; c.stroke();
+  });
+  PR_smudges(c); PR_doodles(c);
+  c.restore();
+  // the torn core: a pale fibrous edge line with a thin tan line over it
+  PR_tracePts(c,pts); c.strokeStyle="rgba(255,250,232,0.9)"; c.lineWidth=2.4; c.stroke();
+  PR_tracePts(c,pts); c.strokeStyle="rgba(170,148,104,0.5)"; c.lineWidth=0.9; c.stroke();
+  PR_edgeFibers(c, pts);
+  PR_scrap(c);
+  c.restore();
+}
+
+/* ================================================================
+   OLD NEWSPAPER + NEWSPAPER + COMIC STRIP — a real newspaper page.
+   The print is built from pseudo-letterforms: tiny serif-ish marks
+   (stems with serifs, bowls, arches, crosses, cups) grouped into
+   words and set in column rhythm, so at arm's length it reads as
+   letterpress and up close it is still abstract marks, never real
+   words (the sheet's standing no-lettering rule). Over the columns
+   sit a masthead with ear boxes and a double rule, a two-line
+   headline, a byline, column rules, and a halftone-dot photo with
+   a caption. Aging is uneven yellowing, darker edges, foxing
+   spots and two soft fold creases. The comic variant shortens the
+   columns around a four-panel strip drawn in the game's doodle
+   hand: a cat, a mouse, a chase, a bonk, and a punchline, with
+   speech balloons in Patrick Hand (the one place the sheet has
+   ever carried legible words, because a comic needs them).
+   ================================================================ */
+function PR_glyph(c, x, y, w, h, seed){
+  var t=Math.floor(sr(seed)*10), cx=x+w/2;
+  if(t===0){            // stem with serifs
+    c.moveTo(cx,y); c.lineTo(cx,y+h);
+    c.moveTo(cx-w*0.32,y); c.lineTo(cx+w*0.32,y);
+    c.moveTo(cx-w*0.32,y+h); c.lineTo(cx+w*0.32,y+h);
+  } else if(t===1){     // stem + bowl (b)
+    var sx=x+w*0.18;
+    c.moveTo(sx,y); c.lineTo(sx,y+h);
+    c.moveTo(sx-w*0.15,y); c.lineTo(sx+w*0.15,y);
+    c.moveTo(sx-w*0.15,y+h); c.lineTo(sx+w*0.15,y+h);
+    c.ellipse(x+w*0.56, y+h*0.68, w*0.33, h*0.30, 0, 0, 6.29);
+  } else if(t===2){     // bowl + stem (d)
+    var sx2=x+w*0.82;
+    c.moveTo(sx2,y); c.lineTo(sx2,y+h);
+    c.moveTo(sx2-w*0.15,y+h); c.lineTo(sx2+w*0.15,y+h);
+    c.ellipse(x+w*0.44, y+h*0.68, w*0.33, h*0.30, 0, 0, 6.29);
+  } else if(t===3){     // round (o)
+    c.ellipse(cx, y+h*0.62, w*0.36, h*0.38, 0, 0, 6.29);
+  } else if(t===4){     // arch (n)
+    c.moveTo(x+w*0.16,y+h); c.lineTo(x+w*0.16,y+h*0.35);
+    c.quadraticCurveTo(x+w*0.16,y+h*0.02, cx, y+h*0.05);
+    c.quadraticCurveTo(x+w*0.84,y+h*0.02, x+w*0.84,y+h*0.35); c.lineTo(x+w*0.84,y+h);
+  } else if(t===5){     // double arch (m)
+    c.moveTo(x+w*0.08,y+h); c.lineTo(x+w*0.08,y+h*0.32);
+    c.quadraticCurveTo(x+w*0.08,y, x+w*0.29,y+h*0.04);
+    c.quadraticCurveTo(x+w*0.5,y, x+w*0.5,y+h*0.32); c.lineTo(x+w*0.5,y+h);
+    c.moveTo(x+w*0.5,y+h*0.32);
+    c.quadraticCurveTo(x+w*0.5,y, x+w*0.71,y+h*0.04);
+    c.quadraticCurveTo(x+w*0.92,y, x+w*0.92,y+h*0.32); c.lineTo(x+w*0.92,y+h);
+  } else if(t===6){     // cross (t)
+    c.moveTo(cx,y+h*0.08); c.lineTo(cx,y+h*0.9);
+    c.quadraticCurveTo(cx,y+h*1.02, cx+w*0.3, y+h*0.96);
+    c.moveTo(x+w*0.14,y+h*0.38); c.lineTo(x+w*0.86,y+h*0.38);
+  } else if(t===7){     // cup (u)
+    c.moveTo(x+w*0.16,y+h*0.32); c.lineTo(x+w*0.16,y+h*0.7);
+    c.quadraticCurveTo(x+w*0.16,y+h*1.02, cx, y+h*0.98);
+    c.quadraticCurveTo(x+w*0.84,y+h*1.02, x+w*0.84,y+h*0.7); c.lineTo(x+w*0.84,y+h*0.32);
+  } else if(t===8){     // s-curve (s)
+    c.moveTo(x+w*0.78,y+h*0.22);
+    c.quadraticCurveTo(x+w*0.3,y-h*0.05, cx, y+h*0.42);
+    c.quadraticCurveTo(x+w*0.72,y+h*0.9, x+w*0.2,y+h*0.8);
+  } else {              // stem + dot (i)
+    c.moveTo(cx,y+h*0.4); c.lineTo(cx,y+h);
+    c.moveTo(cx-w*0.13,y+h); c.lineTo(cx+w*0.13,y+h);
+    c.moveTo(cx-0.5,y+h*0.13); c.lineTo(cx+0.5,y+h*0.13);
+  }
+}
+function PR_textLine(c, x, y, w, seed, h, alpha){
+  c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=alpha;
+  c.lineWidth=Math.max(0.8, h*0.16); c.lineCap="round"; c.lineJoin="round";
+  c.beginPath();
+  var cx=x, wi=0;
+  while(cx<x+w){
+    var wordLen=2+Math.floor(sr(seed*31.7+wi*7.13)*6);
+    var lw2=h*0.60, gap=h*0.17, wordW=wordLen*lw2+(wordLen-1)*gap;
+    if(cx+wordW>x+w && wi>0) break;
+    for(var li=0; li<wordLen; li++){
+      var lx=cx+li*(lw2+gap);
+      if(lx+lw2>x+w) break;
+      PR_glyph(c, lx, y+(sr(seed+li*3.3+wi*1.9)-0.5)*0.7, lw2, h, seed*101+wi*17+li*7);
+    }
+    cx+=wordW+h*0.52; wi++;
+  }
+  c.stroke(); c.restore();
+}
+function PR_rule(c, x0, x1, y, alpha, lw){
+  c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=alpha; c.lineWidth=lw;
+  c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.stroke(); c.restore();
+}
+function PR_bigTitle(c, cx, y, h, seed, alpha){
+  var n=12, lw2=h*0.58, gap=h*0.15;
+  var total=n*lw2+(n-1)*gap+2*h*0.34, x=cx-total/2;
+  c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=alpha;
+  c.lineWidth=h*0.15; c.lineCap="round"; c.lineJoin="round";
+  c.beginPath();
+  for(var i=0;i<n;i++){
+    PR_glyph(c, x, y, lw2, h, seed+i*7.7);
+    x+=lw2+gap; if(i===2||i===7) x+=h*0.34;
+  }
+  c.stroke();
+  c.globalAlpha=alpha*0.9; c.fillStyle="#3a362c";
+  [cx-total/2-16, cx+total/2+16].forEach(function(dx){
+    c.beginPath(); c.moveTo(dx, y+h/2-5); c.lineTo(dx+5, y+h/2); c.lineTo(dx, y+h/2+5); c.lineTo(dx-5, y+h/2); c.closePath(); c.fill();
+  });
+  c.restore();
+}
+function PR_column(c, x, y0, y1, w, seed, opts){
+  opts=opts||{}; var y=y0, li=0, guard=0;
+  while(y+7<y1 && guard++<300){
+    if(opts.skip){ for(var b=0;b<opts.skip.length;b++){ if(y>opts.skip[b][0]-8 && y<opts.skip[b][1]) y=opts.skip[b][1]+6; } }
+    if(opts.sub===li){ PR_textLine(c, x, y, w, seed+li*1.71, 8.6, 0.22); y+=16; li++; continue; }
+    if(li%9===8){ y+=6; li++; continue; } // paragraph breath
+    var ind=(li%9===0)? 8:0;
+    PR_textLine(c, x+ind, y, w-ind, seed+li*1.71, 5.4, 0.15);
+    y+=11; li++;
+  }
+}
+function PR_photo(c, x, y, w, h){
+  c.save();
+  c.strokeStyle="#3a362c"; c.globalAlpha=0.32; c.lineWidth=1.4; c.strokeRect(x,y,w,h);
+  c.globalAlpha=1; c.beginPath(); c.rect(x+2,y+2,w-4,h-4); c.clip();
+  c.fillStyle="rgba(58,54,44,0.06)"; c.fillRect(x,y,w,h);
+  c.fillStyle="#3a362c";
+  var sp=5.4;
+  for(var gy=y+4; gy<y+h-3; gy+=sp){
+    for(var gx=x+4; gx<x+w-3; gx+=sp){
+      var u=(gx-x)/w, v=(gy-y)/h;
+      var s=0.10+0.16*v;                                        // sky, darker to the horizon
+      var mdx=(gx-(x+w*0.30))/(w*0.21), mdy=(gy-(y+h*0.70))/(h*0.30);
+      if(mdx*mdx+mdy*mdy<1) s=0.52;                              // the moon
+      if(mdx*mdx+mdy*mdy<0.08) s=0.28;                           // a crater
+      var rx=x+w*0.62, ry=y+h*0.34, ax=Math.cos(-0.7), ay=Math.sin(-0.7);
+      var px=gx-rx, py=gy-ry, along=px*ax+py*ay, perp=px*(-ay)+py*ax;
+      if(along>-w*0.13 && along<w*0.13 && Math.abs(perp)<w*0.045*(1-Math.abs(along)/(w*0.16))) s=0.85; // rocket body
+      if(along<-w*0.13 && along>-w*0.23 && Math.abs(perp)<w*0.028) s=0.55;                              // flame
+      if(sr(gx*1.7+gy*2.9)>0.94 && v<0.5) s=0.75;                // stars
+      c.globalAlpha=0.30;
+      c.beginPath(); c.arc(gx,gy, 0.5+s*1.8, 0, 6.29); c.fill();
+    }
+  }
+  c.restore();
+  PR_textLine(c, x+2, y+h+7, w-4, 77.3, 4.8, 0.17);
+  PR_textLine(c, x+2, y+h+17, w-4, 78.1, 4.8, 0.17);
+}
+function PR_aging(c){
+  for(var i=0;i<6;i++){
+    var bx=sr(i*13.7+2)*FW, by=sr(i*17.3+5)*FH, br=180+sr(i*7.9)*220;
+    var g=c.createRadialGradient(bx,by,10,bx,by,br);
+    g.addColorStop(0,"rgba(216,188,128,"+(0.05+sr(i*3.1)*0.07)+")"); g.addColorStop(1,"rgba(216,188,128,0)");
+    c.fillStyle=g; c.fillRect(0,0,FW,FH);
+  }
+  var eg=c.createRadialGradient(FW/2,FH/2, FH*0.34, FW/2,FH/2, FH*0.78);
+  eg.addColorStop(0,"rgba(190,158,96,0)"); eg.addColorStop(1,"rgba(190,158,96,0.20)");
+  c.fillStyle=eg; c.fillRect(0,0,FW,FH);
+  c.fillStyle="#a67c42";
+  for(var f=0; f<30; f++){
+    c.globalAlpha=0.05+sr(f*11.3)*0.09;
+    c.beginPath(); c.arc(sr(f*19.7+1)*FW, sr(f*23.9+4)*FH, 0.7+sr(f*5.3)*1.8, 0, 6.29); c.fill();
+  }
+  c.globalAlpha=1;
+}
+function PR_crease(c){
+  var g=c.createLinearGradient(FW/2-16,0,FW/2+16,0);
+  g.addColorStop(0,"rgba(120,98,58,0)"); g.addColorStop(0.42,"rgba(120,98,58,0.09)");
+  g.addColorStop(0.55,"rgba(255,255,246,0.10)"); g.addColorStop(1,"rgba(120,98,58,0)");
+  c.fillStyle=g; c.fillRect(FW/2-16,0,32,FH);
+  var g2=c.createLinearGradient(0,FH*0.52-12,0,FH*0.52+12);
+  g2.addColorStop(0,"rgba(120,98,58,0)"); g2.addColorStop(0.45,"rgba(120,98,58,0.06)");
+  g2.addColorStop(0.58,"rgba(255,255,246,0.07)"); g2.addColorStop(1,"rgba(120,98,58,0)");
+  c.fillStyle=g2; c.fillRect(0,FH*0.52-12,FW,24);
+}
+function PR_news(c, comic){
+  c.save();
+  c.fillStyle="#f1ead9"; c.fillRect(0,0,FW,FH);
+  PR_aging(c); PR_grain(c); PR_crease(c);
+  var L=30, R=FW-30, W=R-L, ink="#3a362c";
+  // masthead: ear boxes, title, double rule, dateline
+  c.save(); c.strokeStyle=ink; c.globalAlpha=0.28; c.lineWidth=1.1;
+  c.strokeRect(L,34,86,52); c.strokeRect(R-86,34,86,52); c.restore();
+  PR_textLine(c, L+7, 43, 72, 11.1, 4.6, 0.17); PR_textLine(c, L+7, 54, 72, 12.3, 4.6, 0.17); PR_textLine(c, L+7, 65, 72, 13.9, 4.6, 0.17);
+  PR_textLine(c, R-79, 43, 72, 14.2, 4.6, 0.17); PR_textLine(c, R-79, 54, 72, 15.5, 4.6, 0.17); PR_textLine(c, R-79, 65, 72, 16.8, 4.6, 0.17);
+  PR_rule(c, L, R, 28, 0.35, 1);
+  PR_bigTitle(c, FW/2, 38, 37, 5.5, 0.30);
+  PR_rule(c, L, R, 92, 0.32, 2.4); PR_rule(c, L, R, 97, 0.30, 0.8);
+  PR_textLine(c, L, 106, 190, 18.4, 4.4, 0.16);
+  PR_textLine(c, FW/2-70, 106, 140, 19.6, 4.4, 0.16);
+  PR_textLine(c, R-190, 106, 190, 20.9, 4.4, 0.16);
+  // headline + byline
+  PR_textLine(c, L, 124, W, 23.7, 19, 0.26);
+  PR_textLine(c, L, 152, W*0.82, 24.9, 19, 0.26);
+  PR_textLine(c, L, 180, 230, 26.2, 4.6, 0.16);
+  PR_textLine(c, R-180, 180, 180, 27.5, 4.6, 0.16);
+  PR_rule(c, L, R, 192, 0.30, 1);
+  // columns
+  var colW=(W-36)/3, colX=[L, L+colW+18, L+2*(colW+18)];
+  var top=202, bot=FH-28;
+  c.save(); c.strokeStyle=ink; c.globalAlpha=0.13; c.lineWidth=1;
+  [L+colW+9, L+2*colW+27].forEach(function(rx){ c.beginPath(); c.moveTo(rx, top); c.lineTo(rx, bot); c.stroke(); });
+  c.restore();
+  if(!comic){
+    PR_photo(c, colX[2], top, colW, 148);
+    PR_column(c, colX[0], top, bot, colW, 21.5, {sub:16});
+    PR_column(c, colX[1], top, bot, colW, 31.5, {});
+    PR_column(c, colX[2], top+186, bot, colW, 41.5, {});
+  } else {
+    var strip=[[506,694]];
+    PR_column(c, colX[0], top, bot, colW, 21.5, {skip:strip});
+    PR_column(c, colX[1], top, bot, colW, 31.5, {skip:strip});
+    PR_column(c, colX[2], top, bot, colW, 41.5, {skip:strip});
+    PR_comicStrip(c, L, 512, W);
+  }
+  c.restore();
+}
+
+/* ---------- the comic strip ---------- */
+function PR_spiral(c, x, y, r){
+  c.beginPath();
+  for(var a=0;a<12;a+=0.6){ var rr=r*a/12, xx=x+Math.cos(a)*rr, yy=y+Math.sin(a)*rr; a===0?c.moveTo(xx,yy):c.lineTo(xx,yy); }
+  c.stroke();
+}
+function PR_star4(c, x, y, r){
+  c.beginPath();
+  c.moveTo(x,y-r); c.quadraticCurveTo(x,y,x+r,y); c.quadraticCurveTo(x,y,x,y+r);
+  c.quadraticCurveTo(x,y,x-r,y); c.quadraticCurveTo(x,y,x,y-r); c.stroke();
+}
+function PR_cat(c, x, y, s, pose){
+  c.save(); c.translate(x,y);
+  c.strokeStyle="#3a362c"; c.globalAlpha=0.36; c.lineWidth=1.7; c.lineJoin="round"; c.lineCap="round";
+  c.fillStyle="rgba(58,54,44,0.08)";
+  if(pose==="sit" || pose==="dizzy"){
+    c.beginPath(); c.moveTo(10*s,-6*s); c.quadraticCurveTo(24*s,-10*s, 20*s,-26*s); c.stroke();
+    c.beginPath(); c.ellipse(0,-13*s, 13*s, 13*s, 0, 0, 6.29); c.fill(); c.stroke();
+    c.beginPath(); c.arc(-2*s,-32*s, 10*s, 0, 6.29); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-10*s,-39*s); c.lineTo(-8*s,-47*s); c.lineTo(-3*s,-41*s); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(2*s,-41*s); c.lineTo(7*s,-47*s); c.lineTo(8*s,-38*s); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-6*s,-8*s); c.lineTo(-6*s,0); c.moveTo(4*s,-8*s); c.lineTo(4*s,0); c.stroke();
+    if(pose==="dizzy"){
+      PR_spiral(c, -6*s,-33*s, 2.6*s); PR_spiral(c, 3*s,-33*s, 2.6*s);
+      c.beginPath(); c.moveTo(-5*s,-26*s); c.quadraticCurveTo(-2*s,-24*s, 1*s,-26*s); c.quadraticCurveTo(4*s,-28*s, 6*s,-26*s); c.stroke();
+    } else {
+      c.fillStyle="#3a362c"; c.globalAlpha=0.42;
+      c.beginPath(); c.arc(-5*s,-33*s,1.3*s,0,6.29); c.fill();
+      c.beginPath(); c.arc(4*s,-33*s,1.3*s,0,6.29); c.fill();
+      c.globalAlpha=0.36;
+      c.beginPath(); c.moveTo(-2.5*s,-29*s); c.lineTo(0.5*s,-29*s); c.lineTo(-1*s,-27*s); c.closePath(); c.fillStyle="rgba(58,54,44,0.08)"; c.fill(); c.stroke();
+    }
+    c.beginPath();
+    c.moveTo(-11*s,-29*s); c.lineTo(-17*s,-30*s); c.moveTo(-11*s,-27*s); c.lineTo(-17*s,-25*s);
+    c.moveTo(7*s,-29*s); c.lineTo(13*s,-30*s); c.moveTo(7*s,-27*s); c.lineTo(13*s,-25*s); c.stroke();
+  } else if(pose==="run"){
+    c.beginPath(); c.moveTo(-16*s,-16*s); c.quadraticCurveTo(-30*s,-20*s, -36*s,-28*s); c.stroke();
+    c.beginPath(); c.ellipse(0,-14*s, 20*s, 9*s, -0.08, 0, 6.29); c.fill(); c.stroke();
+    c.beginPath(); c.arc(20*s,-20*s, 8.5*s, 0, 6.29); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(14*s,-26*s); c.lineTo(12*s,-33*s); c.lineTo(18*s,-28*s); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(23*s,-27*s); c.lineTo(27*s,-33*s); c.lineTo(28*s,-26*s); c.closePath(); c.fill(); c.stroke();
+    c.beginPath();
+    c.moveTo(-12*s,-8*s); c.lineTo(-18*s,0); c.moveTo(-4*s,-7*s); c.lineTo(-2*s,1*s);
+    c.moveTo(8*s,-7*s); c.lineTo(14*s,1*s); c.moveTo(15*s,-8*s); c.lineTo(22*s,-1*s); c.stroke();
+    c.fillStyle="#3a362c"; c.globalAlpha=0.42;
+    c.beginPath(); c.arc(23*s,-21*s,1.2*s,0,6.29); c.fill(); c.globalAlpha=0.36;
+    c.beginPath(); c.arc(27*s,-16*s, 1.8*s, 0, 3.14); c.stroke();
+  } else if(pose==="flat"){
+    c.beginPath(); c.moveTo(-16*s,-8*s); c.quadraticCurveTo(-26*s,-16*s, -22*s,-26*s); c.quadraticCurveTo(-19*s,-18*s, -14*s,-12*s); c.stroke();
+    c.beginPath(); c.ellipse(-2*s,-6*s, 20*s, 6.5*s, 0, 0, 6.29); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(19*s,-7*s, 9*s, 7*s, 0, 0, 6.29); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(13*s,-12*s); c.lineTo(9*s,-16*s); c.lineTo(16*s,-14*s); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(24*s,-13*s); c.lineTo(28*s,-16*s); c.lineTo(27*s,-11*s); c.closePath(); c.fill(); c.stroke();
+    c.beginPath();
+    c.moveTo(-12*s,-2*s); c.lineTo(-17*s,2*s); c.moveTo(0,-1*s); c.lineTo(1*s,3*s); c.moveTo(10*s,-2*s); c.lineTo(15*s,2*s); c.stroke();
+    PR_spiral(c, 17*s,-8*s, 2.2*s); PR_spiral(c, 23*s,-8*s, 2.2*s);
+  }
+  c.restore();
+}
+function PR_mouse(c, x, y, s, flip, run){
+  c.save(); c.translate(x,y); if(flip) c.scale(-1,1);
+  c.strokeStyle="#3a362c"; c.globalAlpha=0.36; c.lineWidth=1.6; c.lineJoin="round"; c.lineCap="round";
+  c.fillStyle="rgba(58,54,44,0.08)";
+  c.beginPath(); c.moveTo(-8*s,-5*s);
+  c.bezierCurveTo(-16*s,-2*s, -20*s,-9*s, -26*s,-6*s); c.stroke();
+  c.beginPath(); c.ellipse(0,-6*s, 9*s, 6*s, 0, 0, 6.29); c.fill(); c.stroke();
+  c.beginPath(); c.arc(9*s,-9*s, 5*s, 0, 6.29); c.fill(); c.stroke();
+  c.beginPath(); c.arc(6*s,-14*s, 3.1*s, 0, 6.29); c.fill(); c.stroke();
+  c.beginPath(); c.arc(11.5*s,-14.5*s, 3.1*s, 0, 6.29); c.fill(); c.stroke();
+  if(run){
+    c.beginPath();
+    c.moveTo(-5*s,-1*s); c.lineTo(-8*s,2.5*s); c.moveTo(1*s,-1*s); c.lineTo(2*s,3*s); c.moveTo(6*s,-1*s); c.lineTo(10*s,2*s); c.stroke();
+  } else {
+    c.beginPath(); c.moveTo(-3*s,-1*s); c.lineTo(-3*s,1.5*s); c.moveTo(4*s,-1*s); c.lineTo(4*s,1.5*s); c.stroke();
+  }
+  c.fillStyle="#3a362c"; c.globalAlpha=0.45;
+  c.beginPath(); c.arc(11*s,-10*s,1.1*s,0,6.29); c.fill();
+  c.beginPath(); c.arc(14.2*s,-7.5*s,1*s,0,6.29); c.fill();
+  c.restore();
+}
+function PR_balloon(c, x, y, w, h, tx, ty, text, size){
+  c.save();
+  c.fillStyle="rgba(254,253,247,0.95)"; c.strokeStyle="#3a362c"; c.lineWidth=1.6; c.lineJoin="round";
+  c.globalAlpha=0.95;
+  c.beginPath(); c.moveTo(x+w*0.34, y+h-3); c.lineTo(tx,ty); c.lineTo(x+w*0.62, y+h-3); c.closePath(); c.fill();
+  c.beginPath(); c.ellipse(x+w/2, y+h/2, w/2, h/2, 0, 0, 6.29); c.fill();
+  c.globalAlpha=0.40;
+  c.beginPath(); c.moveTo(x+w*0.34, y+h-3); c.lineTo(tx,ty); c.lineTo(x+w*0.62, y+h-3); c.stroke();
+  c.beginPath(); c.ellipse(x+w/2, y+h/2, w/2, h/2, 0, 0, 6.29); c.stroke();
+  c.globalAlpha=0.62; c.fillStyle="#3a362c";
+  c.font=(size||15)+"px \"Patrick Hand\",\"Comic Sans MS\",cursive";
+  c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(text, x+w/2, y+h/2+1);
+  c.restore();
+}
+function PR_burst(c, cx, cy, r, text){
+  c.save();
+  c.beginPath();
+  for(var sp=0;sp<16;sp++){ var aa=sp/16*6.29, rr= sp%2? r*0.45 : r; var vx=cx+Math.cos(aa)*rr, vy=cy+Math.sin(aa)*rr; sp?c.lineTo(vx,vy):c.moveTo(vx,vy); }
+  c.closePath();
+  c.fillStyle="rgba(254,253,247,0.92)"; c.globalAlpha=0.92; c.fill();
+  c.strokeStyle="#3a362c"; c.globalAlpha=0.40; c.lineWidth=1.6; c.stroke();
+  c.globalAlpha=0.62; c.fillStyle="#3a362c";
+  c.font="13px \"Patrick Hand\",\"Comic Sans MS\",cursive";
+  c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(text, cx, cy+1);
+  c.restore();
+}
+function PR_panel(c, x, y, w, h, idx){
+  var gy=y+h-22;
+  c.save();
+  c.beginPath(); c.rect(x+2,y+2,w-4,h-4); c.clip();
+  c.fillStyle="rgba(58,54,44,0.045)"; c.fillRect(x,y,w,h);
+  c.strokeStyle="#3a362c"; c.globalAlpha=0.25; c.lineWidth=1.4;
+  c.beginPath(); c.moveTo(x+5,gy+3); c.quadraticCurveTo(x+w/2, gy+1, x+w-5, gy+4); c.stroke();
+  c.globalAlpha=1;
+  if(idx===0){
+    PR_cat(c, x+44, gy, 0.95, "sit");
+    // grass tufts the mouse hides behind
+    c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=0.3; c.lineWidth=1.4;
+    for(var gI=0;gI<5;gI++){ var gx=x+w-66+gI*6; c.beginPath(); c.moveTo(gx,gy+2); c.quadraticCurveTo(gx+2, gy-8-(gI%3)*3, gx+4+(gI%2)*3, gy-11-(gI%3)*2); c.stroke(); }
+    c.restore();
+    PR_mouse(c, x+w-24, gy, 0.8, true, false);
+    PR_balloon(c, x+8, y+8, 88, 30, x+42, gy-48, "GOTCHA!", 15);
+  } else if(idx===1){
+    c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=0.22; c.lineWidth=1.6; c.lineCap="round";
+    for(var sI=0;sI<5;sI++){ var sy=y+26+sI*17, sl=22+sr(sI*7.7)*20; c.beginPath(); c.moveTo(x+6,sy); c.lineTo(x+6+sl,sy); c.stroke(); }
+    c.restore();
+    PR_cat(c, x+62, gy, 0.9, "run");
+    PR_mouse(c, x+w-36, gy, 0.85, false, true);
+    c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=0.25; c.lineWidth=1.3;
+    [[x+18,gy],[x+30,gy-3],[x+w-70,gy]].forEach(function(p){ c.beginPath(); c.arc(p[0],p[1],4,3.4,5.6); c.stroke(); c.beginPath(); c.arc(p[0]+7,p[1]-1,3,3.4,5.6); c.stroke(); });
+    c.restore();
+    c.save(); c.fillStyle="#3a362c"; c.globalAlpha=0.5;
+    c.font="16px \"Patrick Hand\",\"Comic Sans MS\",cursive"; c.textAlign="center";
+    c.translate(x+w-42, y+22); c.rotate(-0.1); c.fillText("ZOOM!", 0, 0); c.restore();
+  } else if(idx===2){
+    PR_cat(c, x+66, gy, 1.0, "flat");
+    c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=0.4; c.lineWidth=1.5;
+    PR_star4(c, x+52, y+30, 6); PR_star4(c, x+76, y+18, 5); PR_star4(c, x+96, y+32, 6);
+    c.restore();
+    PR_burst(c, x+122, y+58, 27, "BONK!");
+    PR_mouse(c, x+w-14, gy, 0.8, false, true);
+  } else {
+    PR_cat(c, x+58, gy, 1.0, "dizzy");
+    PR_mouse(c, x+56, gy-50, 0.75, false, false);
+    // the cheese wedge, held high
+    c.save(); c.translate(x+76, gy-52); c.rotate(0.2);
+    c.fillStyle="rgba(232,180,60,0.5)"; c.strokeStyle="#3a362c"; c.globalAlpha=1; c.lineWidth=1.4;
+    c.beginPath(); c.moveTo(-9,5); c.lineTo(9,5); c.lineTo(0,-8); c.closePath();
+    c.globalAlpha=0.5; c.fill(); c.globalAlpha=0.4; c.stroke();
+    c.fillStyle="#f1ead9"; c.globalAlpha=0.9;
+    c.beginPath(); c.arc(-2,1,1.8,0,6.29); c.fill();
+    c.beginPath(); c.arc(4,-2,1.3,0,6.29); c.fill();
+    c.restore();
+    PR_balloon(c, x+72, y+6, 88, 30, x+58, gy-56, "NICE HAT.", 14);
+  }
+  c.restore();
+  // sketchy double border, drawn twice with a wobble
+  c.save(); c.strokeStyle="#3a362c"; c.globalAlpha=0.30; c.lineWidth=2;
+  c.strokeRect(x, y, w, h);
+  c.globalAlpha=0.18; c.lineWidth=1.2;
+  c.strokeRect(x+1.6, y+1.2, w-2.4, h-2.8);
+  c.restore();
+}
+function PR_comicStrip(c, x, y, w){
+  var ink="#3a362c";
+  c.save(); c.fillStyle="rgba(255,255,247,0.38)"; c.fillRect(x-6, y-6, w+12, 188); c.restore();
+  PR_rule(c, x, x+w, y+2, 0.30, 1.4);
+  c.save(); c.fillStyle=ink; c.globalAlpha=0.5;
+  c.font="17px \"Patrick Hand\",\"Comic Sans MS\",cursive"; c.textAlign="left"; c.textBaseline="alphabetic";
+  c.fillText("CAT AND MOUSE", x+2, y+24);
+  c.globalAlpha=0.35; c.font="12px \"Patrick Hand\",\"Comic Sans MS\",cursive"; c.textAlign="right";
+  c.fillText("by P. Doodle", x+w-2, y+24);
+  c.restore();
+  var py=y+34, ph=140, gap=10, pw=(w-gap*3)/4;
+  for(var i=0;i<4;i++) PR_panel(c, x+i*(pw+gap), py, pw, ph, i);
+  PR_rule(c, x, x+w, y+182, 0.30, 1.4);
+}
+/* ================================================================
+   END PAPER REWORK
+   ================================================================ */
+
+function drawPaper_ORIG(c){
   c.save();
   // base fill — aged cream for the notebook papers
   var fill="#f8f1da";
@@ -7805,14 +8678,17 @@ var PC={targets:[], traces:[], hits:0, thing:{x:380,y:820,angle:-1.57,alive:true
 function practiceCap(){ return CFG.theme==="space" ? maxLen({kind:"ship"},"shoot") : 430; }
 var cvP=document.getElementById("cvP"), ctxP=cvP.getContext("2d");
 function practiceReset(){
+  var keepW=FW, keepH=FH; FW=760; FH=960; // PRACTICE SHEET SIZE: the sheet is its own 760x960 (see practiceDraw) — placement is figured on THAT size, never on whatever field the last match used (a plate match, and since FIELD UNIFICATION every face-layout match, leaves FH=1520 behind; figuring the ship and targets on it would put them off the practice sheet entirely)
   PC.targets=[]; PC.traces=[]; PC.hits=0; PC.thing={x:FW/2,y:FH-110,angle:-1.57,alive:true,kind:"ship",owner:0};
   for(var i=0;i<6;i++) PC.targets.push({x:90+Math.random()*(FW-180), y:110+Math.random()*(FH-330), r:22, alive:true});
+  FW=keepW; FH=keepH;
   var psEl=document.getElementById("practiceScheme"); if(psEl) psEl.textContent=CFG.control;
   practiceDraw(); practiceScore();
 }
 function practiceScore(){ document.getElementById("practiceScore").textContent="Targets popped: "+PC.hits+" / 6 — flick from the ship at your end of the sheet."; }
 function practiceDraw(){
   var keep={w:FW,h:FH}; // draw practice on its own logical size (760x960)
+  FW=760; FH=960; // pinned for the whole draw (restored at the end): the paper painter and every position below speak the practice sheet's own size, whatever field the last match used
   ctxP.save(); drawPaperFor(ctxP);
   PC.traces.forEach(function(t){ drawTraceP(ctxP,t); });
   PC.targets.forEach(function(t){ if(!t.alive) return;
@@ -7828,6 +8704,7 @@ function practiceDraw(){
   drawThingP(ctxP, PC.thing);
   if(inputP.preview) drawTraceP(ctxP,{points:inputP.preview,color:CFG.p1.color,width:MEDIUMS[CFG.p1.medium].w,age:0,dash:true});
   ctxP.restore();
+  FW=keep.w; FH=keep.h; // unpin: the match's own field size is the game's truth again
 }
 function drawPaperFor(c){
   var old={FW:FW,FH:FH};
