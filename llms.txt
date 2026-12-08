@@ -11,6 +11,7 @@
 - [Breadcrumb](https://games.realsparks.net/breadcrumb/): A calm daily link game: start from one article, follow the breadcrumb trail of links to reach the target in as few hops as you can. No timer, ever. Play free: https://games.realsparks.net/breadcrumb/play/
 - [Xenofront](https://games.realsparks.net/xenofront/): A turn-based strategy game of hex warfare: command miniature armies, capture territory, and outsmart the enemy across alien worlds. Play free: https://games.realsparks.net/xenofront/play/
 - [Creature Park](https://games.realsparks.net/creature-park/): A learning adventure game for kids: answer questions, earn coins, and collect one-of-a-kind creatures in your own park. Play free: https://games.realsparks.net/creature-park/play/
+- [Starlit Pasture](https://games.realsparks.net/starlit-pasture/): A calm star-herding game: tap to send a ripple through the night sky and nudge scattered stars home into their rings, restoring all 88 real constellations, each with its ghostly figure and story. No timer and no way to fail. Play: https://games.realsparks.net/starlit-pasture/play/
 
 ## More
 
@@ -32,6 +33,7 @@ Games by Matthew Haber:
 - Breadcrumb: https://games.realsparks.net/breadcrumb/
 - Xenofront: https://games.realsparks.net/xenofront/
 - Creature Park: https://games.realsparks.net/creature-park/
+- Starlit Pasture: https://games.realsparks.net/starlit-pasture/
 
 Profiles:
 
