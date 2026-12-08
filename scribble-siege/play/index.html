@@ -50,7 +50,7 @@ button{font-family:inherit; cursor:pointer;}
 .btn.small{min-height:44px;padding:6px 12px;font-size:16px;}
 .btn:disabled{opacity:.45;pointer-events:none;}
 .btn.big{min-height:62px;font-size:16px;padding:14px 28px;border-radius:14px;}
-/* ---------- ☰ menu (How to Play / Practice / Settings / Dev Log live here) ---------- */
+/* ---------- menu (How to Play / Practice / Settings / Dev Log live here) ---------- */
 .menuWrap{position:relative;display:inline-block;}
 .menuPanel{position:absolute;right:0;top:calc(100% + 6px);background:var(--panel);border:2.5px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 rgba(0,0,0,.3);padding:6px;display:none;z-index:60;min-width:238px;}
 .menuPanel.open{display:block;}
@@ -85,7 +85,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--accent);}
 /* ---------- game layout — ONE SCREEN (Oct 26, 2026): the match view is
    a full-viewport stage. The board flexes to fit whatever space is left,
    the turn controls live in one compact bar under it, and everything
-   wordy (battle log, match card) moved into the ☰ Menu. No scrolling
+   wordy (battle log, match card) moved into the Menu. No scrolling
    while a match is up, at any size. ---------- */
 #viewGame{position:fixed;inset:0;top:var(--ss-top,0px);z-index:40;flex-direction:column;padding:10px;height:calc(100vh - var(--ss-top,0px));height:calc(100svh - var(--ss-top,0px));height:calc(100dvh - var(--ss-top,0px));background:#7a6a53 radial-gradient(circle at 20% 10%, #8a7a5f, #6b5c46);}
 #gameLayout{flex:1 1 auto;min-height:0;display:flex;}
@@ -583,7 +583,7 @@ input[type=number]{ background:rgba(255,255,255,.65); font-family:inherit; }
 #overRematch{ min-height:58px; font-size:16px; padding:12px 26px; }
 /* How to Play: hand-drawn section marks, copy untouched */
 #howBody h3{ color:var(--ink); border-bottom:3px solid var(--gold); padding-bottom:2px; }
-#howBody h3::before{ content:"✎ "; color:var(--accent); }
+#howBody h3::before{ content:""; }
 /* footer: pencil small print on the paper */
 footer{ color:#6d675a; font-size:13.5px; background:transparent; }
 /* Random fix: glyph and word are separate flex items with a real gap,
@@ -893,6 +893,23 @@ html.ss-rows #viewSetup .entActions{margin-top:5px;}
 .moveIco{width:24px;height:24px;display:inline-block;}
 #actionSeg .moveIco{width:25px;height:25px;vertical-align:-7px;margin-right:6px;}
 #howBody .moveIco{width:19px;height:19px;vertical-align:-4px;}
+/* ICON FIX (Dec 8, 2026 design audit): one drawn icon family. Every
+   UI icon is an inline SVG in the game's ink-stroke language; the
+   .uiIco class sizes each to sit on its surface's text line. */
+.uiIco{width:18px;height:18px;display:inline-block;vertical-align:-3.5px;flex:0 0 auto;}
+h2 .uiIco{width:23px;height:23px;vertical-align:-4.5px;}
+.btn .uiIco{width:17px;height:17px;vertical-align:-3px;}
+.btn.big .uiIco{width:19px;height:19px;vertical-align:-3.5px;}
+.chip .uiIco{width:16px;height:16px;vertical-align:-3px;}
+.menuPanel button{gap:9px;}
+.turnBadge .uiIco{width:15px;height:15px;vertical-align:-2.5px;}
+#actionSeg .uiIco{width:22px;height:22px;vertical-align:-6px;margin-right:5px;}
+#howBody .uiIco{width:17px;height:17px;vertical-align:-3px;}
+.logBox .uiIco{width:15px;height:15px;vertical-align:-2.5px;}
+.logBox .moveIco{width:16px;height:16px;vertical-align:-3px;}
+#themeGrid .themeCard .moveIco{width:1.25em;height:1.25em;vertical-align:-0.3em;}
+.pipIco{width:9px;height:9px;vertical-align:-1px;}
+#recordText .uiIco{width:16px;height:16px;vertical-align:-3px;}
 #shareToast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink,#2b2b33);color:#fdf6dd;font-size:16px;font-weight:700;padding:10px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:200;}
 #shareToast.show{opacity:1;transform:translate(-50%,0);}
 .socialRow{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 8px 2px;}
@@ -979,13 +996,13 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
         <h1 class="entTitle"><img class="entLogo" id="entLogo" src="assets/logo.webp" alt="Scribble Siege" width="1645" height="1165"></h1>
       </div>
       <span class="menuWrap" style="flex:0 0 auto;">
-        <button class="btn small" id="btnMenuTop">☰ Menu</button>
+        <button class="btn small" id="btnMenuTop"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menu</button>
         <span class="menuPanel" id="menuPanelTop">
-          <button data-menu="how">📖 How to Play</button>
-          <button data-menu="log">📜 Battle Log &amp; Match Card</button>
-          <button data-menu="practice">🎯 Practice Sheet</button>
-          <button data-menu="settings">🔊 Sound &amp; Settings</button>
-          <button data-menu="dev">🛠 Dev Log</button>
+          <button data-menu="how"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.4 4.9 8.2 4.2 5.4 4.2H4.5v13.6h.9c2.8 0 5 .7 6.6 2 1.6-1.3 3.8-2 6.6-2h.9V4.2h-.9c-2.8 0-5 .7-6.6 2Z"/><path d="M12 6.2v13.6"/></svg> How to Play</button>
+          <button data-menu="log"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4.5H19a.8.8 0 0 1 .8.8V18a2.8 2.8 0 0 1-2.8 2.8H8.5"/><path d="M8.5 4.5a2.8 2.8 0 0 0-2.8 2.8v.9h5.6"/><path d="M8.5 20.8a2.8 2.8 0 0 1-2.8-2.8v-.9h5.6"/><path d="M12 9.5h5M12 13.5h5"/></svg> Battle Log &amp; Match Card</button>
+          <button data-menu="practice"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg> Practice Sheet</button>
+          <button data-menu="settings"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3.4L12 18.6V5.4L7.4 9.8H4Z" fill="currentColor" stroke="none"/><path d="M15.4 9.6a3.6 3.6 0 0 1 0 4.8"/><path d="M17.8 7.2a7 7 0 0 1 0 9.6"/></svg> Sound &amp; Settings</button>
+          <button data-menu="dev"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.41 2.41 0 0 1-3.4 0l-.47-.47a2.41 2.41 0 0 1 0-3.4l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Dev Log</button>
           <button data-menu="share" style="gap:10px;"><svg class="shareIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="18.5" r="2.6" fill="currentColor" stroke="none"/><path d="M8.3 10.8 L15.2 6.7"/><path d="M8.3 13.2 L15.2 17.3"/></svg><span class="shareLabel">Share</span></button>
         </span>
       </span>
@@ -1004,12 +1021,12 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
       <select id="motherSel" aria-label="Mothership style"></select>
     </div>
     <div class="row" id="resumeRow" style="display:none;margin-top:8px;">
-      <button class="btn gold big" id="btnResume">▶ Resume</button>
+      <button class="btn gold big" id="btnResume"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.4v13.2L18.6 12Z" fill="currentColor" stroke="none"/></svg> Resume</button>
     </div>
     <div class="row" id="recordRow" style="display:none;margin-top:8px;"><span class="small" id="recordText"></span></div>
     <div class="row entActions">
       <button class="btn primary big" id="btnStart" style="flex:1 1 240px;">Play!</button>
-      <button class="btn big" id="btnRandom" style="flex:0 1 auto;"><span aria-hidden="true">🎲</span><span>Random</span></button>
+      <button class="btn big" id="btnRandom" style="flex:0 1 auto;"><span aria-hidden="true"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.6"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.25" fill="currentColor" stroke="none"/></svg></span><span>Random</span></button>
       <button class="btn big" id="btnVariants" style="flex:0 1 auto;">Variants</button>
     </div>
     <p class="small" id="setupRollSummary" style="display:none;"></p>
@@ -1021,26 +1038,26 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
     <canvas id="paperCv" aria-hidden="true"></canvas>
     <div class="hudbar">
       <span class="turnBadge" id="turnBadge">Your turn</span>
-      <span class="turnBadge" id="mirrorTag" style="display:none;background:#e9defc;color:#4a2a7a;">🪞 Mirrored board</span>
+      <span class="turnBadge" id="mirrorTag" style="display:none;background:#e9defc;color:#4a2a7a;"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9.6" rx="5.6" ry="6.6"/><path d="M9.7 7l3.2 4.4"/><path d="M12 16.2v2.3M8.6 21l3.4-2.5 3.4 2.5"/></svg> Mirrored board</span>
       <span class="hpPips" id="clockPips" style="color:#b3541e;"></span>
       <span class="turnBadge" id="roundBadge" style="margin-left:auto;"></span>
       <span class="row">
         <span class="menuWrap">
-          <button class="btn small" id="btnMenuGame">☰ Menu</button>
+          <button class="btn small" id="btnMenuGame"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menu</button>
           <span class="menuPanel" id="menuPanelGame">
-            <button data-menu="how">📖 How to Play</button>
-            <button data-menu="log">📜 Battle Log &amp; Match Card</button>
-            <button data-menu="practice">🎯 Practice Sheet</button>
-            <button data-menu="settings">🔊 Sound &amp; Settings</button>
-            <button data-menu="dev">🛠 Dev Log</button>
-            <button id="btnFsGame">🖥 Full screen: Off</button>
+            <button data-menu="how"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.4 4.9 8.2 4.2 5.4 4.2H4.5v13.6h.9c2.8 0 5 .7 6.6 2 1.6-1.3 3.8-2 6.6-2h.9V4.2h-.9c-2.8 0-5 .7-6.6 2Z"/><path d="M12 6.2v13.6"/></svg> How to Play</button>
+            <button data-menu="log"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4.5H19a.8.8 0 0 1 .8.8V18a2.8 2.8 0 0 1-2.8 2.8H8.5"/><path d="M8.5 4.5a2.8 2.8 0 0 0-2.8 2.8v.9h5.6"/><path d="M8.5 20.8a2.8 2.8 0 0 1-2.8-2.8v-.9h5.6"/><path d="M12 9.5h5M12 13.5h5"/></svg> Battle Log &amp; Match Card</button>
+            <button data-menu="practice"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg> Practice Sheet</button>
+            <button data-menu="settings"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3.4L12 18.6V5.4L7.4 9.8H4Z" fill="currentColor" stroke="none"/><path d="M15.4 9.6a3.6 3.6 0 0 1 0 4.8"/><path d="M17.8 7.2a7 7 0 0 1 0 9.6"/></svg> Sound &amp; Settings</button>
+            <button data-menu="dev"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.41 2.41 0 0 1-3.4 0l-.47-.47a2.41 2.41 0 0 1 0-3.4l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Dev Log</button>
+            <button id="btnFsGame"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="4.8" width="17.2" height="11.8" rx="1.6"/><path d="M12 16.6v2.6M8.6 21h6.8"/></svg> Full screen: Off</button>
           </span>
         </span>
-        <button class="btn small" id="btnQuit">✕ Quit to Setup</button>
+        <button class="btn small" id="btnQuit"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.6H8a1.6 1.6 0 0 0-1.6 1.6v11.6A1.6 1.6 0 0 0 8 19.4h5.5"/><path d="M10.8 12h9.7M17.2 8.6l3.4 3.4-3.4 3.4"/></svg> Quit to Setup</button>
       </span>
     </div>
     <div id="viewBoardBar" style="display:none;margin-bottom:8px;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="turnBadge">🏁 Final board</span>
+      <span class="turnBadge"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.6V2.8"/><path d="M6 3.6h11.6v8.2H6"/><path d="M6 7.7h11.6M9.9 3.6v8.2M13.8 3.6v8.2"/></svg> Final board</span>
       <button class="btn small primary" id="btnBackResults">← Back to results</button>
     </div>
     <div class="turnEdge" id="turnEdgeTop"><span class="turnEdgePill turnEdgeFlip" id="turnEdgeTopPill"></span></div>
@@ -1049,7 +1066,7 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
       <div id="boardCol">
         <div id="canvasWrap">
           <canvas id="cv" width="760" height="960"></canvas>
-          <div id="coach"><span class="face">✎</span> <span id="coachText"></span>
+          <div id="coach"><span class="face"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19.4 5.7 14.9 15.4 5.2a1.85 1.85 0 0 1 2.6 0l.5.5a1.85 1.85 0 0 1 0 2.6L8.8 18Z"/><path d="M13.6 7l2.6 2.6M4.6 19.4l3.5-.9"/></svg></span> <span id="coachText"></span>
             <div class="row" style="margin-top:6px;"><button class="btn small" id="coachNext">Got it →</button><button class="btn small" id="coachSkip">Skip guide</button></div>
           </div>
         </div>
@@ -1062,14 +1079,14 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
       <div id="actionSegWrap">
         <div class="seg" id="actionSeg" role="group" aria-label="Move or Shoot — pick one, it stays picked">
           <button data-act="move" class="on" aria-pressed="true"><span id="moveIcoSlot" aria-hidden="true"></span>MOVE</button>
-          <button data-act="shoot" aria-pressed="false">💥 SHOOT</button>
+          <button data-act="shoot" aria-pressed="false"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l1.7 4.7 4-3.2-1.1 5 4.9-1.2-3.4 3.9 3.4 3.9-4.9-1.2 1.1 5-4-3.2L12 21.2l-1.7-4.7-4 3.2 1.1-5-4.9 1.2 3.4-3.9-3.4-3.9 4.9 1.2-1.1-5 4 3.2Z"/></svg> SHOOT</button>
         </div>
       </div>
-      <div id="chargeNote" class="kbdNote" style="display:none;">⚔️ Knights charge — towers shoot.</div>
+      <div id="chargeNote" class="kbdNote" style="display:none;"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 4.4 17.6 17.6"/><path d="M19.6 4.4 6.4 17.6"/><path d="M13.4 12.2l2.8 2.8M10.6 12.2l-2.8 2.8"/></svg> Knights charge — towers shoot.</div>
       <div class="row" style="margin-top:8px;">
-        <button class="btn small gold" id="btnTurretFire" style="display:none;">🔫 Fire turret</button>
-        <button class="btn small blue" id="btnLaunch" style="display:none;">🚀 Launch fighter (uses turn)</button>
-        <button class="btn small" id="btnEndTurn">End turn ⏭</button>
+        <button class="btn small gold" id="btnTurretFire" style="display:none;"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 19a6.6 6.2 0 0 1 13.2 0"/><path d="M3.4 19h17.2"/><path d="M13.6 12.8 19.2 5.6"/><circle cx="13.4" cy="13" r="1.7"/></svg> Fire turret</button>
+        <button class="btn small blue" id="btnLaunch" style="display:none;"><svg class="moveIco" data-glyph="rocket" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 43 Q13 41 21 32" stroke-dasharray="0.5 6" stroke-width="3.6"/><g transform="rotate(38 33 17)"><path d="M33 3 C37.5 8.5 38.5 14.5 38.5 20.5 L27.5 20.5 C27.5 14.5 28.5 8.5 33 3 Z" fill="currentColor" fill-opacity="0.14"/><circle cx="33" cy="12.5" r="3.1"/><path d="M27.5 20.5 C24.8 23 23.8 26 23.6 28.6 L27.5 25.4 Z"/><path d="M38.5 20.5 C41.2 23 42.2 26 42.4 28.6 L38.5 25.4 Z"/><path d="M30.3 24.5 C31 28 33 31 33 31 C33 31 35 28 35.7 24.5"/></g></svg> Launch fighter (uses turn)</button>
+        <button class="btn small" id="btnEndTurn">End turn <svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5.6v12.8L14.5 12Z" fill="currentColor" stroke="none"/><path d="M17.5 5.6v12.8"/></svg></button>
         <span class="small" id="selInfo" style="flex:1 1 160px;"></span>
       </div>
       </div>
@@ -1078,9 +1095,9 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
   <!-- ================= PRACTICE ================= -->
   <section id="viewPractice" style="display:none;">
     <div class="hudbar">
-      <span class="turnBadge">🎯 Practice Sheet</span>
+      <span class="turnBadge"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg> Practice Sheet</span>
       <span class="row">
-        <button class="btn small" id="btnPracticeReset">↺ New targets</button>
+        <button class="btn small" id="btnPracticeReset"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"/><path d="M20 3.6v4.2h-4.2"/></svg> New targets</button>
         <button class="btn small" id="btnPracticeBack">← Back</button>
       </span>
     </div>
@@ -1101,14 +1118,14 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
 
 <!-- ================= MODALS ================= -->
 <div class="modalBack" id="flipModal"><div class="modal" style="text-align:center;max-width:420px;">
-  <h2>🪙 Coin flip!</h2>
+  <h2><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.1"/></svg> Coin flip!</h2>
   <div class="coinWrap"><div class="coin" id="flipCoin"><div class="coinFace" id="flipFaceA"><img id="flipImgA" alt="1985 quarter — heads, George Washington"></div><div class="coinFace coinBack" id="flipFaceB"><img id="flipImgB" alt="1985 quarter — tails, the eagle"></div></div></div>
   <p id="flipText">Flipping…</p>
 
 </div></div>
 
 <div class="modalBack" id="logModal"><div class="modal">
-  <h2>📜 Battle Log &amp; Match Card</h2>
+  <h2><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4.5H19a.8.8 0 0 1 .8.8V18a2.8 2.8 0 0 1-2.8 2.8H8.5"/><path d="M8.5 4.5a2.8 2.8 0 0 0-2.8 2.8v.9h5.6"/><path d="M8.5 20.8a2.8 2.8 0 0 1-2.8-2.8v-.9h5.6"/><path d="M12 9.5h5M12 13.5h5"/></svg> Battle Log &amp; Match Card</h2>
   <div id="matchCard" class="small" style="color:var(--ink);margin-bottom:10px;"></div>
   <div class="logBox" id="logBox" style="max-height:46vh;"></div>
   <button class="btn primary" data-close="logModal" style="margin-top:12px;">Close</button>
@@ -1120,7 +1137,7 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
 </div></div>
 
 <div class="modalBack" id="tankPickModal"><div class="modal" style="text-align:center;max-width:440px;">
-  <h2>🔧 Build which tank?</h2>
+  <h2><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.41 2.41 0 0 1-3.4 0l-.47-.47a2.41 2.41 0 0 1 0-3.4l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Build which tank?</h2>
   <div class="pickRow">
     <button class="pickBtn" id="pickLight" aria-label="Build a Light Cannon tank">
       <svg width="64" height="84" viewBox="0 0 64 84" aria-hidden="true"><rect x="8" y="20" width="9" height="54" rx="4" fill="#3a3a40"/><rect x="47" y="20" width="9" height="54" rx="4" fill="#3a3a40"/><rect x="29.5" y="2" width="5" height="38" fill="currentColor" stroke="#2b2b33" stroke-width="1.6"/><rect x="17" y="24" width="30" height="48" rx="5" fill="currentColor" stroke="#2b2b33" stroke-width="2"/><circle cx="32" cy="46" r="10" fill="currentColor" stroke="#2b2b33" stroke-width="2"/></svg>
@@ -1135,19 +1152,19 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
 </div></div>
 
 <div class="modalBack" id="overModal"><div class="modal" style="text-align:center;">
-  <h2 id="overTitle">💥 Base destroyed!</h2>
+  <h2 id="overTitle"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l1.7 4.7 4-3.2-1.1 5 4.9-1.2-3.4 3.9 3.4 3.9-4.9-1.2 1.1 5-4-3.2L12 21.2l-1.7-4.7-4 3.2 1.1-5-4.9 1.2 3.4-3.9-3.4-3.9 4.9 1.2-1.1-5 4 3.2Z"/></svg> Base destroyed!</h2>
   <p id="overText"></p>
   <div class="row" style="justify-content:center;">
-    <button class="btn primary" id="overRematch">↺ Rematch</button>
+    <button class="btn primary" id="overRematch"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"/><path d="M20 3.6v4.2h-4.2"/></svg> Rematch</button>
     <button class="btn" id="overShare"><svg class="shareIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="18.5" r="2.6" fill="currentColor" stroke="none"/><path d="M8.3 10.8 L15.2 6.7"/><path d="M8.3 13.2 L15.2 17.3"/></svg><span class="shareLabel">Share</span></button>
-    <button class="btn" id="overView">👁 View Board</button>
+    <button class="btn" id="overView"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="3.1"/></svg> View Board</button>
     <button class="btn" id="overSetup">Change setup</button>
   </div>
 </div></div>
 
 <div class="modalBack" id="howModal"><div class="modal">
   <div class="row" style="justify-content:space-between;flex-wrap:nowrap;">
-    <h2 style="margin:0;">📖 How to Play</h2>
+    <h2 style="margin:0;"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.4 4.9 8.2 4.2 5.4 4.2H4.5v13.6h.9c2.8 0 5 .7 6.6 2 1.6-1.3 3.8-2 6.6-2h.9V4.2h-.9c-2.8 0-5 .7-6.6 2Z"/><path d="M12 6.2v13.6"/></svg> How to Play</h2>
     <span class="howTabs"><button class="btn small gold" id="howTab1">Basics</button> <button class="btn small" id="howTab2">More</button></span>
     <button class="btn primary" data-close="howModal">Close</button>
   </div>
@@ -1155,7 +1172,7 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
 </div></div>
 
 <div class="modalBack" id="setModal"><div class="modal">
-  <h2>🔊 Sound &amp; Settings</h2>
+  <h2><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3.4L12 18.6V5.4L7.4 9.8H4Z" fill="currentColor" stroke="none"/><path d="M15.4 9.6a3.6 3.6 0 0 1 0 4.8"/><path d="M17.8 7.2a7 7 0 0 1 0 9.6"/></svg> Sound &amp; Settings</h2>
   <label class="lbl">Master volume</label><input type="range" id="volMaster" min="0" max="100" value="80"/>
   <label class="lbl musicCtl" style="display:none;">Music volume</label><input type="range" id="volMusic" class="musicCtl" style="display:none;" min="0" max="100" value="40"/>
   <label class="lbl">Sound effects volume</label><input type="range" id="volSfx" min="0" max="100" value="85"/>
@@ -1169,18 +1186,18 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
 
 <div class="modalBack" id="varModal"><div class="modal" style="max-width:1240px;">
   <div class="row" style="justify-content:space-between;flex-wrap:nowrap;">
-    <h2 style="margin:0;">🎛 Variants</h2>
+    <h2 style="margin:0;"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 8h8.7M17.2 8h3"/><circle cx="14.9" cy="8" r="2.3"/><path d="M3.8 16h3.2M11.8 16h8.4"/><circle cx="9.4" cy="16" r="2.3"/></svg> Variants</h2>
     <span class="vTabs"><button class="btn small gold" id="vTab1">Rules</button> <button class="btn small" id="vTab2">Switches</button> <button class="btn small" id="vTab3">Tools &amp; field</button></span>
   </div>
   <div id="variantsBody"></div>
   <div class="row" style="margin-top:14px;justify-content:space-between;">
-    <button class="btn" id="btnResetDefaults">↺ Reset to Defaults</button>
+    <button class="btn" id="btnResetDefaults"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"/><path d="M20 3.6v4.2h-4.2"/></svg> Reset to Defaults</button>
     <button class="btn primary" data-close="varModal">Done</button>
   </div>
 </div></div>
 
 <div class="modalBack" id="devModal"><div class="modal">
-  <h2>🛠 Dev Log</h2>
+  <h2><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.41 2.41 0 0 1-3.4 0l-.47-.47a2.41 2.41 0 0 1 0-3.4l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Dev Log</h2>
   <div class="devlog" id="devBody"></div>
   <button class="btn primary" data-close="devModal" style="margin-top:10px;">Close</button>
 </div></div>
@@ -1485,11 +1502,87 @@ function syncRowsClass(){
   var on=(r && r.style.display==="flex") || (rec && rec.style.display==="flex");
   document.documentElement.classList.toggle("ss-rows", !!on);
 }
+/* ---------- drawn UI icons (Dec 8, 2026 design audit fix) ----------
+   ONE icon family for every UI surface: inline SVGs in the game's
+   ink-stroke language (24 grid, currentColor, round caps), sized
+   per surface by the .uiIco CSS. Battle log lines carry
+   [[ico:name]] tokens that log() swaps for these strings;
+   [[ico:move]] is the current battlefield's Move glyph. */
+function icoSvg(b){ return '<svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+'</svg>'; }
+var ICO={
+menu:icoSvg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+book:icoSvg('<path d="M12 6.2C10.4 4.9 8.2 4.2 5.4 4.2H4.5v13.6h.9c2.8 0 5 .7 6.6 2 1.6-1.3 3.8-2 6.6-2h.9V4.2h-.9c-2.8 0-5 .7-6.6 2Z"/><path d="M12 6.2v13.6"/>'),
+scroll:icoSvg('<path d="M8.5 4.5H19a.8.8 0 0 1 .8.8V18a2.8 2.8 0 0 1-2.8 2.8H8.5"/><path d="M8.5 4.5a2.8 2.8 0 0 0-2.8 2.8v.9h5.6"/><path d="M8.5 20.8a2.8 2.8 0 0 1-2.8-2.8v-.9h5.6"/><path d="M12 9.5h5M12 13.5h5"/>'),
+target:icoSvg('<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>'),
+speaker:icoSvg('<path d="M4 9.8v4.4h3.4L12 18.6V5.4L7.4 9.8H4Z" fill="currentColor" stroke="none"/><path d="M15.4 9.6a3.6 3.6 0 0 1 0 4.8"/><path d="M17.8 7.2a7 7 0 0 1 0 9.6"/>'),
+wrench:icoSvg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.41 2.41 0 0 1-3.4 0l-.47-.47a2.41 2.41 0 0 1 0-3.4l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
+play:icoSvg('<path d="M8 5.4v13.2L18.6 12Z" fill="currentColor" stroke="none"/>'),
+skip:icoSvg('<path d="M6 5.6v12.8L14.5 12Z" fill="currentColor" stroke="none"/><path d="M17.5 5.6v12.8"/>'),
+dice:icoSvg('<rect x="4" y="4" width="16" height="16" rx="3.6"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.25" fill="currentColor" stroke="none"/>'),
+mirror:icoSvg('<ellipse cx="12" cy="9.6" rx="5.6" ry="6.6"/><path d="M9.7 7l3.2 4.4"/><path d="M12 16.2v2.3M8.6 21l3.4-2.5 3.4 2.5"/>'),
+monitor:icoSvg('<rect x="3.4" y="4.8" width="17.2" height="11.8" rx="1.6"/><path d="M12 16.6v2.6M8.6 21h6.8"/>'),
+coin:icoSvg('<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.1"/>'),
+trophy:icoSvg('<path d="M8 4.2h8V9a4 4 0 0 1-8 0Z"/><path d="M8 5.6H5.4a2.8 2.8 0 0 0 2.9 3.2"/><path d="M16 5.6h2.6a2.8 2.8 0 0 1-2.9 3.2"/><path d="M12 13v3.6M8.8 20.2h6.4M10.4 16.6h3.2l.7 3.6H9.7Z"/>'),
+castle:icoSvg('<path d="M5 20.8V9.2l2.6 1.4V8.2h3v2L12 9l1.4 1.2v-2h3v2.4L19 9.2v11.6"/><path d="M3.8 20.8h16.4"/><path d="M10.4 20.8v-3.4a1.6 1.6 0 0 1 3.2 0v3.4"/>'),
+shield:icoSvg('<path d="M12 3.4 5.2 5.7v5.5c0 4.5 2.9 7.5 6.8 9.2 3.9-1.7 6.8-4.7 6.8-9.2V5.7Z"/>'),
+burst:icoSvg('<path d="M12 2.8l1.7 4.7 4-3.2-1.1 5 4.9-1.2-3.4 3.9 3.4 3.9-4.9-1.2 1.1 5-4-3.2L12 21.2l-1.7-4.7-4 3.2 1.1-5-4.9 1.2 3.4-3.9-3.4-3.9 4.9 1.2-1.1-5 4 3.2Z"/>'),
+cannon:icoSvg('<path d="M5.4 19a6.6 6.2 0 0 1 13.2 0"/><path d="M3.4 19h17.2"/><path d="M13.6 12.8 19.2 5.6"/><circle cx="13.4" cy="13" r="1.7"/>'),
+bow:icoSvg('<path d="M7.2 3.4c4.8 5.4 4.8 11.8 0 17.2"/><path d="M7.2 3.4v17.2"/><path d="M4.6 12h13.6"/><path d="M15 8.9l3.4 3.1-3.4 3.1"/><path d="M4.6 12l2.8-2.3M4.6 12l2.8 2.3"/>'),
+bomb:icoSvg('<circle cx="10.6" cy="14.2" r="6.4"/><path d="M14.8 9.4 17.4 6.8"/><path d="M17.4 6.8c.4-1.9 1.8-2.7 3.4-2.9"/><path d="M20.9 2.2l.5 1.6M22.4 4.4l1.6.3M21.9 6.7l1.3 1"/>'),
+saucer:icoSvg('<path d="M8.2 11.2a3.9 3.9 0 0 1 7.6 0"/><ellipse cx="12" cy="13.8" rx="8.2" ry="2.9"/><circle cx="8.6" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="15.4" r=".9" fill="currentColor" stroke="none"/><circle cx="15.4" cy="14.6" r=".9" fill="currentColor" stroke="none"/>'),
+lock:icoSvg('<rect x="5.4" y="10.6" width="13.2" height="9.6" rx="2"/><path d="M8.4 10.6V7.6a3.6 3.6 0 0 1 6.9-1.4"/><circle cx="12" cy="15.4" r="1.4" fill="currentColor" stroke="none"/>'),
+fire:icoSvg('<path d="M12 3.2c.7 2.8-.9 4.4-2.1 5.8C8.7 10.4 8.1 11.9 8.1 13.7a4.4 4.4 0 0 0 8.8 0c0-1.3-.5-2.4-1.1-3.4-.4 1-1 1.8-1.9 2.3.4-3-.5-6.6-2.9-9.4Z"/>'),
+tree:icoSvg('<path d="M12 2.8 7.4 9.6h2.7L7.8 14.8h8.4L13.9 9.6h2.7Z"/><path d="M12 14.8v6.4M9.8 21.2h4.4"/>'),
+crater:icoSvg('<ellipse cx="12" cy="13.2" rx="8.4" ry="4.6"/><ellipse cx="12" cy="13.2" rx="4.2" ry="2.1"/><path d="M5.5 6.6l1.8 1.5M18.5 6.6l-1.8 1.5M12 5.2v2.1"/>'),
+hill:icoSvg('<path d="M3 19.2C6.4 12.8 8.9 9.8 12 9.8s5.6 3 9 9.4"/><path d="M2.8 19.2h18.4"/><path d="M10.2 11.6 12 13.4l1.8-1.8"/>'),
+clover:icoSvg('<circle cx="9.2" cy="9.2" r="3.1"/><circle cx="14.8" cy="9.2" r="3.1"/><circle cx="9.2" cy="14.8" r="3.1"/><circle cx="14.8" cy="14.8" r="3.1"/><path d="M12.6 14.6c.2 2.8-.6 4.9-2.4 6.6"/>'),
+clock:icoSvg('<circle cx="12" cy="13.2" r="7.4"/><path d="M12 9.8v3.4l2.4 1.7"/><path d="M9.6 2.8h4.8M12 2.8v2.9"/>'),
+hourglass:icoSvg('<path d="M6.6 3.4h10.8M6.6 20.6h10.8"/><path d="M8.2 3.4v3L16 17.6v3M15.8 3.4v3L8 17.6v3"/>'),
+draw:icoSvg('<path d="M6.2 21.4V4"/><path d="M17.8 21.4V4"/><path d="M6.2 4.6c1.9-1 3.7.9 5.8 0v4.2c-2.1.9-3.9-1-5.8 0"/><path d="M17.8 4.6c-1.9-1-3.7.9-5.8 0v4.2c2.1.9 3.9-1 5.8 0"/>'),
+eye:icoSvg('<path d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="3.1"/>'),
+flag:icoSvg('<path d="M6 21.6V2.8"/><path d="M6 3.6h11.6v8.2H6"/><path d="M6 7.7h11.6M9.9 3.6v8.2M13.8 3.6v8.2"/>'),
+sliders:icoSvg('<path d="M3.8 8h8.7M17.2 8h3"/><circle cx="14.9" cy="8" r="2.3"/><path d="M3.8 16h3.2M11.8 16h8.4"/><circle cx="9.4" cy="16" r="2.3"/>'),
+exit:icoSvg('<path d="M13.5 4.6H8a1.6 1.6 0 0 0-1.6 1.6v11.6A1.6 1.6 0 0 0 8 19.4h5.5"/><path d="M10.8 12h9.7M17.2 8.6l3.4 3.4-3.4 3.4"/>'),
+cycle:icoSvg('<path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"/><path d="M20 3.6v4.2h-4.2"/>'),
+swap:icoSvg('<path d="M3.8 7.8h12.7M13.2 4.4l3.4 3.4-3.4 3.4"/><path d="M20.2 16.2H7.5M10.8 12.8l-3.4 3.4 3.4 3.4"/>'),
+pencil:icoSvg('<path d="M4.6 19.4 5.7 14.9 15.4 5.2a1.85 1.85 0 0 1 2.6 0l.5.5a1.85 1.85 0 0 1 0 2.6L8.8 18Z"/><path d="M13.6 7l2.6 2.6M4.6 19.4l3.5-.9"/>'),
+pen:icoSvg('<path d="M12 3.2c2.9 3.3 4.3 7 4.3 10.6L12 20.8l-4.3-7C7.7 10.2 9.1 6.5 12 3.2Z"/><circle cx="12" cy="13.4" r="1.25"/><path d="M12 14.7v6.1"/>'),
+crayon:icoSvg('<path d="M5 19.2 6.3 14.6 14.9 6a1.95 1.95 0 0 1 2.8 0l1.3 1.3a1.95 1.95 0 0 1 0 2.8L10.4 18.7Z"/><path d="M13.2 7.7l2.8 2.8M5 19.2l3.9-.4"/>'),
+robot:icoSvg('<rect x="5" y="8.2" width="14" height="10.2" rx="2.6"/><path d="M12 8.2V5"/><circle cx="12" cy="3.9" r="1.2"/><circle cx="9.4" cy="12.4" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12.4" r="1.05" fill="currentColor" stroke="none"/><path d="M9.6 15.7h4.8"/>'),
+people:icoSvg('<circle cx="9" cy="8.4" r="3.1"/><path d="M3.4 19.6c.6-3.1 2.7-4.7 5.6-4.7s5 1.6 5.6 4.7"/><circle cx="16.9" cy="9.4" r="2.5"/><path d="M16.2 15.1c2.3.3 3.8 1.7 4.3 4.5"/>'),
+factory:icoSvg('<path d="M4 20.8V10.6l5.2 3.1v-3.1l5.2 3.1V6.4h3.4v14.4"/><path d="M3.6 20.8h16.8"/><path d="M17.8 6.4V3.6"/>'),
+feather:icoSvg('<path d="M19.8 4.2C14.2 3.9 8.6 6.6 6.2 12c-.9 2.1-1.2 4.4-1 6.6l1.4 1.4c2.2.2 4.5-.1 6.6-1 5.4-2.4 8.1-8 7.6-13.6Z"/><path d="M5.2 19.8 16.8 8.2"/>'),
+swords:icoSvg('<path d="M4.4 4.4 17.6 17.6"/><path d="M19.6 4.4 6.4 17.6"/><path d="M13.4 12.2l2.8 2.8M10.6 12.2l-2.8 2.8"/>'),
+map:icoSvg('<path d="M8.6 5.2 3.6 7.2v12.6l5-2 6.8 2 5-2V5.2l-5 2Z"/><path d="M8.6 5.2v12.6M15.4 7.2v12.6"/>'),
+diamond:icoSvg('<path d="M12 3.4 20.2 10 12 20.6 3.8 10Z"/><path d="M3.8 10h16.4"/>'),
+sketch:icoSvg('<path d="M13.9 11.9 18.6 7.2a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5l-4.7 4.7-3.5.5Z"/><path d="M17 8.8l2.5 2.5"/><path d="M3 19.6c2.8-1.6 4.7 1.2 7.5-.4 1.5-.9 3-.6 4.5.2"/>'),
+sheet:icoSvg('<path d="M6 3.4h8.2L19 8.2v12.4H6Z"/><path d="M14 3.4v5h5"/>'),
+comet:icoSvg('<circle cx="15.6" cy="15.4" r="5.2"/><path d="M11.8 10.6 5 3.8M14.6 9.2 10.4 3.4M9.4 13.4 3.6 9.8"/>'),
+rock:icoSvg('<path d="M3.8 18.6 6.4 10.2 12 6.4l5.8 3 2.4 9.2Z"/><path d="M6.4 10.2 12 12.8l6.2-3.4M12 12.8v5.8"/>'),
+ruin:icoSvg('<path d="M4.6 20.6V9.2l3.8-2v3.6l3.4-1.9v11.7"/><path d="M11.8 20.6v-9l3-1.6v3.2l4.4-1.8v9.2"/><path d="M3 20.6h18"/>'),
+trash:icoSvg('<path d="M4.4 6.4h15.2M9.6 6.4V4.6A1.2 1.2 0 0 1 10.8 3.4h2.4a1.2 1.2 0 0 1 1.2 1.2v1.8"/><path d="M6.4 6.4l.9 12.7a1.8 1.8 0 0 0 1.8 1.7h5.8a1.8 1.8 0 0 0 1.8-1.7l.9-12.7"/><path d="M10.2 10.4v6M13.8 10.4v6"/>'),
+bag:icoSvg('<path d="M5.2 15.8c0-3.1 3-5.2 6.8-5.2s6.8 2.1 6.8 5.2c0 2.5-2.7 4.2-6.8 4.2s-6.8-1.7-6.8-4.2Z"/><path d="M9.8 11 8.9 8M14.2 11l.9-3M12 10.7V7.6"/>'),
+brick:icoSvg('<rect x="3.4" y="6" width="17.2" height="12.2"/><path d="M3.4 12.1h17.2M9.1 6v6.1M14.9 6v6.1M12 12.1v6.1"/>'),
+star:'<svg class="uiIco" viewBox="0 0 24 24" fill="#e9a13b" stroke="#2b2b33" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4 1 5.7L12 16.7l-5.2 2.7 1-5.7-4.2-4 5.8-.8Z"/></svg>',
+heart:'<svg class="uiIco" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 20.2S4.3 15.5 2.7 11.2A5.3 5.3 0 0 1 12 6.4a5.3 5.3 0 0 1 9.3 4.8C19.7 15.5 12 20.2 12 20.2Z"/></svg>',
+heartEmpty:icoSvg('<path d="M12 20.2S4.3 15.5 2.7 11.2A5.3 5.3 0 0 1 12 6.4a5.3 5.3 0 0 1 9.3 4.8C19.7 15.5 12 20.2 12 20.2Z"/>'),
+pipOn:'<svg class="pipIco" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="currentColor"/></svg>',
+pipOff:'<svg class="pipIco" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="5" cy="5" r="3.6"/></svg>'
+};
+
+/* The Move glyphs are defined up here, beside ICO: renderHome() runs
+   at boot (before the glyph section below) and the theme cards wear
+   these same glyphs. The drawing notes live with applyMoveIcon(). */
+var MOVE_ICONS={
+  space:'<svg class="moveIco" data-glyph="rocket" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 43 Q13 41 21 32" stroke-dasharray="0.5 6" stroke-width="3.6"/><g transform="rotate(38 33 17)"><path d="M33 3 C37.5 8.5 38.5 14.5 38.5 20.5 L27.5 20.5 C27.5 14.5 28.5 8.5 33 3 Z" fill="currentColor" fill-opacity="0.14"/><circle cx="33" cy="12.5" r="3.1"/><path d="M27.5 20.5 C24.8 23 23.8 26 23.6 28.6 L27.5 25.4 Z"/><path d="M38.5 20.5 C41.2 23 42.2 26 42.4 28.6 L38.5 25.4 Z"/><path d="M30.3 24.5 C31 28 33 31 33 31 C33 31 35 28 35.7 24.5"/></g></svg>',
+  knights:'<svg class="moveIco" data-glyph="horse" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M3.5 21.5 C6 18.5 9.5 17.5 12.5 17.8 C15 13.5 20.5 11.5 26.5 12 L28.5 12.2 C30 8 33 5 36.8 3.6 L39.8 0.8 L41 4.2 C42.6 3.8 44.4 3.9 45.8 4.6 C47.6 5.5 47.4 7.8 45.9 9.6 L41.8 13.2 C42.8 16.8 41.9 20.2 39.2 22.4 L36 24.6 C38.2 28 40.6 30.8 43.6 32.8 L42 36.2 C37.8 35 33.8 31.8 30.6 27.4 C25.6 29.4 19.4 28.8 15 26.4 C13.6 30.4 10.4 34.2 5.8 36.4 L3.8 33.2 C7.2 30.6 9.4 27 10.2 23.4 C7.6 23.2 5.2 22.6 3.5 21.5 Z"/></svg>',
+  tanks:'<svg class="moveIco" data-glyph="tank" viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M31.5 15.5 L45 14.2 L45 17.8 L31.5 18.6 Z M19 21.5 L21.5 14.5 L33 14.5 L35.5 21.5 Z M9.5 29.5 L13.5 21.5 L34.5 21.5 L38.5 29.5 Z M9.75 29 L38.25 29 A5.75 5.75 0 0 1 44 34.75 A5.75 5.75 0 0 1 38.25 40.5 L9.75 40.5 A5.75 5.75 0 0 1 4 34.75 A5.75 5.75 0 0 1 9.75 29 Z M12.5 32.05 A2.7 2.7 0 1 1 12.5 37.45 A2.7 2.7 0 1 1 12.5 32.05 Z M24 32.05 A2.7 2.7 0 1 1 24 37.45 A2.7 2.7 0 1 1 24 32.05 Z M35.5 32.05 A2.7 2.7 0 1 1 35.5 37.45 A2.7 2.7 0 1 1 35.5 32.05 Z"/></svg>'
+};
 function refreshRecordUI(){
   var row=document.getElementById("recordRow"), tx=document.getElementById("recordText");
   if(!row||!tx) return;
   if(RECORD.wins>0){
-    tx.textContent="🏆 Against the CPU: "+RECORD.wins+" match win"+(RECORD.wins===1?"":"s")+" · win streak "+RECORD.streak;
+    tx.innerHTML=ICO.trophy+" Against the CPU: "+RECORD.wins+" match win"+(RECORD.wins===1?"":"s")+" · win streak "+RECORD.streak;
     row.style.display="flex";
   } else row.style.display="none";
   syncRowsClass();
@@ -1652,8 +1745,8 @@ function refreshResumeUI(){
   if(!row||!btn) return;
   var d=readMatchSave();
   if(!d){ row.style.display="none"; syncRowsClass(); return; }
-  var themeNames={space:"🚀 SPACE", knights:"🏰 KNIGHTS", tanks:"🛡️ TANKS"};
-  btn.textContent="▶ Resume — "+(themeNames[d.cfg.theme]||"🚀 SPACE")+" · "+(d.cfg.mode==="2p" ? "2P Pass-and-Play" : "1P vs CPU")+" · Round "+(d.match?d.match.round:1)+" · Turn "+((d.g.turnCount||0)+1);
+  var themeNames={space:"SPACE", knights:"KNIGHTS", tanks:"TANKS"};
+  btn.innerHTML=ICO.play+" Resume — "+(themeNames[d.cfg.theme]||"SPACE")+" · "+(d.cfg.mode==="2p" ? "2P Pass-and-Play" : "1P vs CPU")+" · Round "+(d.match?d.match.round:1)+" · Turn "+((d.g.turnCount||0)+1);
   row.style.display="flex";
   syncRowsClass();
 }
@@ -1709,7 +1802,7 @@ function resumeMatch(){
       // no CPU kick here: the card's button (Next round / Replay round)
       // is the only way forward.
       updateHUD(); draw(); fitBoard();
-      log("▶ Match resumed — right where it left off.");
+      log("[[ico:play]] Match resumed — right where it left off.");
       bedTheme=CFG.theme; startThemedBed(CFG.theme);
       applyMoveIcon();
       saveMatch();
@@ -1718,7 +1811,7 @@ function resumeMatch(){
     }
     setAction(G.action||"move", true);
     updateHUD(); draw(); fitBoard();
-    log("▶ Match resumed — right where it left off.");
+    log("[[ico:play]] Match resumed — right where it left off.");
     bedTheme=CFG.theme; startThemedBed(CFG.theme); // FEEL PASS: a resumed match gets its battlefield bed back
     applyMoveIcon(); // FIX PASS: and its own battlefield Move glyph
     saveMatch();
@@ -2239,7 +2332,7 @@ function chipRow(opts, current, onPick){
   var row=document.createElement("div"); row.className="row";
   opts.forEach(function(o){
     var c=document.createElement("button"); c.type="button"; c.className="chip"+(String(o.v)===String(current)?" sel":"");
-    c.textContent=o.t;
+    c.innerHTML=o.t;
     c.addEventListener("click", function(){ audioInit(); onPick(o.v); refreshUI(); });
     row.appendChild(c);
   });
@@ -2262,18 +2355,18 @@ function refreshUI(){ renderHome(); syncRollSummary(); applyMoveIcon(); if(docum
 function renderHome(){
   // THEME
   var grid=document.getElementById("themeGrid"); grid.innerHTML="";
-  [["space","🚀","SPACE","Mothership + forcefield. Ships, gun turrets, tunneling shots through asteroids, wrap-around edges."],
-   ["knights","🏰","KNIGHTS","Castle + archer towers. Knights charge — no ranged shots. Get unhorsed, and he trudges home on his own to remount. Forests shelter, rocks block."],
-   ["tanks","🛡️","TANKS","Bunker HQ + sandbags. Light Cannon (fast, straight shots) and Heavy Mortar (slow, lobs over cover). Heavier tank wins a ram."]]
+  [["space","space","SPACE","Mothership + forcefield. Ships, gun turrets, tunneling shots through asteroids, wrap-around edges."],
+   ["knights","knights","KNIGHTS","Castle + archer towers. Knights charge — no ranged shots. Get unhorsed, and he trudges home on his own to remount. Forests shelter, rocks block."],
+   ["tanks","tanks","TANKS","Bunker HQ + sandbags. Light Cannon (fast, straight shots) and Heavy Mortar (slow, lobs over cover). Heavier tank wins a ram."]]
   .forEach(function(t){
     var b=document.createElement("button"); b.className="themeCard"+(CFG.theme===t[0]?" sel":"");
-    b.innerHTML='<span class="big">'+t[1]+'</span> <b>'+t[2]+'</b>';
+    b.innerHTML='<span class="big">'+MOVE_ICONS[t[1]]+'</span> <b>'+t[2]+'</b>';
     b.addEventListener("click", function(){ audioInit(); CFG.theme=t[0]; refreshUI(); });
     grid.appendChild(b);
   });
   // PLAYERS
   var mc=document.getElementById("modeChips"); mc.innerHTML="";
-  mc.appendChild(chipRow([{v:"1p",t:"🤖 1P vs CPU"},{v:"2p",t:"👥 2P Pass-and-Play"}], CFG.mode, function(v){ CFG.mode=v; }));
+  mc.appendChild(chipRow([{v:"1p",t:ICO.robot+" 1P vs CPU"},{v:"2p",t:ICO.people+" 2P Pass-and-Play"}], CFG.mode, function(v){ CFG.mode=v; }));
   // PAPER — a compact dropdown now (Matthew, Oct 26 2026); Construction
   // paper still reveals its color swatches in the row right under it.
   var ps=document.getElementById("paperSel"); ps.innerHTML="";
@@ -2285,7 +2378,7 @@ function renderHome(){
   // FIGHTER STYLE — the same persisted setting the Variants drawer edits;
   // changing either dropdown updates the other (both render from SETTINGS).
   var fsH=document.getElementById("fighterSel"); fsH.innerHTML="";
-  [["triangles","✈️ Triangles"],["darts","➤ Darts"],["rockets","🚀 Rockets"],["rotate","🔀 Rotate"]].forEach(function(o){
+  [["triangles","Triangles"],["darts","Darts"],["rockets","Rockets"],["rotate","Rotate"]].forEach(function(o){
     var op2=document.createElement("option"); op2.value=o[0]; op2.textContent=o[1]; fsH.appendChild(op2);
   });
   fsH.value=SETTINGS.fighterStyle||"rotate";
@@ -2294,7 +2387,7 @@ function renderHome(){
   // edits (SETTINGS.mothershipStyle); the two dropdowns mirror each
   // other exactly the way the fighter pair does.
   var msH=document.getElementById("motherSel"); msH.innerHTML="";
-  [["classic","🛸 Classic Saucer"],["needle","🚀 Needle Carrier"],["ring","🪐 Ring Carrier"],["twin","🔮 Twin-Dome"],["dread","⚔️ Dreadnought"],["moon","🌙 Moon Base"],["rotate","🔀 Rotate"]].forEach(function(o){
+  [["classic","Classic Saucer"],["needle","Needle Carrier"],["ring","Ring Carrier"],["twin","Twin-Dome"],["dread","Dreadnought"],["moon","Moon Base"],["rotate","Rotate"]].forEach(function(o){
     var op3=document.createElement("option"); op3.value=o[0]; op3.textContent=o[1]; msH.appendChild(op3);
   });
   msH.value=SETTINGS.mothershipStyle||"rotate";
@@ -2321,9 +2414,9 @@ function sharedToolsBlock(){
   var box=document.createElement("div"); box.className="card"; box.style.boxShadow="none"; box.style.marginTop="10px";
   var t=document.createElement("h3"); t.style.marginTop="0"; t.textContent="Shared tools — both players, every match"; box.appendChild(t);
   var l1=document.createElement("label"); l1.className="lbl"; l1.textContent="Flicker"; box.appendChild(l1);
-  box.appendChild(chipRow([{v:"pencil",t:"✏️ Pencil"},{v:"pen",t:"🖊 Pen"}], CFG.p1.flicker, function(v){ CFG.p1.flicker=v; }));
+  box.appendChild(chipRow([{v:"pencil",t:ICO.pencil+" Pencil"},{v:"pen",t:ICO.pen+" Pen"}], CFG.p1.flicker, function(v){ CFG.p1.flicker=v; }));
   var l2=document.createElement("label"); l2.className="lbl"; l2.textContent="Drawing medium"; box.appendChild(l2);
-  box.appendChild(chipRow([{v:"pencil",t:"✏️ Pencil (thin)"},{v:"pen",t:"🖊 Pen (medium)"},{v:"crayon",t:"🖍 Crayon (fat, wobbly)"}], CFG.p1.medium, function(v){ CFG.p1.medium=v; }));
+  box.appendChild(chipRow([{v:"pencil",t:ICO.pencil+" Pencil (thin)"},{v:"pen",t:ICO.pen+" Pen (medium)"},{v:"crayon",t:ICO.crayon+" Crayon (fat, wobbly)"}], CFG.p1.medium, function(v){ CFG.p1.medium=v; }));
   return box;
 }
 function toolBlock(who, label){
@@ -2352,15 +2445,15 @@ function renderVariants(){
   });
   body.appendChild(pr);
   var rb=document.createElement("div"); rb.style.margin="4px 0 10px";
-  var rbtn=document.createElement("button"); rbtn.className="btn primary"; rbtn.textContent="🎲 Roll random rules";
+  var rbtn=document.createElement("button"); rbtn.className="btn primary"; rbtn.innerHTML=ICO.dice+" Roll random rules";
   rbtn.addEventListener("click", function(){ audioInit(); rollRandomRules(); });
   rb.appendChild(rbtn);
  body.appendChild(rb);
   var lay=document.createElement("div");
-  lay.appendChild(selRow("Table layout","layout",[["auto","🖥 Follow the screen (default)"],["face","Face-to-face — portrait, bases top & bottom"],["side","Side-by-side — landscape, bases left & right"]]));
+  lay.appendChild(selRow("Table layout","layout",[["auto","Follow the screen (default)"],["face","Face-to-face — portrait, bases top & bottom"],["side","Side-by-side — landscape, bases left & right"]]));
   body.appendChild(lay);
   var bl=document.createElement("div");
-  bl.appendChild(selRow("Board layout","boardMirror",[["random","🎲 Random mirror — each match flips a coin (default)"],["drawn","🖼 As drawn"],["mirrored","🪞 Mirrored — flipped left-for-right"]]));
+  bl.appendChild(selRow("Board layout","boardMirror",[["random","Random mirror — each match flips a coin (default)"],["drawn","As drawn"],["mirrored","Mirrored — flipped left-for-right"]]));
   body.appendChild(bl);
 
   if(CFG.mode==="1p"){
@@ -2374,13 +2467,13 @@ function renderVariants(){
   (function(){
     var w=document.createElement("div");
     var l=document.createElement("label"); l.className="lbl"; l.textContent="Siege Momentum"; w.appendChild(l);
-    w.appendChild(chipRow([{v:true,t:"⚔️ On (default)"},{v:false,t:"Off — classic"}], CFG.siege, function(v){ CFG.siege=v; }));
+    w.appendChild(chipRow([{v:true,t:ICO.swords+" On (default)"},{v:false,t:"Off — classic"}], CFG.siege, function(v){ CFG.siege=v; }));
  c1.appendChild(w);
   })();
   (function(){
     var w=document.createElement("div");
     var l=document.createElement("label"); l.className="lbl"; l.textContent="Field prizes"; w.appendChild(l);
-    w.appendChild(chipRow([{v:true,t:"⭐ On (default)"},{v:false,t:"Off"}], CFG.prizes, function(v){ CFG.prizes=v; }));
+    w.appendChild(chipRow([{v:true,t:ICO.star+" On (default)"},{v:false,t:"Off"}], CFG.prizes, function(v){ CFG.prizes=v; }));
  c1.appendChild(w);
   })();
   c1.appendChild(selRow("Flick control scheme","control",[["true","True Flick — swipe speed is power, no preview"],["hybrid","Hybrid — direction shows, distance is skill"],["aimed","Aimed — dotted preview with a max-length cap"]]));
@@ -2437,7 +2530,7 @@ function renderVariants(){
   // battlefield
   var bh=document.createElement("h3"); bh.textContent="Battlefield"; body.appendChild(bh);
   body.appendChild(chipRow([
-    {v:"preset",t:"🗺 Ready-made field"},{v:"random",t:"🎲 Random field"},{v:"stamps",t:"🔷 Stamps — place them"},{v:"freehand",t:"✍️ Freehand — draw them"},{v:"empty",t:"⬜ Empty sheet"}
+    {v:"preset",t:ICO.map+" Ready-made field"},{v:"random",t:ICO.dice+" Random field"},{v:"stamps",t:ICO.diamond+" Stamps — place them"},{v:"freehand",t:ICO.sketch+" Freehand — draw them"},{v:"empty",t:ICO.sheet+" Empty sheet"}
   ], CFG.battlefield, function(v){ CFG.battlefield=v; }));
 
 
@@ -2476,7 +2569,7 @@ document.addEventListener("pointerdown", function(e){
 
 /* ============================================================
    ROLL RANDOM RULES (Oct 26, 2026): the variant menu grew big
-   enough to gamble with. One tap — the 🎲 Random button on the
+   enough to gamble with. One tap — the Random button on the
    setup screen, right beside Start Play, or the same roll at the
    top of Variants — checks a whole pack of RULES at once from the
    values the menus already allow, and the setup screen shows a
@@ -2507,7 +2600,7 @@ function rollSummaryText(){
     CFG.prizes ? "Field prizes on" : "Field prizes off"
   ];
   if(CFG.theme==="space") parts.push({forcefield:"forcefield shield", wall:"wall shield", extra:"extra shield", none:"no shield"}[CFG.spaceBase]);
-  return "🎲 Rolled: "+parts.join(", ")+".";
+  return "Rolled: "+parts.join(", ")+".";
 }
 function rollRandomRules(){
   CFG.turnStructure=pickRoll(["fast","classic"]);           // Move+Shoot or Classic — the two structures the menu offers as the standard choice
@@ -2530,7 +2623,7 @@ function rollRandomRules(){
 function syncRollSummary(){
   var el=document.getElementById("setupRollSummary");
   if(!el) return;
-  if(CFG && CFG.rolledNote){ el.textContent=CFG.rolledNote; el.style.display="block"; }
+  if(CFG && CFG.rolledNote){ el.innerHTML=ICO.dice+" "+CFG.rolledNote; el.style.display="block"; }
   else { el.textContent=""; el.style.display="none"; }
 }
 renderHome();
@@ -2914,7 +3007,7 @@ function newGame(obstacles, roundStart){
   };
   if(CFG.deployment!=="launchbay") G.reserve=[0,0];
   G.mirror=MIRROR_THIS_MATCH;
-  if(G.mirror) log("🪞 Mirrored board this match — the whole battlefield is flipped left-for-right.");
+  if(G.mirror) log("[[ico:mirror]] Mirrored board this match — the whole battlefield is flipped left-for-right.");
   if(CFG.prizes) placePrizes(); else { G.prisoners=null; G.stars=null; G.star=null; }
   placeCoin(); // the flip's 1985 quarter will land on the paper and stay as a movement-only barrier
   if(!roundStart) log("A coin flip says "+playerName(G.turn)+" goes first. Blow up the enemy base — 3 hits!"); // TIER 2: later rounds have no flip — nextRound logs the round banner instead
@@ -3207,7 +3300,7 @@ function checkPrizes(u, pts){
       if(!st || st.taken || u.armored) continue; // one armor at a time: an armored fighter leaves a waiting star for someone else
       if(pathTouches(pts, st.x, st.y, 27)){
         st.taken=true; u.armored=true;
-        log("⭐ "+playerName(u.owner)+"'s "+thingLabel(u).toLowerCase()+" grabs a golden ARMOR STAR! It will shrug off the first hit that lands on it.");
+        log("[[ico:star]] "+playerName(u.owner)+"'s "+thingLabel(u).toLowerCase()+" grabs a golden ARMOR STAR! It will shrug off the first hit that lands on it.");
         SFX.pop();
       }
     }
@@ -3216,7 +3309,7 @@ function checkPrizes(u, pts){
   if(prz && !prz.freed && pathTouches(pts, prz.x, prz.y, 30)){
     prz.freed=true;
     freePrisoner(u.owner, prz);
-    log("🔓 RESCUE! "+playerName(u.owner)+"'s captive is free and joins the fight — a bonus fighter, above the cap!");
+    log("[[ico:lock]] RESCUE! "+playerName(u.owner)+"'s captive is free and joins the fight — a bonus fighter, above the cap!");
     SFX.pop();
     evaluateClock();
   }
@@ -3239,7 +3332,7 @@ function armorAbsorb(t){
   if(!t || t.turret || !t.armored) return false;
   t.armored=false;
   SFX.shield(); spawnBoom(t.x, t.y, false);
-  log("🛡 ARMOR! The golden star's armor eats the hit — "+playerName(t.owner)+"'s "+thingLabel(t).toLowerCase()+" is unharmed. The armor is spent.");
+  log("[[ico:shield]] ARMOR! The golden star's armor eats the hit — "+playerName(t.owner)+"'s "+thingLabel(t).toLowerCase()+" is unharmed. The armor is spent.");
   return true;
 }
 function allUnits(p){ return G.units[p].filter(function(u){return u.alive;}); }
@@ -3722,10 +3815,16 @@ function updateTurnIndicator(){
 /* ---------- log / HUD ---------- */
 function log(msg){
   var lb=document.getElementById("logBox");
-  var d=document.createElement("div"); d.textContent="• "+msg; lb.prepend(d);
+  var d=document.createElement("div");
+  // ICON FIX: the message is escaped, then [[ico:name]] tokens become
+  // the drawn icon strings (a saved log line reads textContent back,
+  // so a resumed match keeps the words and simply drops the icons).
+  var esc=String(msg).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  esc=esc.replace(/\[\[ico:([a-z]+)\]\]/g, function(m,k){ return k==="move" ? MOVE_ICONS[moveGlyphTheme()] : (ICO[k]||""); });
+  d.innerHTML="• "+esc; lb.prepend(d);
   while(lb.children.length>40) lb.removeChild(lb.lastChild);
 }
-function hearts(hp,max){ var s=""; for(var i=0;i<max;i++) s+= i<hp?"❤️":"🖤"; return s; }
+function hearts(hp,max){ var s=""; for(var i=0;i<max;i++) s+= i<hp?ICO.heart:ICO.heartEmpty; return s; }
 function updateHUD(){
   if(!G) return;
   var tb=document.getElementById("turnBadge");
@@ -3740,8 +3839,8 @@ function updateHUD(){
       // in 2P it shows on the fighter-side's own turns (the side it pressures).
       var showClock = CFG.mode==="1p" || G.turn===G.clock.side;
       if(showClock){
-        var cTotal=G.clock.start||G.clock.left; var pips=""; for(var ci2=0;ci2<cTotal;ci2++) pips+= ci2<G.clock.left ? "●" : "○";
-        cp.textContent="⏱ Draw in "+G.clock.left+" "+pips;
+        var cTotal=G.clock.start||G.clock.left; var pips=""; for(var ci2=0;ci2<cTotal;ci2++) pips+= ci2<G.clock.left ? ICO.pipOn : ICO.pipOff;
+        cp.innerHTML=ICO.clock+" Draw in "+G.clock.left+" "+pips;
         cp.classList.toggle("hot", G.clock.left<=2);
       } else { cp.textContent=""; cp.classList.remove("hot"); }
     } else { cp.textContent=""; cp.classList.remove("hot"); }
@@ -3754,7 +3853,7 @@ function updateHUD(){
     if(MATCH && !G.editor){ rb.textContent="Round "+MATCH.round+" · "+badgeName(0)+" "+MATCH.rounds[0]+" – "+MATCH.rounds[1]+" "+badgeName(1); rb.style.display=""; }
     else rb.style.display="none";
   }
-  var mTag=document.getElementById("mirrorTag"); if(mTag) mTag.style.display = G.mirror ? "" : "none"; // 🪞 tag lives in the chrome, never on the paper
+  var mTag=document.getElementById("mirrorTag"); if(mTag) mTag.style.display = G.mirror ? "" : "none"; // Mirror tag lives in the chrome, never on the paper
   updateTurnIndicator(); // the 2P turn pill at the current player's end follows every turn change (incl. launches & defense fire, which end the turn through here)
   // Base health is NOT lettered anywhere any more: it reads off the base
   // itself — the forcefield bubble, the cracks, the scorch, the flames —
@@ -3765,10 +3864,10 @@ function updateHUD(){
   // #btnLaunch never shows: production is the drawn button ON the base
   // (drawProdButton) — lit when ready, pips while it readies. This hidden
   // element only carries the shared production action + its state text.
-  var prodLabel = CFG.theme==="knights" ? "🏰 Train a knight (uses turn)" : CFG.theme==="tanks" ? "🔧 Build a tank (uses turn)" : "🚀 Launch fighter (uses turn)";
+  var prodLabel = CFG.theme==="knights" ? "Train a knight (uses turn)" : CFG.theme==="tanks" ? "Build a tank (uses turn)" : "Launch fighter (uses turn)";
   if(!G.over && G.prodCd && G.prodCd[G.turn]>0 && (CFG.mode==="2p"||G.turn===0)){
     bl.disabled=true; // production cooldown: honest in the chrome, not a silent no-op
-    bl.textContent="⏳ "+prodLabel.replace(/^[^ ]+ /,"")+" — cooling down, ready next turn";
+    bl.textContent=prodLabel+" — cooling down, ready next turn";
   } else { bl.disabled=false; bl.textContent=prodLabel; }
   // TURRET FIRE control: visibly enabled whenever the side to move has a
   // ready defense structure — the "these guns SHOOT" cue in the chrome.
@@ -3777,17 +3876,17 @@ function updateHUD(){
     var readyT = (!G.over && CFG.defense==="player" && (CFG.mode==="2p"||G.turn===0)) ? allTurrets(G.turn).filter(turretReady) : [];
     if(readyT.length){
       tf.style.display="inline-flex"; tf.disabled=false;
-      tf.textContent = CFG.theme==="space" ? "🔫 Fire turret" :
-        CFG.theme==="knights" ? "🏹 Fire tower" : "💣 Fire cannon";
+      tf.innerHTML = CFG.theme==="space" ? ICO.cannon+" Fire turret" :
+        CFG.theme==="knights" ? ICO.bow+" Fire tower" : ICO.bomb+" Fire cannon";
     } else tf.style.display="none";
   }
   var mc=document.getElementById("matchCard");
   mc.innerHTML = "<b>"+CFG.theme.toUpperCase()+"</b> · "+PRESETS[CFG.preset].label+" · "+CFG.control+" flicks<br>"+
     "Turn: "+CFG.turnStructure+" · FF: "+CFG.friendly+" · Edge: "+CFG.edge+"<br>"+
     "Shared tools: "+CFG.p1.flicker+" flicker · "+CFG.p1.medium+" traces — both sides, only the colors differ"+
-    (CFG.theme==="space" ? "<br>🚀 Fighter style: <b>"+FIGHTER_STYLE_NAMES[MATCH_STYLE]+"</b>"+((SETTINGS.fighterStyle||"rotate")==="rotate"?" (rotating — change it in Variants)":"") : "")+
-    (CFG.theme==="space" && MATCH_HULLS ? "<br>🛸 Motherships: <b>"+HULL_NAMES[MATCH_HULLS[0]]+"</b> vs <b>"+HULL_NAMES[MATCH_HULLS[1]]+"</b>"+((SETTINGS.mothershipStyle||"rotate")==="rotate"?" (rolled per side for this match)":"") : "")+
-    (MATCH && !G.editor ? "<br>Rounds: "+MATCH.rounds[0]+" – "+MATCH.rounds[1]+" (first to 3)"+(CFG.mode==="1p" ? " · 🏆 "+RECORD.wins+" wins, streak "+RECORD.streak : "") : "");
+    (CFG.theme==="space" ? "<br>"+MOVE_ICONS.space+" Fighter style: <b>"+FIGHTER_STYLE_NAMES[MATCH_STYLE]+"</b>"+((SETTINGS.fighterStyle||"rotate")==="rotate"?" (rotating — change it in Variants)":"") : "")+
+    (CFG.theme==="space" && MATCH_HULLS ? "<br>"+ICO.saucer+" Motherships: <b>"+HULL_NAMES[MATCH_HULLS[0]]+"</b> vs <b>"+HULL_NAMES[MATCH_HULLS[1]]+"</b>"+((SETTINGS.mothershipStyle||"rotate")==="rotate"?" (rolled per side for this match)":"") : "")+
+    (MATCH && !G.editor ? "<br>Rounds: "+MATCH.rounds[0]+" – "+MATCH.rounds[1]+" (first to 3)"+(CFG.mode==="1p" ? " · "+ICO.trophy+" "+RECORD.wins+" wins, streak "+RECORD.streak : "") : "");
   var sel=G.selected?findThing(G.selected):null;
   document.getElementById("selInfo").textContent = sel ? thingLabel(sel) : ""; // MINIMAL WORDING: selection speaks through its drawn cue, not a sentence;
   saveMatch(); // MID-MATCH SAVE: every turn / phase / hit / launch funnels through updateHUD, so the saved match tracks the live one (a dirty check inside keeps it cheap; a finished match never writes)
@@ -5188,7 +5287,7 @@ function autoWalkHome(p){
     if(!u.alive || u.kind!=="knight" || u.mounted) return;
     var bc=baseCenter(p);
     var dx=bc.x-u.x, dy=bc.y-u.y, dist=Math.hypot(dx,dy);
-    if(dist<2){ u.mounted=true; SFX.pop(); log("🐴 "+playerName(p)+"'s knight remounted at his castle — back to full charging strength!"); return; }
+    if(dist<2){ u.mounted=true; SFX.pop(); log("[[ico:move]] "+playerName(p)+"'s knight remounted at his castle — back to full charging strength!"); return; }
     var stepLen=Math.min(145, dist); // one foot-pace
     var pts=sampleLine({x:u.x,y:u.y}, {x:u.x+dx/dist*stepLen, y:u.y+dy/dist*stepLen}, 5);
     var dest=pts[pts.length-1], arrived=false;
@@ -5204,7 +5303,7 @@ function autoWalkHome(p){
       u.trudge={fx:fx, fy:fy, t0:Date.now()}; u.trudgeUntil=Date.now()+430; // the piece visibly slides the step (draw loop)
       SFX.hooves(Math.hypot(dest.x-fx, dest.y-fy), false);
     }
-    if(arrived){ u.mounted=true; SFX.pop(); log("🐴 "+playerName(p)+"'s knight trudged home and remounted — back to full charging strength!"); }
+    if(arrived){ u.mounted=true; SFX.pop(); log("[[ico:move]] "+playerName(p)+"'s knight trudged home and remounted — back to full charging strength!"); }
   });
 }
 function turretHaloOn(){ return !!(G && !G.over && CFG.defense==="player" && (allTurrets(0).length>0 || allTurrets(1).length>0)); }
@@ -6977,7 +7076,7 @@ function damageBase(owner, byPlayer, opts){
   if(byPlayer===owner && CFG.friendly!=="full"){ log(playerName(byPlayer)+"'s own base is safe from their own fire (Partial friendly fire)."); return false; }
   if(CFG.theme==="tanks" && G.bases[owner].armor && !opts.mortar){
     G.bases[owner].armor=false; SFX.thunk(); haptic([30,40,30]);
-    log("🟨 Sandbags absorb the cannon hit on "+playerName(owner)+"'s bunker! Mortars would have skipped them…");
+    log("[[ico:bag]] Sandbags absorb the cannon hit on "+playerName(owner)+"'s bunker! Mortars would have skipped them…");
     spawnBoom(baseCenter(owner).x, baseCenter(owner).y, false);
     noteBaseHit(owner);
     return true;
@@ -6988,15 +7087,15 @@ function damageBase(owner, byPlayer, opts){
   if(byPlayer!==owner) G.baseDamage[byPlayer]++; // sudden-death tally: a landed base hit (a shield pop counts — the forcefield IS hit 1)
   noteBaseHit(owner);
   if(wasShield){ G.flashShield=owner; SFX.shield(); setTimeout(function(){ G.flashShield=-1; draw(); },450);
-    log("🛡 FORCEFIELD DOWN! "+playerName(owner)+"'s mothership is naked now."); }
-  else if(G.bases[owner].hp===2){ SFX.boom(false); log("💥 Hit! "+playerName(owner)+"'s base is cracked and smoking. (2 hits left)"); }
-  else if(G.bases[owner].hp===1){ SFX.boom(false); log("🔥 Hit! "+playerName(owner)+"'s base is BURNING. One more hit ends it!"); }
+    log("[[ico:shield]] FORCEFIELD DOWN! "+playerName(owner)+"'s mothership is naked now."); }
+  else if(G.bases[owner].hp===2){ SFX.boom(false); log("[[ico:burst]] Hit! "+playerName(owner)+"'s base is cracked and smoking. (2 hits left)"); }
+  else if(G.bases[owner].hp===1){ SFX.boom(false); log("[[ico:fire]] Hit! "+playerName(owner)+"'s base is BURNING. One more hit ends it!"); }
   var bc=baseCenter(owner);
   spawnBoom(bc.x, bc.y, G.bases[owner].hp<=0);
   spawnFireball(bc.x, bc.y, G.bases[owner].hp<=0); // FEEL PASS: every base hit opens with the fireball too — the killing blow gets the big one
   if(G.bases[owner].hp<=0){
     SFX.boom(true); spawnEscape(bc.x, bc.y, 6);
-    log("🎉 "+playerName(owner)+"'s base BLOWS UP! "+(CFG.theme==="space"?"The whole crew ejects in tiny escape pods and bobs away, unharmed.":"The crew escapes, waving their arms. Nobody is hurt — it's paper."));
+    log("[[ico:burst]] "+playerName(owner)+"'s base BLOWS UP! "+(CFG.theme==="space"?"The whole crew ejects in tiny escape pods and bobs away, unharmed.":"The crew escapes, waving their arms. Nobody is hurt — it's paper."));
     endRound(1-owner); // TIER 2: a destroyed base ends the ROUND, instantly — the match only ends when a side reaches 3 round wins (endRound falls through to endMatch there)
   } else if(byPlayer!==owner){
     breachHit(owner); // SIEGE MOMENTUM — BREACH: a counted hit that doesn't end the game also brings down the nearest guard structure
@@ -7016,7 +7115,7 @@ function breachHit(defOwner){
   var bc=baseCenter(defOwner), best=null, bd=Infinity;
   G.turrets[defOwner].forEach(function(t){ if(t.alive){ var d=Math.hypot(t.x-bc.x, t.y-bc.y); if(d<bd){ bd=d; best=t; } } });
   if(!best) return;
-  log("🧱 BREACH! The base hit brings the nearest "+thingLabel(best).toLowerCase()+" down with it!");
+  log("[[ico:brick]] BREACH! The base hit brings the nearest "+thingLabel(best).toLowerCase()+" down with it!");
   killThing(best, "Brought down by the breach!");
 }
 function killThing(t, why){
@@ -7037,15 +7136,15 @@ function killThing(t, why){
     t.wreckR=t.turret ? (t.r||24) : (t.kind==="tank" ? (t.cls==="heavy"?27:24) : 22);
     fxCount("wrecks"); saveMatch();
   }
-  if(t.turret){ spawnEscape(t.x,t.y,3); log("💥 "+thingLabel(t)+" destroyed! "+(CFG.theme==="space"?"Its crew pops out in tiny escape pods and drifts away, unharmed.":"Its little crew legs it off the paper, unharmed.")); }
-  else log("💥 "+thingLabel(t)+" ("+playerName(t.owner)+") is crossed out! "+(why||""));
+  if(t.turret){ spawnEscape(t.x,t.y,3); log("[[ico:burst]] "+thingLabel(t)+" destroyed! "+(CFG.theme==="space"?"Its crew pops out in tiny escape pods and drifts away, unharmed.":"Its little crew legs it off the paper, unharmed.")); }
+  else log("[[ico:burst]] "+thingLabel(t)+" ("+playerName(t.owner)+") is crossed out! "+(why||""));
   checkStalemate();
 }
 function unhorse(k, why){
   if(!k.mounted) { killThing(k,"Second hit on foot — he's out."); return; }
   if(armorAbsorb(k)) return; // FIELD PRIZES: armored knight shrugs off the unhorse and stays in the saddle
   k.mounted=false; SFX.thunk();
-  log("🐴 Unhorsed! "+playerName(k.owner)+"'s knight is on foot — he trudges home on his own now, one step at the end of each of his owner's turns, and remounts when he reaches the castle. "+(why||""));
+  log("[[ico:move]] Unhorsed! "+playerName(k.owner)+"'s knight is on foot — he trudges home on his own now, one step at the end of each of his owner's turns, and remounts when he reaches the castle. "+(why||""));
 }
 /* PRODUCTION (default game): a base builds/launches/trains a replacement
    fighter as a turn action, up to the Fighter Count cap, with no pool limit.
@@ -7100,7 +7199,7 @@ function evaluateClock(){
       var fleetNow=allUnits(side).length;
       var clockTurns=fleetNow+2;
       G.clock={side:side, left:clockTurns, start:clockTurns};
-      log("⏱ STALEMATE CLOCK! "+playerName(1-side)+" is out of fighters. "+playerName(side)+" has "+clockTurns+" of their own turns to land a hit on the enemy base — or it's a draw! ("+fleetNow+" fighter"+(fleetNow===1?"":"s")+" still standing, +2.)");
+      log("[[ico:clock]] STALEMATE CLOCK! "+playerName(1-side)+" is out of fighters. "+playerName(side)+" has "+clockTurns+" of their own turns to land a hit on the enemy base — or it's a draw! ("+fleetNow+" fighter"+(fleetNow===1?"":"s")+" still standing, +2.)");
     }
   } else if(G.clock){
     G.clock=null;
@@ -7112,7 +7211,7 @@ function noteBaseHit(owner){
   // a landed hit on the fighter-less side's base clears the clock
   if(G.clock && owner===1-G.clock.side){
     G.clock=null;
-    log("⏱ Base hit! The stalemate clock is cleared — play on.");
+    log("[[ico:clock]] Base hit! The stalemate clock is cleared — play on.");
     updateHUD();
   }
 }
@@ -7125,14 +7224,14 @@ function endMatchDraw(why){
   clearMatchSave(); // MID-MATCH SAVE: the match has concluded — its save goes with it (settings and records are untouched)
   G.over=true; G.winner=null; G.draw=true; G.matchOver=true; G.clock=null;
   overMode="match";
-  document.getElementById("overRematch").textContent="↺ Rematch";
+  document.getElementById("overRematch").innerHTML=ICO.cycle+" Rematch";
   document.getElementById("overShare").style.display="";
   if(CFG.theme==="space" && !SETTINGS.turretHintDone){ SETTINGS.turretHintDone=true; saveSettings(); } // the one-time turret hint never outlives the first match
-  log("🤝 "+(why||"The stalemate clock ran out with no base hit.")+" It's a draw — nobody camps their way to a win.");
+  log("[[ico:draw]] "+(why||"The stalemate clock ran out with no base hit.")+" It's a draw — nobody camps their way to a win.");
   updateHUD(); draw();
   haptic([25,70,25]); crowdReact("draw");
   setTimeout(function(){
-    document.getElementById("overTitle").textContent = "🤝 Stalemate — it's a draw!";
+    document.getElementById("overTitle").innerHTML = ICO.draw+" Stalemate — it's a draw!";
     document.getElementById("overText").textContent = ""; // MINIMAL WORDING: results keep the winner line (the title) and nothing else
     document.getElementById("overModal").classList.add("open");
   }, 900);
@@ -7142,7 +7241,7 @@ function endMatch(winner){
   clearMatchSave(); // MID-MATCH SAVE: the match has concluded — its save goes with it (settings and records are untouched)
   G.over=true; G.winner=winner; G.matchOver=true; G.clock=null;
   overMode="match";
-  document.getElementById("overRematch").textContent="↺ Rematch";
+  document.getElementById("overRematch").innerHTML=ICO.cycle+" Rematch";
   document.getElementById("overShare").style.display="";
   if(CFG.mode==="1p"){ // TIER 2 (D5): the saved record counts 1P vs CPU only, and it is accounted HERE, once — the G.over guard above means even View Board round-trips can never double-count a match
     if(winner===0){ RECORD.wins++; RECORD.streak++; } else { RECORD.streak=0; }
@@ -7152,9 +7251,9 @@ function endMatch(winner){
   haptic([25,70,25]); crowdReact(CFG.mode==="2p" ? "win" : (winner===0 ? "win" : "lose"));
   updateHUD(); draw();
   setTimeout(function(){
-    document.getElementById("overTitle").textContent = "💥 "+subjectName(winner)+" "+(secondPerson(winner)?"win!":"wins!");
-    document.getElementById("overText").textContent = CFG.mode==="1p"
-      ? "🏆 Match wins: "+RECORD.wins+" · Win streak: "+RECORD.streak
+    document.getElementById("overTitle").innerHTML = ICO.burst+" "+subjectName(winner)+" "+(secondPerson(winner)?"win!":"wins!");
+    document.getElementById("overText").innerHTML = CFG.mode==="1p"
+      ? ICO.trophy+" Match wins: "+RECORD.wins+" · Win streak: "+RECORD.streak
       : (MATCH ? "Rounds "+MATCH.rounds[winner]+" to "+MATCH.rounds[1-winner]+"." : ""); // MINIMAL WORDING: winner line plus the rounds standing (1P shows the record line instead)
     document.getElementById("overModal").classList.add("open");
   }, 900);
@@ -7175,7 +7274,7 @@ function endRound(winner){
   if(MATCH.rounds[winner]>=3){ endMatch(winner); return; }
   G.over=true; G.roundEnd=true; G.roundWinner=winner; G.clock=null;
   if(CFG.theme==="space" && !SETTINGS.turretHintDone){ SETTINGS.turretHintDone=true; saveSettings(); } // the one-time turret hint never outlives the first match
-  log("🏆 "+playerName(winner)+" takes round "+MATCH.round+". Rounds: "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+".");
+  log("[[ico:trophy]] "+playerName(winner)+" takes round "+MATCH.round+". Rounds: "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+".");
   haptic([25,70,25]); crowdReact(CFG.mode==="2p" ? "win" : (winner===0 ? "win" : "lose"));
   updateHUD(); draw();
   saveMatch(); // the intermission save: quitting here resumes onto the round-end card (the save is NOT cleared at a round end — only at match end)
@@ -7186,8 +7285,8 @@ function endRoundDraw(why){
   if(!MATCH){ endMatchDraw(why); return; } // defensive: no match frame — the old whole-match draw
   G.over=true; G.roundEnd=true; G.roundWinner=null; G.draw=true; G.clock=null;
   MATCH.starter=1-MATCH.starter; // a replayed round alternates its starter (the flip that decides it happens here, once)
-  log("🤝 "+(why||"The stalemate clock ran out with no base hit."));
-  log("🤝 Round "+MATCH.round+" is a draw. It will be replayed on a fresh sheet.");
+  log("[[ico:draw]] "+(why||"The stalemate clock ran out with no base hit."));
+  log("[[ico:draw]] Round "+MATCH.round+" is a draw. It will be replayed on a fresh sheet.");
   haptic([25,70,25]); crowdReact("draw");
   updateHUD(); draw();
   saveMatch(); // the intermission save, as in endRound
@@ -7204,21 +7303,21 @@ function showRoundEnd(winner, reshown){
   shareBtn.style.display="none";
   if(winner==null){
     overMode="replay";
-    document.getElementById("overTitle").textContent="🤝 Round "+MATCH.round+" is a draw.";
+    document.getElementById("overTitle").innerHTML=ICO.draw+" Round "+MATCH.round+" is a draw.";
     document.getElementById("overText").textContent="No tally for a drawn round. It is replayed on a fresh sheet.";
-    rematchBtn.textContent="▶ Replay round";
+    rematchBtn.innerHTML=ICO.play+" Replay round";
   } else {
     overMode="round";
-    document.getElementById("overTitle").textContent = CFG.mode==="2p"
-      ? "💥 "+subjectName(winner)+" take"+(secondPerson(winner)?"":"s")+" round "+MATCH.round+"!"
-      : (winner===0 ? "💥 Round "+MATCH.round+" to you!" : "💥 Round "+MATCH.round+" to the CPU.");
+    document.getElementById("overTitle").innerHTML = CFG.mode==="2p"
+      ? ICO.burst+" "+subjectName(winner)+" take"+(secondPerson(winner)?"":"s")+" round "+MATCH.round+"!"
+      : (winner===0 ? ICO.burst+" Round "+MATCH.round+" to you!" : ICO.burst+" Round "+MATCH.round+" to the CPU.");
     var t;
     if(MATCH.rounds[0]===MATCH.rounds[1]) t="Level at "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". First to 3 takes the match.";
     else if(CFG.mode==="2p") t=subjectName(0)+" "+MATCH.rounds[0]+" · "+MATCH.rounds[1]+" "+subjectName(1)+". First to 3 takes the match.";
     else if(MATCH.rounds[0]>MATCH.rounds[1]) t="You lead "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". First to 3 takes the match.";
     else t="The CPU leads "+MATCH.rounds[1]+" to "+MATCH.rounds[0]+". First to 3 takes the match.";
     document.getElementById("overText").textContent=t;
-    rematchBtn.textContent="▶ Next round";
+    rematchBtn.innerHTML=ICO.play+" Next round";
   }
   document.getElementById("overModal").classList.add("open");
 }
@@ -7230,7 +7329,7 @@ function showRoundEnd(winner, reshown){
 function resolveRoundCap(){
   if(!G || G.over) return;
   var d0=G.baseDamage[0], d1=G.baseDamage[1];
-  log("⏱ Round "+(MATCH?MATCH.round:1)+" time! "+ROUND_TURN_CAP+" turns gone, both bases still stand. Base damage dealt: "+playerName(0)+" "+d0+" · "+playerName(1)+" "+d1+".");
+  log("[[ico:clock]] Round "+(MATCH?MATCH.round:1)+" time! "+ROUND_TURN_CAP+" turns gone, both bases still stand. Base damage dealt: "+playerName(0)+" "+d0+" · "+playerName(1)+" "+d1+".");
   if(d0===d1){ endRoundDraw("Round time: base damage level at "+d0+" to "+d1+"."); }
   else endRound(d0>d1?0:1);
 }
@@ -7240,7 +7339,7 @@ function resolveMove(u, end, vec){
   u.__armorSaved=false; // per-move flag: set by killThing when this fighter's armor eats a wreck during THIS move
   end=momentumEnd(u, end); // SIEGE MOMENTUM: movement toward the enemy base travels farther (never shots — this is the move resolver)
   var _cd=craterDeflect(u, {x:u.x,y:u.y}, end); // FEEL PASS: a crater whose bowl the road crosses bends the REST of the flick at the entry point (fixed angle, away from the heart — see craterDeflect); the trace below is built through the kink so the bend shows on the paper
-  if(_cd){ end=_cd.end; fxCount("deflects"); log("🕳 A crater knocks the flick off line!"); }
+  if(_cd){ end=_cd.end; fxCount("deflects"); log("[[ico:crater]] A crater knocks the flick off line!"); }
   var pts=_cd ? sampleLine({x:u.x,y:u.y}, _cd.kink, 5).concat(sampleLine(_cd.kink, end, 5).slice(1)) : sampleLine({x:u.x,y:u.y}, end, 5);
   var shooterMedium=playerCfg(u.owner).medium;
   var travel=pts;
@@ -7254,7 +7353,7 @@ function resolveMove(u, end, vec){
   if(slowFactor<1){
     var keep=Math.max(2,Math.floor(pts.length*slowFactor));
     travel=pts.slice(0,keep);
-    log("⛰ Hill! Climbing cuts the move to three-quarter distance.");
+    log("[[ico:hill]] Hill! Climbing cuts the move to three-quarter distance.");
   }
   var stopAt=travel.length-1, hitSomething=null;
   for(var s=1;s<travel.length;s++){
@@ -7324,7 +7423,7 @@ function resolveMove(u, end, vec){
         if(u.mounted){ damageBase(hitSomething.owner, u.owner, {pt:{x:finalPt.x, y:finalPt.y}}); unhorse(u,"Charging a castle costs you your horse."); u.x=finalPt.x; u.y=finalPt.y; }
         else { log("On foot, a knight can't hurt the castle. He bounces off, dignity bruised."); u.x=finalPt.x; u.y=finalPt.y; }
       } else if(hitSomething.type==="remount"){
-        u.mounted=true; u.x=finalPt.x; u.y=finalPt.y; SFX.pop(); log("🐴 Remounted! Back to full charging strength.");
+        u.mounted=true; u.x=finalPt.x; u.y=finalPt.y; SFX.pop(); log("[[ico:move]] Remounted! Back to full charging strength.");
       } else if(hitSomething.type==="obstacle"&&hitSomething.ob.type==="rock"){ haptic(20);
         u.x=finalPt.x; u.y=finalPt.y; unhorse(u,"Clanged into a rock.");
         addCrater(finalPt.x, finalPt.y, 14); // TIER 2 (ruling 4): the slam churns the ground at the rock's foot — same crater behavior as every other source
@@ -7341,13 +7440,13 @@ function resolveMove(u, end, vec){
         // A BUMP, not a crash: the quarter stops the
         // charge where it touches — the knight stays in the saddle.
         u.x=travel[Math.max(0,stopAt-1)].x; u.y=travel[Math.max(0,stopAt-1)].y;
-        log("🪙 Clunk — the charge bumps to a stop against the quarter lying on the paper. It blocks the way, nothing more.");
+        log("[[ico:coin]] Clunk — the charge bumps to a stop against the quarter lying on the paper. It blocks the way, nothing more.");
       } else if(hitSomething.type==="wreck"){
         // a BUMP, like the quarter: the charge stops at the burnt
         // hulk and the knight keeps his saddle — a wreck blocks the
         // lane, it does not punish the rider
         u.x=travel[Math.max(0,stopAt-1)].x; u.y=travel[Math.max(0,stopAt-1)].y;
-        log("🔥 The charge stops at a burning wreck. It blocks the lane.");
+        log("[[ico:fire]] The charge stops at a burning wreck. It blocks the lane.");
       } else if(hitSomething.type==="turret"){
         // Defense structures are OBSTACLES, friend or foe: the charge stops and
         // unhorses, exactly as with a rock. Only shots/arrows knock them down.
@@ -7355,9 +7454,9 @@ function resolveMove(u, end, vec){
       } else if(hitSomething.type==="wall"){ u.x=finalPt.x; u.y=finalPt.y; log("The wall stops the charge cold."); }
     } else { u.x=finalPt.x; u.y=finalPt.y; }
     // wherever the charge came to rest, ENDING inside a forest is what shelters a knight now
-    if(inForest(u)) log("🌲 In the forest — sheltered here (arrows: only 1-in-4 get through).");
+    if(inForest(u)) log("[[ico:tree]] In the forest — sheltered here (arrows: only 1-in-4 get through).");
     // remount check if ended touching own castle
-    if(!u.mounted && baseHitAt({x:u.x,y:u.y}, u.owner)){ u.mounted=true; SFX.pop(); log("🐴 Walked home and remounted!"); }
+    if(!u.mounted && baseHitAt({x:u.x,y:u.y}, u.owner)){ u.mounted=true; SFX.pop(); log("[[ico:move]] Walked home and remounted!"); }
     // THE INVISIBLE BORDER, at the page edge itself (Oct 27, 2026,
     // night): a charge that would come to rest OFF the paper gets
     // the same edge handling as a ship's or tank's move (below) —
@@ -7376,7 +7475,7 @@ function resolveMove(u, end, vec){
   /* Space & Tanks moves */
   if(hitSomething){
     if(hitSomething.type==="obstacle"){ haptic(20);
-      if(u.kind==="tank"&&hitSomething.ob.type==="hill"){ u.x=finalPt.x; u.y=finalPt.y; log("⛰ On the hilltop! Cannon fire from here clears low cover."); }
+      if(u.kind==="tank"&&hitSomething.ob.type==="hill"){ u.x=finalPt.x; u.y=finalPt.y; log("[[ico:hill]] On the hilltop! Cannon fire from here clears low cover."); }
       else if(u.kind==="tank"&&hitSomething.ob.type==="ruin"){ u.x=finalPt.x; u.y=finalPt.y; killThing(u,"Drove straight into a ruined building."); } // FEEL PASS: the wreck (and its fireball) belongs at the impact point, so the mover is placed there before it dies — here and in every mover-death branch below
       else { u.x=finalPt.x; u.y=finalPt.y; killThing(u,"Flew straight into a "+hitSomething.ob.type+"."); }
     } else if(hitSomething.type==="shield"){
@@ -7394,7 +7493,7 @@ function resolveMove(u, end, vec){
       if(foe2.owner===u.owner){ u.x=travel[Math.max(0,stopAt-3)].x; u.y=travel[Math.max(0,stopAt-3)].y; log("Blocked by your own fighter."); }
       else if(u.kind==="tank"&&foe2.kind==="tank"){
         var uw=u.cls==="heavy"?2:1, fw2=foe2.cls==="heavy"?2:1;
-        if(uw>fw2){ killThing(foe2,"Flattened by a heavier tank!"); u.x=end.x; u.y=end.y; log("🚜 Heavier tank wins the ram — it rolls on!"); }
+        if(uw>fw2){ killThing(foe2,"Flattened by a heavier tank!"); u.x=end.x; u.y=end.y; log("[[ico:move]] Heavier tank wins the ram — it rolls on!"); }
         else if(fw2>uw){ u.x=finalPt.x; u.y=finalPt.y; killThing(u,"Ram a Heavy in a Light tank? Wrecked."); }
         else { killThing(foe2,"Same-class collision!"); u.x=finalPt.x; u.y=finalPt.y; killThing(u,"Same-class collision!"); }
       } else if(u.kind==="ship"||foe2.kind==="ship"){ killThing(foe2,"Collision!"); u.x=finalPt.x; u.y=finalPt.y; killThing(u,"Collision! Both ships are crossed out."); }
@@ -7409,13 +7508,13 @@ function resolveMove(u, end, vec){
       // A BUMP, not a wreck: tabletop furniture stops the move where it
       // touches — and nothing else happens. No damage, ever.
       u.x=travel[Math.max(0,stopAt-1)].x; u.y=travel[Math.max(0,stopAt-1)].y;
-      log("🪙 Bump! The "+(u.kind==="tank"?"tank":"ship")+" stops against the quarter lying on the paper — it blocks movement, nothing more, and shots fly right over it.");
+      log("[[ico:coin]] Bump! The "+(u.kind==="tank"?"tank":"ship")+" stops against the quarter lying on the paper — it blocks movement, nothing more, and shots fly right over it.");
     } else if(hitSomething.type==="wreck"){
       // A BUMP, not a second wreck: the mover stops against the burnt
       // hulk and stays in one piece — the wreck blocks the lane, that
       // is the whole of its menace
       u.x=travel[Math.max(0,stopAt-1)].x; u.y=travel[Math.max(0,stopAt-1)].y;
-      log("🔥 Stopped by a burning wreck. It blocks the lane.");
+      log("[[ico:fire]] Stopped by a burning wreck. It blocks the lane.");
     } else if(hitSomething.type==="wall"){ u.x=finalPt.x; u.y=finalPt.y; killThing(u,"Splat. The wall has no door there."); }
   } else {
     // edge handling at final point
@@ -7424,7 +7523,7 @@ function resolveMove(u, end, vec){
         if(!u.__armorSaved){ draw(); return; }
         // armor ate the page-edge death too: the fighter stays on the paper, at the clamped edge point
         u.__armorSaved=false; u.x=Math.max(16,Math.min(FW-16,finalPt.x)); u.y=Math.max(16,Math.min(FH-16,finalPt.y)); }
-      else if(CFG.edge==="wrap"&&CFG.theme==="space"){ var wp={x:finalPt.x,y:finalPt.y}; wrapPoint(wp); u.x=wp.x; u.y=wp.y; log("🌀 Wrapped around the edge of space!"); }
+      else if(CFG.edge==="wrap"&&CFG.theme==="space"){ var wp={x:finalPt.x,y:finalPt.y}; wrapPoint(wp); u.x=wp.x; u.y=wp.y; log("[[ico:cycle]] Wrapped around the edge of space!"); }
       else { u.x=Math.max(16,Math.min(FW-16,finalPt.x)); u.y=Math.max(16,Math.min(FH-16,finalPt.y)); }
     } else { u.x=finalPt.x; u.y=finalPt.y; }
   }
@@ -7563,7 +7662,7 @@ function resolveShot(shooter, end, vec){
     // out in the hulk and go no farther (the Heavy Mortar is exempt —
     // it arcs over everything and resolves at its landing point)
     var wr2=wreckAt(pt, 2);
-    if(wr2){ stopped=true; log("🔥 The shot burns out in the wreckage."); break; }
+    if(wr2){ stopped=true; log("[[ico:fire]] The shot burns out in the wreckage."); break; }
     // obstacles
     var ob=obstacleAt(pt,2);
     if(ob){
@@ -7573,9 +7672,9 @@ function resolveShot(shooter, end, vec){
           carved.add(ob);
           var roll=1+Math.floor(Math.random()*4);
           if(roll!==1){ G.lastRoll={x:pt.x,y:pt.y,n:roll}; setTimeout(function(){G.lastRoll=null;draw();},1600);
-            log("🌲 Arrow into the forest: rolled "+roll+". Only a 1 gets through — it thunks into a trunk."); stopped=true; break; }
+            log("[[ico:tree]] Arrow into the forest: rolled "+roll+". Only a 1 gets through — it thunks into a trunk."); stopped=true; break; }
           else { G.lastRoll={x:pt.x,y:pt.y,n:1}; setTimeout(function(){G.lastRoll=null;draw();},1600);
-            log("🍀 LUCKY! Rolled a 1 — the arrow threads the forest!"); }
+            log("[[ico:clover]] LUCKY! Rolled a 1 — the arrow threads the forest!"); }
         }
       } else if(CFG.theme==="knights"&&ob.type==="rock"){ addCrater(pt.x, pt.y, 14); stopped=true; log("Arrow stops at the rock."); break; } // FEEL PASS: the impact churns a scorched mark into the ground at the rock's foot — a flick crossing it bends (craterDeflect)
       else if(CFG.theme==="tanks"&&(ob.type==="ruin"||ob.type==="hill")){
@@ -7590,10 +7689,10 @@ function resolveShot(shooter, end, vec){
             if(plateCfg()){ // on the plate the hole is carved where the shot entered, nudged toward the rock's heart — and it is a real gap in the collision geometry
               ob.holes=ob.holes||[]; ob.holes.push({x:pt.x+(ob.x-pt.x)*0.35, y:pt.y+(ob.y-pt.y)*0.35, r:Math.max(15, ob.r*0.42)});
             }
-            if(ob.carved>=1 && ob.r<=40){ if(plateCfg()){ ob.erased=true; } else { G.obstacles.splice(G.obstacles.indexOf(ob),1); } addCrater(ob.x, ob.y, 16); log("🕳 Shot tunnels through and the small asteroid is erased!"); } // FEEL PASS: the erased rock leaves its rubble crater behind on the paper
-            else log("🕳 Shot tunnels through the asteroid, carving a hole — and keeps going!"); }
+            if(ob.carved>=1 && ob.r<=40){ if(plateCfg()){ ob.erased=true; } else { G.obstacles.splice(G.obstacles.indexOf(ob),1); } addCrater(ob.x, ob.y, 16); log("[[ico:crater]] Shot tunnels through and the small asteroid is erased!"); } // FEEL PASS: the erased rock leaves its rubble crater behind on the paper
+            else log("[[ico:crater]] Shot tunnels through the asteroid, carving a hole — and keeps going!"); }
         } else if(CFG.obstacle==="block"){ if(ob.type==="asteroid") addCrater(pt.x, pt.y, 15); stopped=true; log("Shot blocked by the "+ob.type+"."); break; } // FEEL PASS: a blocked shot still scars the rock's face with a crater
-        else if(CFG.obstacle==="destroy"){ if(plateCfg()){ ob.erased=true; } else { G.obstacles.splice(G.obstacles.indexOf(ob),1); } if(ob.type==="asteroid") addCrater(ob.x, ob.y, Math.min(24,(ob.r||40)*0.5)); spawnBoom(ob.x,ob.y,false); log("💥 Shot destroys the "+ob.type+"!"); stopped=true; break; } // FEEL PASS: the destroyed rock leaves its rubble crater behind
+        else if(CFG.obstacle==="destroy"){ if(plateCfg()){ ob.erased=true; } else { G.obstacles.splice(G.obstacles.indexOf(ob),1); } if(ob.type==="asteroid") addCrater(ob.x, ob.y, Math.min(24,(ob.r||40)*0.5)); spawnBoom(ob.x,ob.y,false); log("[[ico:burst]] Shot destroys the "+ob.type+"!"); stopped=true; break; } // FEEL PASS: the destroyed rock leaves its rubble crater behind
       }
     }
     // fighters & turrets along the path (all intersections count — one hit each)
@@ -7625,8 +7724,8 @@ function hitFighter(o, byPlayer, opts){
     // forest shelter for arrows
     if(inForest(o)&&!opts.mortar){
       var roll=1+Math.floor(Math.random()*4);
-      if(roll!==1){ log("🌲 The shot enters the forest — rolled "+roll+", trees eat it. The knight is sheltered."); return false; }
-      log("🍀 Rolled a 1 — a lucky shot gets through the forest!");
+      if(roll!==1){ log("[[ico:tree]] The shot enters the forest — rolled "+roll+", trees eat it. The knight is sheltered."); return false; }
+      log("[[ico:clover]] Rolled a 1 — a lucky shot gets through the forest!");
     }
     if(o.mounted) unhorse(o,"Struck by an arrow!"); else killThing(o,"Hit while on foot — out.");
     return true;
@@ -7634,11 +7733,11 @@ function hitFighter(o, byPlayer, opts){
   if(armorAbsorb(o)) return true; // FIELD PRIZES: an armored tank/ship takes no damage from this hit at all (a Heavy stays at full health)
   if(o.kind==="tank"&&o.cls==="heavy"){
     o.hp--; if(o.hp<=0) killThing(o,"Second hit — the Heavy is wrecked.");
-    else { SFX.boom(false); spawnBoom(o.x,o.y,false); log("💥 Heavy tank hit! It's smoking and slower now. One more finishes it."); }
+    else { SFX.boom(false); spawnBoom(o.x,o.y,false); log("[[ico:burst]] Heavy tank hit! It's smoking and slower now. One more finishes it."); }
     return true;
   }
   if(o.kind==="ship"&&CFG.shipHp===2){
-    o.hp--; if(o.hp<=0) killThing(o,"Second hit — ship destroyed."); else { spawnBoom(o.x,o.y,false); log("💥 Ship damaged! Smoke trailing — one more hit destroys it."); }
+    o.hp--; if(o.hp<=0) killThing(o,"Second hit — ship destroyed."); else { spawnBoom(o.x,o.y,false); log("[[ico:burst]] Ship damaged! Smoke trailing — one more hit destroys it."); }
     return true;
   }
   killThing(o,"Direct hit!");
@@ -7689,20 +7788,15 @@ function afterAction(thing, action){
    (a Random roll never changes the theme, but a started or resumed
    match re-asserts its own). Knights hides the switch entirely (a
    charge is the move), so the horse simply waits in the hidden slot
-   and fronts the Knights How to Play. The battle log is a text
-   surface (it saves as text), so its flip line carries the matching
-   emoji instead: rocket, horse, wheel. */
-var MOVE_ICONS={
-  space:'<svg class="moveIco" data-glyph="rocket" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 43 Q13 41 21 32" stroke-dasharray="0.5 6" stroke-width="3.6"/><g transform="rotate(38 33 17)"><path d="M33 3 C37.5 8.5 38.5 14.5 38.5 20.5 L27.5 20.5 C27.5 14.5 28.5 8.5 33 3 Z" fill="currentColor" fill-opacity="0.14"/><circle cx="33" cy="12.5" r="3.1"/><path d="M27.5 20.5 C24.8 23 23.8 26 23.6 28.6 L27.5 25.4 Z"/><path d="M38.5 20.5 C41.2 23 42.2 26 42.4 28.6 L38.5 25.4 Z"/><path d="M30.3 24.5 C31 28 33 31 33 31 C33 31 35 28 35.7 24.5"/></g></svg>',
-  knights:'<svg class="moveIco" data-glyph="horse" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M3.5 21.5 C6 18.5 9.5 17.5 12.5 17.8 C15 13.5 20.5 11.5 26.5 12 L28.5 12.2 C30 8 33 5 36.8 3.6 L39.8 0.8 L41 4.2 C42.6 3.8 44.4 3.9 45.8 4.6 C47.6 5.5 47.4 7.8 45.9 9.6 L41.8 13.2 C42.8 16.8 41.9 20.2 39.2 22.4 L36 24.6 C38.2 28 40.6 30.8 43.6 32.8 L42 36.2 C37.8 35 33.8 31.8 30.6 27.4 C25.6 29.4 19.4 28.8 15 26.4 C13.6 30.4 10.4 34.2 5.8 36.4 L3.8 33.2 C7.2 30.6 9.4 27 10.2 23.4 C7.6 23.2 5.2 22.6 3.5 21.5 Z"/></svg>',
-  tanks:'<svg class="moveIco" data-glyph="tank" viewBox="0 0 48 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M31.5 15.5 L45 14.2 L45 17.8 L31.5 18.6 Z M19 21.5 L21.5 14.5 L33 14.5 L35.5 21.5 Z M9.5 29.5 L13.5 21.5 L34.5 21.5 L38.5 29.5 Z M9.75 29 L38.25 29 A5.75 5.75 0 0 1 44 34.75 A5.75 5.75 0 0 1 38.25 40.5 L9.75 40.5 A5.75 5.75 0 0 1 4 34.75 A5.75 5.75 0 0 1 9.75 29 Z M12.5 32.05 A2.7 2.7 0 1 1 12.5 37.45 A2.7 2.7 0 1 1 12.5 32.05 Z M24 32.05 A2.7 2.7 0 1 1 24 37.45 A2.7 2.7 0 1 1 24 32.05 Z M35.5 32.05 A2.7 2.7 0 1 1 35.5 37.45 A2.7 2.7 0 1 1 35.5 32.05 Z"/></svg>'
-};
+   and fronts the Knights How to Play. The battle log renders the
+   same drawn glyphs through log() icon tokens (a saved log line
+   keeps the words; the icons are presentation only). */
 function moveGlyphTheme(){ return (CFG && MOVE_ICONS[CFG.theme]) ? CFG.theme : "space"; }
 function applyMoveIcon(){
   var slot=document.getElementById("moveIcoSlot");
   if(slot) slot.innerHTML=MOVE_ICONS[moveGlyphTheme()];
 }
-function moveLogGlyph(){ return {space:"\u{1F680}", knights:"\u{1F40E}", tanks:"\u{1F6DE}"}[moveGlyphTheme()]; }
+function moveLogGlyph(){ return "[[ico:move]]"; }
 applyMoveIcon(); // the entrance War wears its glyph from the first frame
 function modeChoiceApplies(t){
   return !!G && !G.over && CFG.theme!=="knights" && CFG.turnStructure==="classic" && !!t && !t.turret;
@@ -7734,7 +7828,7 @@ function autoTurrets(p){
     var foes=allUnits(1-p); if(!foes.length) return;
     foes.sort(function(a,b){ return Math.hypot(a.x-t.x,a.y-t.y)-Math.hypot(b.x-t.x,b.y-t.y); });
     var f=foes[0], d=Math.hypot(f.x-t.x,f.y-t.y);
-    if(d<Math.min(330, maxLen(t,"shoot"))){ log("🤖 Auto-"+thingLabel(t).toLowerCase()+" fires at the nearest enemy!"); // auto fire is a shot: in Space its trigger is capped by the turret's range (200 since Nov 12, 2026); other themes keep the 330 trigger exactly as before
+    if(d<Math.min(330, maxLen(t,"shoot"))){ log("[[ico:robot]] Auto-"+thingLabel(t).toLowerCase()+" fires at the nearest enemy!"); // auto fire is a shot: in Space its trigger is capped by the turret's range (200 since Nov 12, 2026); other themes keep the 330 trigger exactly as before
       var err=(Math.random()-0.5)*0.3, ang=Math.atan2(f.y-t.y,f.x-t.x)+err;
       resolveShotSilent(t, {x:t.x+Math.cos(ang)*d, y:t.y+Math.sin(ang)*d}, {x:Math.cos(ang),y:Math.sin(ang)});
     }
@@ -7759,7 +7853,7 @@ function endTurn(){
   if(G.clock && G.clock.side===prev){
     G.clock.left--;
     if(G.clock.left<=0){ endRoundDraw(); return; } // TIER 2: a stalemate expiry draws the ROUND, not the match — it replays fresh
-    log("⏱ Stalemate clock: "+playerName(prev)+" has "+G.clock.left+" turn"+(G.clock.left===1?"":"s")+" left to hit the enemy base.");
+    log("[[ico:clock]] Stalemate clock: "+playerName(prev)+" has "+G.clock.left+" turn"+(G.clock.left===1?"":"s")+" left to hit the enemy base.");
   }
   G.turnCount++;
   if(G.prodCd && G.prodCd[prev]>0) G.prodCd[prev]--; // production cooldown ticks at the end of the producer's own turns
@@ -7799,7 +7893,7 @@ document.getElementById("btnTurretFire").addEventListener("click", function(){
   var cur=ready.filter(function(t){ return t.id===G.selected; })[0];
   var nxt=ready[(ready.indexOf(cur)+1)%ready.length];
   G.selected=nxt.id;
-  log("🔫 "+thingLabel(nxt)+" selected.");
+  log("[[ico:target]] "+thingLabel(nxt)+" selected.");
   updateHUD(); draw();
 });
 /* ============================================================
@@ -7830,7 +7924,7 @@ function launchReinforcement(cls){
   if(!G||G.over) return; var p=G.turn;
   if(!canProduce(p)){
     log(CFG.deployment==="none" ? "Hardcore rules: no reinforcements — what's lost is lost." :
-        (G.prodCd && G.prodCd[p]>0) ? "⏳ Reinforcements are still being readied — the button on your base counts the wait down in pips: ready in "+G.prodCd[p]+" of your turns." :
+        (G.prodCd && G.prodCd[p]>0) ? "[[ico:hourglass]] Reinforcements are still being readied — the button on your base counts the wait down in pips: ready in "+G.prodCd[p]+" of your turns." :
         CFG.deployment==="launchbay" ? "No fighters left in the launch bay." :
         "You're already at your fighter cap ("+CFG.fighterCount+") — production refills losses, it doesn't exceed the cap.");
     return;
@@ -7844,9 +7938,9 @@ function launchReinforcement(cls){
     hp:CFG.theme==="space"?CFG.shipHp:(nuCls==="heavy"?2:1), mounted:true };
   if(CFG.theme==="tanks") nu.onHill=onHill(nu);
   G.units[p].push(nu);
-  log(CFG.theme==="knights" ? "🏰 "+playerName(p)+" trains a fresh knight at the castle! He rides out next turn." :
-      CFG.theme==="tanks" ? "🔧 "+playerName(p)+" rolls a fresh "+thingLabel(nu)+" out of the bunker!" :
-      "🚀 "+playerName(p)+" launches a fresh ship from the mothership!");
+  log(CFG.theme==="knights" ? "[[ico:castle]] "+playerName(p)+" trains a fresh knight at the castle! He rides out next turn." :
+      CFG.theme==="tanks" ? "[[ico:wrench]] "+playerName(p)+" rolls a fresh "+thingLabel(nu)+" out of the bunker!" :
+      "[[ico:move]] "+playerName(p)+" launches a fresh ship from the mothership!");
   SFX.pop(); evaluateClock(); if(!G.over) endTurn();
 }
 document.getElementById("btnLaunch").addEventListener("click", function(){
@@ -8227,7 +8321,7 @@ function flipModeIfArmed(){
   var t=input.thing;
   if(!modeChoiceApplies(t)) return;
   setAction(G.action==="move" ? "shoot" : "move");
-  log("🔀 "+(G.action==="move"?moveLogGlyph()+" MOVE":"💥 SHOOT"));
+  log("[[ico:swap]] "+(G.action==="move"?moveLogGlyph()+" MOVE":"[[ico:burst]] SHOOT"));
   updateHUD();
 }
 function effectiveAction(t){
@@ -8255,8 +8349,8 @@ function rammingHits(mover, end){
 function startEditor(){
   G.editor={ mode:CFG.battlefield, stampType: defaultStampType(), stampSize:44, drawing:null, pts:[] };
   var hintEl=document.getElementById("hintLine"); if(hintEl) hintEl.innerHTML =
-    CFG.battlefield==="stamps" ? "🔷 <b>Setup mode:</b> pick a stamp below the paper, tap the middle zone to place it. Tap a placed stamp to rotate it. When happy, press <b>Done — start!</b>" :
-    "✍️ <b>Setup mode:</b> draw closed shapes in the middle zone — they fill in as obstacles. Press <b>Done — start!</b> when happy.";
+    CFG.battlefield==="stamps" ? ICO.diamond+" <b>Setup mode:</b> pick a stamp below the paper, tap the middle zone to place it. Tap a placed stamp to rotate it. When happy, press <b>Done — start!</b>" :
+    ICO.sketch+" <b>Setup mode:</b> draw closed shapes in the middle zone — they fill in as obstacles. Press <b>Done — start!</b> when happy.";
   showEditorBar();
   fitBoard(); // the editor bar takes a row of the stage — the board refits around it
   draw();
@@ -8267,11 +8361,11 @@ function showEditorBar(){
   if(bar) bar.remove();
   bar=document.createElement("div"); bar.id="editorBar"; bar.className="card"; bar.style.marginTop="10px";
   if(CFG.battlefield==="stamps"){
-    var types = CFG.theme==="space"?[["asteroid","☄️ Asteroid"]] : CFG.theme==="knights"?[["forest","🌲 Forest"],["rock","🪨 Rock"]] : [["hill","⛰ Hill"],["ruin","🏚 Ruin"]];
+    var types = CFG.theme==="space"?[["asteroid",ICO.comet+" Asteroid"]] : CFG.theme==="knights"?[["forest",ICO.tree+" Forest"],["rock",ICO.rock+" Rock"]] : [["hill",ICO.hill+" Hill"],["ruin",ICO.ruin+" Ruin"]];
     var html="<b>Stamp:</b> ";
     bar.innerHTML=html;
     types.forEach(function(tp){
-      var b=document.createElement("button"); b.className="btn small"+(G.editor.stampType===tp[0]?" gold":""); b.textContent=tp[1];
+      var b=document.createElement("button"); b.className="btn small"+(G.editor.stampType===tp[0]?" gold":""); b.innerHTML=tp[1];
       b.addEventListener("click", function(){ G.editor.stampType=tp[0]; showEditorBar(); });
       bar.appendChild(b); bar.appendChild(document.createTextNode(" "));
     });
@@ -8281,7 +8375,7 @@ function showEditorBar(){
   } else {
     bar.innerHTML="<b>Freehand:</b> draw a closed blob.";
   }
-  var clear=document.createElement("button"); clear.className="btn small"; clear.textContent="🗑 Clear field";
+  var clear=document.createElement("button"); clear.className="btn small"; clear.innerHTML=ICO.trash+" Clear field";
   clear.addEventListener("click", function(){ G.obstacles=[]; draw(); saveMatch(); });
   var done=document.createElement("button"); done.className="btn small primary"; done.textContent="Done — start! →"; done.style.marginLeft="8px";
   done.addEventListener("click", finishEditor);
@@ -8324,7 +8418,7 @@ function editorUp(pt){
   if(overlaps(cx,cy,r)){ log("No overlapping obstacles."); draw(); return; }
   var type=CFG.theme==="space"?"asteroid":CFG.theme==="knights"?(Math.random()<0.6?"forest":"rock"):"hill";
   G.obstacles.push({type:type,x:cx,y:cy,r:r,rot:0,hp:999,carved:0});
-  SFX.pop(); log("✍️ Your drawing becomes a "+type+"!");
+  SFX.pop(); log("[[ico:sketch]] Your drawing becomes a "+type+"!");
   draw();
 }
 function finishEditor(){
@@ -8349,7 +8443,7 @@ var COACH_LINES=[];
 function startCoach(){
   return; // MINIMAL WORDING (Oct 26, 2026): the margin coach is retired — Move and Shoot teach themselves through state (the selection cue, the primed aim cue, the toggle's two labels), not sentences. The tutorial branch in startMatch still lands the coin and kicks off a CPU first turn itself.
   COACH_LINES=[
-    "Hi! I'm your margin coach. ✎ First flick: tap one of your fighters at your end, then "+(CFG.control==="aimed"?"drag away from it and let go":"flick outward from it")+" to MOVE. Try it!",
+    "Hi! I'm your margin coach. First flick: tap one of your fighters at your end, then "+(CFG.control==="aimed"?"drag away from it and let go":"flick outward from it")+" to MOVE. Try it!",
     "Nice! Moving draws a trace — traces stay and fade, and they never block anything. Next: "+(CFG.theme==="knights"?"knights can't shoot — CHARGE is move + attack in one.":CFG.turnStructure==="fast"?"that SAME fighter now shoots — flick from it again and take the shot.":"pick Shoot up top, tap a fighter, and flick a SHOT at something."),
     CFG.theme==="space" ? "Space secret: shots TUNNEL through asteroids, carving holes. And the mothership's forcefield is just hit 1 of 3 — pop it early!" :
     CFG.theme==="knights" ? "Knights secret: charge the castle and you score a hit — but the impact unhorses you. Then he trudges home on his own, one step at the end of each of your turns, through arrow range to remount." :
@@ -8414,7 +8508,7 @@ function applyFsChrome(){
 }
 function syncFsUI(){
   var b=document.getElementById("btnFsGame"); if(!b) return;
-  b.textContent = SETTINGS.fullScreen ? "🖥 Full screen: On" : "🖥 Full screen: Off";
+  b.innerHTML = ICO.monitor + (SETTINGS.fullScreen ? " Full screen: On" : " Full screen: Off");
 }
 document.addEventListener("fullscreenchange", function(){
   if(!fsActive()) SS_FS_OURS=false; // the player (or the system) left: stay collapsed, never re-ask mid-match
@@ -8483,7 +8577,7 @@ function showCoinFlip(onDone){
   }
   flipTimers.push(setTimeout(function(){
     if(seq!==flipSeq) return;
-    txt.textContent="🪙 "+(winner===0?"Heads":"Tails")+"! "+flipName(winner)+(secondPerson(winner)?" go":" goes")+" first — and the quarter stays on the paper.";
+    txt.innerHTML=ICO.coin+" "+(winner===0?"Heads":"Tails")+"! "+flipName(winner)+(secondPerson(winner)?" go":" goes")+" first — and the quarter stays on the paper.";
   }, 980));
   flipTimers.push(setTimeout(dismiss, 2100));
   m.onclick=function(){ dismiss(); };
@@ -8504,8 +8598,8 @@ function startMatch(){
   MATCH.starter=G.turn;
   setAction("move");
   document.getElementById("logBox").innerHTML="";
-  log("✏️ "+CFG.theme.toUpperCase()+" battle on "+PAPERS.filter(function(x){return x.id===CFG.paper;})[0].label+". Base footprint is capped and identical for both sides — the fight is won in the middle of the page.");
-  log("✏️ Round 1: fresh sheet. Rounds: 0 to 0. "+playerName(G.turn)+" goes first.");
+  log("[[ico:pencil]] "+CFG.theme.toUpperCase()+" battle on "+PAPERS.filter(function(x){return x.id===CFG.paper;})[0].label+". Base footprint is capped and identical for both sides — the fight is won in the middle of the page.");
+  log("[[ico:pencil]] Round 1: fresh sheet. Rounds: 0 to 0. "+playerName(G.turn)+" goes first.");
   if(needEditor){ startEditor(); }
   else if(!SETTINGS.tutorialSeen && CFG.mode==="1p"){ landCoin(); startCoach(); if(CFG.mode==="1p"&&G.turn===1){ setTimeout(cpuTurn,1200); } } // tutorial match: no ceremony, the coach owns the opening — the flip still decided who starts, and the quarter still lands on the paper
   else { showCoinFlip(function(){ if(CFG.mode==="1p"&&G.turn===1){ setTimeout(cpuTurn,650); } else if(CFG.mode==="2p"){ showPass(); } }); } // 2P: the match's ONE handoff popup opens with the first turn, as the flip card closes } // the CPU's first turn starts only once the flip card is gone — never soft-locked behind it
@@ -8541,7 +8635,7 @@ function nextRound(replay){
   G.turn = MATCH.starter; // newGame flipped its own coin; the round's starter rule overrules it
   setAction("move");
   landCoin(); // the quarter is re-parked by newGame; with no ceremony in later rounds it simply lands
-  log("✏️ Round "+MATCH.round+": fresh sheet. Rounds: "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". "+playerName(MATCH.starter)+" goes first.");
+  log("[[ico:pencil]] Round "+MATCH.round+": fresh sheet. Rounds: "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". "+playerName(MATCH.starter)+" goes first.");
   updateHUD(); draw();
   bedTheme=CFG.theme; startThemedBed(CFG.theme); // the battlefield bed never stopped; re-assert it defensively, the way resumeMatch does
   if(CFG.mode==="1p" && G.turn===1){ setTimeout(cpuTurn,650); }
@@ -8585,24 +8679,24 @@ document.getElementById("btnBackResults").addEventListener("click", function(){
 /* ---------- How to Play ---------- */
 function howHTML(){
   var themeRules = CFG.theme==="space" ?
-    "<h3>🚀 Space</h3><p>Ships die in "+CFG.shipHp+" hit(s). Shots <b>tunnel asteroids</b>, carving holes (Variants: block, destroy). Flying into an asteroid, a ship or a wall wrecks the ship; two ships colliding wreck both. The <b>forcefield is hit 1 of 3</b>. While it is UP, flying into its <b>core</b> zaps any ship at the rim — band grazes pass — scoring <b>no base hit</b> and leaving the shield untouched; shots still count it as hit 1. Turrets <b>pulse gold</b> when they can fire: tap one, flick, like a fighter. Fired, a turret <b>reloads through your next turn</b> — dim grey, then gold; each reloads alone. Ships and shots <b>wrap</b> the edges. Your <b>mothership</b> is picked in Variants: six hulls, or <b>Rotate</b>, which deals each side its own hull at match start and keeps it all match. Hulls are drawn in the match's medium, like everything else on the sheet.</p>" :
+    "<h3>"+MOVE_ICONS.space+" Space</h3><p>Ships die in "+CFG.shipHp+" hit(s). Shots <b>tunnel asteroids</b>, carving holes (Variants: block, destroy). Flying into an asteroid, a ship or a wall wrecks the ship; two ships colliding wreck both. The <b>forcefield is hit 1 of 3</b>. While it is UP, flying into its <b>core</b> zaps any ship at the rim — band grazes pass — scoring <b>no base hit</b> and leaving the shield untouched; shots still count it as hit 1. Turrets <b>pulse gold</b> when they can fire: tap one, flick, like a fighter. Fired, a turret <b>reloads through your next turn</b> — dim grey, then gold; each reloads alone. Ships and shots <b>wrap</b> the edges. Your <b>mothership</b> is picked in Variants: six hulls, or <b>Rotate</b>, which deals each side its own hull at match start and keeps it all match. Hulls are drawn in the match's medium, like everything else on the sheet.</p>" :
     CFG.theme==="knights" ?
-    "<h3>🏰 Knights</h3><p>Knights have <b>no shot</b> — the flick is a <b>charge</b>. Crossing an enemy unhorses him; reaching the castle scores a hit and unhorses the charger. On foot he cannot hurt the castle, and one more hit puts him out — but he <b>trudges home alone</b>: one step at the end of each of your turns (rocks block, forests don't slow), <b>remounting</b> on arrival. Towers fire arrows as your turn action, then <b>reload through your next turn</b> — dim, then gold. <b>Rocks</b> block charges and arrows. <b>Forests</b> never stop a charge; end inside one and only <b>1-in-4</b> arrows get through.</p>" :
-    "<h3>🛡️ Tanks</h3><p>Two unmistakable classes. <b>Light Cannon</b> (slim hull, long thin barrel): fast, long, <b>straight</b> shells with a sharp crack and a small flat burst — hills and ruins block, and its aim line <b>stops at the first blocker</b>; 1 hit kills. <b>Heavy Mortar</b> (bulky armored hull, short fat tube): slow, short moves; its shell rides a <b>smooth high arc</b> — the aim preview draws the arc and a landing ring — <b>whistling as it falls</b> into a big round boom where it lands, clearing hills, ruins and sandbags entirely; 2 hits, smoking and slower after the first. <b>Heavier tank wins a ram.</b> Hills: crossing costs a quarter of the move; from the top, cannon fire clears low cover. <b>Sandbags</b> absorb the bunker's first straight hit — mortars skip them. <b>Building a tank?</b> Tap the base disc and <b>pick Light or Heavy</b> each time. The bunker cannon fires as your turn action, then <b>reloads through your next turn</b>.</p>";
+    "<h3>"+MOVE_ICONS.knights+" Knights</h3><p>Knights have <b>no shot</b> — the flick is a <b>charge</b>. Crossing an enemy unhorses him; reaching the castle scores a hit and unhorses the charger. On foot he cannot hurt the castle, and one more hit puts him out — but he <b>trudges home alone</b>: one step at the end of each of your turns (rocks block, forests don't slow), <b>remounting</b> on arrival. Towers fire arrows as your turn action, then <b>reload through your next turn</b> — dim, then gold. <b>Rocks</b> block charges and arrows. <b>Forests</b> never stop a charge; end inside one and only <b>1-in-4</b> arrows get through.</p>" :
+    "<h3>"+MOVE_ICONS.tanks+" Tanks</h3><p>Two unmistakable classes. <b>Light Cannon</b> (slim hull, long thin barrel): fast, long, <b>straight</b> shells with a sharp crack and a small flat burst — hills and ruins block, and its aim line <b>stops at the first blocker</b>; 1 hit kills. <b>Heavy Mortar</b> (bulky armored hull, short fat tube): slow, short moves; its shell rides a <b>smooth high arc</b> — the aim preview draws the arc and a landing ring — <b>whistling as it falls</b> into a big round boom where it lands, clearing hills, ruins and sandbags entirely; 2 hits, smoking and slower after the first. <b>Heavier tank wins a ram.</b> Hills: crossing costs a quarter of the move; from the top, cannon fire clears low cover. <b>Sandbags</b> absorb the bunker's first straight hit — mortars skip them. <b>Building a tank?</b> Tap the base disc and <b>pick Light or Heavy</b> each time. The bunker cannon fires as your turn action, then <b>reloads through your next turn</b>.</p>";
   return "<p><b>The heart of it:</b> flick your fighters across the paper. Blow up the <b>enemy base in 3 hits</b> — never mop up their fighters.</p>"+
   "<p><b>A turn (Move + Shoot):</b> flick one fighter to <b>move</b>, then flick the <b>same fighter</b> to <b>shoot</b>. Firing a structure, or building, is a whole turn instead. <b>Classic</b> (Variants): move or shoot, one flick. Traces stay and fade; they never collide.</p>"+
-  "<p><b>🏭 Production:</b> spend a turn to <b>build a fighter</b> at your base, up to your cap. The disc on the base's <b>back corner</b>: ＋ ready, <b>pips</b> cooling down (one turn), quiet bar at cap. Launch Bay starts you at half; Hardcore builds nothing.</p>"+
+  "<p><b>"+ICO.factory+" Production:</b> spend a turn to <b>build a fighter</b> at your base, up to your cap. The disc on the base's <b>back corner</b>: ＋ ready, <b>pips</b> cooling down (one turn), quiet bar at cap. Launch Bay starts you at half; Hardcore builds nothing.</p>"+
   themeRules+
-  "<p><b>🏆 First to 3 rounds.</b> Destroying the enemy base takes the <b>round</b>. If neither base falls in <b>30 turns</b>, most base damage takes the round, and a level round is replayed. Each round starts on a fresh sheet, and round wins are tallied in the <b>margin</b> of the paper. First side to <b>3 rounds</b> takes the match: first to 3, and lunch is over. The loser of a round goes first in the next one.</p>"+
-  "<p><b>⏱ Stalemate:</b> lose your last fighter and the other side has <b>its fighters + 2</b> of its turns to land a base hit, else the round is a draw and replays: a hit, or building a replacement, clears it. A side that can do nothing at all loses the round at once. Against the CPU there is a running score on the entrance: <b>match wins and your current win streak</b>.</p>"+
-  "<p class=\"howPage2\"><b>🪙 The quarter:</b> a <b>1985-P</b> flips for first player in round 1; after that, the loser of a round goes first — heads (Washington, left-facing, ponytail with a ribbon bow, 1985 along the bottom, tiny P mint mark), bottom starts; tails (eagle, wings raised, E PLURIBUS UNUM between them), top starts. It then settles in a corner of the paper and lies there for the round: movement bumps to a stop on it; shots pass over.</p>"+
-  "<p><b>⚔️ Momentum &amp; Breach:</b> movement flicks toward the enemy base travel up to <b>20% farther</b>; never a penalty backward; shots unboosted — the preview shows the true distance. Each base hit also destroys that base's <b>nearest standing structure</b>.</p>"+
-  "<p><b>🪶 Forgiving edges:</b> a move wrecks only on an obstacle's <b>core</b>; clip the outer band and you scrape by. Shots take the whole obstacle.</p>"+
-  "<p><b>🔓⭐ Field prizes:</b> a captured teammate waits off to the side in the enemy half — any fighter whose move crosses the spot <b>frees</b> them, a fresh fighter <b>above your cap</b> (one per side). <b>Two</b> golden <b>stars</b> sit a little off center, one within each side's reach: the first fighter across either shrugs off the first hit that would damage, unhorse or wreck it (one armor at a time). A fresh pair of stars and fresh captives are dealt at the start of every round.</p>"+
+  "<p><b>"+ICO.trophy+" First to 3 rounds.</b> Destroying the enemy base takes the <b>round</b>. If neither base falls in <b>30 turns</b>, most base damage takes the round, and a level round is replayed. Each round starts on a fresh sheet, and round wins are tallied in the <b>margin</b> of the paper. First side to <b>3 rounds</b> takes the match: first to 3, and lunch is over. The loser of a round goes first in the next one.</p>"+
+  "<p><b>"+ICO.clock+" Stalemate:</b> lose your last fighter and the other side has <b>its fighters + 2</b> of its turns to land a base hit, else the round is a draw and replays: a hit, or building a replacement, clears it. A side that can do nothing at all loses the round at once. Against the CPU there is a running score on the entrance: <b>match wins and your current win streak</b>.</p>"+
+  "<p class=\"howPage2\"><b>"+ICO.coin+" The quarter:</b> a <b>1985-P</b> flips for first player in round 1; after that, the loser of a round goes first — heads (Washington, left-facing, ponytail with a ribbon bow, 1985 along the bottom, tiny P mint mark), bottom starts; tails (eagle, wings raised, E PLURIBUS UNUM between them), top starts. It then settles in a corner of the paper and lies there for the round: movement bumps to a stop on it; shots pass over.</p>"+
+  "<p><b>"+ICO.swords+" Momentum &amp; Breach:</b> movement flicks toward the enemy base travel up to <b>20% farther</b>; never a penalty backward; shots unboosted — the preview shows the true distance. Each base hit also destroys that base's <b>nearest standing structure</b>.</p>"+
+  "<p><b>"+ICO.feather+" Forgiving edges:</b> a move wrecks only on an obstacle's <b>core</b>; clip the outer band and you scrape by. Shots take the whole obstacle.</p>"+
+  "<p><b>"+ICO.lock+ICO.star+" Field prizes:</b> a captured teammate waits off to the side in the enemy half — any fighter whose move crosses the spot <b>frees</b> them, a fresh fighter <b>above your cap</b> (one per side). <b>Two</b> golden <b>stars</b> sit a little off center, one within each side's reach: the first fighter across either shrugs off the first hit that would damage, unhorse or wreck it (one armor at a time). A fresh pair of stars and fresh captives are dealt at the start of every round.</p>"+
   "<p><b>Bases &amp; structures:</b> every base shares one <b>capped footprint</b> in its end zone; battles are won in the middle. Structures stand in front of the base and <b>block like obstacles</b> — ram one and you wreck (knights unhorse); shots destroy them in one hit. Crews of anything destroyed <b>escape unharmed</b>: stick figures on land, escape pods in space.</p>"+
-  "<p><b>💥 The paper keeps the score:</b> whatever gets wrecked stays on the sheet, burnt out and <b>blocking its lane</b> for the rest of the round; moves bump to a stop on it and shots burn out in it. Shots tear <b>craters</b> in the ground, and a flick whose road crosses one gets knocked a little off line. The aim cue draws the bend before you flick.</p>"+
-  "<p><b>"+MOVE_ICONS[moveGlyphTheme()]+"/💥 The switch &amp; tools:</b> the Move/Shoot switch sets itself in Move + Shoot; in Classic your pick sticks until flipped — <b>tap the selected fighter again</b> to flip. The aim cue follows: dots move, dashes shoot. Tools are <b>shared</b> — same flicker, same medium both sides: pencil thin and precise, crayon fat and wobbly, pen between. Only color differs. On the dark construction papers the whole sheet switches to <b>light ink</b>: pale gel, light crayon, soft pencil, the way you would really draw on them. Each side keeps its color, just paler.</p>"+
-  "<p><b>🖥 One screen:</b> no scrolling; on wide screens the sheet turns <b>landscape</b>. <b>2P:</b> a pill in the current player's color sits at their end; their reinforcements disc pulses with it. Plate boards can <b>mirror-flip</b> as one (Variants). Results offer <b>View Board</b> — the final board, look-only. <b>Random</b> rolls a pack of variants; a Rematch keeps it. The in-game Menu offers <b>Full screen</b> for matches: the hub band hides, and where the device allows it the game takes the whole screen until you leave the match.</p>"+
+  "<p><b>"+ICO.burst+" The paper keeps the score:</b> whatever gets wrecked stays on the sheet, burnt out and <b>blocking its lane</b> for the rest of the round; moves bump to a stop on it and shots burn out in it. Shots tear <b>craters</b> in the ground, and a flick whose road crosses one gets knocked a little off line. The aim cue draws the bend before you flick.</p>"+
+  "<p><b>"+MOVE_ICONS[moveGlyphTheme()]+"/"+ICO.burst+" The switch &amp; tools:</b> the Move/Shoot switch sets itself in Move + Shoot; in Classic your pick sticks until flipped — <b>tap the selected fighter again</b> to flip. The aim cue follows: dots move, dashes shoot. Tools are <b>shared</b> — same flicker, same medium both sides: pencil thin and precise, crayon fat and wobbly, pen between. Only color differs. On the dark construction papers the whole sheet switches to <b>light ink</b>: pale gel, light crayon, soft pencil, the way you would really draw on them. Each side keeps its color, just paler.</p>"+
+  "<p><b>"+ICO.monitor+" One screen:</b> no scrolling; on wide screens the sheet turns <b>landscape</b>. <b>2P:</b> a pill in the current player's color sits at their end; their reinforcements disc pulses with it. Plate boards can <b>mirror-flip</b> as one (Variants). Results offer <b>View Board</b> — the final board, look-only. <b>Random</b> rolls a pack of variants; a Rematch keeps it. The in-game Menu offers <b>Full screen</b> for matches: the hub band hides, and where the device allows it the game takes the whole screen until you leave the match.</p>"+
   "<p><b>This match:</b> turn structure <b>"+CFG.turnStructure+"</b> · control <b>"+CFG.control+"</b> · friendly fire <b>"+CFG.friendly+"</b> · edge <b>"+CFG.edge+"</b> · obstacles <b>"+CFG.obstacle+"</b> · deployment <b>"+CFG.deployment+"</b> · defense <b>"+CFG.defense+"</b> · Siege Momentum <b>"+(CFG.siege?"on":"off")+"</b> · Field prizes <b>"+(CFG.prizes?"on":"off")+"</b>.</p>";
 }
 function openHow(){ document.getElementById("howBody").innerHTML=howHTML(); var hm=document.getElementById("howModal"); hm.classList.remove("howPage2"); document.getElementById("howTab1").classList.add("gold"); document.getElementById("howTab2").classList.remove("gold"); hm.classList.add("open"); }
@@ -8676,7 +8770,7 @@ document.getElementById("devBody").textContent =
 "2) THE PRIZE ART IS THE APPROVED SHEETS NOW (Matthew approved both example sheets before they were cut). The code-drawn armor star and prisoner doodles are replaced by sprites cut from those sheets: the armor star is the RIGHT star of the star sheet — the chunky one with the rough pencil outline and crayon fill — and the prisoners are the prisoner sheet's three doodles: the escape-pod pilot for Space, the caged knight for Knights, the sandbag-pen crew for Tanks, backgrounds lifted to white at cut time so they multiply onto the paper like every other sprite. The sheets' blue owner details take the prisoner's owner's color per match, the same correspondence rule as the castle flags: the pod's flag, the caged knight's plume and the pen's flag are re-tinted in code for whoever is held there (blue stays blue; a red owner's prisoner flies red). The armored fighter's badge echoes the new star — the little star sprite itself rides with the fighter inside its gold ring. And per Matthew's follow-up, there is NO circle or ring drawn around the star spot or the prisoner spots anymore, in the match or in View Board: the sprites sit on the paper on their own. Nothing about behavior changed: same pickup and rescue touch areas in the logic, prisoners still never targets and never obstacles, Field prizes off still removes both, View Board still shows the end state faithfully.\n\n"+
 "————————————————\n\n"+
 "Oct 26, 2026 (night, latest) — ONE SCREEN, THE LUNCH CLOCK, THE QUARTER STAYS, REINFORCEMENTS ON THE BASE.\n\n"+
-"1) ONE SCREEN, NO SCROLLING (Matthew, from Pilates): the match view is now a full-viewport stage. The board scales to whatever space the screen leaves it (logical size unchanged — only the display size flexes, on start and on resize), the turn controls live in one compact bar under the board, and everything wordy moved into the ☰ Menu: the Battle Log and Match Card are a menu-opened sheet now. The hearts line is gone from the chrome — base health was already readable off the base itself (forcefield bubble, cracks, scorch, flames, drawn sandbags) and now that's the only place it lives. The old drag-the-paper panning is retired: there is nothing to pan to.\n\n"+
+"1) ONE SCREEN, NO SCROLLING (Matthew, from Pilates): the match view is now a full-viewport stage. The board scales to whatever space the screen leaves it (logical size unchanged — only the display size flexes, on start and on resize), the turn controls live in one compact bar under the board, and everything wordy moved into the Menu: the Battle Log and Match Card are a menu-opened sheet now. The hearts line is gone from the chrome — base health was already readable off the base itself (forcefield bubble, cracks, scorch, flames, drawn sandbags) and now that's the only place it lives. The old drag-the-paper panning is retired: there is nothing to pan to.\n\n"+
 "2) THE LUNCH CLOCK replaces sudden-death-at-40. An analog school clock is drawn in the top-right corner of the paper: it starts at 12:00, ticks one minute per turn, and when the lunch runs out with both bases standing, more total base damage wins (level = draw) — the same tally as before, a new clock. The final 10 minutes run RED (rim and hands), and the red stretch is always marked faintly on the dial so the end never ambushes. A new Variants setting, Lunch length: Short Lunch (30 turns), Lunch (60, out at 1:00, default), Long Lunch (120, out at 2:00), or Custom — type any count from 10 to 240. Presets and the Random roll never touch it. The CPU's late-game base push now keys off the actual lunch length. The 'Turn N of 40' turn-bar text is gone — the clock IS the counter.\n\n"+
 "3) REINFORCEMENTS LIVE ON THE BASE. The Launch/Train/Build button left the chrome: each base now wears a drawn disc in front of it. Ready = the owner's color with a white ＋ (and a gold pulse on the side to move) — TAP IT to request the fighter, same production action the CPU fires. Cooling down = a grey disc with countdown PIPS, one per turn of waiting left, plus a progress sweep in the owner's color. At cap (or with an empty Launch Bay) = a quiet faded disc with a white bar. Both bases show their own state at all times; only the side to move's disc answers taps, and only on a human turn.\n\n"+
 "4) MOVEMENT-ONLY BARRIERS (Matthew's pick, over shot-blocking or damaging ones). Two pieces of tabletop furniture now block movement and nothing else: (a) THE CLOCK'S CORNER — its footprint in the top-right is simply out of play for movement; (b) THE QUARTER — the coin flip is now a real 1985 QUARTER (Washington heads: LIBERTY, IN GOD WE TRUST, the 1985 date, reeded edge; eagle tails: UNITED STATES OF AMERICA, QUARTER DOLLAR), heads sends player 0 first and tails player 1, the spin lands on the winner's face — and when the flip card dismisses, the quarter LANDS ON THE PAPER at a clear spot in the middle zone and stays there for the whole match. A move that reaches either barrier bumps to a stop at the last clear point: no wreck, no unhorse, no damage, ever — and shots, arrows, shells and mortars pass straight over both (the shot resolver never tests them). The CPU's move simulation tests the same barrier and scores it a plain stop, so its planning matches reality. The quarter's spot avoids obstacles, bases, structures, spawns, the armor star, the prisoner spots and the clock; after a battlefield-editor match it is re-placed against the final field. In the no-ceremony tutorial opening the quarter still lands. View Board shows the final table faithfully: clock at its final time, quarter where it fell.\n\n"+
@@ -8685,14 +8779,14 @@ document.getElementById("devBody").textContent =
 "Oct 26, 2026 (night, latest) — THINNED BOARDS, FORGIVING EDGES, FIELD PRIZES, RESULTS GRAMMAR + NAMES, MIRRORED BOARDS, RECORDED CROWD VOICES.\n\n"+
 "10) ONE HIT PER FIGHTER PER SHOT (a latent bug this build's armor checks caught): a shot's path is sampled every 5px, and the fighter test re-hit the SAME fighter at every sample inside its radius — one arrow unhorsed a knight and then killed him on foot in the same shot, one shell always wrecked a Heavy outright (its own 'one more finishes it' log line was a lie), and armor could never have left a fighter unharmed. Shots still pierce a whole line of fighters — all intersections count — but each fighter now takes exactly one hit event per shot, which is also what makes the armor star's promise ('a Heavy stays at full health') literally true.\n\n"+
 "9) RECORDED CROWD VOICES (Matthew's verdict on the synthesized end-of-game chorus: it read as a whirling whistle, not voices). The win cheer and the defeat aww are now RECORDED clips — eight real layered kid voices each (cheer.mp3 / aww.mp3) — decoded through WebAudio and played through the same crowd bus, limiter and guarded ambient session as before, so every volume control behaves identically. The oscillator/cluster cheer and both synthesized aww versions are removed entirely; the draw keeps its quiet synthesized murmur. The clips ship the same text-safe way as the artwork: base64 JS modules in the publish snapshot, resolved through the same asset map.\n\n"+
-"8) RANDOM BOARD MIRRORING (Matthew: 'Mirror now, full placement later'). On the plate boards (Space, Knights, Tanks), a match can start flipped left-for-right: the plate artwork AND its entire geometry — obstacle zones and their graze cores, soft terrain, bases, defense structures, fighter starts, turret/tower/cannon positions and the prisoner spots (the armor star sits on the centerline and never moves). The transform is applied ONCE, in the plate-geometry converters, when the match's geometry is built, so gameplay and the CPU simulation only ever see the final coordinates and can never disagree with the drawing. A new Variants setting, 'Board layout', controls it: Random mirror (default — every new match, Rematches included, flips a fair coin), As drawn, or Mirrored; the Random rules roll never touches it. A small 🪞 Mirrored board tag shows in the board's chrome on flipped matches (never lettered on the paper), and View Board preserves the match's mirroring. Custom battlefields and the drawn fallback boards are never mirrored — your own arrangement stands as placed. Full free placement of obstacles is explicitly later work.\n\n"+
+"8) RANDOM BOARD MIRRORING (Matthew: 'Mirror now, full placement later'). On the plate boards (Space, Knights, Tanks), a match can start flipped left-for-right: the plate artwork AND its entire geometry — obstacle zones and their graze cores, soft terrain, bases, defense structures, fighter starts, turret/tower/cannon positions and the prisoner spots (the armor star sits on the centerline and never moves). The transform is applied ONCE, in the plate-geometry converters, when the match's geometry is built, so gameplay and the CPU simulation only ever see the final coordinates and can never disagree with the drawing. A new Variants setting, 'Board layout', controls it: Random mirror (default — every new match, Rematches included, flips a fair coin), As drawn, or Mirrored; the Random rules roll never touches it. A small Mirrored board tag shows in the board's chrome on flipped matches (never lettered on the paper), and View Board preserves the match's mirroring. Custom battlefields and the drawn fallback boards are never mirrored — your own arrangement stands as placed. Full free placement of obstacles is explicitly later work.\n\n"+
 "7) RESULTS GRAMMAR + OPTIONAL NAMES (Matthew's screenshot caught 'You wins!' and 'You dealt more base damage (2-0) and takes the match.'). Every results string for every ending (base destroyed, sudden death, stalemate-clock draw, outright loss, plain draw) now conjugates for its subject: the unnamed 1P human is second person — 'You win!', 'You dealt more base damage (2-0) and take the match.', 'Your base went up…' — and everyone else is third person ('CPU wins!', 'Player 1 wins!'). The setup screen also has optional name fields (1P: 'Your name'; 2P: one per player), saved with the other setup choices: set a name and it becomes the subject in third person on the results screen and the coin-flip card ('Matthew wins!', 'Matthew goes first'); blank keeps You / CPU / Player 1 / Player 2. Names never appear on the paper itself.\n\n"+
 "1) THE THINNED KNIGHTS & TANKS BOARDS ARE IN (Matthew approved the previews: 'Use these thinner boards'). Both plates were swapped for the sparser drawings and ALL obstacle geometry was re-measured off the new art the same way the originals were measured: Knights drops from 30 rocks + 14 forests to 24 rocks + 14 forests, with much of what remains drawn smaller; Tanks drops from 6 hills + 8 ruins to 4 hills + 6 ruins with a wide open run straight up the middle. Castles, HQs, corner towers and bunker cannons are unchanged and keep their equalized footprints; fighter spawns carry over, with the top Knights row pulled slightly closer to its castle so it clears the thinned plate's lower rock row. Space is untouched. What you see is exactly what blocks, shelters and slows — the geometry sits on the new ink.\n\n"+
 "2) FORGIVING OBSTACLE EDGES (Matthew: 'the edges of the obstacles should be a little forgiving. If you hit the tiny edges it should be okay but if you hit them straight on then definitely a kill'). MOVEMENT collisions with hard obstacles (asteroids, rocks, ruins) now test only the obstacle's CORE — the central ~60% of its drawn footprint, an inset of roughly 20% on each side. A flick whose path touches only the outer band scrapes past unharmed and the move completes in full; a path that reaches the core takes the full normal consequence (Space ship wrecked, Knights stop + unhorse, Tanks wreck). Shots are completely unchanged (full footprint: tunneling and carving in Space, shells still blocked by hills and ruins, arrows still stopped by rocks), fighter-vs-fighter and base hits are unchanged, and soft terrain (forests, hills) keeps its full footprint. The CPU's flick simulation uses the same core test, so its planning matches reality.\n\n"+
 "3) FIELD PRIZES (Matthew chose 'Both together now': prisoner rescue AND an armor power-up, both default ON under one Variants switch, 'Field prizes'; off removes both). (a) PRISONER RESCUE: each side has ONE captured teammate held in the ENEMY's half at mirrored spots (point-mirrored through the board's center, offset from the center lane so it is a real detour; the exact spots are picked per board so they never sit inside an obstacle, base or structure). Drawn as overlays in the game's style, never baked into the plates: Space a stranded pilot in an escape pod, Knights a knight in a cage, Tanks a captured crew in a pen, each ringed in its owner's color. Any friendly fighter whose MOVEMENT path touches the spot frees them at the end of that move; the prisoner becomes a NEW fighter of that side on the spot (Space standard fighter, Knights a MOUNTED knight, Tanks a Light Cannon Tank), able to act from the next turn like a launched fighter. The rescued fighter is ABOVE the production cap: bases still only build while the side is below its Fighter Count, but the field may exceed it by this one. One prisoner per side per match; once freed it is gone for good. Prisoners are never targets: shots and charges pass over the spot, it is not an obstacle, an enemy touching it does nothing, and an unfreed prisoner does not count as a fighter for the stalemate or outright-loss rules. (b) ARMOR STAR: one golden star doodle at the EXACT center of the board. The first fighter whose movement path crosses or ends on it becomes Armored (gold ring + star badge on the fighter) and the star is gone for the match. Armor absorbs exactly ONE hit event that would otherwise damage, unhorse or destroy that fighter, then it is spent: a Space ship survives unharmed, a knight's first unhorse instead leaves him mounted, a tank's first hit is fully absorbed (a Heavy stays at full health, a Light survives); damage resumes normally afterwards, and lost armor never drops or transfers. Because the prize check runs on the trace actually traveled, a fighter that crosses the star on its way into a rock grabs the armor and the armor eats that very wreck. (c) The CPU understands both prizes: it routes a fighter to free its prisoner when it is down at least one fighter and the trip is not suicidal under the normal flick simulation, values grabbing the star when a fighter can reach it safely, and never treats a prisoner spot as a target or obstacle. (d) View Board shows the end state faithfully: unfreed prisoners and an ungrabbed star still on the paper, the armor badge on any surviving armored fighter.\n\n"+
 "4) MOVE + SHOOT IS THE DEFAULT TURN STRUCTURE NOW (Oct 26, 2026, from the folk variants shortlist — Matthew confirmed). What the Fast Battle variant used to grant is simply how a turn works, in every new match and on Reset to Defaults: in Space and Tanks you move one fighter, then shoot with THAT SAME fighter from its new position. The same-fighter rule is now enforced for everyone, which the old variant never quite did: the shot phase belongs to the fighter that moved (tracked explicitly), no other fighter or structure can be flicked until the shot is taken or the turn ends, and the CPU plays by the same discipline — in its move phase its fighters move (firing a turret instead remains a legal whole-turn), in its shot phase only the moved fighter shoots, and a shot phase with nothing worth shooting ends the turn cleanly instead of stalling (the old Fast Battle CPU stall is covered by explicit soak tests on the new default). Knights needed no change: a charge already moves and attacks in one flick, and archer tower fire remains its own whole-turn action — Knights never enters a shot phase. Launching a produced fighter and firing the base's turrets/towers/cannons also remain whole-turn actions. The old structure survives as the Variants turn-structure choice, now labeled plainly: 'Move + Shoot' (default) or 'Classic (move or shoot)'. The Fast Battle PRESET is retired — it bundled nothing but the structure, and a default should never present itself as a special preset; the preset formerly called Classic is now simply the standard-game preset and no longer forces the old structure.\n\n"+
 "5) THE COIN FLIP IS A VISIBLE RITUAL (Matthew, worried Move + Shoot favors the first player: start order randomized by coin flip 'to mimic lunchroom etiquette'). The game has decided first player by coin flip since Build 1 — silently. Now every new match, including every Rematch, opens with a quick flip card over the board: a coin in the two players' colors spins for about a second, lands on the winner the (unchanged) flip inside newGame already decided, and announces it in plain words — 'You go first', 'CPU goes first', 'Player 2 goes first'. A small metallic flip sound plays on the guarded audio session. Tapping dismisses the card immediately; it also dismisses itself after a short beat, so it never holds up play. CRITICAL correctness point: a CPU first turn is kicked off only AFTER the card dismisses, so a CPU-first match can never soft-lock behind the ceremony (the exact failure Build 1 once had). The guided tutorial match skips the ceremony — the coach owns the opening — but still flips for first player the same way, and the practice sheet (no turns) has no flip. Quitting mid-flip tears the card and its timers down cleanly.\n\n"+
-"6) ROLL RANDOM RULES (Matthew: 'Hit random. It checks a bunch of different ones. The player can decide if they like it then hit start game.'). A 🎲 Random button sits on the setup screen beside Start Play, and the same roll tops the Variants menu. One tap checks a whole rolled pack at once, from values the settings already allow: turn structure (Move+Shoot or Classic), Siege Momentum, Field prizes, obstacle behavior, edge handling, friendly fire, the defense option, the Space shield option when in Space, fighter count (2, 3 or 4), the shared drawing medium (pencil, pen or crayon), and the paper surface (with a random Construction color when that paper rolls). Never rolled — the player's own picks, not rules: theme, player count, layout, flick control scheme, fighter style, CPU difficulty. The setup screen shows a compact plain-language summary of the pack ('Rolled: Classic turns, wrap edges, full friendly fire, 4 fighters, crayon, graph paper…') and the Variants menu shows the same; the player can re-roll, tweak any single check in Variants (both screens render the one CFG, so they can never disagree), or hit Start Play and play exactly the pack shown — starting never re-rolls or alters it, and a Rematch keeps the rolled pack as-is. Reset to Defaults restores the standard defaults and clears the summary.\n\n"+
+"6) ROLL RANDOM RULES (Matthew: 'Hit random. It checks a bunch of different ones. The player can decide if they like it then hit start game.'). A Random button sits on the setup screen beside Start Play, and the same roll tops the Variants menu. One tap checks a whole rolled pack at once, from values the settings already allow: turn structure (Move+Shoot or Classic), Siege Momentum, Field prizes, obstacle behavior, edge handling, friendly fire, the defense option, the Space shield option when in Space, fighter count (2, 3 or 4), the shared drawing medium (pencil, pen or crayon), and the paper surface (with a random Construction color when that paper rolls). Never rolled — the player's own picks, not rules: theme, player count, layout, flick control scheme, fighter style, CPU difficulty. The setup screen shows a compact plain-language summary of the pack ('Rolled: Classic turns, wrap edges, full friendly fire, 4 fighters, crayon, graph paper…') and the Variants menu shows the same; the player can re-roll, tweak any single check in Variants (both screens render the one CFG, so they can never disagree), or hit Start Play and play exactly the pack shown — starting never re-rolls or alters it, and a Rematch keeps the rolled pack as-is. Reset to Defaults restores the standard defaults and clears the summary.\n\n"+
 "————————————————\n\n"+
 "Oct 26, 2026 (night, latest) — FORESTS LET KNIGHTS THROUGH, THE PAPER SCROLLS, SIEGE MOMENTUM (MOMENTUM + BREACH), AND AN AWW THAT SOUNDS LIKE KIDS.\n\n"+
 "1) FORESTS NO LONGER SLOW OR STOP A CHARGE (Knights — Matthew: crossing forests still took too long). Two frictions compounded: a mounted knight's move through forest cost a quarter of its distance (0.75x), and a charge that entered a forest ended inside it, so a wide forest ate whole turns. BOTH ARE GONE. A knight now rides through forest at full open-ground distance, mounted or on foot (multiplier 1.0), and a charge whose line crosses a forest and exits the far side within range rides through and ends where the flick ends. The usual rules still bite mid-crossing: crossing an enemy knight inside the trees unhorses him, hitting a rock still stops the charge and unhorses (a rock sharing a spot with forest still counts), and reaching the castle still scores and unhorses at its foot. What forests KEEP is shelter: a knight who ENDS his move inside a forest is covered — archer arrows into the forest still get through only 1 in 4, both arrow rolls exactly as before. The CPU's flick simulation matches: no phantom stops or slowdowns around forests in its candidate moves. Tanks hills are untouched (still 0.75x) — Matthew flagged forests only.\n\n"+
@@ -8701,8 +8795,8 @@ document.getElementById("devBody").textContent =
 "4) THE DEFEAT AWW SOUNDS LIKE KIDS NOW (Matthew: 'the aww sound on defeat should sound exactly like a bunch of kids saying awwww — it sounds mechanical now'). The old aww was a cluster of plain detuned tones — an organ chord with a pitch drop. It is replaced by a FORMANT kids' chorus: eight young voices, each a sawtooth source run through two resonant bandpass formants that glide like the vowel in 'aww' (open 'ah' rounding toward 'aw/oo', F1 840→540 Hz, F2 1280→860 Hz) while the pitch falls about a third (×0.79) over about a second. Voices start near together like a group reaction (staggered 0–120 ms, not an arpeggio), spread across kid-range pitches with slight individual detune and wobble, and a touch of breath noise is mixed in so it never sounds synthetic. It stays on the same crowd bus and limiter at the same loudness, on the guarded ambient session, and plays wherever the defeat aww played before — triggers unchanged. The cheer is untouched, and a draw still uses the old murmur, unchanged.\n\n"+
 "————————————————\n\n"+
 "Oct 26, 2026 (night, latest) — VIEW THE FINAL BOARD, ONE BIG MOVE/SHOOT SWITCH, AND A STALEMATE CLOCK THAT SCALES WITH YOUR FLEET.\n\n"+
-"1) VIEW BOARD. The game-over screen (Rematch / Change setup) gains a third option, '👁 View Board'. Tapping it hides the results and shows the final board exactly as the match ended — all traces, damage stages, wrecks and surviving pieces in place — with a '← Back to results' control in the chrome above the board that returns to the results screen with all three options. The view is read-only by construction: every ending (base destruction, sudden-death decision, draw, outright loss) funnels through the same end-of-match state, and the board's input, End Turn, production and turret-fire controls all refuse to act once a match is over — so the final-board view can only ever look, in all three themes, 1P and 2P.\n\n"+
-"2) MOVE vs SHOOT IS NOW ONE BIG SWITCH. The Move/Shoot choice for a selected fighter was two small segment buttons that silently reset to Move every turn — too easy to miss or fumble. Now the turn card carries one tall two-segment switch (66px targets, '🏃 MOVE' / '💥 SHOOT') with the active side filled unmistakably (blue for Move, red for Shoot) and a line underneath naming the current pick. (a) STICKY PICK: in Classic, your pick now stays picked — across new selections AND across turns — for the rest of the match, until you flip it; it no longer resets silently. (b) SHORTCUT: tapping the already-selected fighter again (a plain tap, no drag) flips the pick too; a real flick-drag never flips. (c) ONE SOURCE OF TRUTH: the flick's aim cue is drawn from the same effective action the flick will use, and the cue styling follows the mode (fine dots = Move, long dashes = Shoot), so the switch and the cue can never disagree. (d) FAST BATTLE: the switch follows the phase automatically — Move first, then Shoot — and the note under it says Fast Battle is setting it; RAMMING stays locked to Move (every flick moves and attacks) and says so. Knights charges and their combined actions are untouched, as are Tanks' combined ram rules — this targets the structures where a real move-or-shoot choice exists.\n\n"+
+"1) VIEW BOARD. The game-over screen (Rematch / Change setup) gains a third option, 'View Board'. Tapping it hides the results and shows the final board exactly as the match ended — all traces, damage stages, wrecks and surviving pieces in place — with a '← Back to results' control in the chrome above the board that returns to the results screen with all three options. The view is read-only by construction: every ending (base destruction, sudden-death decision, draw, outright loss) funnels through the same end-of-match state, and the board's input, End Turn, production and turret-fire controls all refuse to act once a match is over — so the final-board view can only ever look, in all three themes, 1P and 2P.\n\n"+
+"2) MOVE vs SHOOT IS NOW ONE BIG SWITCH. The Move/Shoot choice for a selected fighter was two small segment buttons that silently reset to Move every turn — too easy to miss or fumble. Now the turn card carries one tall two-segment switch (66px targets, 'MOVE' / 'SHOOT') with the active side filled unmistakably (blue for Move, red for Shoot) and a line underneath naming the current pick. (a) STICKY PICK: in Classic, your pick now stays picked — across new selections AND across turns — for the rest of the match, until you flip it; it no longer resets silently. (b) SHORTCUT: tapping the already-selected fighter again (a plain tap, no drag) flips the pick too; a real flick-drag never flips. (c) ONE SOURCE OF TRUTH: the flick's aim cue is drawn from the same effective action the flick will use, and the cue styling follows the mode (fine dots = Move, long dashes = Shoot), so the switch and the cue can never disagree. (d) FAST BATTLE: the switch follows the phase automatically — Move first, then Shoot — and the note under it says Fast Battle is setting it; RAMMING stays locked to Move (every flick moves and attacks) and says so. Knights charges and their combined actions are untouched, as are Tanks' combined ram rules — this targets the structures where a real move-or-shoot choice exists.\n\n"+
 "3) THE STALEMATE CLOCK SCALES WITH THE SURVIVING FLEET. The flat 3 turns felt like a cheap loss when the surviving side still had a full fleet ('the one with more ships should have more of a chance to win since they played defensively' — Matthew). The clock now arms at SURVIVING FIGHTERS + 2 turns, counted from the fleet standing at the moment it arms: 1 fighter = 3 turns, 2 fighters = 4, 3 fighters = 5 (and the same formula above a 3-fighter cap if variants raise it). Everything else is unchanged: it ticks only on the surviving side's own turns; a landed base hit still clears it (and a later re-arm counts the fleet standing at that later moment); fighters lost while the clock runs do NOT shrink the remaining count retroactively; the DRAW IN countdown and its pips show the actual starting number and still turn red and pulse at 2 and 1; a side with no fighters AND no working defense structures (and no production available or pending) still loses outright; CPU urgency still keys off the actual remaining count. How to Play carries the formula.\n\n"+
 "————————————————\n\n"+
 "Oct 26, 2026 (night, latest) — THE KNIGHTS & TANKS BOARDS ACTUALLY LOAD NOW, AND THE PIECES HAVE VOICES.\n\n"+
@@ -8712,7 +8806,7 @@ document.getElementById("devBody").textContent =
 "Oct 26, 2026 (night, later) — LOUDER CROWD, SHARED TOOLS, TURRETS THAT READ AS GUNS, THE ANTI-STALEMATE PACKAGE, GENTLER TERRAIN, HOME-SCREEN DROPDOWNS, AND THE KNIGHTS & TANKS PLATES.\n\n"+
 "1) THE CROWD IS LOUDER. The end-of-game cheer and 'aww' were getting lost under the room. Before: each kid voice peaked at gain 0.050 (cheer) / 0.042 (aww), 5–7 voices straight into the SFX bus. After: 0.11 (cheer) / 0.09 (aww), 7–9 voices, into a dedicated crowd bus with 1.6x makeup gain feeding a soft limiter (DynamicsCompressor, −14 dB threshold, 6:1 ratio) before the SFX bus — roughly double the level at the peaks, limited so it doesn't distort. The Ambience slider still drives ONLY the lunchroom bed; the crowd never touches it, and it still sits clearly over the bed. The guarded ambient session rules are unchanged (ambient category, re-asserted at startup, on taps, and before audio).\n\n"+
 "2) SHARED TOOLS — NO MORE MIXED IMPLEMENTS. Both players now ALWAYS flick the same implement (pencil or pen) and draw in the same medium (pencil, pen or crayon): one shared choice per match, picked in Variants where the tool pickers already lived, and the CPU uses the same tools in 1P. The per-player flicker/medium selectors are gone; at match start the other side mirrors Player 1's tools. Traces/beams are identical in type, texture and width for both players and differ ONLY in color — colors stay per player. The medium still changes trace width/precision exactly as before, now equally for both sides. The Competitive preset's forced-same-tools is simply the house rule now.\n\n"+
-"3) SPACE TURRETS READ AS GUNS THAT SHOOT (same clarity pass on every theme's structures, drawn board included). (a) On your turn, your ready turrets wear a soft pulsing golden halo with orbiting sparkles. (b) Tapping one selects it and its flick is a shot with the normal aim cue for the active control scheme, same as firing a fighter. (c) The turn card gains a clearly labeled Fire control ('🔫 Fire the mothership's guns — tap a turret!') that is visibly enabled whenever a ready turret exists, and tapping it selects (or cycles) a turret. (d) The first time anyone starts a Space match, a one-time hint in the hint line says the mothership's guns can fire and to tap one; it retires after the first turret shot or the end of the first match, and never returns. (e) Any turret that fires gets a proper muzzle-flash star at the barrel mouth and a recoil kick on the piece. Knights archer towers and Tanks bunker cannons keep their own rules; they get the same halo/button/hint treatment in their own words.\n\n"+
+"3) SPACE TURRETS READ AS GUNS THAT SHOOT (same clarity pass on every theme's structures, drawn board included). (a) On your turn, your ready turrets wear a soft pulsing golden halo with orbiting sparkles. (b) Tapping one selects it and its flick is a shot with the normal aim cue for the active control scheme, same as firing a fighter. (c) The turn card gains a clearly labeled Fire control ('Fire the mothership's guns — tap a turret!') that is visibly enabled whenever a ready turret exists, and tapping it selects (or cycles) a turret. (d) The first time anyone starts a Space match, a one-time hint in the hint line says the mothership's guns can fire and to tap one; it retires after the first turret shot or the end of the first match, and never returns. (e) Any turret that fires gets a proper muzzle-flash star at the barrel mouth and a recoil kick on the piece. Knights archer towers and Tanks bunker cannons keep their own rules; they get the same halo/button/hint treatment in their own words.\n\n"+
 "4) THE ANTI-STALEMATE PACKAGE (all themes). (i) The stalemate clock is now 3 of the fighter-having side's turns, down from 5 — arming announcement, the DRAW IN countdown, pips (now 3), and the red pulsing last-two-turns warning all adapt; a base hit still clears it, building a replacement still clears it, and a side with no fighters AND no working defenses and no production still loses outright. (ii) PRODUCTION COOLDOWN: after a base produces/launches a fighter, that base cannot produce on its controller's next turn — one full turn — for humans and CPU alike; the Launch/Train/Build control is disabled with a 'cooling down, ready next turn' note while it lasts. Hardcore (no production) is unaffected. A fighter-less side whose only hope is a cooling-down build still counts as able to act, so the clock never insta-punishes it. (iii) SUDDEN DEATH AT TURN 40: turns are counted for both sides together. If no base has fallen by the end of turn 40, the match ends and the side that dealt MORE total base damage wins — every landed base hit counts, shield pops included (the forcefield is hit 1 of 3); level damage is a draw. The turn bar shows 'Turn N of 40' with the running damage score from turn 30 on, the trigger is announced in the turn bar and log, and the end screen says the match was decided on base damage. The CPU, when behind on base damage from turn 30, weights base attacks much more heavily; its clock-push behavior is unchanged.\n\n"+
 "5) TERRAIN IS GENTLER. Crossing forest on a mounted knight or climbing a hill in a tank used to halve the move — it felt like wasting a turn. Both now cost a quarter: 0.75x distance. Knights on foot in forest stay unslowed; a tank on a hilltop keeps its fire-over-low-cover advantage; nothing else about movement changed.\n\n"+
 "6) HOME-SCREEN DROPDOWNS. The paper card grid is now a compact dropdown listing all seven surfaces; choosing Construction paper reveals its color swatches in the row beneath, as before. A Fighter style dropdown (Triangles / Darts / Rockets / Rotate) joins the home screen and is bound to the SAME persisted setting as the Variants one — change either and the other follows. The main screen stays one compact screen ending in Start Play; Variants keeps the full rulebook.\n\n"+
@@ -8734,10 +8828,10 @@ document.getElementById("devBody").textContent =
 "KNOWN IMPERFECTIONS, STATED PLAINLY: the top bubble is an imitation of the drawn one, a close cousin rather than the same hand; the bubble mask leaves a faint ghost of the swirls under close looking; asteroid radii are eyeballed to within a few pixels of the scribble edges; the turret hit core covers the cube body, not the barrel tips. Whether playing on the plate finally LOOKS right is Matthew's eye to judge — not claimed from this side.\n\n"+
 "————————————————\n\n"+
 "Oct 26, 2026 (late evening) — Start-screen repair.\n\n"+
-"REPAIR: the one-screen start screen rendered its War (theme) cards but came up empty under the Players and Paper headings — renderHome() called chipRow(), a helper that had lived in the deleted 6-step wizard, and stopped mid-render; the Variants drawer's selRow() helper had gone with the wizard too. Both helpers are restored, the whole home screen was audited for any other calls into removed wizard code (none found — every other helper call and element id checks out), and the start screen now renders completely: theme cards, the 1P vs CPU / 2P chips, all seven paper surfaces, the Variants button, Start Play, and the ☰ Menu. Nothing else changed.\n\n"+
+"REPAIR: the one-screen start screen rendered its War (theme) cards but came up empty under the Players and Paper headings — renderHome() called chipRow(), a helper that had lived in the deleted 6-step wizard, and stopped mid-render; the Variants drawer's selRow() helper had gone with the wizard too. Both helpers are restored, the whole home screen was audited for any other calls into removed wizard code (none found — every other helper call and element id checks out), and the start screen now renders completely: theme cards, the 1P vs CPU / 2P chips, all seven paper surfaces, the Variants button, Start Play, and the Menu. Nothing else changed.\n\n"+
 "————————————————\n\n"+
 "Oct 26, 2026 (evening) — One-screen setup, production, defenses that block, crew escapes everywhere, art scrapped & rebuilt (Space prototype).\n\n"+
-"SETUP IS ONE SCREEN NOW: the 6-step wizard is gone. The start screen is exactly three choices — War (theme), Players, Paper — plus one big START PLAY button and a VARIANTS button. Variants opens the full rulebook drawer (all presets and switches, tools & colors, CPU difficulty, layout, battlefield) with a Reset to Defaults control; defaults are the fun-first settings. How to Play, Practice Sheet, Sound & Settings, and Dev Log moved into a single ☰ Menu, on the start screen and in-game, so the top of the screen stays clean and the paper gets the room.\n\n"+
+"SETUP IS ONE SCREEN NOW: the 6-step wizard is gone. The start screen is exactly three choices — War (theme), Players, Paper — plus one big START PLAY button and a VARIANTS button. Variants opens the full rulebook drawer (all presets and switches, tools & colors, CPU difficulty, layout, battlefield) with a Reset to Defaults control; defaults are the fun-first settings. How to Play, Practice Sheet, Sound & Settings, and Dev Log moved into a single Menu, on the start screen and in-game, so the top of the screen stays clean and the paper gets the room.\n\n"+
 "PRODUCTION IS THE DEFAULT: losing all your fighters no longer ends your game. Any base can build a replacement fighter as your turn action (ship launches / knight trains / tank rolls out), up to your Fighter Count cap, with no total pool limit — it's how you refill. The old harsh behavior moved to the Variants drawer as the No Reinforcements deployment switch and the Hardcore preset; Launch Bay still starts you at half strength. Stalemate clock: building a replacement clears the clock on the spot (you're not fighter-less any more; it can re-arm later), and the can't-act-at-all loss now only bites when there's truly nothing to flick, fire, build, or launch. The CPU produces sensibly: always when fighter-less, often when below cap, never at cap. The clock display itself got clearer: the turn bar now counts down in words and numbers — 'DRAW IN 5 — You must land a base hit!' — ticking 5,4,3,2,1 as the fighter-side's turns pass, turning red and pulsing on the last two counts (still UI chrome; nothing is lettered onto the paper).\n\n"+
 "DEFENSES STAND APART AND BLOCK: turrets, archer towers, and bunker cannons are now freestanding structures positioned in FRONT of the base at the battlefield edge of its zone, guarding the approach — not attached to or overlapping the base drawing, mirrored for both players. They are physical obstacles: a move trace that reaches one resolves like an obstacle collision (Space ship wrecked; Tanks tank wrecked — the heavier-wins ram rule does NOT apply to structures; Knights charge stops and unhorses, as with a rock), for enemy AND friendly structures alike. Shots still destroy them in 1 hit. The CPU's flick simulator was taught the same rules, so it no longer charges towers expecting a kill.\n\n"+
 "EVERY DESTROYED STRUCTURE EMPTIES ITS CREW: mothership, castle, bunker HQ, turrets, towers, cannons — when any of them falls, its crew escapes on screen, comically unharmed. On land, stick figures run out and flee off the paper; in Space, the crew ejects in tiny escape pods that pop out, bob, and drift off the sheet. Cosmetic only — never units, never targets — for player and CPU structures alike.\n\n"+
@@ -8758,7 +8852,7 @@ document.getElementById("devBody").textContent =
 "AUDIO: guarded web audio session declared 'ambient' at startup, on every tap, and before audio starts; AudioContext resume is hardened for suspended/interrupted states. Separate Master / Music / SFX sliders. CAVEAT: real mixing with other apps (Spotify etc.) and true loudness can only be confirmed on Matthew's device.\n\n"+
 "SETTINGS: volumes, ambience/music toggles, and tutorial-seen persist in localStorage (best effort, this browser only).\n\n"+
 "TUNING NOTES: fighter counts, turret count (2), and first-player coin flip use the classic-feeling defaults from the spec; tune from playtesting.";
-/* ---------- ☰ menu wiring (setup + in-game) ---------- */
+/* ---------- menu wiring (setup + in-game) ---------- */
 function wireMenu(btnId, panelId){
   var b=document.getElementById(btnId), p=document.getElementById(panelId);
   if(!b||!p) return;
