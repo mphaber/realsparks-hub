@@ -2303,43 +2303,6 @@ try{
 if(window.ResizeObserver){ new ResizeObserver(resize).observe(stage); }
 window.addEventListener('resize', resize);
 requestAnimationFrame(frame);
-
-/* prototype debug hook: read-only state for the verification harness */
-window.__SS = {
-  get state(){ return {
-    levelIndex: levelIndex, pulsesUsed: pulsesUsed, won: won,
-    dockCount: dockCount, slots: slots.length,
-    save: JSON.parse(JSON.stringify(save)),
-    tonightIdx: tonightIndex(), tonightName: LEVELS[tonightIndex()].name,
-    playingTonight: playingTonight, padCount: padCount,
-    chapter: chapterOf(levelIndex),
-    pullActive: pullState.active, slowmoT: slowmoT,
-    stars: stars.map(function(s){ return {x: s.x, y: s.y, docked: s.docked, kind: s.kind, lit: s.lit, awake: s.awake}; }),
-    blockers: blockers.map(function(b){ return {x: b.x, y: b.y, g: b.g, orb: !!b.orb}; }),
-    current: currentBand ? {vx: currentBand.vx, vy: currentBand.vy} : null,
-    nebulas: nebulas.map(function(n){ return {rx: n.rx, ry: n.ry, dampNow: n.dampNow || null}; }),
-    deepMode: deepMode, levelTide: levelTide
-  }; },
-  loadLevel: function(i){ loadLevel(i); },
-  loadDeep: function(i){ loadLevel(i, false, true); },
-  placeStar: function(i, x, y){ var s = stars[i]; if(s){ s.x = x; s.y = y; s.vx = 0; s.vy = 0; } },
-  figList: function(){ return FIG_LIST.slice(); },
-  graceDeepFor: function(i, r){ return graceKindDeep(i, r); },
-  deepBench: function(i){ return deepBench(i); },
-  loadTonight: function(){ loadLevel(tonightIndex(), true); },
-  tonightIndexFor: tonightIndexFor,
-  tonightDate: function(){ return tonightDate().toDateString(); },
-  tonightName: function(){ return LEVELS[tonightIndex()].name; },
-  scaleFreq: scaleFreq,
-  chapterOf: chapterOf,
-  graceFor: graceKind,
-  bench: function(i){ return BENCH[i]; },
-  engagePullAt: function(x, y){ pressInfo = {x: x, y: y, t0: performance.now()}; engagePull(); },
-  releasePull: function(){ releasePress(); },
-  openGallery: function(){ openGallery(); },
-  galleryDetail: function(i){ showGalleryDetail(i); },
-  CHAPTERS: CHAPTERS, TONIGHT: TONIGHT, BENCH: BENCH
-};
 })();
 </script>
 
