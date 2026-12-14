@@ -733,6 +733,11 @@
         font: inherit; font-size: 16px; line-height: 1; cursor: pointer;
       }
       .coach-text { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 8px 0 0; flex: 1; overflow: hidden; }
+      /* Phase 3: the challenge finish panel's optional math breakdown.
+         A plain static block behind the Show the math toggle: no
+         transitions, so it reads identically under reduced motion. */
+      .coach-math { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin: 8px 0 0; }
+      .coach-math[hidden] { display: none; }
       .coach-foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; min-height: 40px; }
       .coach-progress { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
       .coach-dots { display: inline-flex; gap: 4px; }
@@ -1240,6 +1245,7 @@
           <button class="coach-x" id="challengeExit" type="button" aria-label="Exit challenge">×</button>
         </div>
         <p class="coach-text" id="challengeText"></p>
+        <p class="coach-math" id="challengeMath" hidden></p>
         <div class="coach-foot">
           <div class="coach-progress"><span id="challengeStep"></span></div>
           <div class="coach-actions" id="challengeActions"></div>
@@ -1306,6 +1312,7 @@
             <button class="btn tut-walk" type="button" data-challenge-round="1">The first chain</button>
             <button class="btn tut-walk" type="button" data-challenge-round="3">Keep the corridor open</button>
             <button class="btn tut-walk" type="button" data-challenge-round="4">The patient pair</button>
+            <button class="btn tut-walk" type="button" data-challenge-round="5">The patient pair, off-center</button>
           </div>
           <button class="btn tut-walk" id="tutStatsBtn" type="button">Your stats</button>
           <button class="btn primary tut-close" id="tutClose" type="button">Got it</button>
@@ -2776,18 +2783,6 @@
         applyWalkHighlights();
         restoreGame(snap);
       }
-      /* One-time gentle offer, shown once per tour completion: the chain
-         challenge, with the player's chosen exit kept behind it. */
-      function walkOfferOr(action) {
-        if (!walk || walk.offerShown) {
-          if (action === "play") walkPlayFree(); else exitWalkthrough();
-          return;
-        }
-        walk.offerShown = true;
-        walk.offer = true;
-        walk.offerAction = action;
-        renderWalkCoach(WALK_STEPS[walk.step - 1], WALK_STEPS[walk.step - 1].text);
-      }
       function walkRestart() {
         if (!walk) return;
         setupWalkState();
@@ -2867,27 +2862,18 @@
         }
         el.coachActions.innerHTML = "";
         if (walk.phase === "read" && def.type === "final") {
-          if (walk.offer) {
-            el.coachTitle.textContent = "One more thing";
-            el.coachText.textContent = "Want to try finding a chain yourself?";
-            el.coachActions.innerHTML = "";
-            addCoachBtn("Try it", true, function () {
-              var act = walk.offerAction;
-              exitWalkthrough();
-              if (walk) return;   // exit deferred: do not stack the challenge on the tour
-              if (act === "play") { if (mode === "free") startGame(); else setMode("free"); }
-              enterChallenge(1);
-            });
-            addCoachBtn("Not now", false, function () {
-              var act = walk.offerAction;
-              walk.offer = false;
-              if (act === "play") walkPlayFree(); else exitWalkthrough();
-            });
-            return;
-          }
-          addCoachBtn("Start playing", true, function () { walkOfferOr("play"); });
+          /* Phase 3: the choice between practice and normal play sits
+             on the final step itself. Start playing leaves at once;
+             no invitation follows any tour exit. */
+          addCoachBtn("Try a challenge", false, function () {
+            exitWalkthrough();
+            if (walk) return;   // exit deferred: do not stack the list on the tour
+            if (mode === "free") startGame(); else setMode("free");
+            openChallenges();
+          });
+          addCoachBtn("Start playing", true, walkPlayFree);
           addCoachBtn("Watch it again", false, walkRestart);
-          addCoachBtn("Done", false, function () { walkOfferOr("done"); });
+          addCoachBtn("Done", false, exitWalkthrough);
         } else if (walk.phase === "read" || walk.phase === "done") {
           addCoachBtn("Next", true, walkAdvance);
         }
@@ -2971,11 +2957,12 @@
       /* Solved marks live for the session only: persistence of challenge
          completion across sessions is deliberately not part of this
          phase, so nothing here is ever written to storage. */
-      var challengeSolved = { 1: false, 2: false, 3: false };
+      var challengeSolved = { 1: false, 2: false, 3: false, 4: false };
       var CHALLENGE_LIST = [
         { n: 1, name: "The first chain", desc: "Five squares make a 4. Only one makes an 8.", round: 1 },
-        { n: 2, name: "Keep the corridor open", desc: "Spring the chain, and leave column 3 standing open.", round: 3 },
-        { n: 3, name: "The patient pair", desc: "Two 64s are waiting. From 64 up, a pair is enough.", round: 4 }
+        { n: 2, name: "Keep the corridor open", desc: "One move chains. The rest close the board down.", round: 3 },
+        { n: 3, name: "The patient pair", desc: "Two 64s are waiting. From 64 up, a pair is enough.", round: 4 },
+        { n: 4, name: "The patient pair, off-center", desc: "The same climb, but the meeting place is not the middle.", round: 5 }
       ];
       var CH1_CAPTIONS = {
         "four-bait": "You made a 4. Can it land beside the other two?",
@@ -2997,6 +2984,7 @@
           hand: [2, 2, 4, 2], pool: [2, 2, 2, 2, 4, 8],
           score: 20, turns: 16, highest: 8,
           turnLine: "Practice: score 20, turn 17. The board is a copy; your real game is waiting.",
+          lesson: "Where a tile lands decides what it earns.",
           baitCells: [[3, 2]], baitOutcome: "four-bait",
           captions: CH1_CAPTIONS
         },
@@ -3010,6 +2998,7 @@
           hand: [2, 2, 4, 2], pool: [2, 2, 2, 2, 4, 8],
           score: 20, turns: 16, highest: 8,
           turnLine: "Practice: score 20, turn 17. The board is a copy; your real game is waiting.",
+          lesson: "Where a tile lands decides what it earns.",
           baitCells: [[3, 3]], baitOutcome: "four-bait",
           captions: CH1_CAPTIONS
         },
@@ -3021,12 +3010,14 @@
           challenge: 2,
           title: "Keep the corridor open",
           stepLabel: "Practice · one move",
-          prompt: "Can you spring the chain and keep the corridor open?",
-          extra: " Column 3, top to bottom, is the corridor: it only stays a corridor while every square in it is empty. Six dashed cells complete the pair of 2s. One of them chains, and it is not in the corridor.",
+          prompt: "Which move keeps your next chain possible?",
+          extra: " Six dashed cells complete the pair of 2s. One of them chains.",
+          hint: " Column 3, top to bottom, is the corridor: it only stays a corridor while every square in it is empty. The move that chains is not in the corridor.",
           tiles: [[1, 1, 2], [2, 1, 2], [4, 0, 4], [4, 1, 4], [0, 4, 8], [4, 4, 4]],
           hand: [2, 2, 4, 2], pool: [2, 2, 2, 2, 4, 8],
           score: 36, turns: 21, highest: 8,
           turnLine: "Practice: score 36, turn 22. The board is a copy; your real game is waiting.",
+          lesson: "Column 3 stayed empty, so the board keeps its open lane.",
           baitCells: [[1, 2], [2, 2]], baitOutcome: "corridor",
           captions: {
             "corridor": "You made a 4, but it is standing in column 3. That column was the corridor: a tile parked in it closes the board down. Spring the chain from outside the column and the lane stays open.",
@@ -3051,6 +3042,7 @@
           hand: [8, 2, 2, 4], pool: [2, 2, 2, 2, 2, 4],
           score: 200, turns: 63, highest: 64,
           turnLine: "Practice: score 200, turn 64. The board is a copy; your real game is waiting.",
+          lesson: "From 64 up, two tiles are enough.",
           goalValue: 128,
           baitCells: [], baitOutcome: "four",
           captions: {
@@ -3059,11 +3051,40 @@
             "none": "No merge there. The 8 needs its own kind around it: two more 8s touching the square, or a path to them, before it can start to climb."
           },
           successTail: " And notice the last step: it needed only two tiles. From 64 up, a pair is enough, so the 64 your tile became and the 64 waiting below it merged into a 128. The other 64 was never reachable this move; the meeting had to be built, not found."
+        },
+        {
+          /* The patient pair, off-center: the same climb as the round
+             before it (8 -> 16 -> 32 -> 64, then the pair into 128,
+             16 + 64 + 192 + 512 = 784), rebuilt around row 2, column 3
+             instead of the center square, against a single waiting 64.
+             Solve-verified by enumerating every placement of the held 8
+             through the real engine (Phase 3 verification report):
+             exactly one placement, row 2 column 3, creates a 128; the
+             decoy at row 4, column 4 chains twice and stops at a 32. */
+          challenge: 4,
+          title: "The patient pair, off-center",
+          stepLabel: "Practice · one move",
+          prompt: "Can you bring a 64 to its partner?",
+          extra: " The same climb, a different meeting place: not the middle of the board this time. One 64 waits on this board, and tiles never move. But from 64 up, tiles are unstable: a connected pair is enough to merge. Your 8 has to climb to 64 right beside it: each merge doubles it, and it only keeps climbing while the next group is waiting around the same square.",
+          tiles: [[1, 1, 8], [2, 1, 8], [0, 1, 16], [0, 2, 16], [1, 3, 32], [1, 4, 32], [2, 2, 64], [3, 4, 8], [4, 4, 8], [4, 2, 16], [4, 3, 16]],
+          hand: [8, 2, 2, 4], pool: [2, 2, 2, 2, 2, 4],
+          score: 200, turns: 63, highest: 64,
+          turnLine: "Practice: score 200, turn 64. The board is a copy; your real game is waiting.",
+          lesson: "From 64 up, two tiles are enough.",
+          goalValue: 128,
+          baitCells: [], baitOutcome: "four",
+          captions: {
+            "chain-short": "A real chain, and it climbed to a 32, but the 64 was never met. The climb has to finish beside the waiting 64: look for the square the 8s, the 16s, the 32s and the 64 all gather around.",
+            "four": "The 8 merged once, into a 16, and stopped. It only keeps climbing when the next group of its new number is already waiting around the same square.",
+            "none": "No merge there. The 8 needs its own kind around it: two more 8s touching the square, or a path to them, before it can start to climb."
+          },
+          successTail: " And notice the last step: it needed only two tiles. From 64 up, a pair is enough, so the 64 your tile became and the 64 that was waiting merged into a 128. The meeting had to be built, not found."
         }
       ];
       var challengeCardEl = document.getElementById("challengeCard");
       var challengeTitleEl = document.getElementById("challengeTitle");
       var challengeTextEl = document.getElementById("challengeText");
+      var challengeMathEl = document.getElementById("challengeMath");
       var challengeStepEl = document.getElementById("challengeStep");
       var challengeActionsEl = document.getElementById("challengeActions");
 
@@ -3095,7 +3116,7 @@
       }
       function enterChallenge(round) {
         if ((typeof walk !== "undefined" && walk) || challenge || busy) return;
-        challenge = { round: round || 1, phase: "play", outcome: null, lastPlace: null, snapshot: snapshotGame() };
+        challenge = { round: round || 1, phase: "play", outcome: null, lastPlace: null, hintShown: false, mathShown: false, snapshot: snapshotGame() };
         hideEntrance();   // in case it was launched from the entrance's Help overlay
         document.body.classList.add("in-lesson");
         setupChallengeState(challenge.round);
@@ -3115,6 +3136,7 @@
         var snap = challenge.snapshot;
         challenge = null;
         clearRetrace();
+        challengeMathEl.hidden = true;
         challengeCardEl.classList.remove("open");
         document.body.classList.remove("in-lesson");
         restoreGame(snap);
@@ -3126,6 +3148,8 @@
         challenge.phase = "play";
         challenge.outcome = null;
         challenge.lastPlace = null;
+        challenge.hintShown = false;
+        challenge.mathShown = false;
         setupChallengeState(challenge.round);
         renderChallenge();
         renderAll();
@@ -3137,22 +3161,48 @@
         challengeStepEl.textContent = def.stepLabel;
         challengeActionsEl.innerHTML = "";
         if (challenge.phase === "play") {
-          challengeTextEl.textContent = def.prompt + def.extra;
+          challengeMathEl.hidden = true;
+          challengeTextEl.textContent = def.prompt + def.extra + (challenge.hintShown && def.hint ? def.hint : "");
+          if (def.hint && !challenge.hintShown) {
+            addChallengeBtn("Hint", false, function () {
+              challenge.hintShown = true;
+              renderChallenge();
+            });
+          }
           addChallengeBtn("Back to my game", false, exitChallenge);
           return;
         }
         var lp = challenge.lastPlace;
         var oc = challenge.outcome;
         if (oc === "chain" && lp && lp.stages.length >= 2) {
-          challengeTextEl.textContent = chainCaption(lp) + (def.successTail || "");
+          /* Phase 3 finish panel: the merges lead (count, points, the
+             one-line lesson); the full stage arithmetic moves behind
+             the Show the math toggle, collapsed by default. */
+          var leadWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+          challengeTextEl.textContent = leadWords[lp.stages.length] + (lp.stages.length === 1 ? " merge. " : " merges. ") +
+            fmt(lp.total) + (lp.total === 1 ? " point." : " points.") +
+            (def.lesson ? " " + def.lesson : "");
+          challengeMathEl.textContent = chainCaption(lp) + (def.successTail || "");
+          challengeMathEl.hidden = !challenge.mathShown;
+          addChallengeBtn(challenge.mathShown ? "Hide the math" : "Show the math", false, function () {
+            challenge.mathShown = !challenge.mathShown;
+            renderChallenge();
+          });
           if (challenge.round === 1) {
             addChallengeBtn("Same puzzle, shifted", true, function () {
               challenge.round = 2;
               resetChallenge();
             });
           }
+          if (challenge.round === 4) {
+            addChallengeBtn("Same puzzle, off-center", true, function () {
+              challenge.round = 5;
+              resetChallenge();
+            });
+          }
           addChallengeBtn("Back to my game", challenge.round !== 1, exitChallenge);
         } else if (def.captions && def.captions[oc]) {
+          challengeMathEl.hidden = true;
           challengeTextEl.textContent = def.captions[oc];
           addChallengeBtn("Try again", true, resetChallenge);
           addChallengeBtn("Back to my game", false, exitChallenge);
