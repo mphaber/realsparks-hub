@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Starlit Pasture · Real Sparks</title>
-<meta name="description" content="Starlit Pasture is a calm little star-herding game from Real Sparks. Tap to ripple the night sky and guide every drifted star back into its constellation. No timer, just gentle physics and pretty skies.">
+<meta name="description" content="Starlit Pasture is a little star-herding game from Real Sparks. Tap to ripple the night sky and guide every drifted star back into its constellation. Gentle physics and pretty skies.">
 <meta property="og:title" content="Starlit Pasture">
 <meta property="og:description" content="A calm little star-herding game from Real Sparks. Ripple the sky and guide the stars home.">
 <meta property="og:type" content="website">
@@ -120,6 +120,31 @@
   #ss-win-best{font-size:12.5px;color:var(--hatch-widget-muted)}
   #ss-win .ss-quiet-row{margin-top:4px;gap:16px}
   .ss-linkbtn{appearance:none;background:none;border:none;box-shadow:none;padding:2px 4px;font-family:Spectral,serif;font-size:12.5px;color:var(--hatch-widget-muted);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(169,182,217,.4);text-underline-offset:3px}
+  #ss-hint.top{bottom:auto;top:10px}
+  #ss-levels .ss-panel, #ss-gallery .ss-panel, #ss-howto .ss-panel{position:relative}
+  .ss-panel-x{position:absolute;top:10px;right:10px;padding:5px 12px;font-size:12.5px;z-index:2}
+  .ss-undo-hud{padding:2px 7px;font-size:12px;margin-left:5px}
+  #ss-top{gap:6px}
+  #ss-brand{gap:8px;margin-right:0}
+  #ss-level-label{padding:2px 8px}
+  #ss-pulses{display:inline-block;min-width:3ch;text-align:center}
+  .ss-undo-hud[disabled]{opacity:.38;cursor:default}
+  #ss-deep-teaser{font-size:12.5px;color:#FFE9A8;text-align:center}
+  .ss-chapter-done{display:inline-flex;margin-left:7px;vertical-align:-2px}
+  #ss-win-chapter{font-size:13.5px;color:#EFD492;position:relative;z-index:2;background:#0A1126}
+  .ss-detail-deeppeek{color:var(--hatch-widget-muted);font-style:italic;font-size:13.5px}
+  #ss-gallery-detail .ss-detail-deeppeek{grid-column:1/-1}
+  .ss-moon{display:inline-block;vertical-align:-2px;margin-right:6px}
+  @media (min-width:561px){
+    #ss-win{left:auto;right:12px;top:50%;bottom:auto;transform:translateY(-50%);width:324px}
+    #ss-win.open{animation:ss-win-in-r .45s ease}
+    #ss-win .ss-panel{overflow-y:auto}
+  }
+  @keyframes ss-win-in-r{from{opacity:0;transform:translateY(-50%) translateX(12px)}to{opacity:1;transform:translateY(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    #ss-continue{animation:none}
+    #ss-win .ss-panel{animation:none}
+  }
   .ss-grace-ring{display:inline-block;vertical-align:-3px;margin-right:7px}
   .ss-grace-ring svg circle{stroke:#C9D6E8}
   .ss-grace-ring.gold svg circle{stroke:#E8A90C;filter:drop-shadow(0 0 4px rgba(232,169,12,.7))}
@@ -278,7 +303,7 @@
         <div id="ss-level-label">Level 1 · First Light</div>
       </div>
     </div>
-    <div id="ss-hud">Ripples <b id="ss-pulses">0</b></div>
+    <div id="ss-hud">Ripples <b id="ss-pulses">0</b> <button class="ss-btn ss-undo-hud" id="ss-undo-hud" type="button" disabled>Undo</button></div>
   </div>
   <div id="ss-rule"></div>
   <div id="ss-btns">
@@ -305,7 +330,8 @@
     <div class="ss-overlay" id="ss-levels">
       <div class="ss-panel">
         <h2>The Skies</h2>
-        <p>Six chapters, one long walk home. Every sky you finish stays lit.</p>
+        <button class="ss-btn ss-panel-x" id="ss-levels-x" type="button">Close</button>
+        <p>Six chapters, one long walk home. Every sky you finish stays lit. Ninety-four skies in all: the 88 constellations, and a set piece waiting in every chapter.</p>
         <div id="ss-tonight-card"></div>
         <div id="ss-level-grid"></div>
         <div class="ss-row">
@@ -317,6 +343,7 @@
     <div class="ss-overlay" id="ss-gallery">
       <div class="ss-panel ss-wide">
         <h2>The Restored Sky</h2>
+        <button class="ss-btn ss-panel-x" id="ss-gallery-x" type="button">Close</button>
         <p id="ss-gallery-sub">Every figure you bring back hangs here.</p>
         <div id="ss-gallery-grid"></div>
         <div id="ss-gallery-detail" hidden></div>
@@ -330,6 +357,7 @@
     </div>
     <div class="ss-overlay" id="ss-howto">
       <div class="ss-panel">
+        <button class="ss-btn ss-panel-x" id="ss-howto-x" type="button">Close</button>
         <div class="ss-lockup">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5506 797" role="img" aria-label="Starlit Pasture">
   <defs>
@@ -367,7 +395,7 @@
         <p>The stars have drifted out of their pictures and scattered across the night pasture. Your ripples bring them home.</p>
         <p>Tap the sky to send out a ripple. A ripple nudges every star away from your tap, so tap below a star to lift it, or beside one to steer it sideways.</p>
         <p>Guide each star into a glowing ring and it settles. Fill every ring and the picture takes shape.</p>
-        <p>Press and hold to draw stars gently toward your finger, a soft tow for the last circling star. Ripples stay the swifter tool.</p>
+        <p>Press and hold to draw stars gently toward your finger, a soft tow for the last circling star. Ripples stay the swifter tool. A hold spends no ripple; the counter counts taps alone.</p>
         <p>No timer, and no way to lose a star. Undo and Restart are always there, and however many ripples it takes is the right number.</p>
         <p>The skies ahead hold gentle surprises: moonrocks whose gravity bends a passing star, currents that carry you, a comet that never rests, heavy stars, tethered pairs, and rings that wander.</p>
         <p>Further on, twin gates whisk a star across the sky, beacons light dim stars so they can settle, and still nebulas let a star glide softly to a stop. Each new sky shows you its trick when you arrive.</p>
@@ -384,6 +412,7 @@
         <p id="ss-win-text"></p>
         <p id="ss-win-grace"></p>
         <p id="ss-win-best" style="display:none"></p>
+        <p id="ss-win-chapter" style="display:none"></p>
         <div id="ss-factoid" hidden>
           <div id="ss-fact-depicts"></div>
           <p id="ss-fact-story"></p>
@@ -392,12 +421,14 @@
         <div class="ss-row">
           <button class="ss-btn primary" id="ss-next" type="button">Next sky</button>
           <button class="ss-btn" id="ss-viewsky" type="button">View the sky</button>
+          <button class="ss-btn" id="ss-resume" type="button" style="display:none">Resume</button>
           <button class="ss-btn" id="ss-deep-btn" type="button" style="display:none">Sail the Deep Sky</button>
         </div>
         <div class="ss-row ss-quiet-row">
           <button class="ss-linkbtn" id="ss-replay" type="button">Play again</button>
           <button class="ss-linkbtn" id="ss-share" type="button">Share</button>
         </div>
+        <p id="ss-deep-teaser" style="display:none">The Deep Sky waits: a new challenge, and another story.</p>
       </div>
     </div>
   </div>
@@ -417,24 +448,24 @@ var PULSE_R = 30, PULSE_POWER = 76;
 
 var LEVELS = [
   {"name": "Triangulum", "hint": "Tap below a star to send it drifting up. Guide every star into a glowing ring.", "depicts": "A plain triangle, the Nile Delta raised into the sky", "story": "One of Ptolemy's original 48, a plain celestial triangle the Greeks read as the Nile Delta raised into the sky.", "fact": "It holds the Triangulum Galaxy (M33), third-largest in our Local Group and one of the most distant objects visible to the naked eye on a dark night.", "figure": {"f": "triangulum", "m": [0.044898, 0.0, 0.0, 0.044898, 32.308244, 17.949062], "alpha": 0.9}, "stars": [[92, 98], [50, 93], [8, 88]], "slots": [[66, 40], [38, 28], [30, 34]], "blockers": [], "links": [[0, 1], [1, 2], [2, 0]], "deepStory": "Some Greek tellings make the triangle Sicily itself, the three cornered island torn from the foot of Italy. Zeus sets it in the sky where the gods can keep watch on it."},
-  {"name": "Aries", "depicts": "The golden-fleeced Ram", "story": "The golden-fleeced ram whose fleece Jason and the Argonauts later crossed the world to steal.", "fact": "Two thousand years ago the spring equinox point sat in Aries and is still called the First Point of Aries, though precession has since carried it into Pisces.", "figure": {"f": "aries", "m": [0.05741, 0.0, 0.0, 0.05741, 27.648147, 17.844407], "alpha": 0.9}, "stars": [[8, 88], [50, 93], [92, 98]], "slots": [[28, 30], [56, 40], [68, 48]], "blockers": [], "links": [[0, 1], [1, 2]], "deepStory": "The ram gives up its own life to save the children who ride it to safety. Phrixus reaches Colchis alive, but his sister Helle falls from its back into the sea that still bears her name."},
-  {"name": "Canis Minor", "depicts": "The Little Dog, trotting at Orion\u2019s heels", "story": "The smaller of Orion\u2019s two hunting dogs, trotting faithfully behind the hunter with one of the sky\u2019s brightest stars at its collar.", "fact": "Procyon means \u201cbefore the dog\u201d in Greek: it rises just before Sirius, the Dog Star, and so announces the greater dog\u2019s arrival.", "figure": {"f": "canis-minor", "m": [0.069475, 0.0, 0.0, 0.069475, 27.266786, 18.839596], "alpha": 0.9}, "stars": [[8, 88], [50, 93], [92, 98]], "slots": [[30, 40], [58, 28], [74, 44]], "blockers": [], "links": [[0, 1], [1, 2]], "deepStory": "Some say the little dog is Maera, who leads Icarius's daughter to her murdered father's body. The dog then dies of grief beside it, faithful past the point where faithfulness can help."},
-  {"name": "Cancer", "depicts": "The Crab that pinched a hero", "story": "Karkinos, the crab that pinched Hercules in the middle of his fight with the Hydra; a grateful Hera set it in the sky for its one brave moment.", "fact": "Cancer is the faintest zodiac constellation, but it cradles the Beehive Cluster (Praesepe), a swarm of about a thousand stars known since antiquity.", "figure": {"f": "cancer", "m": [0.066345, 0.007607, -0.007607, 0.066345, 26.13193, 17.347397], "alpha": 0.9}, "stars": [[36, 93], [64, 98], [8, 88], [92, 90]], "slots": [[50, 36], [54, 22], [34, 24], [64, 58]], "blockers": [], "links": [[0, 1], [0, 2], [0, 3]], "deepStory": "The pinch only slows Hercules for a moment. He crushes the crab under his heel, and Hera raises the broken creature because it died obeying her."},
+  {"name": "Aries", "depicts": "The golden-fleeced Ram", "story": "The golden-fleeced ram whose fleece Jason and the Argonauts later crossed the world to steal.", "fact": "Two thousand years ago the spring equinox point sat in Aries and is still called the First Point of Aries, though precession has since carried it into Pisces.", "figure": {"f": "aries", "m": [0.05741, 0.0, 0.0, 0.05741, 27.648147, 17.844407], "alpha": 0.9}, "stars": [[8, 88], [47, 60], [55, 61]], "slots": [[28, 30], [56, 40], [68, 48]], "blockers": [], "links": [[0, 1], [1, 2]], "deepStory": "The ram gives up its own life to save the children who ride it to safety. Phrixus reaches Colchis alive, but his sister Helle falls from its back into the sea that still bears her name."},
+  {"name": "Canis Minor", "depicts": "The Little Dog, trotting at Orion\u2019s heels", "story": "The smaller of Orion\u2019s two hunting dogs, trotting faithfully behind the hunter with one of the sky\u2019s brightest stars at its collar.", "fact": "Procyon means \u201cbefore the dog\u201d in Greek: it rises just before Sirius, the Dog Star, and so announces the greater dog\u2019s arrival.", "figure": {"f": "canis-minor", "m": [0.069475, 0.0, 0.0, 0.069475, 27.266786, 18.839596], "alpha": 0.9}, "stars": [[41, 61], [56, 63], [20, 96]], "slots": [[30, 40], [58, 28], [74, 44]], "blockers": [], "links": [[0, 1], [1, 2]], "deepStory": "Some say the little dog is Maera, who leads Icarius's daughter to her murdered father's body. The dog then dies of grief beside it, faithful past the point where faithfulness can help."},
+  {"name": "Cancer", "depicts": "The Crab that pinched a hero", "story": "Karkinos, the crab that pinched Hercules in the middle of his fight with the Hydra; a grateful Hera set it in the sky for its one brave moment.", "fact": "Cancer is the faintest zodiac constellation, but it cradles the Beehive Cluster (Praesepe), a swarm of about a thousand stars known since antiquity.", "figure": {"f": "cancer", "m": [0.066345, 0.007607, -0.007607, 0.066345, 26.13193, 17.347397], "alpha": 0.9}, "stars": [[43, 60], [64, 98], [8, 88], [53, 66]], "slots": [[50, 36], [54, 22], [34, 24], [64, 58]], "blockers": [], "links": [[0, 1], [0, 2], [0, 3]], "deepStory": "The pinch only slows Hercules for a moment. He crushes the crab under his heel, and Hera raises the broken creature because it died obeying her."},
   {"name": "Sagitta", "hint": "A moonrock wanders this sky on a slow road, and its pull wanders with it. Time your ripples to its passing.", "depicts": "The Arrow of Hercules", "story": "The arrow of Hercules, which shot the eagle that tormented Prometheus (in other tellings, an arrow of Apollo).", "fact": "Sagitta is the third-smallest constellation in the sky, and one of the few whose shape needs no imagination at all: it simply is an arrow.", "figure": {"f": "sagitta", "m": [0.067934, 0.0, 0.0, 0.067934, 22.509823, 18.661893], "alpha": 0.9}, "stars": [[8, 88], [36, 93], [64, 98], [92, 90]], "slots": [[22, 34], [44, 32], [70, 28], [72, 42]], "blockers": [[56, 56, 8, 0.9]], "links": [[0, 1], [1, 2], [1, 3]], "orbit": {"blocker": 0, "cx": 46, "cy": 56, "rx": 10, "ry": 7, "period": 30, "phase": 0}, "deepStory": "The arrows of Hercules carry Hydra venom on their points. Years later one of them falls by accident and wounds his teacher Chiron, bringing him a pain that never ends."},
   {"name": "Libra", "depicts": "The Scales of Justice", "story": "The only zodiac sign that is a thing, not a creature: the scales of Justice, held by the maiden Astraea in neighboring Virgo.", "fact": "Its two brightest stars are Zubeneschamali and Zubenelgenubi, Arabic for \"northern claw\" and \"southern claw,\" leftovers from when they belonged to the Scorpion.", "figure": {"f": "libra", "m": [0.080319, 0.0, 0.0, 0.080319, 17.607296, 8.964746], "alpha": 0.9}, "stars": [[36, 93], [92, 90], [8, 88], [64, 98]], "slots": [[42, 20], [66, 34], [26, 30], [54, 56]], "blockers": [], "links": [[0, 1], [1, 2], [1, 3]], "deepStory": "Before the scales stand alone, these stars are the claws of the Scorpion reaching forward. Rome cuts them free and makes a balance of them, as if justice begins where the sting is taken away."},
   {"name": "Canes Venatici", "depicts": "The Hunting Dogs, straining at the herdsman\u2019s leash", "story": "Asterion and Chara, the two hunting dogs Bootes holds on a leash as he drives the bears around the pole, given their own constellation by Hevelius in 1687.", "fact": "Its heart star is Cor Caroli, \u201cCharles\u2019s Heart,\u201d named for King Charles I; the constellation also holds the Whirlpool Galaxy, the first spiral ever sketched.", "figure": {"f": "canes-venatici", "m": [0.079734, -0.014473, 0.014473, 0.079734, 13.416781, 11.59143], "alpha": 0.9}, "stars": [[92, 90], [64, 98], [36, 93], [8, 88]], "slots": [[62, 24], [48, 42], [30, 30], [22, 50]], "blockers": [], "links": [[0, 1], [1, 2], [2, 3]], "deepStory": "The dogs chase the bears around the pole night after night and never close the distance. Their hunt has no kill at the end of it, only the turning."},
   {"name": "Antlia", "depicts": "The Air Pump, a machine of mist and starlight", "story": "No myth at all: the air pump from the 17th-century physics laboratory, drawn into the southern sky by Nicolas-Louis de Lacaille in the 1750s to honor Robert Boyle\u2019s experiments.", "fact": "Antlia is one of the faintest constellations in the sky; its brightest star shines at only magnitude 4.25, so it takes a dark night to find the pump at all.", "figure": {"f": "antlia", "m": [0.037727, 0.000715, -0.000715, 0.037727, 42.055183, 30.401379], "alpha": 0.9}, "stars": [[8, 88], [36, 93], [92, 90], [64, 98]], "slots": [[34, 44], [52, 30], [66, 38], [56, 54]], "blockers": [], "links": [[0, 1], [1, 2], [2, 3], [3, 0]], "deepStory": "Boyle's pump proves its power by emptying a glass chamber of air while a bird or a mouse struggles inside it. The instrument in the sky is quiet, but its first lessons are learned from small deaths."},
-  {"name": "Caelum", "depicts": "The Chisel, the sculptor\u2019s tool", "story": "The engraver\u2019s chisel, another of Lacaille\u2019s workshop tools set in the southern sky in the 1750s, a tribute to the arts rather than any legend.", "fact": "Caelum is the eighth-smallest constellation in the sky, and holds no star brighter than magnitude 4.4; it is a connoisseur\u2019s constellation.", "figure": {"f": "caelum", "m": [0.054959, -0.001345, 0.001345, 0.054959, 29.13594, 19.57409], "alpha": 0.9}, "stars": [[8, 88], [36, 93], [92, 90], [64, 98]], "slots": [[36, 26], [48, 40], [62, 34], [58, 54]], "blockers": [], "links": [[0, 1], [1, 2], [1, 3]], "deepStory": "The chisel belongs to the engraver who cuts the plates for the star atlases themselves. Without such a tool no chart of the southern sky reaches paper, and the instrument hides in the sky it helps to print."},
+  {"name": "Caelum", "depicts": "The Chisel, the sculptor\u2019s tool", "story": "The engraver\u2019s chisel, another of Lacaille\u2019s workshop tools set in the southern sky in the 1750s, a tribute to the arts rather than any legend.", "fact": "Caelum is the eighth-smallest constellation in the sky, and holds no star brighter than magnitude 4.4; it is a connoisseur\u2019s constellation.", "figure": {"f": "caelum", "m": [0.054959, -0.001345, 0.001345, 0.054959, 29.13594, 19.57409], "alpha": 0.9}, "stars": [[8, 88], [43, 60], [92, 90], [50, 65]], "slots": [[36, 26], [48, 40], [62, 34], [58, 54]], "blockers": [], "links": [[0, 1], [1, 2], [1, 3]], "deepStory": "The chisel belongs to the engraver who cuts the plates for the star atlases themselves. Without such a tool no chart of the southern sky reaches paper, and the instrument hides in the sky it helps to print."},
   {"name": "Coma Berenices", "depicts": "The Hair of Queen Berenice, sacrificed and set in stars", "story": "Queen Berenice of Egypt vowed her beautiful hair for her husband\u2019s safe return from war; she cut it off, it vanished from the temple, and the court astronomer found it shining in the sky.", "fact": "Coma Berenices holds the north galactic pole, so we look out of the Milky Way\u2019s disk here: the little patch swarms with a thousand distant galaxies.", "figure": {"f": "coma-berenices", "m": [0.051361, 0.010586, -0.010586, 0.051361, 29.921477, 25.584201], "alpha": 0.9}, "stars": [[64, 98], [8, 88], [92, 90], [36, 93]], "slots": [[56, 26], [40, 38], [66, 48], [48, 56]], "blockers": [], "links": [[0, 1], [1, 3], [0, 2]], "deepStory": "The lock vanishes from the temple, and no one ever finds the thief. Conon the astronomer saves the queen's vow and the priests alike by declaring the gods have taken it, a claim no one on earth can test."},
   {"name": "Circinus", "depicts": "The Compasses, the draftsman\u2019s dividers", "story": "A pair of drafting compasses, drawn by Lacaille beside the Southern Triangle, part of the surveyor\u2019s toolkit he scattered across the southern sky.", "fact": "Behind Circinus\u2019s faint stars hides the Circinus Galaxy, one of the closest great galaxies to our own, unseen until 1977 because the Milky Way\u2019s dust blocks it.", "figure": {"f": "circinus", "m": [0.061943, 0.008194, -0.008194, 0.061943, 32.027242, 22.511979], "alpha": 0.9}, "stars": [[8, 88], [64, 98], [36, 93], [92, 90]], "slots": [[40, 30], [60, 24], [54, 48], [70, 44]], "blockers": [[56, 62, 8, 0.9]], "links": [[0, 1], [0, 2], [2, 3]], "deepStory": "A drafting compass draws a perfect circle and ends where it begins. Lacaille sets his beside the Triangle, as if the southern sky itself still needs measuring before it can be trusted."},
   {"name": "Cassiopeia \u00b7 The Far Shore", "depicts": "The Queen on her throne, circling the pole", "story": "The vain queen who boasted her daughter outshone the sea nymphs; she circles the pole on her throne, spending half of every night upside down as her punishment.", "fact": "In 1572 a new star blazed out in Cassiopeia, Tycho's supernova, brighter than Venus and visible in daylight, proof that the heavens themselves could change.", "figure": {"f": "cassiopeia", "m": [0.135273, -0.002318, 0.002318, 0.135273, 1.764336, -1.257844], "alpha": 0.9}, "stars": [[20, 90], [50, 56], [36, 43], [80, 30], [76, 17]], "slots": [[16, 26], [34, 42], [50, 27], [68, 44], [86, 29]], "blockers": [[20, 75, 7, 0], [20, 101, 7, 0], [7, 88, 7, 0], [33, 88, 7, 0], [36, 24, 4, 0.5], [50, 58, 9, 1.0]], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "setpiece": true, "baseName": "Cassiopeia", "spTitle": "The Far Shore", "gates": [[20, 82, 26, 36, 25]], "hint": "One star is shut in a cell of stone, and the only door is a gate. Send it through, and let the moonrock beyond bend it home.", "deepStory": "Her boast brings a flood on Ethiopia and a monster to its shore, and the price falls on her daughter, not on her. She keeps her throne, but the turning sky dips her headfirst toward the sea she offended, night after night."},
   {"name": "Cassiopeia", "depicts": "The Queen on her throne, circling the pole", "story": "The vain queen who boasted her daughter outshone the sea nymphs; she circles the pole on her throne, spending half of every night upside down as her punishment.", "fact": "In 1572 a new star blazed out in Cassiopeia, Tycho's supernova, brighter than Venus and visible in daylight, proof that the heavens themselves could change.", "figure": {"f": "cassiopeia", "m": [0.135273, -0.002318, 0.002318, 0.135273, 1.764336, -1.257844], "alpha": 0.9}, "stars": [[8, 88], [29, 93], [50, 98], [71, 90], [92, 95]], "slots": [[16, 26], [34, 42], [50, 27], [68, 44], [86, 29]], "blockers": [[50, 58, 9, 1.0]], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "deepStory": "Her boast brings a flood on Ethiopia and a monster to its shore, and the price falls on her daughter, not on her. She keeps her throne, but the turning sky dips her headfirst toward the sea she offended, night after night."},
   {"name": "Pyxis", "hint": "A current crosses this sky, and every star that comes home turns its flow. Ride it while it runs your way.", "depicts": "The Mariner\u2019s Compass, needle swinging", "story": "The magnetic compass from the great ship Argo, split off by Lacaille when he divided the old Argo Navis into its modern pieces; the compass that steered Jason\u2019s crew.", "fact": "Pyxis points into one of the Milky Way\u2019s richest fields, and its star T Pyxidis is a recurrent nova that has erupted six times since 1890.", "figure": {"f": "pyxis", "m": [0.050451, 0.005871, -0.005871, 0.050451, 30.872826, 27.765936], "alpha": 0.9}, "stars": [[8, 88], [64, 98], [92, 90], [36, 93]], "slots": [[38, 42], [54, 30], [66, 44], [50, 56]], "blockers": [], "current": [0, 64, 100, 82, 6, 0], "links": [[0, 1], [1, 2], [0, 3]], "tide": true, "deepStory": "The Argo sails long before any mariner owns a magnetic compass. Lacaille gives Jason a tool his age never knew, and the old ship loses a piece of its own hull to make room for it."},
   {"name": "Vulpecula", "hint": "One of these stars is a comet and never rests. Bend its path until a ring can catch it as it passes.", "depicts": "The Fox, running through the summer Milky Way", "story": "Hevelius\u2019s little fox, drawn in 1687 carrying a goose in its jaws across the summer Milky Way; the goose is gone from the modern chart, but the fox still runs.", "fact": "Vulpecula holds the Dumbbell Nebula, the first planetary nebula ever found, and in 1967 its stars hid PSR B1919+21, the first pulsar ever detected.", "figure": {"f": "vulpecula", "m": [0.089462, 0.001419, -0.001419, 0.089462, 16.719715, 21.670329], "alpha": 0.9}, "stars": [[36, 93], [92, 90], [8, 88], [64, 64, "comet", -9, 3]], "slots": [[48, 34], [62, 26], [36, 48], [58, 54]], "blockers": [], "links": [[0, 1], [0, 2], [0, 3]], "deepStory": "Hevelius pairs the fox with a goose in its jaws, and later charts quietly take the goose away. The fox keeps running through the Milky Way with its mouth empty."},
-  {"name": "Equuleus", "depicts": "The Little Horse, only a head above the mist", "story": "The foal, sometimes said to be Celeris, brother of Pegasus, given by Mercury to Castor; only its head shows above the celestial waters.", "fact": "Equuleus is the second-smallest constellation in the entire sky, beaten only by Crux, and was already old when Ptolemy listed it.", "figure": {"f": "equuleus", "m": [0.063096, -0.017749, 0.017749, 0.063096, 31.528292, 10.12473], "alpha": 0.9}, "stars": [[36, 93], [92, 90], [8, 88], [64, 98]], "slots": [[44, 36], [62, 26], [30, 48], [58, 52]], "blockers": [], "links": [[0, 1], [0, 2], [0, 3]], "deepStory": "Another telling makes the foal Hippe, daughter of Chiron, who hides among the stars to keep her father from finding her. Only her head shows, because she still turns away."},
+  {"name": "Equuleus", "depicts": "The Little Horse, only a head above the mist", "story": "The foal, sometimes said to be Celeris, brother of Pegasus, given by Mercury to Castor; only its head shows above the celestial waters.", "fact": "Equuleus is the second-smallest constellation in the entire sky, beaten only by Crux, and was already old when Ptolemy listed it.", "figure": {"f": "equuleus", "m": [0.063096, -0.017749, 0.017749, 0.063096, 31.528292, 10.12473], "alpha": 0.9}, "stars": [[41, 60], [92, 90], [33, 61], [64, 98]], "slots": [[44, 36], [62, 26], [30, 48], [58, 52]], "blockers": [], "links": [[0, 1], [0, 2], [0, 3]], "deepStory": "Another telling makes the foal Hippe, daughter of Chiron, who hides among the stars to keep her father from finding her. Only her head shows, because she still turns away."},
   {"name": "Mensa", "depicts": "Table Mountain, the flat-topped peak above Cape Town", "story": "The only constellation named for a real place on Earth: Table Mountain in South Africa, under which Lacaille made his southern star catalogue in 1751-52.", "fact": "Mensa is the faintest constellation of all 88, and part of the Large Magellanic Cloud, a satellite galaxy of our own, spills across its border.", "figure": {"f": "mensa", "m": [0.070186, -0.004123, 0.004123, 0.070186, 23.535859, 25.588614], "alpha": 0.9}, "stars": [[8, 88], [64, 98], [92, 90], [36, 93]], "slots": [[38, 44], [54, 32], [66, 42], [48, 56]], "blockers": [], "links": [[0, 1], [1, 2], [0, 3]], "deepStory": "Lacaille works at the Cape while the colony below the mountain runs on enslaved labor. His catalogue of nearly ten thousand southern stars is made in a place whose own people go unnamed in it."},
   {"name": "Fornax", "hint": "One star is heavy, and ripples barely move it. Short, close taps, and let the ring\u2019s own pull finish the job.", "depicts": "The Furnace, the chemist\u2019s hearth", "story": "The chemical furnace of the alchemists and early chemists, set in the sky by Lacaille, who first called it Fornax Chemica in honor of Antoine Lavoisier\u2019s science.", "fact": "The Hubble Ultra Deep Field, the deepest photograph ever taken, was aimed at an \u201cempty\u201d spot in Fornax and found some ten thousand galaxies there.", "figure": {"f": "fornax", "m": [0.071568, 0.012195, -0.012195, 0.071568, 25.402357, 19.183451], "alpha": 0.9}, "stars": [[8, 88, "heavy"], [64, 98], [36, 93], [92, 90]], "slots": [[40, 34], [58, 28], [50, 50], [68, 46]], "blockers": [], "links": [[0, 1], [1, 3], [0, 2]], "deepStory": "Lavoisier, the chemist the furnace honors, loses his head to the guillotine in the Revolution. The furnace keeps burning in the sky long after the fire of his own laboratory goes out."},
-  {"name": "Sextans", "depicts": "The Sextant, the astronomer\u2019s own instrument", "story": "Hevelius\u2019s own sextant, the great brass instrument he measured the sky with for decades, placed among the stars in 1687 after the original burned in a fire at his observatory.", "fact": "Hevelius named it for the lost instrument and refused to let the fire win: the sextant that burned in 1679 hangs in the sky to this day.", "figure": {"f": "sextans", "m": [0.04086, 0.006782, -0.006782, 0.04086, 36.102682, 26.984693], "alpha": 0.9}, "stars": [[8, 88], [64, 98], [36, 93], [92, 90]], "slots": [[42, 32], [58, 26], [52, 48], [68, 42]], "blockers": [], "links": [[0, 1], [0, 2], [1, 3]], "deepStory": "The fire takes Hevelius's observatory, his instruments, and years of his work in a single night. He rebuilds and goes on measuring the sky with his own eyes, refusing the new telescopic sights to the end."},
+  {"name": "Sextans", "depicts": "The Sextant, the astronomer\u2019s own instrument", "story": "Hevelius\u2019s own sextant, the great brass instrument he measured the sky with for decades, placed among the stars in 1687 after the original burned in a fire at his observatory.", "fact": "Hevelius named it for the lost instrument and refused to let the fire win: the sextant that burned in 1679 hangs in the sky to this day.", "figure": {"f": "sextans", "m": [0.04086, 0.006782, -0.006782, 0.04086, 36.102682, 26.984693], "alpha": 0.9}, "stars": [[37, 60], [64, 98], [44, 61], [92, 90]], "slots": [[42, 32], [58, 26], [52, 48], [68, 42]], "blockers": [], "links": [[0, 1], [0, 2], [1, 3]], "deepStory": "The fire takes Hevelius's observatory, his instruments, and years of his work in a single night. He rebuilds and goes on measuring the sky with his own eyes, refusing the new telescopic sights to the end."},
   {"name": "Triangulum Australe", "depicts": "The Southern Triangle, the surveyor\u2019s three points", "story": "The southern echo of the northern Triangle, charted by Dutch navigators in the 1590s and drawn by Plancius, a surveyor\u2019s triangle for southern seas.", "fact": "Its brightest star, Atria, is simply short for Alpha Trianguli Australis, a name made of the constellation\u2019s own initials.", "figure": {"f": "triangulum-australe", "m": [0.056622, -0.001891, 0.001891, 0.056622, 29.762112, 21.855678], "alpha": 0.9}, "stars": [[36, 93], [8, 88], [92, 90], [64, 98]], "slots": [[50, 54], [32, 28], [68, 30], [56, 40]], "blockers": [], "links": [[1, 3], [3, 2], [2, 0], [0, 1]], "deepStory": "Pieter Keyser charts these southern stars from the deck of a Dutch ship and dies in Sumatra before he comes home. His measurements sail back without him and give the Triangle to the charts."},
   {"name": "Norma", "depicts": "The Square, the carpenter\u2019s measure", "story": "The carpenter\u2019s square and level, one more tool from Lacaille\u2019s southern workshop, drawn beside the Altar where the Milky Way runs thick.", "fact": "Norma has no alpha or beta star at all: its brightest stars were re-lettered when the constellation\u2019s borders were redrawn, and the top letters went to Scorpius.", "figure": {"f": "norma", "m": [0.053802, 0.017672, -0.017672, 0.053802, 20.944597, 24.638897], "alpha": 0.9}, "stars": [[8, 88], [64, 98], [36, 93], [92, 90]], "slots": [[36, 30], [56, 26], [48, 48], [66, 44]], "blockers": [[61, 62, 8, 0.9]], "links": [[0, 1], [0, 2], [1, 3], [2, 3]], "orbit": {"blocker": 0, "cx": 52, "cy": 62, "rx": 9, "ry": 6, "period": 38, "phase": 0}, "deepStory": "The square loses its brightest stars when the borders are redrawn and Scorpius takes them. It keeps the tool's shape but not its first letters, a level left to measure without its strongest marks."},
   {"name": "Pictor", "depicts": "The Painter\u2019s Easel, canvas of starlight", "story": "The painter\u2019s easel, set in the southern sky by Lacaille, who first drew it as a full easel and canvas before later atlases shortened the name.", "fact": "Its star Beta Pictoris is wrapped in a glowing disk of dust and rubble where planets are being born, and hosts one of the first exoplanets ever photographed directly.", "figure": {"f": "pictor", "m": [0.063266, 0.0, 0.0, 0.063266, 27.900775, 19.192592], "alpha": 0.9}, "stars": [[36, 93], [64, 98], [8, 88], [92, 90]], "slots": [[42, 28], [58, 40], [34, 50], [64, 56]], "blockers": [], "links": [[0, 1], [0, 2], [1, 3]], "deepStory": "Lacaille first draws a full easel and canvas, an artist's whole working place. Later atlases shorten it to the easel alone, as if the picture itself were never finished."},
@@ -445,23 +476,23 @@ var LEVELS = [
   {"name": "Reticulum", "hint": "Twin gates are linked. A star that enters one leaves by the other, turned on its way.", "depicts": "The Reticle, the little net in the eyepiece", "story": "The reticle, the tiny net of crosshairs in a telescope\u2019s eyepiece that let Lacaille measure star positions to a hair\u2019s breadth; the smallest tool in the sky.", "fact": "Reticulum\u2019s stars Zeta 1 and Zeta 2, a wide pair of Sun-like stars, became famous in UFO lore as the supposed home of the greys, though astronomers find them perfectly ordinary suns.", "figure": {"f": "reticulum", "m": [0.067075, 0.001601, -0.001601, 0.067075, 25.704576, 19.449222], "alpha": 0.9}, "stars": [[29, 93], [71, 90], [8, 88], [92, 95], [50, 98]], "slots": [[40, 30], [54, 40], [34, 50], [62, 52], [48, 58]], "blockers": [], "gates": [[16, 68, 84, 34, 25]], "links": [[0, 1], [0, 2], [1, 3], [2, 4]], "deepStory": "The reticle begins as a small net of fine threads in an eyepiece at the Cape. Two of its ordinary suns later enter the Hill star map and are named in story after story as the home of visitors no instrument has ever found."},
   {"name": "Orion", "depicts": "The Hunter, club raised, a lion\u2019s skin over one arm", "story": "Orion boasted that he could kill every beast on Earth, so the Earth sent a scorpion to sting him. Zeus set the hunter among the stars and the scorpion on the far side of the sky, so the two never meet: as Scorpius rises, Orion sinks away.", "fact": "His shoulder star Betelgeuse is a red supergiant so vast that, placed where the Sun is, it would swallow every planet out past Mars.", "figure": {"f": "orion", "m": [0.068113, 0.007761, -0.007761, 0.068113, 19.323293, 10.195341], "alpha": 0.88}, "stars": [[8, 88], [83, 90], [36, 90], [27, 98], [45, 95], [73, 98], [17, 93], [92, 95], [64, 93], [55, 88]], "slots": [[30, 24], [68, 27], [50, 16], [44, 42], [50, 40], [57, 38], [37, 60], [72, 57], [52, 49], [51, 55]], "blockers": [], "links": [[0, 2], [2, 1], [0, 3], [1, 5], [3, 4], [4, 5], [3, 6], [5, 7], [4, 8], [8, 9]], "deepStory": "In death Orion still pays for the boast, and the manner of it shifts with the teller. Some say Apollo, fearing the hunter's interest in his sister Artemis, tricks her into shooting him as he swims, and she learns the target only when the body washes ashore."},
   {"name": "Chamaeleon", "hint": "Two of these stars are tied together. Settle one, then swing the other home.", "depicts": "The Chameleon, tongue flicked toward the Fly", "story": "The chameleon, another creature of the East Indies voyages, drawn by Plancius with its long tongue forever flicking toward the Fly in the next constellation.", "fact": "Chamaeleon is one of the smallest and faintest constellations, but it cradles one of the nearest star-forming clouds to Earth, only some 500 light-years away.", "figure": {"f": "chamaeleon", "m": [0.062934, -0.008929, 0.008929, 0.062934, 22.473251, 15.512007], "alpha": 0.9}, "stars": [[29, 93], [50, 98], [92, 95], [71, 90], [8, 88]], "slots": [[34, 36], [48, 28], [62, 40], [52, 54], [24, 50]], "blockers": [], "tether": [0, 1], "links": [[0, 1], [1, 2], [2, 3], [0, 4]], "deepStory": "The chameleon's tongue hangs forever short of the Fly. Plancius sets the two so close that the hunt fills the sky between them and still never ends."},
-  {"name": "Musca", "hint": "One ring wanders. Deliver its star to where the ring is going to be.", "depicts": "The Fly, the chameleon\u2019s eternal target", "story": "The fly, drawn by Plancius as the target of the Chameleon\u2019s tongue; it began its life on the charts as a bee before settling into the fly we know.", "fact": "Musca is the only insect among the 88 constellations, and it holds the Hourglass Nebula, a dying star shaped like an eye staring out of the dark.", "figure": {"f": "musca", "m": [0.068033, 0.011434, -0.011434, 0.068033, 17.247868, 22.56502], "alpha": 0.9}, "stars": [[50, 98], [71, 90], [29, 93], [92, 95], [8, 88]], "slots": [[44, 30, 54, 24, 9], [56, 40], [38, 50], [60, 54], [28, 42]], "blockers": [], "links": [[0, 1], [0, 2], [1, 3], [2, 4]], "deepStory": "The fly begins its chart life as a bee, and loses that name because it clashes with the sacred bull Apis of Egypt. For a time it is also drawn as a flower, as if the charts cannot decide what small thing it is."},
+  {"name": "Musca", "hint": "One ring wanders. Deliver its star to where the ring is going to be.", "depicts": "The Fly, the chameleon\u2019s eternal target", "story": "The fly, drawn by Plancius as the target of the Chameleon\u2019s tongue; it began its life on the charts as a bee before settling into the fly we know.", "fact": "Musca is the only insect among the 88 constellations, and it holds the Hourglass Nebula, a dying star shaped like an eye staring out of the dark.", "figure": {"f": "musca", "m": [0.068033, 0.011434, -0.011434, 0.068033, 17.247868, 22.56502], "alpha": 0.9}, "stars": [[50, 98], [71, 90], [29, 64], [92, 95], [23, 60]], "slots": [[44, 30, 54, 24, 9], [56, 40], [38, 50], [60, 54], [28, 42]], "blockers": [], "links": [[0, 1], [0, 2], [1, 3], [2, 4]], "deepStory": "The fly begins its chart life as a bee, and loses that name because it clashes with the sacred bull Apis of Egypt. For a time it is also drawn as a flower, as if the charts cannot decide what small thing it is."},
   {"name": "Delphinus", "depicts": "The Dolphin that saved a poet", "story": "The dolphin that carried the poet-musician Arion safely to shore when sailors threw him overboard, placed in the sky by a grateful Apollo.", "fact": "Its two brightest stars are Sualocin and Rotanev, which read backwards spell \"Nicolaus Venator,\" the Latin name of the astronomer Niccol\u00f2 Cacciatore, who hid his own name in the sky.", "figure": {"f": "delphinus", "m": [0.084351, -0.008101, 0.008101, 0.084351, 18.664774, 8.351081], "alpha": 0.9}, "stars": [[71, 90], [29, 93], [50, 98], [92, 95], [8, 88]], "slots": [[52, 20], [36, 30], [50, 42], [64, 32], [26, 56]], "blockers": [[56, 56, 7, 0.8]], "links": [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4]], "orbit": {"blocker": 0, "cx": 48, "cy": 56, "rx": 8, "ry": 6, "period": 34, "phase": 0}, "deepStory": "Another dolphin earns this place by finding Amphitrite where she hides from Poseidon and persuading her to return and marry him. The sky rewards the creature that ends her hiding."},
   {"name": "Piscis Austrinus", "hint": "A dim star cannot settle. Drift it through a beacon\u2019s glow to light it, then guide it home.", "depicts": "The Southern Fish, drinking the Water-Bearer\u2019s stream", "story": "The southern fish, drinking the stream that pours from Aquarius\u2019s jar, an ancient figure far older than the zodiac around it.", "fact": "Fomalhaut, its mouth star, was one of the first stars found to wear a ring of dust, and in 2008 astronomers photographed a planet inside that ring.", "figure": {"f": "piscis-austrinus", "m": [0.070125, 0.003934, -0.003934, 0.070125, 23.769881, 29.762232], "alpha": 0.9}, "stars": [[50, 98], [8, 88], [71, 90], [29, 93], [62, 93, "dim"]], "slots": [[50, 30], [34, 42], [58, 48], [40, 56], [66, 58]], "blockers": [], "beacons": [[58, 72]], "links": [[0, 1], [1, 3], [0, 2], [2, 4]], "deepStory": "The planet photographed inside Fomalhaut's ring slowly fades from view in later images. Astronomers now read it as the spreading dust of two colliding worlds, a wreck mistaken for a planet."},
   {"name": "Corvus", "depicts": "The Crow, Apollo\u2019s storyteller", "story": "Apollo's raven, sent to fetch water, dawdled over ripe figs and then lied about a snake; Apollo flung bird, cup, and snake into the sky together, where the crow still rides the serpent's back.", "fact": "Corvus aims its beak at the two colliding Antennae Galaxies, whose long tidal tails are slowly pulling apart in full view of our telescopes.", "figure": {"f": "corvus", "m": [0.09803, 0.011954, -0.011954, 0.09803, 11.370541, 7.309649], "alpha": 0.9}, "stars": [[29, 93], [71, 90], [92, 95], [50, 98], [8, 88]], "slots": [[30, 22], [48, 26], [66, 44], [40, 46], [24, 58]], "blockers": [], "current": [0, 58, 100, 76, -6, 0], "links": [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4]], "tide": true, "deepStory": "The raven's feathers are white before this errand. Apollo blackens them for the lie and sets the cup forever within sight and out of reach, so the bird rides the serpent thirsty."},
   {"name": "Dorado", "hint": "A still nebula breathes in this sky, swelling wide and sighing small. Stars inside it drift slow, and slower.", "depicts": "The Swordfish, the dolphinfish of southern seas", "story": "The dolphinfish (the mahi-mahi, called dorado by Spanish sailors), drawn by Plancius from the creatures of the southern voyages, forever chasing the Flying Fish.", "fact": "Most of the Large Magellanic Cloud, our companion galaxy, lies inside Dorado, including the Tarantula Nebula, the most active star nursery in our neighborhood of galaxies.", "figure": {"f": "dorado", "m": [0.079858, 0.00102, -0.00102, 0.079858, 14.162136, 25.19743], "alpha": 0.9}, "stars": [[50, 98], [71, 90], [29, 93], [92, 95], [8, 88]], "slots": [[40, 28], [56, 38], [34, 48], [62, 54], [24, 38]], "blockers": [], "nebula": [[43, 62, 22, 12]], "links": [[0, 1], [0, 2], [2, 4], [1, 3]], "breath": {"period": 11, "phase": 0}, "deepStory": "In 1987 a star dies in the Large Magellanic Cloud inside Dorado, the first supernova the naked eye can see in almost four centuries. For weeks a new light burns where no light was, and then it fades into the Tarantula's glow."},
   {"name": "Crater", "depicts": "The Cup, Apollo\u2019s own goblet", "story": "Apollo\u2019s cup, which his crow was sent to fill at a spring; the bird dallied, lied, and now cup, crow, and serpent ride the sky together as a warning.", "fact": "Crater is an ancient constellation, one of Ptolemy\u2019s original 48, and Babylonian star-lore saw the same cup in these stars three thousand years ago.", "figure": {"f": "crater", "m": [0.059143, -0.032936, 0.032936, 0.059143, 36.89444, 11.531178], "alpha": 0.9}, "stars": [[29, 93], [50, 98], [92, 95], [71, 90], [8, 88]], "slots": [[36, 44], [50, 28], [62, 36], [58, 54], [28, 56]], "blockers": [], "current": [0, 64, 100, 82, 6, 0], "links": [[1, 2], [2, 3], [1, 0], [0, 4], [3, 4]], "deepStory": "Apollo sets the water snake between the crow and the cup. The bird can see what it was sent for and can never reach it, and the punishment renews itself every night."},
   {"name": "Hydrus", "depicts": "The Little Water Snake, slipping between the Clouds", "story": "The little water snake of the far south, drawn by Plancius to slip between the two Magellanic Clouds, the southern sky\u2019s own misty companions.", "fact": "Hydrus\u2019s brightest star, Beta Hydri, is one of the Sun\u2019s near twins and among the closest Sun-like stars, just 24 light-years away.", "figure": {"f": "hydrus", "m": [0.074778, 0.006651, -0.006651, 0.074778, 24.056446, 30.136085], "alpha": 0.9}, "stars": [[8, 88], [29, 93], [71, 90], [50, 98], [92, 95]], "slots": [[30, 28], [44, 42], [60, 34], [56, 54], [72, 46]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[0, 1], [1, 2], [2, 4], [1, 3]], "deepStory": "Beta Hydri is the Sun's near twin and its warning. It has already begun to swell toward old age, showing what the Sun becomes when its long calm ends."},
-  {"name": "Leo Minor", "depicts": "The Little Lion, the cub above the Lion", "story": "The little lion, a cub set above the great Lion by Hevelius in 1687, who admitted he placed it there simply because the shape of the stars suggested it.", "fact": "Leo Minor\u2019s brightest star is officially numbered 46 Leonis Minoris rather than lettered, a quirk of Francis Baily\u2019s 1845 catalogue that was never corrected.", "figure": {"f": "leo-minor", "m": [0.068867, -0.008434, 0.008434, 0.068867, 28.968671, 10.545975], "alpha": 0.9}, "stars": [[50, 98], [29, 93], [92, 95], [8, 88], [71, 90]], "slots": [[52, 30], [38, 40], [64, 44], [30, 54], [58, 56]], "blockers": [], "links": [[0, 1], [1, 3], [0, 2], [2, 4]], "deepStory": "Hevelius sets a lion where no myth asks for one, simply to fill a quiet stretch of sky. The little lion keeps that strangeness: it is a shape seen once and kept, with no story to protect it."},
+  {"name": "Leo Minor", "depicts": "The Little Lion, the cub above the Lion", "story": "The little lion, a cub set above the great Lion by Hevelius in 1687, who admitted he placed it there simply because the shape of the stars suggested it.", "fact": "Leo Minor\u2019s brightest star is officially numbered 46 Leonis Minoris rather than lettered, a quirk of Francis Baily\u2019s 1845 catalogue that was never corrected.", "figure": {"f": "leo-minor", "m": [0.068867, -0.008434, 0.008434, 0.068867, 28.968671, 10.545975], "alpha": 0.9}, "stars": [[50, 98], [29, 93], [70, 60], [8, 88], [66, 67]], "slots": [[52, 30], [38, 40], [64, 44], [30, 54], [58, 56]], "blockers": [], "links": [[0, 1], [1, 3], [0, 2], [2, 4]], "deepStory": "Hevelius sets a lion where no myth asks for one, simply to fill a quiet stretch of sky. The little lion keeps that strangeness: it is a shape seen once and kept, with no story to protect it."},
   {"name": "Scorpius \u00b7 The Chain of Lights", "depicts": "The Scorpion, Orion\u2019s bane", "story": "The scorpion whose sting killed Orion, set on the opposite side of the sky from the hunter, so that to this day Scorpius rises only as Orion flees below the horizon.", "fact": "Its heart, Antares, \"the rival of Mars,\" is a red supergiant some 700 times wider than the Sun; light starting at one side of it would take most of an hour to cross.", "figure": {"f": "scorpius", "m": [0.124342, 0.000276, -0.000276, 0.124342, 7.433353, 8.737542], "alpha": 0.9}, "stars": [[81, 90], [75, 98], [86, 95], [92, 88, "dim"], [70, 93], [64, 88], [58, 95], [53, 90], [47, 98, "dim"], [42, 93], [30, 95], [14, 93], [8, 88], [19, 98, "dim"], [25, 90], [36, 88]], "slots": [[80, 18], [76, 26], [82, 34], [86, 40], [68, 36], [60, 40], [54, 46], [46, 52], [40, 57], [34, 60], [26, 60], [18, 54], [16, 46], [18, 38], [24, 32], [28, 30]], "blockers": [], "current": [0, 64, 100, 84, 7, 0], "links": [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15]], "setpiece": true, "baseName": "Scorpius", "spTitle": "The Chain of Lights", "beacons": [[89.3, 66.4], [43.9, 79.5], [18.6, 71.0]], "hint": "Three stars here sleep dark, and three lamps burn along the scorpion. Wake each sleeper at its lamp and walk it home.", "deepStory": "The scorpion is small beside Orion, and that is the point the story keeps. One sting does what no beast the hunter boasts of killing can do, and the gods set the creature where its rising still puts the great hunter to flight."},
   {"name": "Microscopium", "depicts": "The Microscope, lens turned to the small", "story": "The microscope, Lacaille\u2019s tribute to the instrument that opened the small world, set among his southern tools in the 1750s.", "fact": "Microscopium\u2019s star AU Microscopii wears a glowing edge-on disk of dust, one of the best places astronomers watch new planets being assembled.", "figure": {"f": "microscopium", "m": [0.092574, -0.009565, 0.009565, 0.092574, 15.09805, 6.494545], "alpha": 0.9}, "stars": [[29, 93], [50, 98], [92, 95], [71, 90], [8, 88]], "slots": [[36, 30], [48, 44], [62, 34], [56, 54], [28, 50]], "blockers": [], "links": [[0, 1], [1, 2], [1, 3], [0, 4]], "deepStory": "The first microscopes turn a flea into a monster and a louse into an armored beast. Lacaille's small instrument in the sky honors the tool that makes the familiar world strange at close sight."},
   {"name": "Lyra", "depicts": "The Lyre of Orpheus", "story": "The lyre of Orpheus, whose playing charmed animals, trees, stones, and at last the king of the dead himself; when Orpheus died, Zeus set the lyre among the stars.", "fact": "Vega was the north pole star about 12,000 years ago and will be again in some 13,500 years; the little Ring Nebula hides between the parallelogram's two southern stars.", "figure": {"f": "lyra", "m": [0.069305, -0.021982, 0.021982, 0.069305, 31.506164, 5.155155], "alpha": 0.9}, "stars": [[14, 88, "shy"], [75, 95], [58, 90], [42, 98], [8, 64, "comet", 9, 3], [25, 93]], "slots": [[66, 18], [58, 15], [52, 28], [44, 46], [28, 52], [36, 34]], "blockers": [], "links": [[0, 1], [0, 2], [2, 3], [3, 4], [4, 5], [5, 2]], "hint": "One star here is shy of the ripple and bolts from its touch. Do not chase it. Press, hold, and draw it home.", "deepStory": "Orpheus looks back and loses Eurydice a second time, and later the women of Thrace tear him apart beside the river. His head floats to Lesbos still singing, while the lyre alone goes up into the stars."},
   {"name": "Scorpius", "depicts": "The Scorpion, Orion\u2019s bane", "story": "The scorpion whose sting killed Orion, set on the opposite side of the sky from the hunter, so that to this day Scorpius rises only as Orion flees below the horizon.", "fact": "Its heart, Antares, \"the rival of Mars,\" is a red supergiant some 700 times wider than the Sun; light starting at one side of it would take most of an hour to cross.", "figure": {"f": "scorpius", "m": [0.124342, 0.000276, -0.000276, 0.124342, 7.433353, 8.737542], "alpha": 0.9}, "stars": [[81, 90], [75, 98], [86, 95], [92, 88], [70, 93], [64, 88], [58, 95], [53, 90], [47, 98], [42, 93], [30, 95], [14, 93], [8, 88], [19, 98], [25, 90], [36, 88]], "slots": [[80, 18], [76, 26], [82, 34], [86, 40], [68, 36], [60, 40], [54, 46], [46, 52], [40, 57], [34, 60], [26, 60], [18, 54], [16, 46], [18, 38], [24, 32], [28, 30]], "blockers": [], "current": [0, 64, 100, 84, 7, 0], "links": [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15]], "deepStory": "The scorpion is small beside Orion, and that is the point the story keeps. One sting does what no beast the hunter boasts of killing can do, and the gods set the creature where its rising still puts the great hunter to flight."},
-  {"name": "Apus", "depicts": "The Bird of Paradise, plumes trailing", "story": "The bird of paradise, whose gorgeous plumes reached Europe before any living bird did, charted by Dutch navigators and set in the far southern sky by Plancius.", "fact": "Early naturalists thought the bird of paradise had no feet, since trade skins arrived without them, so Apus\u2019s name literally means \u201cfootless.\u201d", "figure": {"f": "apus", "m": [0.109883, -0.01338, 0.01338, 0.109883, 7.527713, -1.277554], "alpha": 0.9}, "stars": [[29, 93], [50, 98], [92, 95], [71, 90], [8, 88]], "slots": [[36, 30], [50, 44], [64, 26], [58, 54], [26, 48]], "blockers": [], "links": [[0, 1], [1, 3], [0, 4], [1, 2]], "deepStory": "The trade skins reach Europe with their feet cut away by the hunters who prepare them. Naturalists conclude the living bird never lands at all, and flies until the day it falls dead out of the sky."},
+  {"name": "Apus", "depicts": "The Bird of Paradise, plumes trailing", "story": "The bird of paradise, whose gorgeous plumes reached Europe before any living bird did, charted by Dutch navigators and set in the far southern sky by Plancius.", "fact": "Early naturalists thought the bird of paradise had no feet, since trade skins arrived without them, so Apus\u2019s name literally means \u201cfootless.\u201d", "figure": {"f": "apus", "m": [0.109883, -0.01338, 0.01338, 0.109883, 7.527713, -1.277554], "alpha": 0.9}, "stars": [[37, 63], [45, 59], [92, 95], [71, 90], [8, 88]], "slots": [[36, 30], [50, 44], [64, 26], [58, 54], [26, 48]], "blockers": [], "links": [[0, 1], [1, 3], [0, 4], [1, 2]], "deepStory": "The trade skins reach Europe with their feet cut away by the hunters who prepare them. Naturalists conclude the living bird never lands at all, and flies until the day it falls dead out of the sky."},
   {"name": "Horologium", "depicts": "The Pendulum Clock, ticking in the southern dark", "story": "The pendulum clock, Lacaille\u2019s tribute to the instrument that made precise astronomy possible, honoring Christiaan Huygens, who built the first one in 1656.", "fact": "Horologium is so faint that none of its stars has a traditional name, yet it holds a globular cluster, NGC 1261, some 50,000 light-years away.", "figure": {"f": "horologium", "m": [0.152669, 0.036214, -0.036214, 0.152669, 7.339607, 5.140818], "alpha": 0.9}, "stars": [[29, 93], [50, 98], [92, 95], [71, 90], [8, 88]], "slots": [[36, 32], [50, 44], [62, 30], [56, 56], [26, 50]], "blockers": [], "links": [[0, 1], [1, 3], [0, 4], [1, 2]], "deepStory": "Before the pendulum clock, no astronomer can time a star's crossing to the breath. Huygens gives the sky a pulse, and Lacaille hangs the clock where the great river bends, as if time itself flows there."},
   {"name": "Octans", "depicts": "The Octant, marking the still point of the southern sky", "story": "The octant, the navigator\u2019s angle-measurer, set by Lacaille around the south celestial pole itself, the still point the whole southern sky turns about.", "fact": "Octans holds the south celestial pole, but unlike the north it has no bright pole star: Sigma Octantis, the southern Polaris, is barely visible to the naked eye.", "figure": {"f": "octans", "m": [0.050913, 0.009929, -0.009929, 0.050913, 29.847385, 29.430493], "alpha": 0.9}, "stars": [[8, 88], [50, 98], [92, 95], [29, 93], [71, 90]], "slots": [[40, 34], [54, 26], [64, 42], [46, 54], [58, 58]], "blockers": [], "links": [[0, 1], [1, 2], [0, 3], [3, 4]], "deepStory": "Southern sailors get no bright star to steer home by. Their pole sits in Octans, marked by a star so faint that the turning sky seems to wheel around almost nothing at all."},
-  {"name": "Sculptor", "depicts": "The Sculptor, at work in the southern dark", "story": "The sculptor\u2019s studio, set in the sky by Lacaille with a carved head on its table and a chisel beside it, art honored among the instruments.", "fact": "Sculptor holds the south galactic pole, the opposite lookout from Coma Berenices, and the Sculptor Galaxy, a silver coin of a galaxy some 11 million light-years away.", "figure": {"f": "sculptor", "m": [0.051616, 0.009672, -0.009672, 0.051616, 29.228335, 24.863662], "alpha": 0.9}, "stars": [[29, 93], [71, 90], [8, 88], [50, 98], [92, 95]], "slots": [[44, 30], [58, 40], [36, 50], [54, 56], [66, 48]], "blockers": [], "links": [[0, 1], [0, 2], [1, 4], [2, 3]], "deepStory": "Lacaille's first drawing sets a carved head on the sculptor's table, a work still waiting for its body. Later atlases take the studio apart, and the head and the chisel vanish from the modern chart."},
-  {"name": "Scutum", "depicts": "The Shield of Sobieski, raised in victory", "story": "The shield of King John III Sobieski of Poland, raised into the sky by Hevelius in 1684 to honor the king who broke the siege of Vienna the year before.", "fact": "Scutum is the fifth-smallest constellation, yet it holds the Wild Duck Cluster and some of the largest known stars, red supergiants hundreds of times the Sun\u2019s width.", "figure": {"f": "scutum", "m": [0.057457, 0.004128, -0.004128, 0.057457, 27.79359, 19.950886], "alpha": 0.9}, "stars": [[29, 93], [71, 90], [92, 95], [50, 98], [8, 88]], "slots": [[42, 30], [56, 26], [64, 42], [50, 50], [34, 46]], "blockers": [[49, 64, 8, 0.9]], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]], "deepStory": "Hevelius first draws the shield with Sobieski's full coat of arms and a cross upon it. Later charts strip it to a plain shield, and only those who know the siege of Vienna remember whose arms it bore."},
+  {"name": "Sculptor", "depicts": "The Sculptor, at work in the southern dark", "story": "The sculptor\u2019s studio, set in the sky by Lacaille with a carved head on its table and a chisel beside it, art honored among the instruments.", "fact": "Sculptor holds the south galactic pole, the opposite lookout from Coma Berenices, and the Sculptor Galaxy, a silver coin of a galaxy some 11 million light-years away.", "figure": {"f": "sculptor", "m": [0.051616, 0.009672, -0.009672, 0.051616, 29.228335, 24.863662], "alpha": 0.9}, "stars": [[29, 93], [67, 60], [8, 88], [50, 98], [72, 67]], "slots": [[44, 30], [58, 40], [36, 50], [54, 56], [66, 48]], "blockers": [], "links": [[0, 1], [0, 2], [1, 4], [2, 3]], "deepStory": "Lacaille's first drawing sets a carved head on the sculptor's table, a work still waiting for its body. Later atlases take the studio apart, and the head and the chisel vanish from the modern chart."},
+  {"name": "Scutum", "depicts": "The Shield of Sobieski, raised in victory", "story": "The shield of King John III Sobieski of Poland, raised into the sky by Hevelius in 1684 to honor the king who broke the siege of Vienna the year before.", "fact": "Scutum is the fifth-smallest constellation, yet it holds the Wild Duck Cluster and some of the largest known stars, red supergiants hundreds of times the Sun\u2019s width.", "figure": {"f": "scutum", "m": [0.057457, 0.004128, -0.004128, 0.057457, 27.79359, 19.950886], "alpha": 0.9}, "stars": [[29, 93], [71, 90], [92, 95], [50, 98], [8, 88]], "slots": [[42, 30], [56, 26], [64, 42], [50, 50], [34, 46]], "blockers": [[59, 70, 8, 0.9]], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]], "deepStory": "Hevelius first draws the shield with Sobieski's full coat of arms and a cross upon it. Later charts strip it to a plain shield, and only those who know the siege of Vienna remember whose arms it bore.", "orbit": {"blocker": 0, "cx": 49, "cy": 70, "rx": 10, "ry": 6, "period": 32, "phase": 0}, "hint": "A moonrock wanders this sky on a slow road, and its pull wanders with it. Time your ripples to its passing."},
   {"name": "Telescopium", "depicts": "The Telescope, Lacaille\u2019s own long tube", "story": "The telescope, modeled on Lacaille\u2019s own aerial telescope at the Cape of Good Hope, drawn so long in his first atlas that later charts had to shorten its tube to fit.", "fact": "Telescopium has shrunk twice: stars once drawn in its long tube were handed to Scorpius, Sagittarius, and Corona Australis when the borders were fixed.", "figure": {"f": "telescopium", "m": [0.080664, -0.005539, 0.005539, 0.080664, 27.719073, 15.16724], "alpha": 0.9}, "stars": [[8, 88], [50, 98], [71, 90], [29, 93], [92, 95]], "slots": [[40, 32], [54, 26], [62, 44], [48, 54], [70, 54]], "blockers": [], "gates": [[16, 68, 84, 34, 25]], "links": [[0, 1], [1, 2], [0, 3], [2, 4]], "deepStory": "Lacaille's aerial telescope has no tube at all, only lenses held apart by a long frame open to the night air. The long shape in his first atlas follows that strange instrument before later charts cut it down."},
   {"name": "Volans", "depicts": "The Flying Fish, skimming the southern waves", "story": "The flying fish, which startled Dutch sailors by landing on their decks in southern seas, drawn by Plancius forever fleeing the Dorado that hunts it.", "fact": "Volans is small and faint, but its star Gamma Volantis is a lovely double, one gold and one white, split by the smallest of telescopes.", "figure": {"f": "volans", "m": [0.079139, 0.00962, -0.00962, 0.079139, 12.171763, 28.30039], "alpha": 0.9}, "stars": [[29, 93], [71, 90], [92, 95], [50, 98], [8, 88]], "slots": [[36, 34], [52, 28], [62, 44], [44, 52], [26, 48]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[0, 1], [1, 2], [0, 3], [0, 4]], "deepStory": "The flying fish escapes the dorado only by leaving the water that keeps it alive. Sailors find them at dawn on the deck, dead of the flight that saved them."},
   {"name": "Ara", "depicts": "The Altar, where the gods swore their oath", "story": "The altar on which the Olympian gods swore their oath before battling the Titans, its sacrificial smoke said to pour into the sky as the Milky Way itself.", "fact": "Ara\u2019s star Mu Arae hosts one of the first planetary systems found around another star, four worlds, one of them among the first rocky planets ever discovered.", "figure": {"f": "ara", "m": [0.059767, -0.003247, 0.003247, 0.059767, 27.455636, 15.455601], "alpha": 0.9}, "stars": [[25, 93], [58, 90], [92, 88], [42, 98], [8, 88], [75, 95]], "slots": [[36, 30], [50, 24], [60, 38], [44, 44], [32, 52], [58, 56]], "blockers": [], "links": [[0, 1], [1, 2], [0, 3], [3, 4], [2, 5]], "deepStory": "The oath on this altar binds the gods before a war that pits them against their own fathers. The smoke that rises from it becomes the Milky Way, so the sky itself keeps the mark of that first sacrifice."},
@@ -477,23 +508,23 @@ var LEVELS = [
   {"name": "Tucana", "depicts": "The Toucan, bright-beaked in the southern sky", "story": "The toucan, the great-beaked bird of South America, carried into the southern sky by the Dutch voyages and drawn by Plancius beside the Crane and the Phoenix.", "fact": "Tucana holds 47 Tucanae, the second-finest globular cluster in the sky, and most of the Small Magellanic Cloud, a companion galaxy visible to southern eyes.", "figure": {"f": "tucana", "m": [0.070652, -0.003533, 0.003533, 0.070652, 20.784517, 20.14149], "alpha": 0.9}, "stars": [[42, 98], [75, 95], [25, 93], [58, 90], [92, 88], [8, 88]], "slots": [[42, 28], [56, 38], [36, 48], [54, 54], [66, 46], [28, 58]], "blockers": [], "current": [0, 64, 100, 82, 6, 0], "links": [[0, 1], [0, 2], [2, 5], [1, 3], [1, 4]], "deepStory": "The toucan reaches the charts as a skin and a beak carried home on a Dutch ship. No living toucan crosses the ocean for the mapmakers, yet its shape settles permanently into a sky it never flew under."},
   {"name": "Camelopardalis", "depicts": "The Giraffe, head among the quiet stars", "story": "The giraffe, a \u201ccamel-leopard\u201d to the old naturalists, stretched into a faint gap of the northern sky by Plancius in 1612, its long neck reaching toward the pole.", "fact": "Camelopardalis is large but so faint it has no named bright stars at all, yet it holds Kemble\u2019s Cascade, a beloved chain of stars pouring into an open cluster.", "figure": {"f": "camelopardalis", "m": [0.157832, 0.010673, -0.010673, 0.157832, 20.040995, -21.737062], "alpha": 0.9}, "stars": [[22, 93], [50, 90], [78, 88], [64, 95], [36, 98], [8, 88], [92, 93]], "slots": [[36, 26], [52, 20], [66, 34], [58, 48], [40, 44], [26, 56], [72, 52]], "blockers": [], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [4, 5], [2, 6]], "deepStory": "The first giraffes to reach Europe arrive as gifts for rulers and die far from home. Mapmakers who have never seen one alive stretch its spotted shape into the northern dark and call it a camel marked like a leopard."},
   {"name": "Monoceros", "depicts": "The Unicorn, galloping between the Dogs", "story": "The unicorn, galloping through the winter Milky Way between the two Dogs, drawn by Plancius in 1612 in one of the sky\u2019s last empty fields.", "fact": "Monoceros holds the Rosette and Christmas Tree nebulae, and Plaskett\u2019s Star, one of the most massive pairs of suns known, each some 50 times the Sun\u2019s mass.", "figure": {"f": "monoceros", "m": [0.118908, -0.037107, 0.037107, 0.118908, 10.105639, -1.762797], "alpha": 0.9}, "stars": [[36, 98], [64, 95], [92, 93], [50, 90], [22, 93], [78, 88], [8, 64, "comet", 9, 3]], "slots": [[40, 30], [54, 24], [64, 38], [50, 46], [34, 48], [58, 58], [26, 38]], "blockers": [], "links": [[0, 1], [1, 2], [0, 4], [4, 5], [0, 3], [3, 5], [0, 6]], "deepStory": "Cups made from so called unicorn horn are treasured at courts as proof against poison, though the horns come from the narwhal of northern seas. Plancius sets the true unicorn in the sky in the same age that pays fortunes for the false one."},
-  {"name": "Taurus", "depicts": "The Bull, swimming the sea", "story": "Zeus as a gentle white bull, who knelt in the flowers so Europa would climb on, then swam the sea with her to Crete; only the head and horns ever broke the surface of the sky.", "fact": "The V of his face is a true star cluster, the Hyades, 153 light-years away; bright Aldebaran only pretends to belong, sitting less than half that distance in front of it.", "figure": {"f": "taurus", "m": [0.105511, 0.021951, -0.021951, 0.105511, 8.806656, 4.826621], "alpha": 0.9}, "stars": [[36, 98], [50, 90], [64, 95], [78, 88], [92, 93], [22, 93], [8, 88]], "slots": [[48, 50], [56, 42], [62, 36], [66, 26], [80, 34], [44, 20], [28, 26]], "blockers": [[50, 64, 9, 1.0]], "links": [[0, 1], [1, 2], [2, 3], [0, 4], [3, 5], [5, 6]], "deepStory": "Europa never sees her home again. Her brothers search the world for her and found cities of their own rather than return empty handed, while the bull that took her keeps only its head above the sky's waters."},
+  {"name": "Taurus", "depicts": "The Bull, swimming the sea", "story": "Zeus as a gentle white bull, who knelt in the flowers so Europa would climb on, then swam the sea with her to Crete; only the head and horns ever broke the surface of the sky.", "fact": "The V of his face is a true star cluster, the Hyades, 153 light-years away; bright Aldebaran only pretends to belong, sitting less than half that distance in front of it.", "figure": {"f": "taurus", "m": [0.105511, 0.021951, -0.021951, 0.105511, 8.806656, 4.826621], "alpha": 0.9}, "stars": [[36, 98], [50, 90], [64, 95], [78, 88], [92, 93], [22, 93], [8, 88]], "slots": [[48, 50], [56, 42], [62, 36], [66, 26], [80, 34], [44, 20], [28, 26]], "blockers": [[59, 72, 9, 1.0]], "links": [[0, 1], [1, 2], [2, 3], [0, 4], [3, 5], [5, 6]], "deepStory": "Europa never sees her home again. Her brothers search the world for her and found cities of their own rather than return empty handed, while the bull that took her keeps only its head above the sky's waters.", "orbit": {"blocker": 0, "cx": 50, "cy": 72, "rx": 9, "ry": 5, "period": 36, "phase": 0}, "hint": "A moonrock wanders this sky on a slow road, and its pull wanders with it. Time your ripples to its passing."},
   {"name": "Lynx", "depicts": "The Lynx, the sharp-eyed cat of the north", "story": "The lynx, placed in a dim northern gap by Hevelius, who joked that anyone who wanted to see it would need a lynx\u2019s own eyes, the stars are so faint.", "fact": "The Lynx holds the Intergalactic Wanderer, a globular cluster so far away it may have been flung out of the Milky Way entirely.", "figure": {"f": "lynx", "m": [0.091734, -0.017983, 0.017983, 0.091734, 16.856568, 5.178783], "alpha": 0.9}, "stars": [[92, 93], [64, 95], [50, 90], [36, 98], [22, 93], [8, 88], [78, 88]], "slots": [[70, 24], [56, 30], [44, 36], [34, 44], [26, 52], [18, 60], [62, 44]], "blockers": [[44, 68, 8, 0.9]], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 6]], "deepStory": "The name also recalls Lynceus of the Argo, whose eyes could see through earth and wood. Hevelius borrows those eyes for his faint stars, daring the reader to find what barely shows."},
   {"name": "Ursa Minor", "depicts": "The Little Bear, the Little Dipper", "story": "Arcas, Callisto's son, set beside his mother as the smaller bear; Phoenician sailors steered by this little dipper and called it the surer guide.", "fact": "Polaris stands within a degree of the north celestial pole, so the whole sky appears to wheel around it; it is a triple star, and a softly pulsing Cepheid besides.", "figure": {"f": "ursa-minor", "m": [0.080165, -0.014444, 0.014444, 0.080165, 25.070853, -1.003563], "alpha": 0.9}, "stars": [[92, 93, "heavy"], [78, 88], [64, 95], [50, 90], [36, 98], [8, 88], [22, 93]], "slots": [[76, 15], [64, 24], [54, 30], [44, 38], [36, 50], [20, 52], [28, 40]], "blockers": [], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]], "deepStory": "Arcas raises his spear against the bear without knowing she is his mother. Zeus stops the blow by changing the son as well, and mother and child circle the pole together, close forever and never touching."},
   {"name": "Bootes", "depicts": "The Herdsman, driving the bears", "story": "The herdsman who drives the two bears around the pole forever, his hunting dogs (Canes Venatici) straining at the leash beside him.", "fact": "Arcturus is the brightest star in the northern half of the sky; light that left it in 1893 was used to switch on the lights of the 1933 Chicago World's Fair.", "figure": {"f": "bootes", "m": [0.108205, 0.004502, -0.004502, 0.108205, 15.257161, -4.368259], "alpha": 0.9}, "stars": [[56, 95], [20, 93], [80, 93], [8, 88], [92, 98], [32, 98], [68, 88], [44, 90]], "slots": [[50, 60], [34, 52], [68, 46], [32, 34], [76, 34], [38, 20], [62, 20], [48, 30]], "blockers": [], "tether": [0, 2], "links": [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6], [3, 7], [7, 4]], "deepStory": "Some tellings make the herdsman Icarius, murdered by men made drunk on the first wine he shares with them. His dog finds the body, his daughter hangs herself in grief, and the herdsman still walks the sky above them."},
   {"name": "Canis Major", "depicts": "The Great Dog at Orion\u2019s heels", "story": "The greater of Orion's two hunting dogs, at the hunter's heels forever, with the brightest star in the sky burning at his collar.", "fact": "Sirius is the brightest star in the night sky and only 8.6 light-years away; ancient Egyptians timed the Nile flood by its return to the dawn sky.", "figure": {"f": "canis-major", "m": [0.137186, -0.009012, 0.009012, 0.137186, 12.148804, 4.539317], "alpha": 0.9}, "stars": [[8, 88], [32, 98], [56, 95], [68, 88], [80, 93], [44, 90], [92, 98], [20, 93]], "slots": [[28, 32], [42, 24], [56, 22], [58, 38], [62, 48], [54, 60], [78, 50], [34, 58]], "blockers": [], "tether": [0, 1], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6], [0, 7]], "deepStory": "The dog days of summer take their name from Sirius, whose dawn return once marks the season of fever and flood. The brightest star in the sky is also the one old calendars watch with unease."},
   {"name": "Sagittarius", "depicts": "The Archer, the Teapot pouring", "story": "A centaur archer (the older tales say Crotus the satyr) drawing his bow on the Scorpion's heart; most people today know his stars as the Teapot, pouring over the Milky Way.", "fact": "The steam above the Teapot's spout is the direction of the center of our galaxy, where a black hole of four million suns, Sagittarius A*, sits hidden in the star clouds.", "figure": {"f": "sagittarius", "m": [0.111119, 0.035196, -0.035196, 0.111119, -4.252893, 9.337436], "alpha": 0.9}, "stars": [[92, 64, "comet", -9, 3], [80, 93], [68, 88], [56, 95], [44, 90], [32, 98], [20, 93], [8, 88]], "slots": [[82, 40], [66, 38], [62, 54], [58, 20], [42, 26], [32, 24], [24, 38], [16, 30]], "blockers": [], "links": [[0, 1], [1, 2], [2, 6], [6, 4], [4, 1], [1, 3], [3, 4], [4, 5], [5, 7], [7, 6]], "deepStory": "The archer keeps his arrow on the Scorpion's heart for a killing that has already happened elsewhere in the sky. His shot never falls, and the two creatures turn forever in the same unfinished moment."},
   {"name": "Phoenix", "depicts": "The Phoenix, rising in the southern fire", "story": "The phoenix, the fire-bird reborn from its own ashes, the largest of the southern birds the Dutch navigators brought home to the charts.", "fact": "Phoenix holds a galaxy cluster so massive it bends the light behind it, and a central galaxy forming stars at the fastest rate ever recorded.", "figure": {"f": "phoenix", "m": [0.100925, -0.006943, 0.006943, 0.100925, 15.559899, 22.871032], "alpha": 0.9}, "stars": [[44, 90], [68, 88], [20, 93], [56, 95], [8, 88], [80, 93], [32, 98], [92, 64, "comet", -9, 3]], "slots": [[46, 30], [60, 40], [36, 44], [56, 54], [26, 54], [68, 52], [38, 60], [72, 38]], "blockers": [], "links": [[0, 1], [0, 2], [2, 4], [0, 3], [3, 6], [1, 5], [1, 7]], "deepStory": "The phoenix of the old accounts burns only once in five hundred years, and its young carries the ashes of the father to the altar of the Sun in Egypt. Herodotus tells the tale plainly and says he does not believe the part about the ashes."},
-  {"name": "Pavo", "depicts": "The Peacock, tail spread in stars", "story": "The peacock, Hera\u2019s bird, whose tail carried the hundred eyes of the giant Argus, drawn into the southern sky from the East Indies voyages.", "fact": "Pavo\u2019s brightest star is actually named Peacock, one of the few stars whose official name is simply its constellation translated into English.", "figure": {"f": "pavo", "m": [0.078639, -0.000167, 0.000167, 0.078639, 23.83841, 14.263706], "alpha": 0.9}, "stars": [[56, 95], [32, 98], [80, 93], [20, 93], [44, 90], [92, 98], [8, 88], [68, 88]], "slots": [[56, 22], [44, 34], [64, 36], [36, 48], [52, 50], [70, 52], [28, 58], [60, 62]], "blockers": [], "links": [[0, 1], [1, 3], [3, 6], [1, 4], [4, 5], [0, 2], [2, 5], [4, 7]], "deepStory": "Argus watches Io with a hundred eyes, sleeping only a few at a time. Hermes lulls them all shut with stories and cuts off the giant's head, and Hera sets the eyes in the peacock's tail, where they open and close with the feathers."},
+  {"name": "Pavo", "depicts": "The Peacock, tail spread in stars", "story": "The peacock, Hera\u2019s bird, whose tail carried the hundred eyes of the giant Argus, drawn into the southern sky from the East Indies voyages.", "fact": "Pavo\u2019s brightest star is actually named Peacock, one of the few stars whose official name is simply its constellation translated into English.", "figure": {"f": "pavo", "m": [0.078639, -0.000167, 0.000167, 0.078639, 23.83841, 14.263706], "alpha": 0.9}, "stars": [[56, 95], [32, 98], [80, 93], [38, 60], [46, 59], [92, 98], [8, 88], [68, 88]], "slots": [[56, 22], [44, 34], [64, 36], [36, 48], [52, 50], [70, 52], [28, 58], [60, 62]], "blockers": [], "links": [[0, 1], [1, 3], [3, 6], [1, 4], [4, 5], [0, 2], [2, 5], [4, 7]], "deepStory": "Argus watches Io with a hundred eyes, sleeping only a few at a time. Hermes lulls them all shut with stories and cuts off the giant's head, and Hera sets the eyes in the peacock's tail, where they open and close with the feathers."},
   {"name": "Ursa Major \u00b7 The Turning Tide", "depicts": "The Great Bear, the Big Dipper", "story": "Callisto, turned into a bear by jealous Hera and nearly speared by her own son, until Zeus swung her into the sky by the tail, which is why this bear's tail is so long.", "fact": "The Dipper is only the bear's hindquarters and tail; five of its seven stars are a true family, born together some 300 million years ago and still traveling together.", "figure": {"f": "ursa-major", "m": [0.108558, -0.009522, 0.009522, 0.108558, 7.758251, 2.193226], "alpha": 0.9}, "stars": [[28, 34], [16, 40], [56, 22], [46, 18], [96, 32], [66, 38], [70, 62, "shy"]], "slots": [[14, 22], [30, 30], [44, 34], [58, 32], [80, 26], [82, 46], [60, 48]], "blockers": [], "links": [[3, 4], [4, 5], [5, 6], [6, 3], [3, 2], [2, 1], [1, 0]], "setpiece": true, "baseName": "Ursa Major", "spTitle": "The Turning Tide", "current": [0, 46, 100, 64, 5, 0], "tide": true, "hint": "The river here turns with every homecoming, and one star is shy of the ripple. Ride the flow, and draw the shy one close.", "deepStory": "Zeus comes to Callisto in the shape of Artemis, the goddess she serves. Hera's anger falls on the girl and not on the god, and the bear's long tail is the mark of Zeus swinging her by it out of her son's reach."},
   {"name": "Carina", "depicts": "The Keel of the great ship Argo", "story": "The keel of Argo Navis, the great ship that carried Jason and the Argonauts, split into three constellations by Lacaille when the old ship grew too large for the charts.", "fact": "Canopus, the keel\u2019s brightest star, is the second-brightest star in the whole night sky, a beacon so trusted that spacecraft steer by it.", "figure": {"f": "carina", "m": [0.099233, 0.009021, -0.009021, 0.099233, 13.743572, 22.099887], "alpha": 0.9}, "stars": [[20, 93], [68, 88], [56, 95], [80, 93], [32, 98], [92, 98], [8, 88], [44, 90]], "slots": [[30, 54], [62, 50], [52, 34], [70, 26], [38, 26], [80, 40], [24, 38], [46, 58]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[4, 2], [2, 3], [3, 5], [2, 7], [7, 0], [0, 1], [2, 1], [1, 7]], "deepStory": "Canopus takes its name from the pilot of Menelaus, who dies of a snake bite in Egypt on the long way home from Troy. The keel's brightest star remembers a steersman who never reaches home."},
   {"name": "Puppis", "depicts": "The Poop Deck of the great ship Argo", "story": "The stern deck of the Argo, where the steering oars worked, one of the three pieces Lacaille made when he divided Jason\u2019s great ship.", "fact": "Puppis is so rich in star clusters that it holds three Messier objects, and its star Naos is one of the hottest and most luminous blue stars known.", "figure": {"f": "puppis", "m": [0.07472, -0.014394, 0.014394, 0.07472, 30.426025, 13.809034], "alpha": 0.9}, "stars": [[56, 95], [32, 98], [80, 93], [20, 93], [92, 98], [44, 90], [8, 88], [68, 88]], "slots": [[50, 30], [36, 40], [62, 44], [30, 54], [68, 56], [44, 58], [24, 44], [58, 24]], "blockers": [], "current": [0, 64, 100, 82, 6, 0], "links": [[7, 0], [0, 2], [2, 4], [0, 5], [5, 3], [3, 6], [6, 1], [1, 0]], "deepStory": "Jason dies beneath the stern of this very ship, killed when the rotting timbers of the Argo break and fall on him as he sleeps. The poop deck in the sky sails on without the captain it crushes."},
-  {"name": "Vela", "depicts": "The Sails of the great ship Argo, full of star-wind", "story": "The sails of the Argo, still bellied with the wind of the southern Milky Way, the third piece of Lacaille\u2019s divided ship, and the richest of the three in stars.", "fact": "Vela holds the Vela Supernova Remnant, the shredded remains of a star that exploded some 11,000 years ago, whose pulsar still spins inside the wreckage.", "figure": {"f": "vela", "m": [0.100996, -0.023378, 0.023378, 0.100996, 23.576395, 5.375086], "alpha": 0.9}, "stars": [[56, 95], [32, 98], [68, 88], [20, 93], [80, 93], [8, 88], [44, 90], [92, 98]], "slots": [[58, 30], [44, 26], [64, 42], [36, 44], [72, 52], [28, 56], [50, 56], [76, 34]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[1, 0], [0, 2], [2, 4], [1, 3], [3, 5], [3, 6], [0, 7]], "deepStory": "The star that tears itself apart in Vela explodes while mammoths still walk the earth. Its light reaches human eyes as a new light in the southern sky, and its spinning heart still turns inside the wreckage."},
+  {"name": "Vela", "depicts": "The Sails of the great ship Argo, full of star-wind", "story": "The sails of the Argo, still bellied with the wind of the southern Milky Way, the third piece of Lacaille\u2019s divided ship, and the richest of the three in stars.", "fact": "Vela holds the Vela Supernova Remnant, the shredded remains of a star that exploded some 11,000 years ago, whose pulsar still spins inside the wreckage.", "figure": {"f": "vela", "m": [0.100996, -0.023378, 0.023378, 0.100996, 23.576395, 5.375086], "alpha": 0.9}, "stars": [[56, 95], [32, 98], [68, 88], [20, 93], [80, 93], [8, 88], [44, 90], [92, 98]], "slots": [[58, 30], [44, 26], [64, 42], [36, 44], [72, 52], [28, 56], [50, 56], [76, 34]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[1, 0], [0, 2], [2, 4], [1, 3], [3, 5], [3, 6], [0, 7]], "deepStory": "The star that tears itself apart in Vela explodes while mammoths still walk the earth. Its light reaches human eyes as a new light in the southern sky, and its spinning heart still turns inside the wreckage.", "tide": true, "hint": "A current crosses this sky, and every star that comes home turns its flow. Ride it while it runs your way."},
   {"name": "Grus", "depicts": "The Crane of the southern voyages", "story": "No Greek myth at all: a southern bird charted by Dutch navigators in the 1590s, one of a dozen new constellations named from the creatures of the East Indies voyages.", "fact": "Grus was carved mostly out of the tail of Piscis Austrinus by Petrus Plancius in 1598, and its brightest star's name, Alnair, is shared with a star in Centaurus, both meaning \"the bright one.\"", "figure": {"f": "grus", "m": [0.097135, 0.003681, -0.003681, 0.097135, 13.571321, 10.985252], "alpha": 0.9}, "stars": [[8, 88], [20, 93], [44, 90], [68, 88], [92, 98], [32, 98], [56, 95], [80, 93]], "slots": [[28, 17], [36, 34], [52, 44], [60, 32], [72, 42], [44, 56], [56, 58], [68, 60]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [2, 4], [2, 5], [2, 6], [6, 7]], "deepStory": "Plancius cuts the Crane mostly from the tail of the Southern Fish. One constellation loses its ending so another can stand in the new southern sky, and the fish swims on shortened to this day."},
   {"name": "Ursa Major", "depicts": "The Great Bear, the Big Dipper", "story": "Callisto, turned into a bear by jealous Hera and nearly speared by her own son, until Zeus swung her into the sky by the tail, which is why this bear's tail is so long.", "fact": "The Dipper is only the bear's hindquarters and tail; five of its seven stars are a true family, born together some 300 million years ago and still traveling together.", "figure": {"f": "ursa-major", "m": [0.108558, -0.009522, 0.009522, 0.108558, 7.758251, 2.193226], "alpha": 0.9}, "stars": [[8, 88], [22, 93], [36, 98], [50, 90], [78, 88, "heavy"], [92, 93], [64, 95]], "slots": [[14, 22], [30, 30], [44, 34], [58, 32], [80, 26], [82, 46], [60, 48]], "blockers": [], "links": [[3, 4], [4, 5], [5, 6], [6, 3], [3, 2], [2, 1], [1, 0]], "deepStory": "Zeus comes to Callisto in the shape of Artemis, the goddess she serves. Hera's anger falls on the girl and not on the god, and the bear's long tail is the mark of Zeus swinging her by it out of her son's reach."},
   {"name": "Aquila", "depicts": "The Eagle of Zeus", "story": "The eagle of Zeus, carrier of the thunderbolts, who also carried the boy Ganymede up to pour the gods' wine.", "fact": "Altair spins once in about nine hours, so fast that the star is measurably squashed, a quarter wider across its equator than from pole to pole.", "figure": {"f": "aquila", "m": [0.091535, 0.004007, -0.004007, 0.091535, 17.339225, 17.905461], "alpha": 0.9}, "stars": [[8, 88], [20, 93], [44, 90], [56, 95], [80, 93], [68, 88], [92, 98], [32, 98]], "slots": [[16, 22], [24, 30], [44, 26], [52, 34], [62, 40], [58, 50], [76, 56], [30, 52]], "blockers": [], "current": [0, 62, 100, 80, 7, 0], "links": [[0, 1], [1, 3], [2, 3], [3, 4], [3, 5], [5, 6], [1, 7]], "deepStory": "The eagle that carries Zeus's thunderbolts is also, in the older telling, the bird sent each day to tear at Prometheus's liver. The same wings serve the throne and the punishment."},
   {"name": "Pegasus", "depicts": "The Winged Horse", "story": "The winged horse who sprang from the blood of Medusa and carried Perseus and Bellerophon; his body is the Great Square that anchors the autumn sky.", "fact": "The Square's corner star Alpheratz now officially belongs to Andromeda; and in Pegasus in 1995 astronomers found 51 Pegasi b, the first planet ever discovered around a Sun-like star.", "figure": {"f": "pegasus", "m": [0.107907, -0.028343, 0.028343, 0.107907, 15.924824, -9.795578], "alpha": 0.9}, "stars": [[56, 95], [80, 93], [92, 98], [68, 88], [44, 90], [32, 98], [8, 88], [20, 93]], "slots": [[50, 20], [72, 22], [74, 44], [52, 46], [38, 26], [30, 48], [12, 52], [20, 40]], "blockers": [[52, 60, 9, 1.0]], "links": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [3, 5], [5, 6], [5, 7]], "deepStory": "Bellerophon tries to ride Pegasus up to Olympus itself. Zeus sends a gadfly, the horse throws him, and he wanders the earth blind and lame while Pegasus goes on without him into the gods' stables."},
-  {"name": "Lepus", "depicts": "The Hare beneath Orion\u2019s feet", "story": "The hare crouched beneath Orion's feet, hunted forever and never caught, in the one patch of sky the hunter never looks down at.", "fact": "Lepus holds Hind's Crimson Star (R Leporis), a carbon star so red that observers compare it to a drop of blood on the sky.", "figure": {"f": "lepus", "m": [0.08951, 0.027496, -0.027496, 0.08951, 5.496981, 13.09353], "alpha": 0.9}, "stars": [[8, 88], [20, 93], [32, 98], [44, 90], [68, 88], [92, 98], [80, 93], [56, 95]], "slots": [[18, 44], [24, 30], [42, 42], [48, 32, 58, 26, 9], [58, 20], [70, 18], [66, 38], [56, 50]], "blockers": [], "links": [[1, 0], [1, 2], [2, 3], [3, 4], [4, 5], [3, 6], [6, 7], [7, 2]], "deepStory": "Hares once overrun an island so completely that the people starve and drive them out. The hare in the sky is set where Orion and his dogs can keep it down forever, a warning about a small creature left to multiply."},
+  {"name": "Lepus", "depicts": "The Hare beneath Orion\u2019s feet", "story": "The hare crouched beneath Orion's feet, hunted forever and never caught, in the one patch of sky the hunter never looks down at.", "fact": "Lepus holds Hind's Crimson Star (R Leporis), a carbon star so red that observers compare it to a drop of blood on the sky.", "figure": {"f": "lepus", "m": [0.08951, 0.027496, -0.027496, 0.08951, 5.496981, 13.09353], "alpha": 0.9}, "stars": [[15, 56], [20, 93], [32, 98], [44, 90], [68, 88], [92, 98], [80, 93], [28, 58]], "slots": [[18, 44], [24, 30], [42, 42], [48, 32, 58, 26, 9], [58, 20], [70, 18], [66, 38], [56, 50]], "blockers": [], "links": [[1, 0], [1, 2], [2, 3], [3, 4], [4, 5], [3, 6], [6, 7], [7, 2]], "deepStory": "Hares once overrun an island so completely that the people starve and drive them out. The hare in the sky is set where Orion and his dogs can keep it down forever, a warning about a small creature left to multiply."},
   {"name": "Perseus", "depicts": "The Hero, the Gorgon\u2019s head in hand", "story": "The hero who beheaded Medusa by her reflection, saved Andromeda from the sea monster, and still carries the Gorgon's head, whose eye, Algol, winks as it turns.", "fact": "Algol dims like clockwork every 2.87 days as a companion star eclipses it, a rhythm already recorded in an ancient Egyptian calendar; and every August the Perseid meteors rain from this constellation.", "figure": {"f": "perseus", "m": [0.169319, 0.044493, -0.044493, 0.169319, 2.394596, -9.724051], "alpha": 0.9}, "stars": [[8, 88], [29, 98], [50, 95], [60, 88], [71, 93], [92, 90], [82, 98], [40, 90], [18, 93]], "slots": [[18, 16], [30, 24], [44, 30], [58, 28], [72, 36], [84, 42], [74, 54], [36, 46], [28, 54]], "blockers": [], "tether": [2, 7], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6], [2, 7], [7, 8]], "deepStory": "Medusa is not born a monster in every telling. Poseidon takes her in Athena's own temple, and Athena's anger falls on the woman, turning her hair to snakes and her gaze to stone, while the god goes untouched."},
   {"name": "Lupus", "depicts": "The Wolf, held in the Centaur\u2019s grasp", "story": "The wolf (or some unnamed wild beast) held up as an offering by the Centaur toward the Altar, one of Ptolemy\u2019s original 48 and older than its name.", "fact": "In 1006 the brightest supernova ever recorded blazed in Lupus, bright enough to read by at midnight and visible in daylight for weeks.", "figure": {"f": "lupus", "m": [0.102586, 0.021978, -0.021978, 0.102586, 2.869077, 8.846294], "alpha": 0.9}, "stars": [[50, 95, "heavy"], [29, 98], [71, 93], [18, 93], [82, 98], [40, 90], [8, 88], [92, 90], [60, 88]], "slots": [[50, 34], [38, 44], [60, 46], [30, 56], [66, 56], [44, 58], [24, 38], [72, 36], [56, 24]], "blockers": [], "links": [[8, 2], [2, 0], [0, 1], [1, 3], [1, 5], [0, 6], [6, 4], [7, 2], [7, 8]], "deepStory": "The beast on the Centaur's lance has no name and no story anyone kept. It is carried forever toward the Altar as an offering, the one figure in the sky whose whole purpose is to be given up."},
   {"name": "Gemini", "depicts": "The Twins, never fully apart", "story": "Castor and Pollux, inseparable in life; when the mortal twin fell, Pollux begged Zeus to halve his own immortality, so the brothers share the sky and are never fully apart again.", "fact": "Castor, the \"single\" star over one twin's head, is a system of six suns bound together; Pollux, the other head, is an orange giant with a planet of its own.", "figure": {"f": "gemini", "m": [0.103545, -0.01376, 0.01376, 0.103545, 28.877397, -0.981797], "alpha": 0.9}, "stars": [[17, 93], [64, 93], [36, 90], [73, 98], [55, 88], [83, 90], [45, 95], [92, 95], [8, 88], [27, 98]], "slots": [[36, 17], [54, 15], [42, 30], [62, 29], [47, 43], [71, 41], [43, 57], [80, 52], [30, 28], [40, 64]], "blockers": [], "gates": [[16, 68, 84, 34, 25]], "links": [[0, 1], [0, 2], [2, 4], [4, 6], [6, 9], [1, 3], [3, 5], [5, 7], [0, 8], [2, 3]], "deepStory": "The sharing Pollux wins is harder than it sounds. The brothers trade places day by day, one in bright Olympus and one in the dark of the dead, so each twin spends half of eternity below the earth."},
@@ -504,11 +535,11 @@ var LEVELS = [
   {"name": "Centaurus", "depicts": "The Centaur, lance leveled", "story": "A wise centaur (many say Chiron himself) set among the southern stars, his lance leveled at the Wolf beside him.", "fact": "Alpha Centauri is the closest star system to the Sun, and its faint companion Proxima Centauri, the single closest star, hosts the nearest known exoplanet, in its habitable zone.", "figure": {"f": "centaurus", "m": [0.104132, 0.003777, -0.003777, 0.104132, 8.596178, 4.054354], "alpha": 0.9}, "stars": [[8, 88], [16, 93], [33, 90], [25, 98], [42, 95], [50, 88], [67, 98], [58, 93], [75, 90], [84, 95], [80, 93, "dim"]], "slots": [[16, 36], [26, 30], [34, 24], [30, 48], [44, 44], [50, 36], [58, 40], [56, 22], [66, 48], [72, 56], [84, 54]], "blockers": [], "beacons": [[76, 72]], "links": [[0, 1], [1, 2], [2, 7], [0, 3], [3, 4], [4, 5], [5, 6], [6, 7], [6, 8], [8, 9], [9, 10]], "deepStory": "If this centaur is Chiron, his end is the hardest of all. Wounded by a stray arrow of Hercules, he cannot die and cannot heal, and he gives up his immortality at last to escape the pain, taking death as a gift."},
   {"name": "Hercules", "depicts": "The Hero, kneeling among the stars", "story": "Heracles himself, kneeling in the sky with one foot on the dragon's head, set among the stars after his death made him a god.", "fact": "His torso's Keystone holds the Great Hercules Cluster (M13), a globe of several hundred thousand stars and the finest globular cluster in the northern sky.", "figure": {"f": "hercules", "m": [0.092089, -0.015349, 0.015349, 0.092089, 29.937953, -0.843996], "alpha": 0.9}, "stars": [[25, 98], [33, 90], [50, 88], [67, 98], [58, 93], [16, 93], [8, 88], [42, 95], [75, 90], [84, 95], [92, 88]], "slots": [[34, 18], [36, 28], [52, 20], [54, 30], [52, 38], [28, 40], [24, 48], [50, 56], [68, 34], [70, 42], [84, 36]], "blockers": [], "gates": [[16, 68, 84, 34, 25]], "links": [[0, 1], [1, 3], [3, 2], [2, 0], [3, 4], [4, 7], [1, 5], [5, 6], [2, 8], [8, 9], [9, 10]], "deepStory": "The labors begin in blood at home. Hera drives Hercules mad and he kills his own wife and children, and the twelve tasks the sky celebrates are the price set on him for what his hands do in the madness."},
   {"name": "Hydra \u00b7 The Drowsing Deep", "depicts": "The Water Snake, the longest constellation in the sky", "story": "The many-headed water serpent Hercules fought as his second labor, whose heads grew back two for one until Iolaus seared the necks; it winds across a quarter of the whole sky.", "fact": "Hydra is the largest of all 88 constellations, sprawling over 1303 square degrees, yet its only bright star is Alphard, \u201cthe solitary one,\u201d glowing alone in a dim expanse.", "figure": {"f": "hydra", "m": [0.123018, 0.004674, -0.004674, 0.123018, 9.305716, 10.006038], "alpha": 0.9}, "stars": [[60, 88], [50, 90], [40, 93], [29, 95], [13, 93], [76, 90], [87, 88], [71, 98], [18, 98], [8, 88], [24, 90], [43, 65, "sleeper"], [45, 98], [55, 95], [66, 93], [82, 95], [92, 93]], "slots": [[66, 22], [56, 28], [46, 24], [36, 30], [28, 38], [76, 16], [84, 20], [72, 26], [30, 48], [24, 56], [34, 60], [44, 58], [52, 52], [60, 44], [68, 36], [78, 32], [86, 40]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[5, 6], [6, 7], [7, 0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15], [15, 16]], "setpiece": true, "baseName": "Hydra", "spTitle": "The Drowsing Deep", "nebula": [[50, 58, 30, 20]], "breath": {"period": 13, "phase": 0.7}, "hint": "The mist here breathes, swelling and sighing, and one star sleeps until a neighbour comes home beside it.", "deepStory": "One of the Hydra's heads cannot die at all. Hercules buries that immortal head alive under a great rock beside the road, where the old story leaves it, still living in the dark beneath the stone."},
-  {"name": "Cetus", "depicts": "The Sea Monster, turned to stone", "story": "The monster Poseidon sent to devour Andromeda, turned to stone at the sight of Medusa's head; old tales say its bones were put on display in Joppa.", "fact": "Its star Mira, \"the Wonderful,\" swells and fades over 332 days and was the first variable star ever recognized; in 2007 astronomers found it trailing a tail of glowing gas 13 light-years long.", "figure": {"f": "cetus", "m": [0.122236, -0.000534, 0.000534, 0.122236, 8.007169, 6.744353], "alpha": 0.9}, "stars": [[8, 88], [16, 93], [25, 98], [42, 95], [33, 90], [50, 88], [67, 98], [58, 93], [84, 95], [75, 90], [92, 88]], "slots": [[14, 52], [22, 36], [30, 42], [38, 44], [34, 30], [48, 34], [62, 24], [58, 16], [74, 26], [68, 40], [84, 30]], "blockers": [], "current": [0, 58, 100, 78, 6, 0], "links": [[6, 7], [7, 8], [8, 9], [9, 6], [6, 5], [5, 4], [4, 2], [2, 3], [3, 0], [0, 1], [1, 2], [8, 10]], "deepStory": "The monster's bones are shown at Joppa for centuries, a rib longer than a wagon, if the old reports can be trusted. Rome later carries the skeleton away as a trophy, and the sea monster ends as an exhibit."},
+  {"name": "Cetus", "depicts": "The Sea Monster, turned to stone", "story": "The monster Poseidon sent to devour Andromeda, turned to stone at the sight of Medusa's head; old tales say its bones were put on display in Joppa.", "fact": "Its star Mira, \"the Wonderful,\" swells and fades over 332 days and was the first variable star ever recognized; in 2007 astronomers found it trailing a tail of glowing gas 13 light-years long.", "figure": {"f": "cetus", "m": [0.122236, -0.000534, 0.000534, 0.122236, 8.007169, 6.744353], "alpha": 0.9}, "stars": [[8, 88], [16, 93], [25, 98], [42, 95], [33, 90], [50, 88], [67, 98], [58, 93], [84, 95], [75, 90], [92, 88]], "slots": [[14, 52], [22, 36], [30, 42], [38, 44], [34, 30], [48, 34], [62, 24], [58, 16], [74, 26], [68, 40], [84, 30]], "blockers": [], "current": [0, 58, 100, 78, 6, 0], "links": [[6, 7], [7, 8], [8, 9], [9, 6], [6, 5], [5, 4], [4, 2], [2, 3], [3, 0], [0, 1], [1, 2], [8, 10]], "deepStory": "The monster's bones are shown at Joppa for centuries, a rib longer than a wagon, if the old reports can be trusted. Rome later carries the skeleton away as a trophy, and the sea monster ends as an exhibit.", "tide": true},
   {"name": "Serpens", "depicts": "The Serpent, head and tail in the Bearer\u2019s hands", "story": "The serpent in Asclepius\u2019s hands, the only constellation split in two by another: Ophiuchus divides its head (Serpens Caput) from its tail (Serpens Cauda), and it counts as one constellation still.", "fact": "Serpens holds the Eagle Nebula and its Pillars of Creation, the most famous photograph the Hubble telescope ever took.", "figure": {"f": "serpens", "m": [0.131514, 0.009487, -0.009487, 0.131514, -0.529335, 21.838493], "alpha": 0.9}, "stars": [[25, 98], [16, 93], [84, 95], [33, 90], [42, 95], [50, 88], [58, 93], [75, 90], [8, 88], [92, 88], [67, 98]], "slots": [[30, 40], [20, 28], [78, 34], [38, 30], [46, 44], [54, 38], [62, 48], [70, 54], [14, 38], [86, 46], [66, 28]], "blockers": [], "gates": [[16, 68, 84, 34, 25]], "links": [[1, 8], [8, 0], [0, 3], [3, 4], [4, 5], [5, 10], [10, 6], [6, 7], [7, 2], [2, 9]], "deepStory": "The serpent earns its place by showing Asclepius the herb that brings a dead man back to life, carrying a leaf to revive another dead serpent. The healer copies the snake, and the knowledge is what gets him killed."},
   {"name": "Pisces", "depicts": "The Two Fish, tails knotted together", "story": "Venus and Cupid, who leapt into the Euphrates to escape the monster Typhon and became fish, their tails knotted together so the river would never part them.", "fact": "The spring equinox point, still called the First Point of Aries, actually stands in Pisces today; the knot star's name, Alrescha, is Arabic for \"the cord.\"", "figure": {"f": "pisces", "m": [0.084968, 0.002061, -0.002061, 0.084968, 14.987127, 14.785579], "alpha": 0.9}, "stars": [[8, 88], [16, 93], [31, 90], [46, 88], [39, 95], [23, 98], [54, 93], [61, 98], [69, 90], [77, 95], [84, 88], [92, 93]], "slots": [[16, 30], [24, 24], [32, 26], [38, 32], [34, 40], [24, 38], [48, 44], [56, 48], [64, 46], [68, 38], [73, 31], [79, 25]], "blockers": [], "nebula": [[54, 60, 24, 12]], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [4, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11]], "breath": {"period": 13, "phase": 1.1}, "deepStory": "Typhon's coming empties Olympus itself. The gods flee in animal shapes, and the two fish in the river are the goddess of love and her son, hiding in the water until the monster passes."},
-  {"name": "Eridanus", "depicts": "The River where Phaethon fell", "story": "The great river into which Phaethon fell, still smoking, when he lost the reins of his father Helios's sun chariot and nearly set the world alight.", "fact": "Eridanus winds farther than almost any constellation, from Orion's foot nearly to the south pole of the sky; its final star, Achernar, spins so fast it is the flattest known star, half again as wide as it is tall.", "figure": {"f": "eridanus", "m": [0.091249, -0.030577, 0.030577, 0.091249, 27.365243, -4.218954], "alpha": 0.9}, "stars": [[92, 93], [84, 88], [77, 95], [69, 90], [61, 98], [54, 93], [46, 88], [39, 95], [23, 98], [16, 93], [8, 88], [31, 90]], "slots": [[82, 17], [75, 23], [66, 27], [60, 31], [54, 36], [49, 32], [42, 36], [34, 33], [27, 40], [23, 47], [18, 54], [28, 60]], "blockers": [], "nebula": [[30, 66, 22, 12]], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11]], "deepStory": "Phaethon's sisters stand on the riverbank grieving until the gods turn them into poplar trees. Their tears harden into amber and drop into the water forever, and the river that receives the boy receives them too, drop by drop."},
-  {"name": "Draco", "depicts": "The Dragon who never slept", "story": "Ladon, the hundred-headed dragon who guarded the golden apples of the Hesperides and never slept, coiled by Zeus around the northern pole of the sky he still encircles.", "fact": "Draco's star Thuban was the north pole star when the Egyptian pyramids were young, and the dragon's coils hold the Cat's Eye Nebula, one of the most intricate dying stars known.", "figure": {"f": "draco", "m": [0.088881, -0.005626, 0.005626, 0.088881, 20.934817, -3.901752], "alpha": 0.9}, "stars": [[66, 95], [79, 93], [92, 90], [86, 98], [47, 93], [34, 95], [21, 98], [8, 88], [14, 93], [27, 90], [40, 88], [53, 98], [73, 88], [60, 90]], "slots": [[66, 20], [72, 28], [84, 26], [78, 17], [56, 15], [45, 19], [35, 25], [26, 33], [27, 45], [36, 51], [48, 53], [59, 48], [71, 52], [63, 34]], "blockers": [], "nebula": [[36, 64, 20, 12], [68, 54, 16, 10]], "links": [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [5, 13], [13, 11]], "deepStory": "Ladon never sleeps, but Hercules still gets the apples, in one telling by sending Atlas to fetch them while he holds up the sky. The dragon keeps his coils around the pole, guarding a garden that has already been robbed."},
+  {"name": "Eridanus", "depicts": "The River where Phaethon fell", "story": "The great river into which Phaethon fell, still smoking, when he lost the reins of his father Helios's sun chariot and nearly set the world alight.", "fact": "Eridanus winds farther than almost any constellation, from Orion's foot nearly to the south pole of the sky; its final star, Achernar, spins so fast it is the flattest known star, half again as wide as it is tall.", "figure": {"f": "eridanus", "m": [0.091249, -0.030577, 0.030577, 0.091249, 27.365243, -4.218954], "alpha": 0.9}, "stars": [[92, 93], [84, 88], [77, 95], [69, 90], [61, 98], [54, 93], [46, 88], [39, 95], [23, 98], [16, 93], [8, 88], [31, 90]], "slots": [[82, 17], [75, 23], [66, 27], [60, 31], [54, 36], [49, 32], [42, 36], [34, 33], [27, 40], [23, 47], [18, 54], [28, 60]], "blockers": [], "nebula": [[30, 66, 22, 12]], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11]], "deepStory": "Phaethon's sisters stand on the riverbank grieving until the gods turn them into poplar trees. Their tears harden into amber and drop into the water forever, and the river that receives the boy receives them too, drop by drop.", "breath": {"period": 12, "phase": 0.6}},
+  {"name": "Draco", "depicts": "The Dragon who never slept", "story": "Ladon, the hundred-headed dragon who guarded the golden apples of the Hesperides and never slept, coiled by Zeus around the northern pole of the sky he still encircles.", "fact": "Draco's star Thuban was the north pole star when the Egyptian pyramids were young, and the dragon's coils hold the Cat's Eye Nebula, one of the most intricate dying stars known.", "figure": {"f": "draco", "m": [0.088881, -0.005626, 0.005626, 0.088881, 20.934817, -3.901752], "alpha": 0.9}, "stars": [[66, 95], [79, 93], [92, 90], [86, 98], [47, 93], [34, 95], [21, 98], [8, 88], [14, 93], [27, 90], [40, 88], [53, 98], [73, 88], [60, 90]], "slots": [[66, 20], [72, 28], [84, 26], [78, 17], [56, 15], [45, 19], [35, 25], [26, 33], [27, 45], [36, 51], [48, 53], [59, 48], [71, 52], [63, 34]], "blockers": [], "nebula": [[36, 64, 20, 12], [68, 54, 16, 10]], "links": [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [5, 13], [13, 11]], "deepStory": "Ladon never sleeps, but Hercules still gets the apples, in one telling by sending Atlas to fetch them while he holds up the sky. The dragon keeps his coils around the pole, guarding a garden that has already been robbed.", "breath": {"period": 14, "phase": 1.9}, "hint": "A still nebula breathes in this sky, swelling wide and sighing small. Stars inside it drift slow, and slower."},
   {"name": "Hydra", "depicts": "The Water Snake, the longest constellation in the sky", "story": "The many-headed water serpent Hercules fought as his second labor, whose heads grew back two for one until Iolaus seared the necks; it winds across a quarter of the whole sky.", "fact": "Hydra is the largest of all 88 constellations, sprawling over 1303 square degrees, yet its only bright star is Alphard, \u201cthe solitary one,\u201d glowing alone in a dim expanse.", "figure": {"f": "hydra", "m": [0.123018, 0.004674, -0.004674, 0.123018, 9.305716, 10.006038], "alpha": 0.9}, "stars": [[60, 88], [50, 90], [40, 93], [29, 95], [13, 93], [76, 90], [87, 88], [71, 98], [18, 98], [8, 88], [24, 90], [34, 88], [45, 98], [55, 95], [66, 93], [82, 95], [92, 93]], "slots": [[66, 22], [56, 28], [46, 24], [36, 30], [28, 38], [76, 16], [84, 20], [72, 26], [30, 48], [24, 56], [34, 60], [44, 58], [52, 52], [60, 44], [68, 36], [78, 32], [86, 40]], "blockers": [], "current": [0, 64, 100, 82, -6, 0], "links": [[5, 6], [6, 7], [7, 0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15], [15, 16]], "deepStory": "One of the Hydra's heads cannot die at all. Hercules buries that immortal head alive under a great rock beside the road, where the old story leaves it, still living in the dark beneath the stone."}
 ];
 
@@ -571,7 +602,7 @@ function buzz(pat){
 
 
 /* ---------- save ---------- */
-function defaultSave(){ return {unlocked:1, best:{}, bestRipples:{}, deep:{}, deepBestRipples:{}, sound:true, haptics:true}; }
+function defaultSave(){ return {unlocked:1, best:{}, bestRipples:{}, deep:{}, deepBestRipples:{}, sound:true, haptics:true, attempt:null, seenHints:{}, seenDeep:false, usedPull:false, pullTipShown:false}; }
 var save = defaultSave();
 /* ---------- production save: migration from the 88-sky build ----------
    Old saves keyed solved flags by level index in the old order and held
@@ -889,7 +920,7 @@ function loadLevel(i, viaTonight){
   levelTime = 0;
   revealT = -1; revealSndPlayed = false; revealDone = false;
   continueEl.classList.remove('show');
-  pulsesUsed = 0; undoStack = []; ripples = []; won = false; dockCount = 0;
+  pulsesUsed = 0; undoStack = []; ripples = []; won = false; dockCount = 0; syncUndoBtn();
   winOverlay.classList.remove('open');
   if(playingTonight){
     levelLabel.textContent = 'Tonight\u2019s Sky \u00B7 ' + L.name + ' \u00B7 ' + tonightDateLabel();
@@ -897,8 +928,29 @@ function loadLevel(i, viaTonight){
     levelLabel.textContent = 'Level ' + (i + 1) + ' \u00B7 ' + L.name;
   }
   pulsesEl.textContent = '0';
-  if(L.hint){
-    hintTextEl.textContent = L.hint;
+  var hintToShow = '';
+  if(deepMode){
+    if(!save.seenDeep){
+      hintToShow = 'The Deep Sky scatters these stars wider, under new weather. Another telling of the story waits at the end.';
+      var dadd = DEEP_ADD[chapterOf(i)];
+      if(dadd === 'gravity' || dadd === 'orbit'){ hintToShow += ' A moonrock waits here too. Its pull tugs at passing stars; try curving one around it.'; }
+      save.seenDeep = true;
+    }
+  } else if(L.hint && save.best[String(i)] === undefined && !save.seenHints[String(i)]){
+    hintToShow = L.hint;
+    save.seenHints[String(i)] = 1;
+  }
+  if(hintToShow){
+    hintTextEl.textContent = hintToShow;
+    var botCrowd = false, topCrowd = false;
+    var allPts = L.stars.concat(L.slots);
+    for(var hp2 = 0; hp2 < allPts.length; hp2++){
+      var hy2 = allPts[hp2][1];
+      if(deepMode){ hy2 = Math.max(3, Math.min(107, 55 + (hy2 - 55) * 1.3)); }
+      if(hy2 > 93){ botCrowd = true; }
+      if(hy2 < 17){ topCrowd = true; }
+    }
+    if(botCrowd && !topCrowd){ hintEl.classList.add('top'); } else { hintEl.classList.remove('top'); }
     hintEl.classList.add('show');
   } else {
     hintEl.classList.remove('show');
@@ -927,6 +979,7 @@ function restore(snap){
   continueEl.classList.remove('show');
   winOverlay.classList.remove('open');
   pulsesEl.textContent = String(pulsesUsed);
+  syncUndoBtn();
 }
 
 /* ---------- play ---------- */
@@ -934,6 +987,7 @@ function applyPulse(fx, fy){
   if(won) return;
   undoStack.push(snapshot());
   if(undoStack.length > 60){ undoStack.shift(); }
+  syncUndoBtn();
   pulsesUsed++;
   pulsesEl.textContent = String(pulsesUsed);
   ripples.push({x:fx, y:fy, r:2, a:0.85});
@@ -1181,7 +1235,7 @@ function step(dt, now){
         blooms.push({x: sl2.x, y: sl2.y, t0: levelTime});
         sl2.flash = levelTime;
         buzz(dockCount === slots.length ? BUZZ_FINAL : BUZZ_DOCK);
-        if(dockCount === slots.length){ slowmoT = 0.32; }
+        if(dockCount === slots.length){ slowmoT = ssReducedMotion ? 0 : 0.32; }
         if(window.__onStarDocked){ window.__onStarDocked(s, k); }
         break;
       }
@@ -1200,11 +1254,21 @@ function step(dt, now){
       twinkle(scaleFreq(chapterOf(levelIndex), skyOffset(levelIndex) + 4) * 2, 0.012, 0.05, 0.5);
     }
   }
+  if(!won && !save.pullTipShown && !save.usedPull && pulsesUsed >= 6 && !anyOverlayOpen()){
+    var undocked = stars.filter(function(s){ return !s.docked; });
+    if(undocked.length === 1 && undocked[0].kind !== 'shy' && undocked[0].awake !== false){
+      save.pullTipShown = true; persist();
+      noteEl.textContent = 'Press and hold near the ring to draw the star closer.';
+      noteEl.classList.add('show');
+      setTimeout(function(){ noteEl.classList.remove('show'); }, 3600);
+    }
+  }
   if(!won && slots.length > 0 && slots.every(function(sl){ return sl.filledBy >= 0; })){
     won = true;
     if(revealT < 0){ revealT = levelTime; }
     sndWin();
     sndRevealSwell();
+    recordWin();
     hintEl.classList.remove('show');
     /* Reveal choreography: the figure fades in over ~2.4s (starting 0.15s
        after the dock) and then simply stays, unobstructed. The win panel
@@ -1215,20 +1279,18 @@ function step(dt, now){
   if(won && revealT >= 0 && !revealDone && levelTime - revealT - 0.15 - 2.4 >= 0.8){
     revealDone = true;
     buzz(BUZZ_REVEAL);
-    if(!winOverlay.classList.contains('open')){ continueEl.classList.add('show'); }
+    if(!anyOverlayOpen()){ continueEl.classList.add('show'); }
   }
 }
 
 function showWin(){
   continueEl.classList.remove('show');
+  closeOverlays('ss-win');
   var key = String(levelIndex);
-  save.best[key] = 1;
-  var beyondFrontier = playingTonight && levelIndex >= save.unlocked;
+  if(!lastWin || lastWin.idx !== levelIndex || lastWin.deep !== deepMode){ recordWin(); }
+  var beyondFrontier = !!lastWin.beyond;
   showWin._beyond = beyondFrontier;
-  if(!beyondFrontier && levelIndex + 2 > save.unlocked){ save.unlocked = Math.min(LEVELS.length, levelIndex + 2); }
-  var prevRip = save.bestRipples[key];
-  if(prevRip === undefined || pulsesUsed < prevRip){ save.bestRipples[key] = pulsesUsed; }
-  persist();
+  var prevRip = lastWin.prevBest;
   var gk2 = graceKind(levelIndex, pulsesUsed);
   var gel2 = el('ss-win-grace');
   if(gk2){
@@ -1266,6 +1328,19 @@ function showWin(){
     fEl.hidden = false;
   } else { fEl.hidden = true; }
   el('ss-next').style.display = (levelIndex === LEVELS.length - 1 || showWin._beyond) ? 'none' : '';
+  var rb2 = el('ss-resume');
+  if(save.attempt && save.attempt.idx !== levelIndex){
+    rb2.style.display = '';
+    rb2.textContent = 'Resume ' + LEVELS[save.attempt.idx].name;
+  } else { rb2.style.display = 'none'; }
+  var wch = el('ss-win-chapter');
+  var ssChapterShown = false;
+  if(wch){
+    if(lastWin && lastWin.chapterDone && !deepMode){ wch.textContent = 'That completes ' + lastWin.chapterDone + '.'; wch.style.display = ''; ssChapterShown = true; }
+    else { wch.style.display = 'none'; }
+  }
+  var dtz = el('ss-deep-teaser');
+  if(dtz){ dtz.style.display = (!deepMode && !ssChapterShown && save.best[key] !== undefined && save.deep[key] === undefined) ? '' : 'none'; }
   winOverlay.classList.add('open');
 }
 
@@ -1296,6 +1371,8 @@ function draw(now){
   g.addColorStop(0, '#0A1022'); g.addColorStop(0.6, '#101F42'); g.addColorStop(1, '#182B58');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, view.w, view.h);
+  var figDim = 0;
+  if(won && revealT >= 0){ figDim = Math.max(0, Math.min(1, (levelTime - revealT - 0.15) / 2.4)); }
   var tints = TINTS[chapterOf(levelIndex)];
   var tintGrad = ctx.createLinearGradient(0, 0, 0, view.h);
   tintGrad.addColorStop(0, tints[0]); tintGrad.addColorStop(0.55, tints[1]); tintGrad.addColorStop(1, tints[2]);
@@ -1312,11 +1389,40 @@ function draw(now){
   nebGrad2.addColorStop(0, 'rgba(50,90,170,' + (nebA * 0.7).toFixed(3) + ')');
   nebGrad2.addColorStop(1, 'rgba(50,90,170,0)');
   ctx.fillStyle = nebGrad2; ctx.fillRect(0, 0, view.w, view.h);
+  var ssDt = ssInsetLast ? Math.min(0.05, (now - ssInsetLast) / 1000) : 0.016; ssInsetLast = now;
+  var ssTarget = (view.w > 560 && winOverlay.classList.contains('open')) ? 336 : 0;
+  ssInsetCur += (ssTarget - ssInsetCur) * Math.min(1, ssDt * 6);
+  if(Math.abs(ssTarget - ssInsetCur) < 0.4){ ssInsetCur = ssTarget; }
+  if(ssInsetCur > 0.05 || ssInsetApplied){
+    var effW = view.w - ssInsetCur;
+    view.scale = Math.min(effW / FIELD_W, view.h / FIELD_H);
+    view.ox = (effW - FIELD_W * view.scale) / 2;
+    view.oy = (view.h - FIELD_H * view.scale) / 2;
+    ssInsetApplied = ssInsetCur > 0.05;
+  }
+  var heal = restoredCount() / 88;
+  if(heal > 0.003){
+    for(var bi = 0; bi < 5; bi++){
+      var bfx = -2 + bi * 26, bfy = 88 - 0.55 * (bfx + 10);
+      var brad = S(17 - Math.abs(bi - 2) * 2.2);
+      var bgr = ctx.createRadialGradient(X(bfx), Y(bfy), 0, X(bfx), Y(bfy), brad);
+      var bal = (0.016 + heal * 0.055) * (1 - 0.35 * figDim);
+      bgr.addColorStop(0, 'rgba(190,205,240,' + bal.toFixed(3) + ')');
+      bgr.addColorStop(1, 'rgba(190,205,240,0)');
+      ctx.fillStyle = bgr; ctx.fillRect(X(bfx) - brad, Y(bfy) - brad, brad * 2, brad * 2);
+    }
+    for(var bj = 0; bj < SS_BAND.length; bj++){
+      var bp = SS_BAND[bj];
+      var bta = (0.05 + heal * 0.33) * (0.55 + 0.45 * Math.sin(t * 0.8 + bp.p)) * (1 - 0.35 * figDim);
+      ctx.fillStyle = 'rgba(225,235,255,' + bta.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(X(bp.x), Y(bp.y), Math.max(0.6, S(bp.r)), 0, 6.2832); ctx.fill();
+    }
+  }
   for(var nb = 0; nb < bgNear.length; nb++){
     var bs = bgNear[nb];
     var bx = ((bs.x + t * 0.22 + levelIndex * 7) % FIELD_W + FIELD_W) % FIELD_W;
     var by = ((bs.y + t * 0.05) % FIELD_H + FIELD_H) % FIELD_H;
-    var ba = 0.12 + 0.10 * (0.5 + 0.5 * Math.sin(t * 0.9 + bs.p));
+    var ba = (0.12 + 0.10 * (0.5 + 0.5 * Math.sin(t * 0.9 + bs.p))) * (1 - 0.35 * figDim);
     ctx.fillStyle = 'rgba(220,235,255,' + ba.toFixed(3) + ')';
     ctx.beginPath(); ctx.arc(X(bx), Y(by), Math.max(0.7, S(bs.r)), 0, 6.2832); ctx.fill();
   }
@@ -1474,10 +1580,11 @@ function draw(now){
       ctx.restore();
     }
     var pulse = 1 + 0.08 * Math.sin(t * 2 + k);
-    ctx.strokeStyle = sl.filledBy >= 0 ? 'rgba(255,233,168,0.95)' : 'rgba(140,205,255,0.85)';
+    var ringDim = 1 - 0.45 * figDim;
+    ctx.strokeStyle = sl.filledBy >= 0 ? 'rgba(255,233,168,' + (0.95 * ringDim).toFixed(3) + ')' : 'rgba(140,205,255,' + (0.85 * ringDim).toFixed(3) + ')';
     ctx.lineWidth = Math.max(1.2, S(0.42));
     ctx.beginPath(); ctx.arc(X(sl.x), Y(sl.y), S(4.2) * pulse, 0, 6.2832); ctx.stroke();
-    ctx.strokeStyle = 'rgba(140,205,255,0.22)';
+    ctx.strokeStyle = 'rgba(140,205,255,' + (0.22 * ringDim).toFixed(3) + ')';
     ctx.beginPath(); ctx.arc(X(sl.x), Y(sl.y), S(6.4) * pulse, 0, 6.2832); ctx.stroke();
   });
   blockers.forEach(function(b){
@@ -1567,11 +1674,13 @@ function draw(now){
     var tw = 1 + 0.13 * Math.sin(t * 2.6 + s.phase);
     var baseR = s.kind === 'heavy' ? 3.1 : 2.2;
     var r = S(baseR) * tw;
-    var glow = ctx.createRadialGradient(X(s.x), Y(s.y), 0, X(s.x), Y(s.y), r * 3.4);
-    glow.addColorStop(0, s.docked ? 'rgba(255,244,200,0.85)' : (s.kind === 'dim' && !s.lit ? 'rgba(150,175,220,0.30)' : (s.kind === 'sleeper' && !s.awake ? 'rgba(160,170,195,0.22)' : (s.kind === 'shy' ? 'rgba(170,205,255,0.45)' : 'rgba(255,226,150,0.55)'))));
+    var swb = (s.docked && revealT >= 0) ? ssSweepBoost(s.slot) : 0;
+    var gr2 = r * 3.4 * (1 + 0.85 * swb);
+    var glow = ctx.createRadialGradient(X(s.x), Y(s.y), 0, X(s.x), Y(s.y), gr2);
+    glow.addColorStop(0, s.docked ? ('rgba(255,244,200,' + (0.85 + 0.15 * swb).toFixed(3) + ')') : (s.kind === 'dim' && !s.lit ? 'rgba(150,175,220,0.30)' : (s.kind === 'sleeper' && !s.awake ? 'rgba(160,170,195,0.22)' : (s.kind === 'shy' ? 'rgba(170,205,255,0.45)' : 'rgba(255,226,150,0.55)'))));
     glow.addColorStop(1, 'rgba(255,226,150,0)');
     ctx.fillStyle = glow;
-    ctx.beginPath(); ctx.arc(X(s.x), Y(s.y), r * 3.4, 0, 6.2832); ctx.fill();
+    ctx.beginPath(); ctx.arc(X(s.x), Y(s.y), gr2, 0, 6.2832); ctx.fill();
     ctx.fillStyle = s.docked ? '#FFF6D8' : (s.kind === 'dim' && !s.lit ? '#8FA3C8' : (s.kind === 'sleeper' && !s.awake ? '#97A0B4' : (s.kind === 'shy' ? '#C9DEFF' : (s.kind === 'heavy' ? '#E7D8AE' : (s.kind === 'comet' ? '#EAF6FF' : '#FFE9A8')))));
     ctx.beginPath(); ctx.arc(X(s.x), Y(s.y), r, 0, 6.2832); ctx.fill();
     ctx.fillStyle = '#FFFDF4';
@@ -1680,6 +1789,7 @@ function fieldPoint(e){
 function engagePull(){
   if(!pressInfo) return;
   pullState.active = true;
+  if(!save.usedPull){ save.usedPull = true; persist(); }
   pullState.x = pressInfo.x; pullState.y = pressInfo.y;
   pullState.lastHum = performance.now();
   buzz(BUZZ_PULL);
@@ -1703,7 +1813,8 @@ canvas.addEventListener('pointerdown', function(e){
     return;
   }
   var p = fieldPoint(e);
-  if(p.x < 0 || p.x > FIELD_W || p.y < 0 || p.y > FIELD_H) return;
+  if(p.x < -8 || p.x > FIELD_W + 8 || p.y < -8 || p.y > FIELD_H + 8) return;
+  p.x = Math.max(0, Math.min(FIELD_W, p.x)); p.y = Math.max(0, Math.min(FIELD_H, p.y));
   if(hintEl.classList.contains('show')){ hintEl.classList.remove('show'); return; }
   if(pressInfo) return;
   pressInfo = {x: p.x, y: p.y, t0: performance.now()};
@@ -1740,14 +1851,14 @@ el('ss-undo').addEventListener('click', function(){
   ensureAudio();
   if(undoStack.length){ restore(undoStack.pop()); }
 });
-el('ss-restart').addEventListener('click', function(){ ensureAudio(); loadLevel(levelIndex); });
+el('ss-restart').addEventListener('click', function(){ ensureAudio(); ssFreshLoad = true; loadLevel(levelIndex); });
 el('ss-sound').addEventListener('click', function(){
   save.sound = !save.sound;
   persist();
   el('ss-sound').textContent = save.sound ? 'Sound: On' : 'Sound: Off';
   if(save.sound){ ensureAudio(); twinkle(880.00, 0.18, 0, 0.85); }
 });
-el('ss-help').addEventListener('click', function(){ howtoOverlay.classList.add('open'); });
+el('ss-help').addEventListener('click', function(){ closeOverlays('ss-howto'); howtoOverlay.classList.add('open'); el('ss-howto-x').focus({preventScroll:true}); });
 function closeMenu(){ menuEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
 menuBtn.addEventListener('click', function(){
   var isOpen = menuEl.classList.toggle('open');
@@ -1759,17 +1870,17 @@ Array.prototype.forEach.call(menuEl.querySelectorAll('.ss-menu-item'), function(
 document.addEventListener('click', function(e){
   if(menuEl.classList.contains('open') && !menuWrap.contains(e.target)) closeMenu();
 });
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
-el('ss-howto-close').addEventListener('click', function(){ howtoOverlay.classList.remove('open'); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeMenu(); closeTopOverlay(); } });
+el('ss-howto-close').addEventListener('click', function(){ howtoOverlay.classList.remove('open'); refreshContinue(); });
 el('ss-next').addEventListener('click', function(){ if(levelIndex < LEVELS.length - 1){ loadLevel(levelIndex + 1); } });
-el('ss-replay').addEventListener('click', function(){ loadLevel(levelIndex); });
+el('ss-replay').addEventListener('click', function(){ ssFreshLoad = true; loadLevel(levelIndex); });
 continueEl.addEventListener('click', function(){ ensureAudio(); showWin(); });
 el('ss-viewsky').addEventListener('click', function(){
   winOverlay.classList.remove('open');
   continueEl.classList.add('show');
 });
 el('ss-share').addEventListener('click', function(){
-  var data = {title:'Starlit Pasture', text:'I finished ' + LEVELS[levelIndex].name + ' in Starlit Pasture, a calm little star-herding game from Real Sparks.', url: PLAY_URL};
+  var data = {title:'Starlit Pasture', text:'I finished ' + LEVELS[levelIndex].name + ' in Starlit Pasture, a little star-herding game from Real Sparks.', url: PLAY_URL};
   function copied(){
     noteEl.textContent = 'Link copied';
     noteEl.classList.add('show');
@@ -1809,6 +1920,12 @@ function buildLevelGrid(){
     cnt.className = 'ss-set-count';
     cnt.textContent = '\u00B7 ' + done + '/' + C.count + ' restored';
     head.appendChild(cnt);
+    if(done === C.count && C.count > 0){
+      var cmark = document.createElement('span');
+      cmark.className = 'ss-chapter-done';
+      cmark.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 Q13.4 10.6 23 12 Q13.4 13.4 12 23 Q10.6 13.4 1 12 Q10.6 10.6 12 1 Z" fill="#E8A90C"/></svg>';
+      head.appendChild(cmark);
+    }
     grid.appendChild(head);
     var sub = document.createElement('div');
     sub.className = 'ss-chapter-sub';
@@ -1821,7 +1938,7 @@ function buildLevelGrid(){
       b.type = 'button';
       b.className = 'ss-lvl';
       var solved = save.best[String(i)] !== undefined;
-      if(i < save.unlocked){
+      if(i < save.unlocked || solved){
         b.innerHTML = '';
         var nameSpan = document.createElement('span');
         nameSpan.className = 'ss-lvl-name';
@@ -1858,6 +1975,11 @@ function buildLevelGrid(){
             bestSpan.appendChild(dp);
           }
           b.appendChild(bestSpan);
+        } else if(save.attempt && save.attempt.idx === i && !save.attempt.deep){
+          var as2 = document.createElement('span');
+          as2.className = 'ss-lvl-best';
+          as2.textContent = 'in progress \u00B7 ' + save.attempt.pulses + (save.attempt.pulses === 1 ? ' ripple' : ' ripples');
+          b.appendChild(as2);
         } else if(solved){
           var rs = document.createElement('span');
           rs.className = 'ss-lvl-best';
@@ -1887,8 +2009,8 @@ function buildLevelGrid(){
     grid.appendChild(fin);
   });
 }
-el('ss-levels-btn').addEventListener('click', function(){ buildLevelGrid(); levelsOverlay.classList.add('open'); });
-el('ss-levels-close').addEventListener('click', function(){ levelsOverlay.classList.remove('open'); });
+el('ss-levels-btn').addEventListener('click', function(){ if(levelsOverlay.classList.contains('open')){ levelsOverlay.classList.remove('open'); refreshContinue(); } else { closeOverlays('ss-levels'); buildLevelGrid(); levelsOverlay.classList.add('open'); var lp = levelsOverlay.querySelector('.ss-panel'); if(lp){ lp.scrollTop = 0; } el('ss-levels-x').focus({preventScroll:true}); } });
+el('ss-levels-close').addEventListener('click', function(){ levelsOverlay.classList.remove('open'); refreshContinue(); });
 
 
 /* ================= Restored Sky gallery ================= */
@@ -2037,6 +2159,18 @@ function showGalleryDetail(i){
       best.textContent = 'Your gentlest walk here: ' + br + (br === 1 ? ' ripple' : ' ripples') + (gk ? ', a ' + gk + ' ring.' : '.');
       d.appendChild(best);
     }
+    if(save.deep[String(i)] === undefined){
+      var dtp = document.createElement('p');
+      dtp.className = 'ss-detail-deeplabel';
+      dtp.textContent = 'The Deep Sky: a new challenge, and another story.';
+      d.appendChild(dtp);
+      if(L.deepStory){
+        var dpk = document.createElement('p');
+        dpk.className = 'ss-detail-deeppeek';
+        dpk.textContent = ssFirstSentence(L.deepStory);
+        d.appendChild(dpk);
+      }
+    }
     if(save.deep[String(i)] !== undefined && L.deepStory){
       var dh = document.createElement('p');
       dh.className = 'ss-detail-deeplabel';
@@ -2080,7 +2214,10 @@ function showGalleryDetail(i){
   d.appendChild(row);
 }
 function openGallery(){
+  closeOverlays('ss-gallery');
   buildGallery();
+  var gp = el('ss-gallery').querySelector('.ss-panel');
+  if(gp){ gp.scrollTop = 0; }
   galleryOpen = true;
   el('ss-gallery').classList.add('open');
 }
@@ -2088,11 +2225,11 @@ function closeGallery(){
   galleryOpen = false;
   el('ss-gallery').classList.remove('open');
 }
-el('ss-gallery-btn').addEventListener('click', function(){ sndTick(); openGallery(); });
-el('ss-gallery-close').addEventListener('click', function(){ sndTick(); closeGallery(); });
+el('ss-gallery-btn').addEventListener('click', function(){ sndTick(); if(el('ss-gallery').classList.contains('open')){ closeGallery(); refreshContinue(); } else { openGallery(); el('ss-gallery-x').focus({preventScroll:true}); } });
+el('ss-gallery-close').addEventListener('click', function(){ sndTick(); closeGallery(); refreshContinue(); });
 el('ss-gallery-prev').addEventListener('click', function(){ galleryPage--; sndTick(); buildGallery(); });
 el('ss-gallery-next').addEventListener('click', function(){ galleryPage++; sndTick(); buildGallery(); });
-el('ss-gallery').addEventListener('click', function(e){ if(e.target === this){ closeGallery(); } });
+el('ss-gallery').addEventListener('click', function(e){ if(e.target === this){ closeGallery(); refreshContinue(); } });
 
 /* ================= Tonight's Sky ================= */
 function tonightDate(d){
@@ -2115,6 +2252,7 @@ function tonightDateLabel(){
 }
 el('ss-tonight-btn').addEventListener('click', function(){
   sndTick();
+  closeOverlays();
   loadLevel(tonightIndex(), true);
 });
 function tonightBootNote(){
@@ -2215,10 +2353,18 @@ function v2LevelSetup(i){
 var _loadLevelV1 = loadLevel;
 loadLevel = function(i, viaTonight, viaDeep){
   if(viaDeep === undefined){ viaDeep = deepMode && i === deepIdx; }
+  var fresh = ssFreshLoad; ssFreshLoad = false;
+  if(fresh){ clearAttemptFor(i, !!viaDeep); persist(); }
+  else if(i !== levelIndex || !!viaDeep !== deepMode || !!viaTonight !== playingTonight){ stashAttempt(); }
   deepMode = !!viaDeep;
   if(deepMode) deepIdx = i;
   _loadLevelV1(i, viaTonight);
   v2LevelSetup(i);
+  if(!fresh && save.attempt && save.attempt.idx === i && save.attempt.deep === deepMode){
+    restoreAttempt(save.attempt);
+    hintEl.classList.remove('show');
+  }
+  updateTonightNote();
 };
 window.__onStarDocked = function(s, k){
   if(levelTide && currentBand){ currentBand.vx = -currentBand.vx; currentBand.vy = -currentBand.vy; }
@@ -2240,10 +2386,7 @@ showWin = function(){
   _showWinV1();
   var key = String(levelIndex);
   if(deepMode){
-    save.deep[key] = 1;
-    var prevD = save.deepBestRipples[key];
-    if(prevD === undefined || pulsesUsed < prevD){ save.deepBestRipples[key] = pulsesUsed; }
-    persist();
+    var prevD = (lastWin && lastWin.idx === levelIndex) ? lastWin.prevDeepBest : undefined;
     var L = LEVELS[levelIndex];
     if(L.deepStory){
       el('ss-fact-depicts').textContent = L.name + ' \u00B7 The deeper telling';
@@ -2275,12 +2418,262 @@ showWin = function(){
 };
 el('ss-deep-btn').addEventListener('click', function(){ sndTick(); loadLevel(levelIndex, false, true); });
 
+
+/* ---------- review build: records, views, attempts ---------- */
+var lastWin = null;
+var ssFreshLoad = false;
+var ssReducedMotion = false;
+try{ ssReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+var SS_OV = ['ss-win', 'ss-levels', 'ss-gallery', 'ss-howto'];
+function anyOverlayOpen(){
+  for(var oi = 0; oi < SS_OV.length; oi++){
+    var o = el(SS_OV[oi]);
+    if(o && o.classList.contains('open')){ return true; }
+  }
+  return false;
+}
+function refreshContinue(){
+  if(won && revealDone && !anyOverlayOpen()){ continueEl.classList.add('show'); }
+}
+function closeOverlays(except){
+  noteEl.classList.remove('show');
+  for(var oi = 0; oi < SS_OV.length; oi++){
+    var id = SS_OV[oi];
+    if(id === except) continue;
+    if(id === 'ss-gallery'){ if(galleryOpen || el('ss-gallery').classList.contains('open')){ closeGallery(); } }
+    else { var o2 = el(id); if(o2){ o2.classList.remove('open'); } }
+  }
+  if(except !== 'ss-win'){ refreshContinue(); }
+}
+function closeTopOverlay(){
+  if(el('ss-gallery').classList.contains('open')){ closeGallery(); refreshContinue(); el('ss-gallery-btn').focus(); return; }
+  if(howtoOverlay.classList.contains('open')){ howtoOverlay.classList.remove('open'); refreshContinue(); el('ss-menu-btn').focus(); return; }
+  if(levelsOverlay.classList.contains('open')){ levelsOverlay.classList.remove('open'); refreshContinue(); el('ss-levels-btn').focus(); return; }
+  if(winOverlay.classList.contains('open')){ winOverlay.classList.remove('open'); refreshContinue(); }
+}
+function syncUndoBtn(){
+  var ub = el('ss-undo-hud');
+  if(ub){ ub.disabled = !undoStack.length; }
+}
+function clearAttemptFor(idx, deep){
+  if(save.attempt && save.attempt.idx === idx && save.attempt.deep === deep){ save.attempt = null; }
+}
+function stashAttempt(){
+  if(won) return;
+  if(pulsesUsed <= 0 && dockCount <= 0) return;
+  save.attempt = { idx: levelIndex, deep: deepMode, tonight: playingTonight,
+    pulses: pulsesUsed, time: levelTime,
+    bandVX: currentBand ? currentBand.vx : 0, bandVY: currentBand ? currentBand.vy : 0,
+    snap: snapshot(), undo: undoStack.slice(-40) };
+  persist();
+}
+function restoreAttempt(a){
+  restore(a.snap);
+  pulsesUsed = a.pulses;
+  pulsesEl.textContent = String(pulsesUsed);
+  levelTime = a.time || 0;
+  if(currentBand){ if(a.bandVX){ currentBand.vx = a.bandVX; } if(a.bandVY){ currentBand.vy = a.bandVY; } }
+  undoStack = (a.undo || []).slice();
+  syncUndoBtn();
+}
+function recordWin(){
+  var key = String(levelIndex);
+  var rec = { idx: levelIndex, deep: deepMode, tonight: playingTonight, ripples: pulsesUsed,
+              prevBest: save.bestRipples[key], prevDeepBest: save.deepBestRipples[key], beyond: false };
+  if(deepMode){
+    save.deep[key] = 1;
+    if(rec.prevDeepBest === undefined || pulsesUsed < rec.prevDeepBest){ save.deepBestRipples[key] = pulsesUsed; }
+  } else {
+    rec.beyond = playingTonight && levelIndex >= save.unlocked;
+    save.best[key] = 1;
+    if(!rec.beyond && levelIndex + 2 > save.unlocked){ save.unlocked = Math.min(LEVELS.length, levelIndex + 2); }
+    if(rec.prevBest === undefined || pulsesUsed < rec.prevBest){ save.bestRipples[key] = pulsesUsed; }
+  }
+  lastWin = rec;
+  clearAttemptFor(levelIndex, deepMode);
+  persist();
+  updateRestoredCount();
+  updateTonightNote();
+}
+function tonightNoteEl(){ return document.querySelector('.ss-tonight-note'); }
+function updateTonightNote(){
+  var n = tonightNoteEl(); if(!n) return;
+  var ti = tonightIndex();
+  var nm = LEVELS[ti].name;
+  if(playingTonight && levelIndex === ti && !won && save.best[String(ti)] === undefined){
+    n.textContent = 'Tonight\u2019s Sky \u00B7 ' + nm + ' \u00B7 you are walking it now' + (save.attempt && save.attempt.idx !== ti ? ' \u00B7 tap to return to ' + LEVELS[save.attempt.idx].name : '');
+  } else if(save.best[String(ti)] !== undefined){
+    var br = save.bestRipples[String(ti)];
+    n.textContent = 'Tonight\u2019s Sky \u00B7 ' + nm + ' \u00B7 restored' + (br !== undefined ? ' in ' + br + (br === 1 ? ' ripple' : ' ripples') : '') + ' \u00B7 tap to wander it again';
+  } else {
+    n.textContent = 'Tonight\u2019s Sky \u00B7 ' + nm + ' \u00B7 tap to visit it';
+  }
+}
+function wireTonightNote(){
+  var n = tonightNoteEl(); if(!n) return;
+  n.style.cursor = 'pointer';
+  n.addEventListener('click', function(){
+    var ti = tonightIndex();
+    if(playingTonight && levelIndex === ti){
+      if(save.attempt && save.attempt.idx !== ti){ var a = save.attempt; loadLevel(a.idx, a.tonight, a.deep); }
+      return;
+    }
+    loadLevel(ti, true);
+  });
+  updateTonightNote();
+}
+el('ss-resume').addEventListener('click', function(){
+  sndTick();
+  var a = save.attempt;
+  if(a){ loadLevel(a.idx, a.tonight, a.deep); }
+});
+el('ss-undo-hud').addEventListener('click', function(){
+  ensureAudio();
+  if(undoStack.length){ restore(undoStack.pop()); }
+});
+el('ss-levels-x').addEventListener('click', function(){ levelsOverlay.classList.remove('open'); refreshContinue(); });
+el('ss-gallery-x').addEventListener('click', function(){ sndTick(); closeGallery(); refreshContinue(); });
+el('ss-howto-x').addEventListener('click', function(){ howtoOverlay.classList.remove('open'); refreshContinue(); });
+window.addEventListener('pagehide', stashAttempt);
+document.addEventListener('visibilitychange', function(){ if(document.hidden){ stashAttempt(); } });
+
+
+/* ---------- phase 2: healing sky, chapter marks, moon, reveal sweep ---------- */
+var ssInsetCur = 0, ssInsetLast = 0, ssInsetApplied = false;
+var SS_BAND = [];
+(function(){
+  var seed = 1234567;
+  function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  for(var i = 0; i < 46; i++){
+    var x = -6 + rnd() * 112;
+    var y = 88 - 0.55 * (x + 10) + (rnd() + rnd() - 1) * 7.5;
+    SS_BAND.push({x: x, y: y, r: 0.5 + rnd() * 0.8, p: rnd() * 6.2832});
+  }
+})();
+function ssFirstSentence(txt){
+  var m = String(txt).match(/^[\s\S]*?[.!?](?=\s|$)/);
+  return m ? m[0] : String(txt);
+}
+function ssMoonSVG(){
+  var d = tonightDate();
+  var synodic = 29.530588853;
+  var known = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+  var days = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  var f = (((days - known) % synodic) + synodic) % synodic / synodic;
+  var r = 6, cx = 7, cy = 7;
+  var waxing = f < 0.5;
+  var rx = Math.max(0.4, Math.abs(Math.cos(2 * Math.PI * f)) * r);
+  var limbSweep = waxing ? 1 : 0;
+  var termSweep = (Math.floor(f * 4) % 2 === 1) ? 1 : 0;
+  var path = 'M ' + cx + ' ' + (cy - r) +
+    ' A ' + r + ' ' + r + ' 0 0 ' + limbSweep + ' ' + cx + ' ' + (cy + r) +
+    ' A ' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + termSweep + ' ' + cx + ' ' + (cy - r) + ' Z';
+  return '<svg class="ss-moon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="rgba(160,175,215,0.18)"/><path d="' + path + '" fill="#FFE9A8"/></svg>';
+}
+function updateTonightNote(){
+  var n = tonightNoteEl(); if(!n) return;
+  var ti = tonightIndex();
+  var nm = LEVELS[ti].name;
+  var txt;
+  if(playingTonight && levelIndex === ti && !won && save.best[String(ti)] === undefined){
+    txt = 'Tonight\u2019s Sky \u00B7 ' + nm + ' \u00B7 you are walking it now' + (save.attempt && save.attempt.idx !== ti ? ' \u00B7 tap to return to ' + LEVELS[save.attempt.idx].name : '');
+  } else if(save.best[String(ti)] !== undefined){
+    var br = save.bestRipples[String(ti)];
+    txt = 'Tonight\u2019s Sky \u00B7 ' + nm + ' \u00B7 restored' + (br !== undefined ? ' in ' + br + (br === 1 ? ' ripple' : ' ripples') : '') + ' \u00B7 tap to wander it again';
+  } else {
+    txt = 'Tonight\u2019s Sky \u00B7 ' + nm + ' \u00B7 tap to visit it';
+  }
+  n.innerHTML = '';
+  var ms = document.createElement('span');
+  ms.innerHTML = ssMoonSVG();
+  if(ms.firstChild){ n.appendChild(ms.firstChild); }
+  n.appendChild(document.createTextNode(txt));
+}
+var _refreshContinueP2 = refreshContinue;
+refreshContinue = function(){
+  _refreshContinueP2();
+  /* the open handlers refresh before their own overlay lands, so the pill
+     can win the race and float over the panel that is opening; settle it
+     once the handler has finished. This only ever hides the pill. */
+  setTimeout(function(){ if(anyOverlayOpen()){ continueEl.classList.remove('show'); } }, 0);
+};
+var _recordWinP2 = recordWin;
+recordWin = function(){
+  var chapterDoneName = null;
+  if(!deepMode && save.best[String(levelIndex)] === undefined){
+    var C = CHAPTERS[chapterOf(levelIndex)];
+    if(C){
+      var all = true;
+      for(var k = 0; k < C.count; k++){
+        var ix = C.first + k;
+        if(ix !== levelIndex && save.best[String(ix)] === undefined){ all = false; break; }
+      }
+      if(all){ chapterDoneName = C.name; }
+    }
+  }
+  _recordWinP2();
+  if(lastWin){ lastWin.chapterDone = chapterDoneName; }
+};
+var _showWinP2 = showWin;
+showWin = function(){
+  _showWinP2();
+  /* The phone win panel centres the story block in whatever height the
+     flex layout leaves it; on the longest stories that block is taller
+     than its box and the centred overflow strikes through the lines
+     above and below (a pre-existing squeeze, worst on Cassiopeia).
+     When, and only when, the story block actually overflows, let it
+     start at the top and scroll inside its own region instead: every
+     word stays readable and nothing is struck through. Skies whose
+     story fits keep the centred layout untouched. */
+  var fct = el('ss-factoid');
+  if(fct && !fct.hidden){
+    fct.style.justifyContent = '';
+    fct.style.overflowY = '';
+    if(fct.scrollHeight > fct.clientHeight + 2){
+      fct.style.justifyContent = 'flex-start';
+      fct.style.overflowY = 'auto';
+    }
+  }
+};
+var ssSweepOrd = null, ssSweepLvl = -1;
+function ssRevealOrder(){
+  if(ssSweepLvl === levelIndex && ssSweepOrd) return ssSweepOrd;
+  var ord = {}, order = [], seen = {}, q = [0];
+  var adj = {};
+  (levelLinks || []).forEach(function(pr){
+    (adj[pr[0]] = adj[pr[0]] || []).push(pr[1]);
+    (adj[pr[1]] = adj[pr[1]] || []).push(pr[0]);
+  });
+  if(slots.length){ seen[0] = 1; }
+  while(q.length){
+    var cur = q.shift();
+    if(ord[cur] !== undefined) continue;
+    ord[cur] = order.length; order.push(cur);
+    (adj[cur] || []).forEach(function(nx){ if(!seen[nx]){ seen[nx] = 1; q.push(nx); } });
+  }
+  for(var k = 0; k < slots.length; k++){ if(ord[k] === undefined){ ord[k] = order.length; order.push(k); } }
+  ssSweepOrd = ord; ssSweepLvl = levelIndex;
+  return ord;
+}
+function ssSweepBoost(slotIdx){
+  if(slotIdx === undefined || slotIdx < 0 || revealT < 0 || ssReducedMotion) return 0;
+  var n = slots.length; if(n < 2) return 0;
+  var ord = ssRevealOrder();
+  var o = ord[slotIdx]; if(o === undefined) return 0;
+  var p = (levelTime - revealT - 0.15) / 2.4;
+  if(p <= 0 || p >= 1.2) return 0;
+  var front = p * (n + 1.6) - 1;
+  var dd = front - o;
+  return Math.exp(-(dd * dd) / 1.15);
+}
+
 /* ---------- boot ---------- */
 loadSave();
 el('ss-sound').textContent = save.sound ? 'Sound: On' : 'Sound: Off';
 el('ss-haptics').textContent = save.haptics ? 'Haptics: On' : 'Haptics: Off';
 updateRestoredCount();
 tonightBootNote();
+wireTonightNote();
 try{
   if(document.fonts && document.fonts.load){
     document.fonts.load('600 30px "Marcellus"', 'Starlit Pasture');
@@ -2290,7 +2683,16 @@ try{
   }
 }catch(e){}
 setAudioSession();
-loadLevel(0);
+var bootIdx = 0, bootTonight = false, bootDeep = false;
+if(save.attempt){ bootIdx = save.attempt.idx; bootTonight = !!save.attempt.tonight; bootDeep = !!save.attempt.deep; }
+else {
+  bootIdx = -1;
+  for(var bq = 0; bq < LEVELS.length; bq++){
+    if(bq < save.unlocked && save.best[String(bq)] === undefined){ bootIdx = bq; break; }
+  }
+  if(bootIdx < 0){ bootIdx = Math.max(0, Math.min(save.unlocked, LEVELS.length) - 1); }
+}
+loadLevel(bootIdx, bootTonight, bootDeep);
 resize();
 /* first-paint reveal (19f): the root stays transparent until the boot has
    fully composed, then appears exactly once */
