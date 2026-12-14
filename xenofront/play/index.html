@@ -111,6 +111,7 @@ svg#board{width:100%;max-width:560px;height:auto;display:block;touch-action:mani
 .unitg{transform-box:fill-box;transform-origin:center;}
 #goals{margin-top:8px;font-size:13.5px;color:var(--dim);text-align:center;line-height:1.5;}
 #goals .done{color:var(--gold);font-weight:700;}
+#pendingwarn{margin-top:6px;font-size:13.5px;font-weight:600;color:#f0bd55;text-align:center;line-height:1.45;}
 .relaypulse{fill:none;stroke:#7dd3fc;stroke-width:2;pointer-events:none;animation:rpulse 2.2s ease-in-out infinite;}
 .crystalpulse{fill:none;stroke:#7dd3fc;stroke-width:2;pointer-events:none;animation:rpulse 2.2s ease-in-out infinite;}
 @keyframes rpulse{0%,100%{opacity:.2}50%{opacity:.95}}
@@ -250,6 +251,7 @@ button:active{transform:scale(.97);}
   </div>
   <div id="banner">Your Turn</div>
   <div id="goals" class="hidden"></div>
+  <div id="pendingwarn" class="hidden"></div>
   <div id="boardbox"><svg id="board" role="img" aria-label="Battle map"></svg></div>
   <div id="readout" class="panel">Tap one of your units to select it.</div>
   <div id="buildbox" class="hidden"></div>
@@ -361,6 +363,12 @@ var MAPX = {
       after:"The voice from the Broken Array said to stop us at the Heart. This is the Heart." }
 };
 function mapX(id){ return MAPX[id] || MAPX[1]; }
+function fragTextFor(id){
+  var fr = (campaign.flags && campaign.flags.fragments) || {};
+  if (id === 2 && !fr[1]) return "Fragment two: three notes and a gap. Underneath, someone is counting down from ten.";
+  return mapX(id).fragText;
+}
+function fragArchived(id){ return !!((campaign.flags && campaign.flags.fragments) || {})[id] || (id === 1 && !!(campaign.flags && campaign.flags.recording)); }
 function isSignalStruct(st){ if (!st || !state) return false; var x = mapX(state.mapId); return st.c === x.sig[0] && st.r === x.sig[1]; }
 
 /* ============================== AUDIO ============================== */
@@ -759,6 +767,7 @@ function loadSave(){
   if (data.stars) campaign.stars = data.stars;
   if (data.completed) campaign.completed = data.completed;
   if (data.flags) campaign.flags = data.flags;
+  if (campaign.flags && campaign.flags.recording && !campaign.flags.fragments) campaign.flags.fragments = { 1:true };
   if (data.music === false) musicOn = false;
   if (data.battle) restoreBattle(data.battle);
 }
@@ -800,6 +809,7 @@ function startBattle(mapId){
   setReadout("<span class='big'>" + esc(m.name) + "</span><br><span class='sub'>" + esc(briefTxt) + "</span>" +
     "<br><span class='sub'><b>Goals:</b> clear the map, " + mapX(m.id).goal.toLowerCase() + " from " + mapX(m.id).sigLabel + ", and " + mapX(m.id).third.label.toLowerCase() + ".</span>" +
     ((mapX(m.id).after && campaign.flags && campaign.flags.fragments && campaign.flags.fragments[m.id - 1]) ? "<br><span class='sub'>" + mapX(m.id).after + "</span>" : "") +
+    (fragArchived(m.id) ? "<br><span class='sub'>" + cap(mapX(m.id).fragName) + " is already in your Log. This run's stars are scored fresh.</span>" : "") +
     (m.newUnit ? "<br><span class='big' style='font-size:16px;'>New unit: " + TYPES[m.newUnit].name + "</span><br><span class='sub'>" + esc(TYPES[m.newUnit].blurb) + "</span>" : "") +
     "<br>Tap one of your units to select it.");
   saveGame();
@@ -911,10 +921,12 @@ function resolveCaptures(side){
         var mx = mapX(state.mapId);
         state.recording.recovered = true; state.recording.courierName = TYPES[u.type].name;
         state.transmission = true;
-        state.log.push(mx.fragText + " " + TYPES[u.type].name + " got it through.");
+        state.log.push(fragTextFor(state.mapId) + " " + TYPES[u.type].name + " got it through.");
         if (!campaign.flags) campaign.flags = {};
         if (!campaign.flags.fragments) campaign.flags.fragments = {};
+        if (!campaign.flags.couriers) campaign.flags.couriers = {};
         campaign.flags.fragments[state.mapId] = true;
+        campaign.flags.couriers[state.mapId] = TYPES[u.type].name;
         if (state.mapId === 1) campaign.flags.recording = true;
       }
     }
@@ -994,6 +1006,7 @@ function checkEnd(){
       var goals = [ { label:"Clear the map", done:true },
                 { label:mx2.goal, done: !!state.recording.recovered },
                 { label:mx2.third.label, done: !!thirdDone } ];
+      if (!goals[1].done && fragArchived(state.mapId)) goals[1].label += " (already in the Log)";
       state.goalResults = goals;
       var stars = goals.filter(function(g){ return g.done; }).length;
       if (!campaign.stars[state.mapId] || campaign.stars[state.mapId] < stars) campaign.stars[state.mapId] = stars;
@@ -1122,7 +1135,7 @@ function finishEnemyPhase(){
   var evSummary = (state.events || []).slice();
   if (state.transmission){
     state.transmission = false;
-    setReadout("<span class='big'>Transmission</span><br>" + esc(mapX(state.mapId).fragText) + "<br><span class='sub'>" + esc(state.recording.courierName || "A unit") + " got it through. It is kept in the Log.</span>");
+    setReadout("<span class='big'>Transmission</span><br>" + esc(fragTextFor(state.mapId)) + "<br><span class='sub'>" + esc(state.recording.courierName || "A unit") + " got it through. It is kept in the Log.</span>");
   } else if (evSummary.length){
     setReadout("<span class='big'>Turn " + state.turn + "</span><br>" + evSummary.join(" ") + "<br><span class='sub'>Income received. Tap one of your units to select it.</span>");
   } else {
@@ -1595,9 +1608,22 @@ function render(){
     else if (mxS.third.kind === "squad") thirdStrip = mxS.third.short + ": " + aliveUnits("player").reduce(function(a, u){ return a + u.hp; }, 0) + "/" + state.initialPlayerHp;
     else if (mxS.third.kind === "rout") thirdStrip = "Rout: " + aliveUnits("enemy").length + " Array units left";
     else thirdStrip = mxS.third.short + (sigNow && false ? "" : "");
-    gEl.innerHTML = "<b>Goals</b> · Clear the map · " + cap(mxS.fragName) + ": " + (state.recording.recovered ? "<span class='done'>recovered</span>" : (onSigNow ? "<b style='color:#7dd3fc;'>pending: keep the courier alive</b>" : "still inside " + mxS.sigLabel)) + " · " + thirdStrip;
+    gEl.innerHTML = "<b>Goals</b> · Clear the map · " + cap(mxS.fragName) + ": " + (state.recording.recovered ? "<span class='done'>recovered</span>" : (fragArchived(state.mapId) ? "<span class='done'>in the Log</span>" : (onSigNow ? "<b style='color:#7dd3fc;'>pending: keep the courier alive</b>" : "still inside " + mxS.sigLabel))) + " · " + thirdStrip;
     gEl.classList.remove("hidden");
   } else gEl.classList.add("hidden");
+  var pwEl = el("pendingwarn");
+  if (pwEl){
+    var pwShow = false, pwTxt = "";
+    if (state.recording && !state.recording.recovered && !state.finished){
+      var mxW = mapX(state.mapId), sW2 = structAt(mxW.sig[0], mxW.sig[1]);
+      var onSigW = state.units.some(function(u){ return u.side === "player" && u.hp > 0 && u.c === mxW.sig[0] && u.r === mxW.sig[1]; });
+      if (onSigW && sW2 && sW2.owner !== "player" && aliveUnits("enemy").length === 1){
+        pwShow = true;
+        pwTxt = state.mapId === 1 ? "Relay transfer pending. If the last enemy falls now, the recording stays behind." : "Transfer pending at " + mxW.sigLabel + ". If the last enemy falls now, " + mxW.fragName + " stays behind.";
+      }
+    }
+    pwEl.textContent = pwTxt; pwEl.classList.toggle("hidden", !pwShow);
+  }
   var threat = {};
   var inspU = unitById(inspectedId);
   if (inspU && inspU.hp > 0 && inspU.side === "enemy"){
@@ -1648,6 +1674,7 @@ function render(){
     out += "<rect x='" + (ux - 12) + "' y='" + (uy + 18) + "' width='" + (24 * u.hp / 10) + "' height='6.5' rx='2' fill='" + (u.hp > 5 ? "#34d399" : (u.hp > 2 ? "#f0bd55" : "#fb7185")) + "'/>";
     out += "<text class='unithp' x='" + ux + "' y='" + (uy - 20) + "'>" + u.hp + "</text>";
     if (u.vet) out += "<path d='M-5 2.5 L0 -2.5 L5 2.5' transform='translate(" + (ux + 20) + "," + (uy + 21) + ")' stroke='#f0bd55' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/>";
+    if (u.side === "player" && (state.crewIds || []).indexOf(u.id) >= 0) out += "<path d='M0 -4.2 L3.8 0 L0 4.2 L-3.8 0 Z' transform='translate(" + (ux - 20) + "," + (uy + 21) + ")' fill='#f0bd55'/>";
     out += "</g>";
   }
   var svg = el("board");
@@ -1706,9 +1733,10 @@ function describeSelection(){
     "<span class='sub'>Move " + t.move + " · Range " + (t.minR === t.maxR ? t.maxR : t.minR + " to " + t.maxR) + " · Attack " + (t.atkAir ? (t.atk + " (" + t.atkAir + " vs air)") : t.atk) + ". " + esc(t.blurb) + "</span><br>" +
     "<span class='sub'>" + domainText(u) + "</span><br>" +
     (u.vet ? "<span class='sub' style='color:var(--gold);'>Veteran: +1 attack.</span><br>" : "") +
+    (u.side === "player" ? "<span class='sub' style='color:var(--gold);'>" + ((state.crewIds || []).indexOf(u.id) >= 0 ? "◆ Original crew." : "Replacement, built during the campaign.") + "</span><br>" : "") +
     "<span class='sub'>On " + terr.name + (terr.def ? " (defense " + Math.round(terr.def * 100) + "%)" : "") + (st ? " · " + STRUCT_INFO[st.type].name + " (" + st.owner + ")" : "") + ".</span>";
-  if (st && state.mapId === 1 && st.type === "outpost" && st.owner !== "player")
-    html += "<br><span class='sub' style='color:#7dd3fc;'>Holding Relay 03: the recording is recovered at the start of your next turn if this unit survives the Array turn.</span>";
+  if (st && isSignalStruct(st) && st.owner !== "player")
+    html += "<br><span class='sub' style='color:#7dd3fc;'>Holding " + mapX(state.mapId).sigLabel + ": " + mapX(state.mapId).fragName + " is recovered at the start of your next turn if this unit survives the Array turn.</span>";
   if (u.spent){
     var readyN = state.units.filter(function(x){ return x.side === "player" && x.hp > 0 && !x.spent && x.id !== u.id; }).length;
     html += "<br><span class='sub'>This unit is done for the turn." + (readyN ? " " + readyN + (readyN === 1 ? " unit is" : " units are") + " still ready." : " All units are done: End Turn when ready.") + "</span>";
@@ -1810,19 +1838,21 @@ function showEnd(win){
   }
   else if (win && state.mapId === 1){
     if (state.recording.recovered) endTxt = "The Array pulled back. Recording 03 is ours: our own launch call, dated tomorrow." + (state.recording.courierName ? " " + state.recording.courierName + " got it through." : "");
+    else if (fragArchived(1)) endTxt = "Sector clear. The relay went dark again, but Recording 03 is already in your Log from an earlier run.";
     else endTxt = "Sector clear. The relay went dark with its last packet still inside." + (state.pendingAtEnd ? " Your unit was holding it when the last Array unit fell, but a capture only counts when the flip completes." : "");
   }
   else if (win){
-    if (state.recording.recovered) endTxt = "The Array pulled back. " + cap(mxE.fragName) + " is ours." + (state.recording.courierName ? " " + state.recording.courierName + " got it through." : "") + "<br><span class='sub'>" + esc(mxE.fragText) + "</span>";
+    if (state.recording.recovered) endTxt = "The Array pulled back. " + cap(mxE.fragName) + " is ours." + (state.recording.courierName ? " " + state.recording.courierName + " got it through." : "") + "<br><span class='sub'>" + esc(fragTextFor(state.mapId)) + "</span>";
+    else if (fragArchived(state.mapId)) endTxt = m.name + " is clear. " + cap(mxE.fragName) + " is already in your Log from an earlier run.";
     else endTxt = m.name + " is clear. " + cap(mxE.sigLabel) + " went dark with " + mxE.fragName + " still inside." + (state.pendingAtEnd ? " Your unit was holding it when the last Array unit fell, but a capture only counts when the flip completes." : "");
   }
-  else endTxt = (state.recording.recovered) ? "The squad is down, but " + mxE.fragName + " is already ours. It stays recovered." : "The squad is down. Restart the map and try a different line.";
+  else endTxt = (state.recording.recovered) ? "The squad is down, but " + mxE.fragName + " is already ours. It stays recovered." : (fragArchived(state.mapId) ? "The squad is down. " + cap(mxE.fragName) + " is safe in your Log from an earlier run." : "The squad is down. Restart the map and try a different line.");
   if (win && lostCrew.length) endTxt += " Lost: " + lostCrew.join(", ") + ".";
   if (win && state.goalResults) endTxt += "<br><br>" + state.goalResults.map(function(g){ return (g.done ? "★ " : "☆ ") + g.label; }).join("<br>");
   el("end-text").innerHTML = endTxt;
   el("btn-next").classList.toggle("hidden", !(win && state.mapId < 10));
   el("btn-next").textContent = (win && state.mapId === 1) ? "Continue to Crystal Flats" : "Next Map";
-  el("btn-replay").textContent = (win && !state.recording.recovered) ? (state.mapId === 1 ? "Replay for the Recording" : "Replay for " + cap(mapX(state.mapId).fragName)) : "Replay Map";
+  el("btn-replay").textContent = (win && !state.recording.recovered && !fragArchived(state.mapId)) ? (state.mapId === 1 ? "Replay for the Recording" : "Replay for " + cap(mapX(state.mapId).fragName)) : "Replay Map";
   var shStars = runStars;
   lastShareText = win
     ? "I cleared " + m.name + " in Xenofront with " + shStars + (shStars === 1 ? " star." : " stars.")
@@ -1849,9 +1879,23 @@ function wire(){
   });
   el("btn-log").addEventListener("click", function(){
     sfx("select");
-    el("log-body").innerHTML = (state && state.log && state.log.length)
+    var parts = [];
+    parts.push("<b style='color:var(--ink);'>This mission</b><br>" + ((state && state.log && state.log.length)
       ? state.log.map(function(x){ return esc(x); }).join("<br><br>")
-      : "No transmissions yet. Recover the recording on First Signal to hear the first one.";
+      : "No transmissions yet this mission."));
+    var fr = (campaign.flags && campaign.flags.fragments) || {};
+    var ids = Object.keys(fr).map(Number).sort(function(a, b){ return a - b; });
+    if (campaign.flags && campaign.flags.recording && !fr[1]) ids.unshift(1);
+    if (ids.length){
+      var arch = ids.map(function(id){
+        var courier = campaign.flags.couriers && campaign.flags.couriers[id];
+        return "<b style='color:var(--ink);'>" + esc(mapById(id).name) + "</b><br>" + esc(fragTextFor(id)) + (courier ? "<br><span style='color:var(--gold);'>" + esc(courier) + " got it through.</span>" : "");
+      }).join("<br><br>");
+      parts.push("<b style='color:var(--ink);'>Recovered transmissions</b><br><span>Kept across the campaign. They stay here even if a later mission is lost.</span><br><br>" + arch);
+    } else {
+      parts.push("<b style='color:var(--ink);'>Recovered transmissions</b><br>None yet. Recover the recording on First Signal to hear the first one.");
+    }
+    el("log-body").innerHTML = parts.join("<br><br>");
     el("overlay-log").classList.remove("hidden");
   });
   el("btn-log-close").addEventListener("click", function(){ el("overlay-log").classList.add("hidden"); });
