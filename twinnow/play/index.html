@@ -249,7 +249,7 @@
   .totals .trow .wbtn{padding:5px 10px; font-size:12.5px;}
 
   /* reveal */
-  .cols{flex:1 1 auto; min-height:0; display:flex; gap:8px;}
+  .cols{flex:0 1 auto; min-height:0; display:flex; gap:8px;}
   .col{
     flex:1 1 0; min-width:0; display:flex; flex-direction:column;
     background:var(--card); border:2px solid var(--line); border-top:6px solid var(--pc,#999); border-radius:14px; overflow:hidden;
@@ -1263,6 +1263,28 @@ function revealStory(){
   if (M.players.length === 2){
     var A = okList(0), B = okList(1);
     if (!A.length && !B.length) return "Nothing survived: every word was a twin or outside the dictionary.";
+    if (A.length + B.length > 6){
+      // Long round: the lists are on screen already, so the recap names
+      // the best find, the winner's top words and the margin instead of
+      // stringing every scoring word together.
+      var lu2 = longestUnique();
+      var lines2 = [];
+      if (lu2.w) lines2.push(lu2.who + " had the best find with " + disp(lu2.w) + " (+" + lu2.pts + ").");
+      var rs0 = M.results[0].roundScore, rs1 = M.results[1].roundScore;
+      if (rs0 === rs1){
+        lines2.push("The round finished level, " + rs0 + " to " + rs1 + ".");
+      } else {
+        var wi = rs0 > rs1 ? 0 : 1;
+        var winner = M.players[wi].name;
+        var top3 = (wi === 0 ? A : B).slice(0, 3);
+        var sum3 = top3.reduce(function(s, e){ return s + e.pts; }, 0);
+        var words3 = joinNames(top3.map(function(e){ return disp(e.w); }));
+        var margin = Math.abs(rs0 - rs1);
+        if (winner === "You") lines2.push("Your " + words3 + " earned " + sum3 + " together and helped you win by " + margin + ".");
+        else lines2.push(possessive(winner) + " " + words3 + " earned " + sum3 + " together. " + winner + " wins the round by " + margin + ".");
+      }
+      return lines2.join(" ");
+    }
     var lines = [], aRest = A, bRest = B;
     if (A.length && B.length){
       if (A[0].pts === B[0].pts){ lines.push(disp(A[0].w) + " and " + disp(B[0].w) + " were worth " + A[0].pts + " each."); aRest = A.slice(1); bRest = B.slice(1); }
@@ -1346,7 +1368,7 @@ function renderReveal(instant){
         if (e.status === "dup"){
           var others = [];
           M.players.forEach(function(q, j){ if (j !== i && (M.lists[j] || []).indexOf(e.w) !== -1) others.push(q.name); });
-          row.title = disp(e.w) + ": a twin, also on " + others.join(" and ") + (others.length > 1 ? "' lists" : "'s list");
+          row.title = disp(e.w) + ": a twin, also on " + (others.length === 1 ? possessive(others[0]) + " list" : "the lists of " + joinNames(others.map(function(n){ return n === "You" ? "you" : n; })));
           map.dup[e.w] = row;
         } else {
           row.title = disp(e.w) + ": not in the " + dictName + " dictionary";
@@ -1380,7 +1402,17 @@ function renderReveal(instant){
     var pickNotes = [];
     M.results.forEach(function(res, i){
       res.entries.forEach(function(e){
-        if (e.pick) pickNotes.push(M.players[i].name + "'s secret pick " + disp(e.w) + (e.bonus ? " landed, +5." : " missed."));
+        if (!e.pick) return;
+        var txt = M.players[i].name + "'s secret pick " + disp(e.w);
+        if (e.bonus){
+          txt += " landed, +5";
+          if (M.players.length === 2){
+            var other = M.results[1 - i].roundScore;
+            if (res.roundScore - 5 < other && other <= res.roundScore) txt += ", and it changed the winner";
+          }
+          txt += ".";
+        } else txt += " missed.";
+        pickNotes.push(txt);
       });
     });
     if (pickNotes.length) note = (note ? note + " " : "") + pickNotes.join(" ");
@@ -1454,6 +1486,11 @@ function possessive(name){
   return /s$/i.test(name) ? name + "'" : name + "'s";
 }
 function disp(w){ return String(w).toUpperCase(); }
+function joinNames(names){
+  if (names.length <= 1) return names.join("");
+  if (names.length === 2) return names.join(" and ");
+  return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+}
 function spawnConfetti(){
   var box = $("confetti"); box.innerHTML = "";
   var reduced = false;
@@ -1476,7 +1513,7 @@ function showFinal(){
   var sorted = M.players.map(function(p,i){ return {p:p, i:i}; }).sort(function(a,b){ return b.p.total - a.p.total; });
   var top = sorted[0].p, tied = sorted.filter(function(x){ return x.p.total === top.total; });
   var line;
-  if (tied.length > 1) line = "It is a tie: " + tied.map(function(x){ return x.p.name; }).join(" and ") + ", " + top.total + " points each";
+  if (tied.length > 1) line = "It is a tie: " + joinNames(tied.map(function(x){ return x.p.name; })) + ", " + top.total + " points each";
   else if (M.players.length === 2) line = (top.name === "You" ? "You win " : top.name + " wins ") + top.total + " to " + sorted[1].p.total;
   else line = top.name + " wins with " + top.total + " points";
   $("winnerLine").textContent = line;
@@ -1499,7 +1536,7 @@ function showFinal(){
   if (tied.length === 1 && M.players.length > 2) parts.push("won by " + (top.total - sorted[1].p.total) + " over " + sorted[1].p.name);
   if (!parts.length) parts.push("No unique words survived the reveal.");
   $("finalStat").textContent = parts.join(" · ");
-  $("rematchBtn").textContent = (S.sourceMode === "custom") ? "Rematch · Same source, same rules" : "Rematch · New word, same rules";
+  $("rematchBtn").textContent = "Rematch · New word, same rules";
   $("replayBtn").textContent = "Replay " + M.source;
   if (!M.sessionCounted){
     M.sessionCounted = true;
@@ -1511,7 +1548,8 @@ function showFinal(){
     if (M.players.length === 2){
       var n0 = M.players[0].name, n1 = M.players[1].name;
       var w0 = SESSION.wins[n0] || 0, w1 = SESSION.wins[n1] || 0;
-      sessTxt = (w0 === w1) ? ("Session: level at " + w0 + " each") : ("Session: " + (w0 > w1 ? n0 : n1) + " leads " + Math.max(w0, w1) + " to " + Math.min(w0, w1));
+      var leader = (w0 > w1 ? n0 : n1);
+      sessTxt = (w0 === w1) ? ("Session: level at " + w0 + " each") : ("Session: " + leader + (leader === "You" ? " lead " : " leads ") + Math.max(w0, w1) + " to " + Math.min(w0, w1));
     } else {
       sessTxt = "Session wins: " + M.players.map(function(p){ return p.name + " " + (SESSION.wins[p.name] || 0); }).join(" · ");
     }
@@ -1551,9 +1589,8 @@ $("againBtn").addEventListener("click", function(){
 });
 $("rematchBtn").addEventListener("click", function(){
   var players = M.players.map(function(p){ return {name: p.name, cpu: p.cpu, total: 0}; });
-  var src = (S.sourceMode === "custom") ? M.source : freshSource();
   stopTimer();
-  beginMatch(players, src);
+  beginMatch(players, freshSource());
 });
 $("replayBtn").addEventListener("click", function(){
   var players = M.players.map(function(p){ return {name: p.name, cpu: p.cpu, total: 0}; });
