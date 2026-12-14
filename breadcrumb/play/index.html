@@ -287,6 +287,30 @@
 
   .history-line{margin:16px 2px 0; font-size:13px; color:var(--ink-soft); line-height:1.55;}
   .history-line:empty{display:none;}
+  /* Playtest preview round (Dec 14, 2026): invitation hook, route
+     souvenir, full-area levels, See in article, admire mode. */
+  .hook-line{position:relative; margin:10px 0 0; color:#EAF4EC; font-style:italic; font-size:15px;}
+  .hook-line[hidden]{display:none;}
+  .win-route{display:flex; flex-wrap:wrap; gap:5px; align-items:center; justify-content:center; margin:10px 0 2px;}
+  .win-stop{background:#EFE3BC; border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:4px 10px; font-size:13.5px; cursor:pointer; font-family:inherit;}
+  .win-stop.last{background:var(--gold-soft); border-color:var(--gold-soft); font-weight:600;}
+  .win-route-sep{color:var(--ink-soft); font-size:12px;}
+  .win .win-alt-line{font-size:13.5px; color:#5C4D12; margin:9px 0 0; line-height:1.5;}
+  #levelsPanel{position:fixed; z-index:40; top:50%; left:50%; transform:translate(-50%,-50%); width:min(880px,94vw); max-height:88dvh; overflow-y:auto; margin:0;}
+  #levelsPanel.show{display:block;}
+  .levels-head{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .levels-head h3{margin:0;}
+  .level-desc{flex:1 1 100%; font-size:13px; color:var(--ink-soft); margin-top:2px; text-align:left;}
+  .link-row{display:flex; gap:6px; align-items:stretch; min-width:0;}
+  .link-row .link-btn{flex:1 1 auto; min-width:0;}
+  .see-btn{flex:0 0 auto; background:transparent; border:1px solid var(--line); color:var(--ink-soft); border-radius:12px; padding:0 9px; font-size:12px; cursor:pointer; font-family:inherit;}
+  .see-btn:hover{color:var(--ink); border-color:var(--ink-soft);}
+  button.inl.flash{animation:seeflash 2.2s ease;}
+  @keyframes seeflash{0%,55%{background:var(--gold-soft);}100%{background:transparent;}}
+  .see-note{background:#FBF3D9; border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:13.5px; margin:8px 0 0; line-height:1.45;}
+  .see-note[hidden]{display:none;}
+  .admire-bar{display:flex; gap:10px; align-items:center; justify-content:space-between; background:#FBF3D9; border:1px solid var(--line); border-radius:14px; padding:8px 12px; margin-top:10px; font-size:14px; flex:0 0 auto;}
+  .admire-bar[hidden]{display:none;}
   footer.site{
     margin-top:26px; padding-top:16px; border-top:1px solid var(--line);
     text-align:center; font-size:12.5px; color:var(--ink-soft); line-height:1.6;
@@ -456,6 +480,7 @@
       <span class="pill" id="banPill" hidden></span>
     </div>
     <p class="via-note" id="viaNote" hidden></p>
+    <p class="hook-line" id="hookLine" hidden></p>
     <div class="mode-banner" id="practiceBanner"><span id="modeBannerText"></span><button type="button" id="exitPracticeBtn">Back to today</button></div>
     <div class="banner-foot">
       <section class="banner-path" aria-label="Your path so far">
@@ -521,6 +546,11 @@
     <button class="btn small" type="button" id="retryBtn">Try again</button>
   </div>
 
+  <div class="admire-bar" id="admireBar" hidden>
+    <span id="admireText"></span>
+    <button class="btn small" type="button" id="admireBackBtn">Back to your result</button>
+  </div>
+
   <main class="article" id="articleCard" aria-live="polite">
     <div class="loading" id="loadingBox">
       <div class="wander-dots"><i></i><i></i><i></i></div>
@@ -532,6 +562,7 @@
         <button type="button" id="viewArticleBtn">Article</button>
         <button type="button" id="viewListBtn">Link list</button>
       </div>
+      <p class="see-note" id="seeNote" hidden></p>
       <div class="filter-row" id="filterRow">
         <label class="sr" for="filterInput">Filter links</label>
         <input id="filterInput" type="search" placeholder="Filter links" autocomplete="off">
@@ -566,24 +597,31 @@
     <button class="win-close" type="button" id="winCloseBtn" aria-label="Close">×</button>
     <svg class="x-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M4 4 L26 26 M26 4 L4 26" stroke="#BE3A2B" stroke-width="3.4" stroke-linecap="round"/></svg>
     <p class="arrived-word">You arrived.</p>
+    <div class="win-route" id="winRoute" aria-label="The route you took"></div>
     <p class="win-congrats" id="winCongrats"></p>
     <div class="stars" id="winStars"></div>
     <p class="win-meta" id="winMeta"></p>
     <p class="win-trivia" id="winTrivia" hidden></p>
     <p class="win-fact" id="winFact" hidden></p>
     <div class="share-box" id="shareText"></div>
+    <p class="win-alt-line" id="winAltLine" hidden></p>
     <div class="btn-row">
       <button class="btn gold" type="button" id="shareBtn">Share</button>
       <button class="btn" type="button" id="copyBtn">Copy result</button>
       <button class="btn primary" type="button" id="winNextBtn" hidden>Next level</button>
       <button class="btn" type="button" id="winPracticeBtn">Try the levels</button>
+      <button class="btn" type="button" id="winAltBtn" hidden>Find another way</button>
     </div>
     <div class="copied-note" id="copiedNote"></div>
     <button class="win-admire" type="button" id="winAdmireBtn">Admire the article first</button>
   </section>
 
+  <div class="win-backdrop" id="levelsBackdrop" style="z-index:39"></div>
   <section class="practice" id="levelsPanel">
-    <h3>Levels</h3>
+    <div class="levels-head">
+      <h3>Levels</h3>
+      <button class="btn small" type="button" id="levelsCloseBtn">Back to today</button>
+    </div>
     <p id="levelsProgress">A journey of wanders, gentle first. Every level is open: skip ahead and come back any time.</p>
     <div class="practice-list" id="levelsList"></div>
   </section>
@@ -676,6 +714,17 @@
      link back, so a good wander recruits the next player. One place
      to change if the address ever moves. */
   var GAME_URL = "https://games.realsparks.net/breadcrumb/play/";
+  /* Shares point at the surface the player is standing on: inside the
+     itch embed the link stays on itch, so a friend who follows it
+     keeps their own itch progress. */
+  var PLAY_URL = (location.hostname.indexOf("itch") !== -1) ? "https://realsparks.itch.io/breadcrumb" : GAME_URL;
+  /* Verified alternate routes (Dec 14, 2026 snapshot of the link
+     graph): per catalog pair, how many distinct shortest routes
+     exist. Every penultimate article on those routes carries exactly
+     one of them, so banning any single article the player arrived
+     through always leaves a verified different route when the total
+     is at least 2. Find another way is offered only from this data. */
+  var ALT_CHAINS = {"Coffee|Space Needle":23,"Sushi|Pearl Harbor":116,"Banana|Godzilla":32,"Elephant|Kraken":15,"Frog|Excalibur":35,"Tiger|El Dorado":45,"Vincent van Gogh|Rosetta Stone":56,"Guitar|Hercules":88,"Train|The Starry Night":53,"Octopus|Mount Fuji":89,"Chocolate|Young Frankenstein":19,"Sherlock Holmes|Camelot":58,"Castle|Hamlet":138,"Penguin|Diamond":143,"Bicycle|Otto Frank":5,"Apple|Pizza":258,"Kangaroo|Moon":222,"Piano|Sahara":93,"Whale|Mermaid":140,"Rainbow|Elvis Presley":80,"Lighthouse|Atlantis":93,"Volcano|Unicorn":100,"Bear|Mona Lisa":41,"Turtle|Black hole":101,"Eagle|Joan of Arc":83,"Titanic|Shangri-La":12,"Jazz|Troy":78,"Apollo 11|Medusa":75,"Ancient Egypt|Ludwig van Beethoven":338};
 
   /* ---------- Guarded audio session: ambient by default ----------
      Setting the session to ambient lets soft game sounds mix with
@@ -957,6 +1006,10 @@
   var finished = false;
   var finishKind = null; /* null | "exact" | "close" */
   var closeArticle = null; /* the close-enough article a close finish landed on */
+  var altRun = false; /* a Find another way side trip is on stage */
+  var altBanned = null; /* the article the side trip must not use */
+  var pendingAltBan = null; /* the article the win panel is offering to ban */
+  var admiring = null; /* an article being admired read-only after a finish */
   var runRanked = false; /* ranked style held for this whole wander */
   var winAltAction = "practice"; /* what the win panel's second button does */
   var viaChimed = false; /* the waypoint chime rings once per wander */
@@ -973,6 +1026,7 @@
    "winPanel","winStars","winMeta","winTrivia","shareText","shareBtn","copyBtn","winPracticeBtn","winNextBtn","copiedNote",
    "dailyBtn","resultBtn","winBackdrop","winCloseBtn","winCongrats","winFact","winAdmireBtn",
    "levelsPanel","levelsList","levelsProgress","historyLine","exitPracticeBtn","settingsPanel","settingsBtn",
+   "hookLine","admireBar","admireText","admireBackBtn","seeNote","winRoute","winAltLine","winAltBtn","levelsCloseBtn","levelsBackdrop",
    "coachCard","coachKicker","coachText","coachSkipBtn","coachTodayBtn","coachLevelsBtn",
    "viaPill","banPill","viaNote",
    "styleCasualBtn","styleRankedBtn","styleNote",
@@ -981,6 +1035,7 @@
   function playStyle(){ return (state.settings && state.settings.style === "ranked") ? "ranked" : "casual"; }
   function isBanned(title){
     var root = BANNED_ALIASES[title] || title;
+    if (altBanned && root === altBanned) return true;
     if (playStyle() === "ranked" && BANNED_TERMS.indexOf(root) !== -1) return true;
     if (mode === "level"){
       var p = LEVELS[levelIndex];
@@ -1071,6 +1126,21 @@
     els.banPill.hidden = !(mode === "level" && pair.banned);
     if (mode === "level" && pair.banned){
       els.banPill.textContent = "Off limits: " + pair.banned;
+    }
+    if (altRun && altBanned){
+      els.banPill.hidden = false;
+      els.banPill.textContent = "Another way: no " + altBanned;
+    }
+    /* The invitation, while the wander is untouched: the two
+       endpoints as a question. Ranked may name par; Casual may not. */
+    var showHook = !finished && currentPath.length === 1 && mode !== "practice";
+    els.hookLine.hidden = !showHook;
+    if (showHook){
+      els.hookLine.textContent = altRun
+        ? "Another way: can you reach " + pair.target + " without using " + altBanned + "?"
+        : (playStyle() === "ranked"
+          ? "Can you get from " + pair.start + " to " + pair.target + " in " + pair.par + " links?"
+          : "Can you get from " + pair.start + " to " + pair.target + "?");
     }
     els.stylePill.hidden = playStyle() !== "ranked";
     els.styleCasualBtn.classList.toggle("on", playStyle() === "casual");
@@ -1335,6 +1405,7 @@
     return wrap;
   }
   function renderArticleText(article){
+    if (admiring) return; /* admire mode reads in the list layout */
     els.articleText.innerHTML = "";
     var note = document.createElement("p");
     note.className = "loading-note";
@@ -1371,6 +1442,17 @@
     saveState();
     var a = currentArticle();
     if (a) renderArticle(a);
+    if (v === "list"){
+      els.seeNote.hidden = true;
+      /* Coming back from See in article restores the exact list the
+         player left: same filter, same scroll position. */
+      if (listReturn && a){
+        els.filterInput.value = listReturn.filter;
+        renderLinks(a, listReturn.filter);
+        els.articleScroll.scrollTop = listReturn.scroll;
+        listReturn = null;
+      }
+    }
   }
 
   function showLoading(){
@@ -1456,8 +1538,24 @@
       b.addEventListener("click", function(){ applyAudioSession(); tapSound(); navigateTo(t); });
       return b;
     }
+    /* Each row also carries See in article: read the link where it
+       lives in the text, at no step cost, then come back to this
+       same list, filter, and scroll position. */
+    function buildRow(t){
+      var row = document.createElement("div");
+      row.className = "link-row";
+      row.appendChild(buildButton(t));
+      var see = document.createElement("button");
+      see.type = "button";
+      see.className = "see-btn";
+      see.textContent = "See in article";
+      see.setAttribute("aria-label", "See " + t + " in the article");
+      see.addEventListener("click", function(){ applyAudioSession(); seeInArticle(t); });
+      row.appendChild(see);
+      return row;
+    }
     els.linkList.innerHTML = "";
-    shown.forEach(function(t){ els.linkList.appendChild(buildButton(t)); });
+    shown.forEach(function(t){ els.linkList.appendChild(buildRow(t)); });
     if (truncated){
       var more = document.createElement("button");
       more.type = "button";
@@ -1467,10 +1565,34 @@
       more.addEventListener("click", function(){
         applyAudioSession();
         els.linkList.innerHTML = "";
-        list.forEach(function(t){ els.linkList.appendChild(buildButton(t)); });
+        list.forEach(function(t){ els.linkList.appendChild(buildRow(t)); });
       });
       els.linkList.appendChild(more);
     }
+  }
+
+  var listReturn = null; /* where See in article should come back to */
+
+  function seeInArticle(title){
+    listReturn = { filter: els.filterInput.value, scroll: els.articleScroll.scrollTop };
+    els.seeNote.hidden = true;
+    setView("article");
+    var tries = 0;
+    var iv = setInterval(function(){
+      var b = null;
+      try{ b = els.articleText.querySelector('button.inl[data-t="' + title.replace(/"/g, '\\"') + '"]'); }catch(e){ /* odd title; the note below covers it */ }
+      if (b){
+        clearInterval(iv);
+        try{ b.scrollIntoView({ block: "center" }); }catch(e){ /* highlight still lands */ }
+        b.classList.add("flash");
+        setTimeout(function(){ b.classList.remove("flash"); }, 2300);
+      } else if (++tries > 50){
+        clearInterval(iv);
+        setView("list");
+        els.seeNote.textContent = "That link lives in a table or info box, which the reading view leaves out, so it appears only in this list.";
+        els.seeNote.hidden = false;
+      }
+    }, 150);
   }
 
   function currentArticle(){
@@ -1542,6 +1664,10 @@
   }
 
   function persistProgress(){
+    /* A Find another way side trip never writes over the real
+       wander's saved progress; it keeps its own small record when
+       it finishes (see recordFinish). */
+    if (altRun) return;
     if (mode === "daily"){
       var d = ensureDaily();
       d.path = currentPath.slice();
@@ -1569,6 +1695,16 @@
 
   /* Bookkeeping shared by exact and close-enough finishes. */
   function recordFinish(){
+    if (altRun){
+      /* The side trip keeps its own souvenir and touches nothing
+         else: no stars, no streak, no history entry. */
+      if (!state.altRoutes) state.altRoutes = {};
+      var ak = activePair().start + "|" + activePair().target;
+      var aprev = state.altRoutes[ak];
+      if (!aprev || hops() < aprev.hops) state.altRoutes[ak] = { hops: hops(), path: currentPath.slice() };
+      saveState();
+      return;
+    }
     var pair = activePair();
     var st = finishStars(hops(), pair.par);
     if (mode === "daily"){
@@ -1640,6 +1776,92 @@
     arriveSound();
   }
 
+  function shortDate(key){
+    var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var p = key.split("-");
+    return M[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10);
+  }
+
+  /* The public invitation: the two endpoints and the player's own
+     step count as a question, never the route. Copy and Share build
+     from these same parts, so they always agree. */
+  function shareParts(){
+    var pair = activePair();
+    var n = hops();
+    var q = "Can you get from " + pair.start + " to " + pair.target + " in " + n + (n === 1 ? " link?" : " links?");
+    var meta;
+    if (mode === "level") meta = "Breadcrumb · Level " + (levelIndex + 1);
+    else if (mode === "practice") meta = "Breadcrumb · Practice";
+    else meta = "Breadcrumb · " + shortDate(todayKey());
+    if (altRun) meta += " · another way";
+    if (finishKind === "close") meta += " · close enough";
+    return { q: q, meta: meta };
+  }
+
+  function resetAlt(){ altRun = false; altBanned = null; pendingAltBan = null; }
+
+  /* Find another way: the same wander again, with the article the
+     player arrived through off limits. A verified alternate exists
+     (see ALT_CHAINS); the original finish is already recorded and
+     this side trip never touches it. */
+  function startAltRun(){
+    if (!pendingAltBan) return;
+    var pair = activePair();
+    altRun = true;
+    altBanned = pendingAltBan;
+    currentPath = [pair.start];
+    finished = false;
+    finishKind = null;
+    closeArticle = null;
+    hideWin(); hideCloseOffer();
+    viaChimed = false;
+    renderHeader();
+    loadCurrent();
+  }
+
+  function resetAdmire(){
+    admiring = null;
+    if (els.admireBar) els.admireBar.hidden = true;
+    if (els.filterInput) els.filterInput.disabled = false;
+    if (els.viewArticleBtn) els.viewArticleBtn.disabled = false;
+    if (els.viewListBtn) els.viewListBtn.disabled = false;
+  }
+
+  /* Admire a stop from the finished route: read-only, in the list
+     layout, with the wander's own state untouched behind it. */
+  function admireStop(title){
+    hideWin();
+    admiring = title;
+    els.admireBar.hidden = false;
+    els.admireText.textContent = "Admiring " + title + ". Your wander is saved, exactly as you left it.";
+    els.admireBackBtn.textContent = finished ? "Back to your result" : "Back to your wander";
+    showLoading();
+    fetchArticle(title).then(function(a){
+      if (admiring !== title) return;
+      renderArticle(a);
+      applyViewLayout("list");
+      els.linkList.querySelectorAll("button").forEach(function(b){ b.disabled = true; });
+      els.filterInput.disabled = true;
+      els.viewArticleBtn.disabled = true;
+      els.viewListBtn.disabled = true;
+    }).catch(function(){
+      if (admiring !== title) return;
+      resetAdmire();
+      var cur = currentArticle();
+      if (cur) renderArticle(cur);
+      showError(title);
+    });
+  }
+
+  function exitAdmire(){
+    if (!admiring) return;
+    var wasFinished = finished;
+    resetAdmire();
+    var a = currentArticle();
+    if (a) renderArticle(a);
+    if (wasFinished) showWin();
+  }
+
   function showWin(){
     var pair = activePair();
     var st = finishStars(hops(), pair.par);
@@ -1656,10 +1878,9 @@
         els.winStars.appendChild(s);
       }
     }
-    els.winTrivia.hidden = runRanked;
-    if (!runRanked){
-      els.winTrivia.textContent = "For the curious: the shortest known route for this wander is " + pair.par + (pair.par === 1 ? " step." : " steps.");
-    }
+    /* The Casual result line now carries the shortest-route reveal
+       itself, in one plain sentence; the separate trivia line rests. */
+    els.winTrivia.hidden = true;
     var hopWord = hops() + (hops() === 1 ? " step" : " steps");
     var label;
     if (mode === "level"){
@@ -1669,7 +1890,7 @@
           (pair.banned ? " " + pair.banned + " stayed off limits." : "") +
           " Ranked finish." +
           (levelIndex + 1 < LEVELS.length ? " Level " + (levelIndex + 2) + " is open whenever you are ready." : " That is the whole journey, well wandered.")
-        : hopWord + ". Level " + (levelIndex + 1) + " complete." +
+        : "Level " + (levelIndex + 1) + " complete." +
           (pair.via ? " By way of " + pair.via + ", as promised." : "") +
           (pair.banned ? " " + pair.banned + " stayed off limits." : "") +
           (levelIndex + 1 < LEVELS.length ? " Level " + (levelIndex + 2) + " is open whenever you are ready." : " That is the whole journey, well wandered.");
@@ -1689,7 +1910,7 @@
     } else {
       els.winMeta.textContent = runRanked
         ? hopWord + ", par " + pair.par + ". Ranked finish. Come back tomorrow for a new wander, or try the levels any time."
-        : hopWord + ". Come back tomorrow for a new wander, or try the levels any time.";
+        : "Come back tomorrow for a new wander, or try the levels any time.";
       label = "Breadcrumb " + todayKey();
       els.winNextBtn.hidden = true;
       /* A win never pitches the guided practice: the player just proved
@@ -1697,10 +1918,8 @@
       winAltAction = "levels";
       els.winPracticeBtn.textContent = "Try the levels";
     }
-    els.shareText.textContent = runRanked
-      ? label + " · " + hopWord + " · par " + pair.par + " · " + starString(st) + " · ranked"
-      : label + " · " + hopWord + " · finished";
-    if (finishKind === "close") els.shareText.textContent += " · close enough";
+    var sp = shareParts();
+    els.shareText.textContent = sp.q + "\n" + sp.meta + "\n" + PLAY_URL;
     if (finishKind === "close"){
       els.winMeta.textContent = "You reached " + closeArticle + ", and the exact target was " + pair.target + ". " + els.winMeta.textContent;
     }
@@ -1708,6 +1927,12 @@
     /* The congratulations: how the wander measures against par. */
     if (finishKind === "close"){
       els.winCongrats.textContent = "Close enough, and home.";
+    } else if (altRun){
+      els.winCongrats.textContent = "Another way found, in " + hops() + (hops() === 1 ? " step." : " steps.");
+    } else if (!runRanked && mode !== "practice"){
+      els.winCongrats.textContent = hops() === pair.par
+        ? "You matched the shortest known route."
+        : "You found your way in " + hops() + " steps. The shortest known route is " + pair.par + (pair.par === 1 ? " step." : " steps.");
     } else if (mode === "practice" && !runRanked){
       els.winCongrats.textContent = "Tour complete. The whole map is yours now.";
     } else if (st === 3){
@@ -1718,6 +1943,38 @@
       els.winCongrats.textContent = "A scenic route, and a finish all the same.";
     } else {
       els.winCongrats.textContent = "You wandered far and found your way. That is the game.";
+    }
+    /* The route the player actually took, kept as a souvenir above
+       the result line. Each stop can be admired read-only; the win
+       itself is already recorded and cannot be undone from here. */
+    els.winRoute.innerHTML = "";
+    currentPath.forEach(function(t, i){
+      if (i){
+        var ar = document.createElement("span");
+        ar.className = "win-route-sep"; ar.textContent = "→";
+        els.winRoute.appendChild(ar);
+      }
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "win-stop" + (i === currentPath.length - 1 ? " last" : "");
+      chip.textContent = t;
+      chip.addEventListener("click", function(){ applyAudioSession(); admireStop(t); });
+      els.winRoute.appendChild(chip);
+    });
+    /* Find another way: offered only when the verified snapshot
+       holds a shortest route avoiding the article the player
+       arrived through. The original result stays exactly as is. */
+    var offerAlt = false;
+    pendingAltBan = null;
+    if (!altRun && finishKind === "exact" && mode !== "practice" && currentPath.length >= 2){
+      var tot = ALT_CHAINS[pair.start + "|" + pair.target] || 0;
+      var pen = currentPath[currentPath.length - 2];
+      if (tot >= 2 && pen && pen !== pair.target){ offerAlt = true; pendingAltBan = pen; }
+    }
+    els.winAltBtn.hidden = !offerAlt;
+    els.winAltLine.hidden = !offerAlt;
+    if (offerAlt){
+      els.winAltLine.textContent = "One more wander, if you like: can you reach " + pair.target + " without using " + pendingAltBan + "? A different route is out there, and your result above stays exactly as it is.";
     }
     fillWinFact(pair);
     els.winPanel.classList.add("show");
@@ -1768,7 +2025,9 @@
     finished = resumeFinish(d, PAIRS[d.pairIndex].target);
     runRanked = !!d.ranked;
     hideWin(); hideCloseOffer();
+    resetAlt(); resetAdmire();
     els.levelsPanel.classList.remove("show");
+    els.levelsBackdrop.classList.remove("show");
     els.settingsPanel.classList.remove("show");
     viaChimed = false;
     renderHeader();
@@ -1791,7 +2050,9 @@
       runRanked = playStyle() === "ranked";
     }
     hideWin(); hideCloseOffer();
+    resetAlt(); resetAdmire();
     els.levelsPanel.classList.remove("show");
+    els.levelsBackdrop.classList.remove("show");
     els.settingsPanel.classList.remove("show");
     persistProgress();
     viaChimed = false;
@@ -1816,7 +2077,9 @@
       runRanked = playStyle() === "ranked";
     }
     hideWin(); hideCloseOffer();
+    resetAlt(); resetAdmire();
     els.levelsPanel.classList.remove("show");
+    els.levelsBackdrop.classList.remove("show");
     els.settingsPanel.classList.remove("show");
     persistProgress();
     viaChimed = false;
@@ -1878,6 +2141,16 @@
         kt2.className = "kind-tag"; kt2.textContent = "Banned word";
         b.appendChild(kt2);
       }
+      if (!res && i === nextIdx){
+        var desc = document.createElement("span");
+        desc.className = "level-desc";
+        desc.textContent = lv.via
+          ? "By way of " + lv.via + ": the route runs through one named stop."
+          : lv.banned
+            ? lv.banned + " is off limits here, so the small roads matter."
+            : (lv.tier === "First Steps" ? "A gentle opener to find your feet." : "A deeper wander. Trust the odd link.");
+        b.appendChild(desc);
+      }
       b.addEventListener("click", function(){ applyAudioSession(); startLevel(i); });
       els.levelsList.appendChild(b);
     });
@@ -1893,8 +2166,10 @@
   els.retryBtn.addEventListener("click", function(){ applyAudioSession(); loadCurrent(); });
   function toggleLevelsPanel(open){
     renderLevelsList();
-    els.levelsPanel.classList.toggle("show", open === undefined ? undefined : open);
-    if (els.levelsPanel.classList.contains("show")) els.levelsPanel.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    var show = open === undefined ? !els.levelsPanel.classList.contains("show") : open;
+    els.levelsPanel.classList.toggle("show", show);
+    els.levelsBackdrop.classList.toggle("show", show);
+    if (show) els.levelsCloseBtn.textContent = (mode === "daily") ? "Back to today" : "Close";
   }
   function toggleSettingsPanel(open){
     els.settingsPanel.classList.toggle("show", open === undefined ? undefined : open);
@@ -1911,12 +2186,22 @@
   els.closeXBtn.addEventListener("click", function(){ applyAudioSession(); hideCloseOffer(); });
   els.closeBackdrop.addEventListener("click", function(){ hideCloseOffer(); });
   els.winCloseBtn.addEventListener("click", function(){ applyAudioSession(); hideWin(); });
-  els.winAdmireBtn.addEventListener("click", function(){ applyAudioSession(); hideWin(); });
+  els.winAdmireBtn.addEventListener("click", function(){
+    applyAudioSession();
+    var pair = activePair();
+    var last = currentPath[currentPath.length - 1];
+    if (last !== pair.target) admireStop(pair.target);
+    else hideWin();
+  });
   els.winBackdrop.addEventListener("click", function(){ hideWin(); });
+  els.levelsCloseBtn.addEventListener("click", function(){ applyAudioSession(); toggleLevelsPanel(false); });
+  els.levelsBackdrop.addEventListener("click", function(){ toggleLevelsPanel(false); });
+  els.winAltBtn.addEventListener("click", function(){ applyAudioSession(); startAltRun(); });
+  els.admireBackBtn.addEventListener("click", function(){ applyAudioSession(); exitAdmire(); });
   els.winPracticeBtn.addEventListener("click", function(){
     applyAudioSession();
-    if (mode === "level"){ toggleLevelsPanel(true); }
-    else if (winAltAction === "levels"){ toggleLevelsPanel(true); }
+    if (mode === "level"){ hideWin(); toggleLevelsPanel(true); }
+    else if (winAltAction === "levels"){ hideWin(); toggleLevelsPanel(true); }
     else if (mode === "practice"){ startDaily(); }
     else { startPractice(); }
   });
@@ -1990,8 +2275,8 @@
   els.viewListBtn.addEventListener("click", function(){ applyAudioSession(); setView("list"); });
   els.copyBtn.addEventListener("click", function(){
     applyAudioSession();
-    /* Even a plain copy carries the link home, so pasting promotes the game. */
-    var text = els.shareText.textContent + "\n" + GAME_URL;
+    /* The share box already carries the play link for this surface. */
+    var text = els.shareText.textContent;
     function done(){ els.copiedNote.textContent = "Copied. Share it anywhere."; }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
@@ -2002,16 +2287,17 @@
     shareResult();
   });
   function shareResult(){
-    var line = els.shareText.textContent;
+    var sp = shareParts();
     if (navigator.share){
       /* The native sheet: Messages, Mail, and every social app the
-         player has. The result and the link travel as separate
-         fields so each app presents them its own way. */
-      navigator.share({ title: "Breadcrumb", text: line, url: GAME_URL }).then(function(){
+         player has. The invitation and the link travel as separate
+         fields so each app presents them its own way, and the text
+         matches the copied result exactly. */
+      navigator.share({ title: "Breadcrumb", text: sp.q + "\n" + sp.meta, url: PLAY_URL }).then(function(){
         els.copiedNote.textContent = "Shared. Thanks for spreading the word.";
       }).catch(function(){ /* the player closed the sheet; nothing to say */ });
     } else {
-      var text = line + "\n" + GAME_URL;
+      var text = els.shareText.textContent;
       function done(){ els.copiedNote.textContent = "This browser cannot open a share sheet, so your result and the game link were copied instead. Paste them anywhere."; }
       if (navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
@@ -2038,6 +2324,12 @@
     isCloseEnough: isCloseEnough,
     baseTitleOf: baseTitleOf,
     getFinishKind: function(){ return finishKind; },
+    getAltRun: function(){ return { altRun: altRun, altBanned: altBanned, pendingAltBan: pendingAltBan }; },
+    startAltRun: startAltRun,
+    seeInArticle: seeInArticle,
+    admireStop: admireStop,
+    playUrl: PLAY_URL,
+    altChains: ALT_CHAINS,
     saveKey: SAVE_KEY,
     getState: function(){ return state; },
     getPath: function(){ return currentPath.slice(); },
