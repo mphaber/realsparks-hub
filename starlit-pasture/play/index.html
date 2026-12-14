@@ -52,7 +52,9 @@
   .ss-menu-item{display:flex;align-items:center;width:100%;min-height:40px;padding:9px 13px;background:transparent;border:0;border-radius:9px;color:#F4EDDE;font-family:Spectral,serif;font-size:14px;text-align:left;cursor:pointer;transition:background .12s ease}
   .ss-menu-item:active{background:rgba(238,199,120,.18)}
   @media (hover:hover){.ss-menu-item:hover{background:rgba(238,199,120,.12)}}
-  #ss-stage{position:relative;width:100%;aspect-ratio:10/11;border-radius:12px;overflow:hidden;background:#0A1022;touch-action:none;box-shadow:inset 0 0 0 1px rgba(140,180,255,.14)}
+  #ss-stage{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#0A1022;touch-action:none;box-shadow:inset 0 0 0 1px rgba(140,180,255,.14)}
+  #ss-field{position:relative;width:100%;aspect-ratio:10/11}
+  #ss-strip{height:34px;touch-action:none;background:linear-gradient(180deg,#182B58,#141F3D)}
   #ss-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
   .ss-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,10,24,.72);padding:18px;z-index:5}
   .ss-overlay.open{display:flex}
@@ -322,6 +324,7 @@
       </div>
   </div>
   <div id="ss-stage">
+    <div id="ss-field">
     <canvas id="ss-canvas"></canvas>
     <div id="ss-fade"></div>
     <div id="ss-hint"><span id="ss-hint-text"></span><button id="ss-hint-ok" type="button">Got it</button></div>
@@ -431,6 +434,8 @@
         <p id="ss-deep-teaser" style="display:none">The Deep Sky waits: a new challenge, and another story.</p>
       </div>
     </div>
+    </div>
+    <div id="ss-strip" aria-hidden="true"></div>
   </div>
   <div id="ss-foot">Starlit Pasture / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved. · <a href="https://games.realsparks.net/sitemap.html" style="color:inherit;">Sitemap</a></div>
 </div>
@@ -1346,7 +1351,7 @@ function showWin(){
 
 /* ---------- render ---------- */
 function resize(){
-  var r = stage.getBoundingClientRect();
+  var r = el('ss-field').getBoundingClientRect();
   var dpr = window.devicePixelRatio || 1;
   var nw = Math.max(1, Math.round(r.width * dpr));
   var nh = Math.max(1, Math.round(r.height * dpr));
@@ -1371,8 +1376,12 @@ function draw(now){
   g.addColorStop(0, '#0A1022'); g.addColorStop(0.6, '#101F42'); g.addColorStop(1, '#182B58');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, view.w, view.h);
-  var figDim = 0;
-  if(won && revealT >= 0){ figDim = Math.max(0, Math.min(1, (levelTime - revealT - 0.15) / 2.4)); }
+  var figDim = 0, lingerDim = 0;
+  if(won && revealT >= 0){
+    var rp3 = (levelTime - revealT - 0.15) / 2.4;
+    figDim = Math.max(0, Math.min(1, rp3));
+    lingerDim = ssReducedMotion ? (rp3 >= 1 ? 1 : 0) : Math.max(0, Math.min(1, (rp3 - 1) / 0.85));
+  }
   var tints = TINTS[chapterOf(levelIndex)];
   var tintGrad = ctx.createLinearGradient(0, 0, 0, view.h);
   tintGrad.addColorStop(0, tints[0]); tintGrad.addColorStop(0.55, tints[1]); tintGrad.addColorStop(1, tints[2]);
@@ -1580,7 +1589,7 @@ function draw(now){
       ctx.restore();
     }
     var pulse = 1 + 0.08 * Math.sin(t * 2 + k);
-    var ringDim = 1 - 0.45 * figDim;
+    var ringDim = 1 - 0.45 * figDim - 0.15 * lingerDim;
     ctx.strokeStyle = sl.filledBy >= 0 ? 'rgba(255,233,168,' + (0.95 * ringDim).toFixed(3) + ')' : 'rgba(140,205,255,' + (0.85 * ringDim).toFixed(3) + ')';
     ctx.lineWidth = Math.max(1.2, S(0.42));
     ctx.beginPath(); ctx.arc(X(sl.x), Y(sl.y), S(4.2) * pulse, 0, 6.2832); ctx.stroke();
@@ -1971,7 +1980,8 @@ function buildLevelGrid(){
           if(save.deep[String(i)] !== undefined){
             var dp = document.createElement('span');
             dp.className = 'ss-lvl-deep';
-            dp.textContent = '\u00B7 Deep';
+            var mdb = save.deepBestRipples[i];
+            dp.textContent = mdb !== undefined ? '\u00B7 Deep best ' + mdb : '\u00B7 Deep';
             bestSpan.appendChild(dp);
           }
           b.appendChild(bestSpan);
@@ -2109,6 +2119,8 @@ function buildGallery(){
           tunit.appendChild(tring);
         }
         tunit.appendChild(document.createTextNode('best ' + br));
+        var tdb = save.deepBestRipples[i];
+        if(save.deep[String(i)] !== undefined && tdb !== undefined){ tunit.appendChild(document.createTextNode(' \u00B7 deep best ' + tdb)); }
         st.appendChild(tunit);
       }
     } else {
@@ -2156,8 +2168,15 @@ function showGalleryDetail(i){
       var best = document.createElement('p');
       best.className = 'ss-detail-best';
       var gk = graceKind(i, br);
-      best.textContent = 'Your gentlest walk here: ' + br + (br === 1 ? ' ripple' : ' ripples') + (gk ? ', a ' + gk + ' ring.' : '.');
+      best.textContent = 'Best here: ' + br + (br === 1 ? ' ripple' : ' ripples') + (gk ? ', a ' + gk + ' ring.' : '.');
       d.appendChild(best);
+    }
+    var dbr2 = save.deepBestRipples[i];
+    if(save.deep[String(i)] !== undefined && dbr2 !== undefined){
+      var dbp2 = document.createElement('p');
+      dbp2.className = 'ss-detail-best';
+      dbp2.textContent = 'Deep Sky best: ' + dbr2 + (dbr2 === 1 ? ' ripple.' : ' ripples.');
+      d.appendChild(dbp2);
     }
     if(save.deep[String(i)] === undefined){
       var dtp = document.createElement('p');
@@ -2179,13 +2198,6 @@ function showGalleryDetail(i){
       var ds = document.createElement('p');
       ds.textContent = L.deepStory;
       d.appendChild(ds);
-      var dbr = save.deepBestRipples[i];
-      if(dbr !== undefined){
-        var dbp = document.createElement('p');
-        dbp.className = 'ss-detail-best';
-        dbp.textContent = 'Your gentlest deep walk here: ' + dbr + (dbr === 1 ? ' ripple.' : ' ripples.');
-        d.appendChild(dbp);
-      }
     }
   } else {
     var locked = document.createElement('p');
@@ -2225,11 +2237,11 @@ function closeGallery(){
   galleryOpen = false;
   el('ss-gallery').classList.remove('open');
 }
-el('ss-gallery-btn').addEventListener('click', function(){ sndTick(); if(el('ss-gallery').classList.contains('open')){ closeGallery(); refreshContinue(); } else { openGallery(); el('ss-gallery-x').focus({preventScroll:true}); } });
-el('ss-gallery-close').addEventListener('click', function(){ sndTick(); closeGallery(); refreshContinue(); });
+el('ss-gallery-btn').addEventListener('click', function(){ sndTick(); if(el('ss-gallery').classList.contains('open')){ closeGallery(true); } else { openGallery(); el('ss-gallery-x').focus({preventScroll:true}); } });
+el('ss-gallery-close').addEventListener('click', function(){ sndTick(); closeGallery(true); });
 el('ss-gallery-prev').addEventListener('click', function(){ galleryPage--; sndTick(); buildGallery(); });
 el('ss-gallery-next').addEventListener('click', function(){ galleryPage++; sndTick(); buildGallery(); });
-el('ss-gallery').addEventListener('click', function(e){ if(e.target === this){ closeGallery(); refreshContinue(); } });
+el('ss-gallery').addEventListener('click', function(e){ if(e.target === this){ closeGallery(true); } });
 
 /* ================= Tonight's Sky ================= */
 function tonightDate(d){
@@ -2405,13 +2417,8 @@ showWin = function(){
       gel.innerHTML = '';
     }
     var bel = el('ss-win-best');
-    if(prevD !== undefined && pulsesUsed > prevD){
-      bel.style.display = '';
-      bel.textContent = 'Best here: ' + prevD + (prevD === 1 ? ' ripple.' : ' ripples.');
-    } else {
-      bel.style.display = 'none';
-      bel.textContent = '';
-    }
+    bel.style.display = 'none';
+    bel.textContent = '';
   }
   var db = el('ss-deep-btn');
   if(db){ db.style.display = (!deepMode && save.best[key] !== undefined) ? '' : 'none'; }
@@ -2446,7 +2453,7 @@ function closeOverlays(except){
   if(except !== 'ss-win'){ refreshContinue(); }
 }
 function closeTopOverlay(){
-  if(el('ss-gallery').classList.contains('open')){ closeGallery(); refreshContinue(); el('ss-gallery-btn').focus(); return; }
+  if(el('ss-gallery').classList.contains('open')){ closeGallery(true); el('ss-gallery-btn').focus(); return; }
   if(howtoOverlay.classList.contains('open')){ howtoOverlay.classList.remove('open'); refreshContinue(); el('ss-menu-btn').focus(); return; }
   if(levelsOverlay.classList.contains('open')){ levelsOverlay.classList.remove('open'); refreshContinue(); el('ss-levels-btn').focus(); return; }
   if(winOverlay.classList.contains('open')){ winOverlay.classList.remove('open'); refreshContinue(); }
@@ -2532,7 +2539,7 @@ el('ss-undo-hud').addEventListener('click', function(){
   if(undoStack.length){ restore(undoStack.pop()); }
 });
 el('ss-levels-x').addEventListener('click', function(){ levelsOverlay.classList.remove('open'); refreshContinue(); });
-el('ss-gallery-x').addEventListener('click', function(){ sndTick(); closeGallery(); refreshContinue(); });
+el('ss-gallery-x').addEventListener('click', function(){ sndTick(); closeGallery(true); });
 el('ss-howto-x').addEventListener('click', function(){ howtoOverlay.classList.remove('open'); refreshContinue(); });
 window.addEventListener('pagehide', stashAttempt);
 document.addEventListener('visibilitychange', function(){ if(document.hidden){ stashAttempt(); } });
@@ -2666,6 +2673,110 @@ function ssSweepBoost(slotIdx){
   var dd = front - o;
   return Math.exp(-(dd * dd) / 1.15);
 }
+
+
+/* ---------- phase 3: safe strip, view return, comparable bests ---------- */
+var stripEl = el('ss-strip');
+function stripPoint(e){
+  var r = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - r.left - view.ox) / view.scale,
+    y: (e.clientY - r.top - view.oy) / view.scale
+  };
+}
+function stripClamp(p){
+  p.x = Math.max(0, Math.min(FIELD_W, p.x));
+  p.y = Math.max(0, Math.min(FIELD_H, p.y));
+  return p;
+}
+if(stripEl){
+  stripEl.addEventListener('pointerdown', function(e){
+    setAudioSession();
+    ensureAudio();
+    if(anyOverlayOpen() || menuEl.classList.contains('open')) return;
+    if(won){
+      /* same as a field tap while the figure stands: finish the fade,
+         or open the result. The strip never navigates anywhere. */
+      slowmoT = 0;
+      if(levelTime - revealT - 0.15 < 2.4){
+        revealT = levelTime - 0.15 - 2.4;
+      } else {
+        showWin();
+      }
+      return;
+    }
+    var p = stripPoint(e);
+    if(p.x < -8 || p.x > FIELD_W + 8 || p.y < FIELD_H - 2 || p.y > FIELD_H + 14) return;
+    stripClamp(p);
+    if(hintEl.classList.contains('show')){ hintEl.classList.remove('show'); return; }
+    if(pressInfo) return;
+    pressInfo = {x: p.x, y: p.y, t0: performance.now()};
+    try{ stripEl.setPointerCapture(e.pointerId); }catch(err){}
+    setTimeout(function(){
+      if(pressInfo && performance.now() - pressInfo.t0 >= PULL_DELAY - 15){ engagePull(); }
+    }, PULL_DELAY);
+  });
+  stripEl.addEventListener('pointermove', function(e){
+    if(!pressInfo) return;
+    var p = stripClamp(stripPoint(e));
+    pressInfo.x = p.x; pressInfo.y = p.y;
+    if(pullState.active){ pullState.x = p.x; pullState.y = p.y; }
+  });
+  stripEl.addEventListener('pointerup', releasePress);
+  stripEl.addEventListener('pointercancel', releasePress);
+}
+/* View return: openGallery remembers which view it covered (the win
+   result, the uncovered picture, or the live board). A user-initiated
+   close restores the result view when that is where the visit began;
+   the panel's contents are left exactly as they were. Internal closes
+   (the overlay manager opening another view, the gallery's own Play
+   buttons) pass no flag and simply clear the memory. */
+var ssGalleryFrom = null;
+var _openGalleryP3 = openGallery;
+openGallery = function(){
+  var from = winOverlay.classList.contains('open') ? 'result'
+    : (won && revealDone ? 'picture' : 'board');
+  _openGalleryP3();
+  /* stored after the open: the original's closeOverlays pass calls
+     closeGallery(), which clears the memory again. */
+  ssGalleryFrom = from;
+};
+var _closeGalleryP3 = closeGallery;
+closeGallery = function(restore){
+  var from = ssGalleryFrom;
+  ssGalleryFrom = null;
+  _closeGalleryP3();
+  if(restore && from === 'result' && won && lastWin && lastWin.idx === levelIndex && !anyOverlayOpen()){
+    continueEl.classList.remove('show');
+    winOverlay.classList.add('open');
+  } else if(restore){
+    refreshContinue();
+  }
+};
+/* Comparable bests on the win panel: both books, labeled, read from the
+   saved values after the win has been recorded. The mode just played
+   leads. Nothing here writes to the save. */
+function ssRenderWinBests(){
+  var bel = el('ss-win-best'); if(!bel) return;
+  var key = String(levelIndex);
+  var sb = save.bestRipples[key], db = save.deepBestRipples[key];
+  function frag(label, v){ return label + ': ' + v + (v === 1 ? ' ripple' : ' ripples'); }
+  var parts = [];
+  if(deepMode){
+    if(db !== undefined) parts.push(frag('Deep Sky best', db));
+    if(sb !== undefined) parts.push(frag('Best here', sb));
+  } else {
+    if(sb !== undefined) parts.push(frag('Best here', sb));
+    if(db !== undefined) parts.push(frag('Deep Sky best', db));
+  }
+  if(parts.length){ bel.style.display = ''; bel.textContent = parts.join(' \u00B7 ') + '.'; }
+  else { bel.style.display = 'none'; bel.textContent = ''; }
+}
+var _showWinP3 = showWin;
+showWin = function(){
+  _showWinP3();
+  ssRenderWinBests();
+};
 
 /* ---------- boot ---------- */
 loadSave();
