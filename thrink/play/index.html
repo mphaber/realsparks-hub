@@ -604,6 +604,10 @@
         font-size: 13.5px; color: var(--ink-soft);
       }
       .first-hint.show { display: flex; }
+      /* While a lesson (walkthrough or chain challenge) is on screen, the
+         below-board help area stands down: one lesson at a time. */
+      .in-lesson .first-hint.show { display: none; }
+      .in-lesson .help-row { display: none; }
       .first-hint .hint-open {
         background: none; border: 0; font: inherit; font-weight: 700; color: var(--accent);
         cursor: pointer; padding: 2px 0; white-space: nowrap;
@@ -756,6 +760,69 @@
       .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
       .share-btn svg { width: 15px; height: 15px; flex: none; display: block; }
 
+
+      /* ---------- Phase 1 preview: sticky queue strip, chain replay, retrace ---------- */
+      /* Compact queue strip: appears at the top of the game view only while
+         the real Place Next panel is scrolled out of sight, so the held
+         tile, the next three and the shuffle charges are never lost in a
+         short window or the itch embed. Fixed overlay: it never moves the
+         board or any other layout. Display-only (pointer-events: none),
+         and it sits below the coach sheet (z 35) and overlays (z 50+). */
+      .queue-strip {
+        position: fixed; top: calc(6px + env(safe-area-inset-top)); left: 50%;
+        transform: translateX(-50%); z-index: 30;
+        width: min(488px, calc(100% - 20px));
+        display: none; align-items: center; gap: 10px;
+        padding: 6px 12px; border-radius: 12px;
+        background: linear-gradient(180deg, var(--surface-2), var(--board-deep));
+        border: 1px solid var(--line);
+        box-shadow: var(--card-shadow), inset 0 1px 0 var(--board-hi);
+        pointer-events: none;
+      }
+      .queue-strip.show { display: flex; }
+      .queue-strip .qs-label {
+        font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--ink-soft); white-space: nowrap;
+      }
+      .queue-strip .mini-tile { width: 30px; height: 30px; border-radius: 8px; font-size: 14px; }
+      .queue-strip .mini-tile.now { width: 36px; height: 36px; border-radius: 9px; font-size: 17px; }
+      .queue-strip .qs-next { display: flex; gap: 5px; }
+      .queue-strip .qs-shuffle {
+        margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+        font-size: 12px; font-weight: 600; color: var(--ink-soft); white-space: nowrap;
+      }
+      /* Show last chain: a quiet link under the feedback line. */
+      .chain-replay-row { text-align: center; margin: 0 0 6px; }
+      .chain-replay-row[hidden] { display: none; }
+      /* Read-only chain replay overlay: same panel language as How to Play. */
+      .replay-overlay {
+        position: fixed; inset: 0; z-index: 55;
+        display: none; align-items: center; justify-content: center;
+        padding: 16px; background: rgba(26, 21, 12, 0.52);
+      }
+      .replay-overlay.open { display: flex; }
+      .replay-panel {
+        position: relative; width: 100%; max-width: 400px;
+        max-height: calc(100vh - 32px); overflow-y: auto;
+        background: linear-gradient(180deg, var(--surface-2), var(--board-deep)); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow), inset 0 1px 0 var(--board-hi);
+        padding: 20px 20px 18px;
+      }
+      .replay-panel h2 { font-family: Georgia, "Iowan Old Style", serif; font-size: 21px; font-weight: 600; margin: 0 40px 10px 0; }
+      .replay-board { max-width: 320px; margin: 0 auto; }
+      .replay-board .cell { cursor: default; }
+      .replay-board .cell.stage-hl { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--merge-ring); }
+      .replay-board .cell.stage-landing { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px #c8890a, 0 0 18px rgba(232, 178, 62, 0.55); z-index: 2; }
+      .replay-caption { font-size: 14px; line-height: 1.55; color: var(--ink-soft); text-align: center; min-height: 44px; margin: 12px 0 0; }
+      .replay-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+      .replay-actions .replay-step { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+      .replay-actions .spacer { flex: 1; }
+      /* Challenge retrace: static bronze/gold rings walked over the cells a
+         chain touched, stage by stage. No animation, so reduced-motion
+         players get the same still sequence. */
+      .cell.retrace-hl { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--merge-ring); z-index: 2; }
+      .cell.retrace-landing { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px #c8890a, 0 0 18px rgba(232, 178, 62, 0.55); z-index: 2; }
       /* ---------- Entrance (start screen) ---------- */
       #entrance {
         position: fixed; inset: 0; z-index: 40;
@@ -957,8 +1024,8 @@
     </style>
   </head>
   <body class="at-entrance">
-<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://games.realsparks.net/logo.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/">Games</a></div></div></nav>
-<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><a class="rs-all" href="https://games.realsparks.net/">All games</a><a href="https://games.realsparks.net/popeka/">Popeka!</a><span class="rs-cur" aria-current="page">Thrink</span><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/twinnow/">Twinnow</a><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/creature-park/">Creature Park</a></div></nav>
+<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://games.realsparks.net/logo.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/">Games</a><a href="https://www.linkedin.com/in/matthewhaber/" target="_blank" rel="noopener">LinkedIn</a></div></div></nav>
+<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><a class="rs-all" href="https://games.realsparks.net/">All games</a><a href="https://games.realsparks.net/popeka/">Popeka!</a><span class="rs-cur" aria-current="page">Thrink</span><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a><a href="https://games.realsparks.net/abutlas/">Abutlas</a><a href="https://games.realsparks.net/creature-park/">Creature Park</a></div></nav>
     <div id="entrance">
       <div class="ent-field" id="entField" aria-hidden="true"></div>
       <div class="ent-main">
@@ -1038,6 +1105,13 @@
         <div class="stat"><div class="k">Turns</div><div class="v" id="statTurns">0</div></div>
       </section>
 
+      <div class="queue-strip" id="queueStrip" aria-hidden="true">
+        <span class="qs-label">Next</span>
+        <span class="mini-tile now" id="qsNow">2</span>
+        <span class="qs-next" id="qsNext"></span>
+        <span class="qs-shuffle">Shuffle <span class="shuffle-pips" id="qsShufflePips"></span></span>
+      </div>
+
       <section class="queue" aria-label="Upcoming tiles">
         <div class="queue-main">
           <div>
@@ -1064,6 +1138,10 @@
       </section>
 
       <div class="turn-line" id="turnLine">Tap an empty cell to place the tile.</div>
+
+      <div class="chain-replay-row" id="chainReplayRow" hidden>
+        <button type="button" class="help-link" id="chainReplayBtn">Show last chain</button>
+      </div>
 
       <div class="board-shell">
         <div class="board" id="board" role="grid" aria-label="Game board"></div>
@@ -1098,6 +1176,18 @@
         </div>
       </div>
 
+      <div class="coach challenge" id="challengeCard">
+        <div class="coach-head">
+          <div class="coach-title" id="challengeTitle">Chain challenge</div>
+          <button class="coach-x" id="challengeExit" type="button" aria-label="Exit challenge">×</button>
+        </div>
+        <p class="coach-text" id="challengeText"></p>
+        <div class="coach-foot">
+          <div class="coach-progress"><span id="challengeStep"></span></div>
+          <div class="coach-actions" id="challengeActions"></div>
+        </div>
+      </div>
+
       <div class="first-hint" id="firstHint">
         <span>New here? The rules take about 30 seconds, or take the guided walkthrough.</span>
         <button type="button" class="hint-open" id="hintOpen">How to play</button>
@@ -1108,6 +1198,8 @@
         <button type="button" class="help-link" id="helpLink">How to play</button>
         <span class="help-sep" aria-hidden="true">·</span>
         <button type="button" class="help-link" id="walkLink">Walk me through it</button>
+        <span class="help-sep" aria-hidden="true">·</span>
+        <button type="button" class="help-link" id="challengeLink">Chain challenge</button>
       </div>
 
       <div class="tut-overlay" id="tutOverlay">
@@ -1148,7 +1240,24 @@
           </div>
           <p class="tut-end">The game ends when the board is full. In Daily, everyone gets the same tiles that day.</p>
           <button class="btn tut-walk" id="tutWalkBtn" type="button">Walk me through it</button>
+          <button class="btn tut-walk" id="tutChallengeBtn" type="button">Chain challenge</button>
           <button class="btn primary tut-close" id="tutClose" type="button">Got it</button>
+        </div>
+      </div>
+
+      <div class="replay-overlay" id="replayOverlay">
+        <div class="replay-panel" role="dialog" aria-modal="true" aria-labelledby="replayTitle">
+          <button class="tut-x" id="replayX" type="button" aria-label="Close chain replay">×</button>
+          <h2 id="replayTitle">Last chain</h2>
+          <div class="board replay-board" id="replayBoard" aria-hidden="true"></div>
+          <p class="replay-caption" id="replayCaption"></p>
+          <div class="replay-actions">
+            <button class="btn" id="replayPrev" type="button">Back</button>
+            <span class="replay-step" id="replayStepLabel"></span>
+            <button class="btn" id="replayNext" type="button">Next</button>
+            <span class="spacer"></span>
+            <button class="btn primary" id="replayClose" type="button">Done</button>
+          </div>
         </div>
       </div>
 
@@ -1165,7 +1274,7 @@
       </footer>
       <footer class="site">
     <div>Thrink / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</div>
-    <div class="social" style="display:flex;gap:8px;justify-content:center"><a href="https://realsparks.itch.io" target="_blank" rel="noopener" aria-label="Real Sparks on itch.io"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FA5C5C"/><rect x="3.6" y="8.6" width="15.9" height="6.5" rx="3.1" fill="#ffffff"/><rect x="6.3" y="10.1" width="1.5" height="3.6" fill="#FA5C5C"/><rect x="5.2" y="11.1" width="3.8" height="1.5" fill="#FA5C5C"/><circle cx="15.6" cy="10.8" r="0.95" fill="#FA5C5C"/><circle cx="17.3" cy="12.7" r="0.95" fill="#FA5C5C"/></svg></a><a href="https://www.youtube.com/@Realsparksgames" target="_blank" rel="noopener" aria-label="Real Sparks on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FF0000"/><path d="M10.1 8.6 L16 12 L10.1 15.4 Z" fill="#ffffff"/></svg></a><a href="https://www.linkedin.com/company/realsparks/" target="_blank" rel="noopener" aria-label="Real Sparks on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#0A66C2"/><text x="12" y="16.9" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">in</text></svg></a><a href="https://bsky.app/profile/realsparksgames.bsky.social" target="_blank" rel="noopener" aria-label="Real Sparks on Bluesky" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#0285FF"/><g transform="translate(4,4) scale(0.6667)"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.048 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026" fill="#ffffff"/></g></svg></a><a href="https://www.reddit.com/user/realsparksgames/" target="_blank" rel="noopener" aria-label="Real Sparks on Reddit" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FF4500"/><g transform="translate(4.5,4.5) scale(0.625)"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z" fill="#ffffff"/></g></svg></a><a href="https://www.facebook.com/realsparksgames/" target="_blank" rel="noopener" aria-label="Real Sparks on Facebook" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#1877F2"/><g transform="translate(4.5,4.5) scale(0.625)"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 17.99 24 12.073z" fill="#ffffff"/></g></svg></a></div>
+    <div class="social"><a href="https://realsparks.itch.io" target="_blank" rel="noopener" aria-label="Real Sparks on itch.io"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FA5C5C"/><rect x="3.6" y="8.6" width="15.9" height="6.5" rx="3.1" fill="#ffffff"/><rect x="6.3" y="10.1" width="1.5" height="3.6" fill="#FA5C5C"/><rect x="5.2" y="11.1" width="3.8" height="1.5" fill="#FA5C5C"/><circle cx="15.6" cy="10.8" r="0.95" fill="#FA5C5C"/><circle cx="17.3" cy="12.7" r="0.95" fill="#FA5C5C"/></svg></a><a href="https://www.youtube.com/@Realsparksgames" target="_blank" rel="noopener" aria-label="Real Sparks on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FF0000"/><path d="M10.1 8.6 L16 12 L10.1 15.4 Z" fill="#ffffff"/></svg></a><a href="https://www.linkedin.com/company/realsparks/" target="_blank" rel="noopener" aria-label="Real Sparks on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#0A66C2"/><text x="12" y="16.9" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">in</text></svg></a><a href="https://bsky.app/profile/realsparksgames.bsky.social" target="_blank" rel="noopener" aria-label="Real Sparks on Bluesky" style="text-decoration:none;white-space:nowrap;margin-left:8px"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#0285FF"/><g transform="translate(4,4) scale(0.6667)"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.048 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026" fill="#ffffff"/></g></svg></a></div>
     <div><a href="https://games.realsparks.net/sitemap.html">Sitemap</a></div>
   </footer>
     </div>
@@ -1238,6 +1347,8 @@
       var bagsStarted = 0;                // bags dealt this game; completing one (past the first) earns a shuffle charge
       var pendingShuffleNote = false;     // a charge was earned during this turn's draws: note it in the feedback line
       var score = 0, turns = 0, highest = 0;
+      var lastPlace = null;   // { r, c, total, step, stages, before } for the latest settled placement
+      var lastChain = null;   // the latest chain of 2+ stages in normal play (drives Show last chain)
       var best = { free: 0, daily: 0 };   // best score per mode, persisted (see below)
       var busy = false, over = false;
 
@@ -1285,6 +1396,7 @@
         /* Walkthrough play is practice on a scripted board: it must never
            move a Best score or write one to storage. */
         if (typeof walk !== "undefined" && walk) return;
+        if (typeof challenge !== "undefined" && challenge) return;   // practice never moves Best either
         if (score > best[mode]) {
           best[mode] = score;
           saveBest();
@@ -1322,6 +1434,7 @@
       var SAVE_KEYS = { free: "chain-placement-save-free", daily: "chain-placement-save-daily" };
       function saveGameNow() {
         if (typeof walk !== "undefined" && walk) return;   // the tour never persists
+        if (typeof challenge !== "undefined" && challenge) return;   // neither does the chain challenge
         if (over) return;                                  // finished games are cleared, not saved
         if (!rng || typeof rng.seed !== "number" || typeof rng.draws !== "number") return;
         var payload = {
@@ -1339,6 +1452,7 @@
       }
       function clearSave(m) {
         if (typeof walk !== "undefined" && walk) return;   // a tour must never clear the real game's save
+        if (typeof challenge !== "undefined" && challenge) return;
         try { window.localStorage.removeItem(SAVE_KEYS[m]); } catch (e) { /* nothing to clear */ }
       }
       function validIntArray(a, len) {
@@ -1454,6 +1568,10 @@
         shell: document.querySelector(".board-shell")
       };
       el.dailySub.textContent = dailyDate;
+      var queueStripEl = document.getElementById("queueStrip");
+      var qsNowEl = document.getElementById("qsNow");
+      var qsNextEl = document.getElementById("qsNext");
+      var qsShuffleEl = document.getElementById("qsShufflePips");
 
       /* ---------- Sound: fully synthesized with Web Audio, no audio files ---------- */
       var SOUND_KEY = "chain-placement-sound";
@@ -1724,6 +1842,8 @@
         return "t" + v;
       }
       function fmt(v) { return v.toLocaleString("en-US"); }
+      /* a/an for a created tile value: "an 8", "an 8,192", "a 128", "a 4". */
+      function articleFor(v) { var s = String(v); return (s.charAt(0) === "8" || v === 11 || v === 18) ? "an" : "a"; }
 
       /* ---------- Tile supply: shuffled bags of 10 ---------- */
       function refillPool() {
@@ -1773,6 +1893,7 @@
          play histories. The multiset of undealt tiles never changes; the
          board, score, and turns are untouched, and it costs no turn. */
       function doShuffle() {
+        if (typeof challenge !== "undefined" && challenge) return;   // practice deals a fixed position; no shuffle, no RNG draws
         /* In the walkthrough the shuffle only works on its own step. */
         if (typeof walk !== "undefined" && walk &&
             !(walk.phase === "act" && WALK_STEPS[walk.step - 1].type === "shuffle")) return;
@@ -1876,7 +1997,7 @@
                   s.textContent = fmt(v);
                   cell.appendChild(s);
                 }
-                cell.setAttribute("aria-label", "Tile " + v);
+                cell.setAttribute("aria-label", "Tile " + v + ", row " + (r + 1) + ", column " + (c + 1));
                 cell.disabled = true;
               } else {
                 cell.setAttribute("aria-label", "Empty cell, row " + (r + 1) + ", column " + (c + 1));
@@ -1918,6 +2039,26 @@
           if (badge) badge.textContent = String(counts[v] || 0);
           if (tile) tile.classList.toggle("empty", !counts[v]);
         });
+        renderQueueStrip();
+      }
+      /* The sticky strip mirrors the queue panel exactly: held tile, the
+         next three, and the shuffle charges as pips. */
+      function renderQueueStrip() {
+        if (!qsNowEl) return;
+        var cur = hand[0];
+        qsNowEl.textContent = cur === undefined ? "–" : String(cur);
+        qsNowEl.className = "mini-tile now" + (cur !== undefined ? " " + tileClass(cur) : "");
+        qsNextEl.innerHTML = "";
+        for (var i = 1; i <= PREVIEW_COUNT; i++) {
+          var d = document.createElement("div");
+          var v = hand[i];
+          d.className = "mini-tile dim" + (v !== undefined ? " " + tileClass(v) : "");
+          d.textContent = v === undefined ? "" : String(v);
+          qsNextEl.appendChild(d);
+        }
+        var pips = "";
+        for (var p = 0; p < SHUFFLE_MAX; p++) pips += '<span class="pip' + (p < shuffleCharges ? " on" : "") + '"></span>';
+        qsShuffleEl.innerHTML = pips;
       }
       function renderStats() {
         el.statScore.textContent = fmt(score);
@@ -1994,6 +2135,8 @@
         buzz(8);
         await sleep(190);
 
+        var placeBefore = board.map(function (row) { return row.slice(); });
+        var placeStages = [];
         var total = 0, step = 0;
         while (true) {
           var curVal = board[r][c];
@@ -2013,6 +2156,7 @@
           var gained = created * step;
           total += gained;
           score += gained;
+          placeStages.push({ cells: comp.map(function (p) { return [p[0], p[1]]; }), landing: [r, c], fromValue: curVal, created: created, points: gained });
           var pmarks = {};
           pmarks[r + "," + c] = "merging";
           renderAll(pmarks);
@@ -2023,23 +2167,37 @@
 
         topUpHand();
 
+        lastPlace = { r: r, c: c, total: total, step: step, stages: placeStages, before: placeBefore };
+        if (step >= 2 && total > 0 &&
+            !(typeof walk !== "undefined" && walk) &&
+            !(typeof challenge !== "undefined" && challenge)) {
+          lastChain = lastPlace;   // normal play only: the replay never rewinds a lesson
+        }
+        updateChainReplayRow();
+
         var chained = step >= 2 && total > 0;
         if (total > 0) {
+          el.turnLine.innerHTML = "";
           if (step >= 2) {
             var span = document.createElement("span");
             span.className = "chain";
             span.textContent = "Chain of " + step + "! ";
-            el.turnLine.innerHTML = "";
             el.turnLine.appendChild(span);
+            var arith = placeStages.map(function (s) { return fmt(s.points); }).join(" + ");
+            el.turnLine.appendChild(document.createTextNode(arith + " = "));
             var b = document.createElement("b");
-            b.textContent = "+" + fmt(total) + " points";
+            b.textContent = "+" + fmt(total);
             el.turnLine.appendChild(b);
           } else {
-            el.turnLine.innerHTML = "";
+            var st0 = placeStages[0];
+            var head;
+            if (st0.fromValue >= PAIR_MERGE_MIN) head = "Pair merge · " + fmt(st0.created) + " · ";
+            else if (st0.cells.length >= 4) head = st0.cells.length + " " + fmt(st0.fromValue) + "s became " + articleFor(st0.created) + " " + fmt(st0.created) + " · ";
+            else head = "Merge · " + fmt(st0.created) + " · ";
+            el.turnLine.appendChild(document.createTextNode(head));
             var b2 = document.createElement("b");
             b2.textContent = "+" + fmt(total);
             el.turnLine.appendChild(b2);
-            el.turnLine.appendChild(document.createTextNode(" · merged into a " + fmt(board[r][c])));
           }
         } else {
           el.turnLine.textContent = "No merge: that tile is bait.";
@@ -2074,11 +2232,13 @@
 
         if (boardFull()) endGame();
         if (typeof walk !== "undefined" && walk) walkPlaceDone();
+        if (typeof challenge !== "undefined" && challenge) challengePlaceDone(r, c);
       }
 
       /* ---------- Game lifecycle ---------- */
       function startGame() {
         if (typeof walk !== "undefined" && walk) return;   // never reset a real game out from under the walkthrough
+        if (typeof challenge !== "undefined" && challenge) return;   // or out from under the chain challenge
         dailyDate = localDateString(new Date());
         el.dailySub.textContent = dailyDate;
         rng = seededRng(mode === "daily"
@@ -2096,6 +2256,8 @@
         el.turnLine.textContent = mode === "daily"
           ? "Daily " + dailyDate + " — everyone gets this exact tile order. Tap an empty cell."
           : "Tap an empty cell to place the tile.";
+        lastChain = null;
+        updateChainReplayRow();
         topUpHand();
         renderAll();
         saveGameNow();   // a fresh game overwrites any previous save for this mode
@@ -2127,6 +2289,7 @@
       /* ---------- Controls ---------- */
       function setMode(next) {
         if (typeof walk !== "undefined" && walk) return;
+        if (typeof challenge !== "undefined" && challenge) return;
         if (mode === next) return;
         mode = next;
         el.tabFree.setAttribute("aria-selected", mode === "free" ? "true" : "false");
@@ -2213,7 +2376,9 @@
       document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
         if (tutOverlay.classList.contains("open")) closeTut();
+        else if (document.getElementById("replayOverlay").classList.contains("open")) closeReplay();
         else if (typeof walk !== "undefined" && walk) exitWalkthrough();
+        else if (typeof challenge !== "undefined" && challenge) exitChallenge();
       });
       document.getElementById("hintDismiss").addEventListener("click", function () {
         markTutSeen();
@@ -2340,6 +2505,8 @@
       function startWalkthrough() {
         if (walk || busy) return;
         walk = { step: 0, phase: "read", target: null, cellHL: null, snapshot: snapshotGame() };
+        document.body.classList.add("in-lesson");
+        updateChainReplayRow();
         hideEntrance();   // entering via the entrance's Help overlay leaves the entrance up and the body scroll-locked; the tour needs the game layer and its scroll
         setupWalkState();
         el.coach.classList.add("open");
@@ -2349,11 +2516,25 @@
         if (!walk || busy) return;
         var snap = walk.snapshot;
         walk = null;
+        document.body.classList.remove("in-lesson");
         el.coach.classList.remove("open");
+        updateChainReplayRow();
         el.coach.classList.remove("dock-top");
         el.coach.classList.remove("dock-bottom");
         applyWalkHighlights();
         restoreGame(snap);
+      }
+      /* One-time gentle offer, shown once per tour completion: the chain
+         challenge, with the player's chosen exit kept behind it. */
+      function walkOfferOr(action) {
+        if (!walk || walk.offerShown) {
+          if (action === "play") walkPlayFree(); else exitWalkthrough();
+          return;
+        }
+        walk.offerShown = true;
+        walk.offer = true;
+        walk.offerAction = action;
+        renderWalkCoach(WALK_STEPS[walk.step - 1], WALK_STEPS[walk.step - 1].text);
       }
       function walkRestart() {
         if (!walk) return;
@@ -2367,6 +2548,7 @@
       }
       function walkShowStep(n) {
         walk.step = n;
+        if (n === WALK_STEPS.length) { markTutSeen(); hideHint(); }   // finishing the tour retires the new-player prompt for good
         var def = WALK_STEPS[n - 1];
         walk.phase = (def.type === "place" || def.type === "shuffle") ? "act" : "read";
         walk.target = def.target || null;
@@ -2433,9 +2615,27 @@
         }
         el.coachActions.innerHTML = "";
         if (walk.phase === "read" && def.type === "final") {
-          addCoachBtn("Play Free Play", true, walkPlayFree);
+          if (walk.offer) {
+            el.coachTitle.textContent = "One more thing";
+            el.coachText.textContent = "Want to try finding a chain yourself?";
+            el.coachActions.innerHTML = "";
+            addCoachBtn("Try it", true, function () {
+              var act = walk.offerAction;
+              exitWalkthrough();
+              if (walk) return;   // exit deferred: do not stack the challenge on the tour
+              if (act === "play") { if (mode === "free") startGame(); else setMode("free"); }
+              enterChallenge(1);
+            });
+            addCoachBtn("Not now", false, function () {
+              var act = walk.offerAction;
+              walk.offer = false;
+              if (act === "play") walkPlayFree(); else exitWalkthrough();
+            });
+            return;
+          }
+          addCoachBtn("Start playing", true, function () { walkOfferOr("play"); });
           addCoachBtn("Watch it again", false, walkRestart);
-          addCoachBtn("Done", false, exitWalkthrough);
+          addCoachBtn("Done", false, function () { walkOfferOr("done"); });
         } else if (walk.phase === "read" || walk.phase === "done") {
           addCoachBtn("Next", true, walkAdvance);
         }
@@ -2463,6 +2663,12 @@
       /* Board taps route here first: in the walkthrough, only the target
          cell of an action step places a tile; any other tap is a nudge. */
       function handleCellTap(r, c) {
+        if (typeof challenge !== "undefined" && challenge) {
+          if (challenge.phase !== "play" || busy) return;
+          if (board[r][c] !== 0) return;
+          place(r, c);
+          return;
+        }
         if (walk) {
           if (walk.phase !== "act" || busy) return;
           var def = WALK_STEPS[walk.step - 1];
@@ -2496,6 +2702,327 @@
         closeTut();
         startWalkthrough();
       });
+
+
+      /* ---------- Chain challenge (Phase 1 preview) ----------
+         A skippable one-move practice on the real board through the real
+         engine, isolated exactly like the walkthrough: entering snapshots
+         the player's game, leaving restores it exactly, and while it runs
+         the persistence guards (saveGameNow, clearSave, noteBest) stand
+         down, so no save or Best key is ever written. The position is
+         built by direct placement, never by dealing, and the practice
+         runs on its own mulberry32 stream, so it consumes no draws from
+         the real game's RNG: a Daily in progress is untouched, stream
+         position included. Ordinary play keeps its no-undo rule; the
+         Try again reset exists only inside the practice. */
+      var challenge = null;   // { round, phase: "play" | "done", outcome, lastPlace, snapshot }
+      var CHALLENGE_ROUNDS = [
+        {
+          title: "Chain challenge",
+          prompt: "Can you make an 8 with one 2?",
+          tiles: [[0, 0, 8], [1, 4, 8], [1, 1, 4], [1, 2, 4], [4, 4, 4], [2, 1, 2], [3, 1, 2]],
+          bait: [3, 2]
+        },
+        {
+          title: "Chain challenge · shifted",
+          prompt: "Same puzzle, shifted one column to the right. Can you make an 8 with one 2?",
+          tiles: [[0, 0, 8], [1, 4, 8], [1, 2, 4], [1, 3, 4], [4, 4, 4], [2, 2, 2], [3, 2, 2]],
+          bait: [3, 3]
+        }
+      ];
+      var challengeCardEl = document.getElementById("challengeCard");
+      var challengeTitleEl = document.getElementById("challengeTitle");
+      var challengeTextEl = document.getElementById("challengeText");
+      var challengeStepEl = document.getElementById("challengeStep");
+      var challengeActionsEl = document.getElementById("challengeActions");
+
+      function addChallengeBtn(label, primary, fn) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn coach-btn" + (primary ? " primary" : "");
+        b.textContent = label;
+        b.addEventListener("click", fn);
+        challengeActionsEl.appendChild(b);
+      }
+      function setupChallengeState(round) {
+        var def = CHALLENGE_ROUNDS[round - 1];
+        rng = mulberry32(7);   // the practice's own stream; the real game's closure sits untouched in the snapshot
+        board = [];
+        for (var r = 0; r < BOARD_SIZE; r++) board.push(new Array(BOARD_SIZE).fill(0));
+        def.tiles.forEach(function (t) { board[t[0]][t[1]] = t[2]; });
+        /* A coherent fixed bag behind the held 2: hand plus pool is one
+           full bag of ten (seven 2s, two 4s, one 8), so the Place Next
+           panel and the bag counts read exactly as in a real game. The
+           position resolves in one move, so the queue is never dealt. */
+        hand = [2, 2, 4, 2]; handBag = [0, 0, 0, 0];
+        pool = [2, 2, 2, 2, 4, 8]; poolBags = [0, 0, 0, 0, 0, 0];
+        poolBag = 0; nextBagId = 1; bagsStarted = 1;
+        shuffleCharges = 0; pendingShuffleNote = false;
+        score = 20; turns = 16; highest = 8; over = false; busy = false;
+        el.overlay.classList.remove("open");
+        el.turnLine.textContent = "Practice: score 20, turn 17. The board is a copy; your real game is waiting.";
+      }
+      function enterChallenge(round) {
+        if ((typeof walk !== "undefined" && walk) || challenge || busy) return;
+        challenge = { round: round || 1, phase: "play", outcome: null, lastPlace: null, snapshot: snapshotGame() };
+        hideEntrance();   // in case it was launched from the entrance's Help overlay
+        document.body.classList.add("in-lesson");
+        setupChallengeState(challenge.round);
+        challengeCardEl.classList.add("open");
+        renderChallenge();
+        renderAll();
+        updateChainReplayRow();
+        if (window.matchMedia && window.matchMedia("(max-width: 430px)").matches) {
+          window.requestAnimationFrame(function () {
+            var cell = el.board.children[2 * BOARD_SIZE + 2];
+            if (cell) cell.scrollIntoView({ block: "center" });
+          });
+        }
+      }
+      function exitChallenge() {
+        if (!challenge || busy) return;
+        var snap = challenge.snapshot;
+        challenge = null;
+        clearRetrace();
+        challengeCardEl.classList.remove("open");
+        document.body.classList.remove("in-lesson");
+        restoreGame(snap);
+        updateChainReplayRow();
+      }
+      function resetChallenge() {
+        if (!challenge) return;
+        clearRetrace();
+        challenge.phase = "play";
+        challenge.outcome = null;
+        challenge.lastPlace = null;
+        setupChallengeState(challenge.round);
+        renderChallenge();
+        renderAll();
+      }
+      function renderChallenge() {
+        if (!challenge) return;
+        var def = CHALLENGE_ROUNDS[challenge.round - 1];
+        challengeTitleEl.textContent = def.title;
+        challengeStepEl.textContent = challenge.round === 1 ? "Practice · one move" : "Practice · shifted";
+        challengeActionsEl.innerHTML = "";
+        if (challenge.phase === "play") {
+          challengeTextEl.textContent = def.prompt + " Five dashed cells complete the pair of 2s. One of them does more.";
+          addChallengeBtn("Back to my game", false, exitChallenge);
+          return;
+        }
+        var lp = challenge.lastPlace;
+        var oc = challenge.outcome;
+        if (oc === "chain" && lp && lp.stages.length >= 2) {
+          var s1 = lp.stages[0], s2 = lp.stages[1];
+          challengeTextEl.textContent = "That's the chain. The first merge scored " + fmt(s1.points) +
+            "; the second scored " + fmt(s2.created) + " × 2 = " + fmt(s2.points) + ". " +
+            fmt(s1.points) + " + " + fmt(s2.points) + " = " + fmt(lp.total) +
+            " points from one tile, and your score reads " + fmt(score) + ".";
+          if (challenge.round === 1) {
+            addChallengeBtn("Same puzzle, shifted", true, function () {
+              challenge.round = 2;
+              resetChallenge();
+            });
+          }
+          addChallengeBtn("Back to my game", challenge.round !== 1, exitChallenge);
+        } else if (oc === "four-bait") {
+          challengeTextEl.textContent = "You made a 4. Can it land beside the other two?";
+          addChallengeBtn("Try again", true, resetChallenge);
+          addChallengeBtn("Back to my game", false, exitChallenge);
+        } else if (oc === "four") {
+          challengeTextEl.textContent = "You made a 4, worth 4 points. A 4 that lands beside the waiting pair of 4s merges again and scores a second time.";
+          addChallengeBtn("Try again", true, resetChallenge);
+          addChallengeBtn("Back to my game", false, exitChallenge);
+        } else {
+          challengeTextEl.textContent = "No merge there. The 2 has to touch both of its partners at once: the dashed cells show every spot that completes the pair.";
+          addChallengeBtn("Try again", true, resetChallenge);
+          addChallengeBtn("Back to my game", false, exitChallenge);
+        }
+      }
+      function challengePlaceDone(r, c) {
+        if (!challenge || challenge.phase !== "play") return;
+        challenge.phase = "done";
+        challenge.lastPlace = lastPlace;
+        var def = CHALLENGE_ROUNDS[challenge.round - 1];
+        if (lastPlace && lastPlace.step >= 2) {
+          challenge.outcome = "chain";
+          renderChallenge();
+          retraceStages(lastPlace.stages);
+        } else if (lastPlace && lastPlace.total > 0) {
+          challenge.outcome = (r === def.bait[0] && c === def.bait[1]) ? "four-bait" : "four";
+          renderChallenge();
+        } else {
+          challenge.outcome = "none";
+          renderChallenge();
+        }
+      }
+      /* Retrace: walk static rings over the cells each stage touched,
+         landing cell last in gold. No animation is involved, so the
+         sequence reads the same under prefers-reduced-motion. */
+      var retraceTimers = [];
+      function clearRetraceClasses() {
+        var cells = el.board.children;
+        for (var i = 0; i < cells.length; i++) {
+          cells[i].classList.remove("retrace-hl");
+          cells[i].classList.remove("retrace-landing");
+        }
+      }
+      function clearRetrace() {
+        retraceTimers.forEach(function (t) { clearTimeout(t); });
+        retraceTimers = [];
+        clearRetraceClasses();
+      }
+      function retraceStages(stages) {
+        clearRetrace();
+        stages.forEach(function (st, i) {
+          retraceTimers.push(setTimeout(function () {
+            if (!challenge) return;
+            clearRetraceClasses();
+            st.cells.forEach(function (p) {
+              var cell = el.board.children[p[0] * BOARD_SIZE + p[1]];
+              if (cell) cell.classList.add(p[0] === st.landing[0] && p[1] === st.landing[1] ? "retrace-landing" : "retrace-hl");
+            });
+          }, 500 + i * 900));
+        });
+        retraceTimers.push(setTimeout(function () { if (!challenge) clearRetraceClasses(); }, 500 + stages.length * 900 + 1600));
+      }
+      document.getElementById("challengeExit").addEventListener("click", exitChallenge);
+      document.getElementById("challengeLink").addEventListener("click", function () { enterChallenge(1); });
+      document.getElementById("tutChallengeBtn").addEventListener("click", function () {
+        closeTut();
+        enterChallenge(1);
+      });
+
+      /* ---------- Show last chain: a read-only replay ----------
+         Built entirely from the recorded placement (the pre-chain board
+         copy plus each stage's cells and points). It renders into its own
+         overlay board and never touches board, score, turns, bag or
+         shuffle charges. With motion allowed it steps itself; under
+         prefers-reduced-motion it is still frames with Back and Next. */
+      var replay = null;   // { frames, frame }
+      var replayTimer = null;
+      function updateChainReplayRow() {
+        var row = document.getElementById("chainReplayRow");
+        if (!row) return;
+        var show = !!lastChain &&
+          !(typeof walk !== "undefined" && walk) &&
+          !(typeof challenge !== "undefined" && challenge);
+        row.hidden = !show;
+      }
+      function buildReplayFrames(chain) {
+        var frames = [];
+        var state = chain.before.map(function (row) { return row.slice(); });
+        function snap() { return state.map(function (row) { return row.slice(); }); }
+        frames.push({ board: snap(), hl: {}, caption: "You placed a " + state[chain.r][chain.c] + " here. Step through what it touched." });
+        chain.stages.forEach(function (st, i) {
+          var hl = {};
+          st.cells.forEach(function (p) {
+            hl[p[0] + "," + p[1]] = (p[0] === st.landing[0] && p[1] === st.landing[1]) ? "stage-landing" : "stage-hl";
+          });
+          frames.push({
+            board: snap(), hl: hl,
+            caption: "Stage " + (i + 1) + ": " + st.cells.length + " " + fmt(st.fromValue) + "s merged into " + articleFor(st.created) + " " + fmt(st.created) + " · +" + fmt(st.points) + (i > 0 ? " (" + fmt(st.created) + " × " + (i + 1) + ")" : "")
+          });
+          st.cells.forEach(function (p) {
+            if (!(p[0] === st.landing[0] && p[1] === st.landing[1])) state[p[0]][p[1]] = 0;
+          });
+          state[st.landing[0]][st.landing[1]] = st.created;
+        });
+        frames.push({
+          board: snap(), hl: {},
+          caption: "Chain of " + chain.step + "! " + chain.stages.map(function (s) { return fmt(s.points); }).join(" + ") + " = +" + fmt(chain.total) + " points from one tile."
+        });
+        return frames;
+      }
+      function renderReplayFrame(i) {
+        if (!replay) return;
+        replay.frame = i;
+        var f = replay.frames[i];
+        var rb = document.getElementById("replayBoard");
+        rb.innerHTML = "";
+        rb.style.gridTemplateColumns = "repeat(" + BOARD_SIZE + ", 1fr)";
+        for (var r = 0; r < BOARD_SIZE; r++) {
+          for (var c = 0; c < BOARD_SIZE; c++) {
+            var v = f.board[r][c];
+            var cell = document.createElement("div");
+            cell.className = "cell";
+            if (v !== 0) {
+              cell.classList.add("filled", tileClass(v));
+              if (v >= PAIR_MERGE_MIN) cell.classList.add("unstable");
+              cell.textContent = v >= 1000 ? "" : String(v);
+              if (v >= 1000) {
+                var s = document.createElement("span");
+                s.className = "small-num";
+                s.textContent = fmt(v);
+                cell.appendChild(s);
+              }
+            }
+            var hl = f.hl[r + "," + c];
+            if (hl) cell.classList.add(hl);
+            rb.appendChild(cell);
+          }
+        }
+        document.getElementById("replayCaption").textContent = f.caption;
+        var n = replay.frames.length;
+        document.getElementById("replayStepLabel").textContent =
+          i === 0 ? "The setup" : (i === n - 1 ? "The result" : "Stage " + i + " of " + (n - 2));
+        document.getElementById("replayPrev").disabled = i === 0;
+        document.getElementById("replayNext").disabled = i === n - 1;
+      }
+      function stopReplayTimer() {
+        if (replayTimer) { clearInterval(replayTimer); replayTimer = null; }
+      }
+      function openReplay() {
+        if (!lastChain) return;
+        replay = { frames: buildReplayFrames(lastChain), frame: 0 };
+        document.getElementById("replayOverlay").classList.add("open");
+        renderReplayFrame(0);
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce) {
+          stopReplayTimer();
+          replayTimer = setInterval(function () {
+            if (!replay || replay.frame >= replay.frames.length - 1) { stopReplayTimer(); return; }
+            renderReplayFrame(replay.frame + 1);
+          }, 1150);
+        }
+      }
+      function closeReplay() {
+        stopReplayTimer();
+        replay = null;
+        document.getElementById("replayOverlay").classList.remove("open");
+      }
+      document.getElementById("chainReplayBtn").addEventListener("click", openReplay);
+      document.getElementById("replayClose").addEventListener("click", closeReplay);
+      document.getElementById("replayX").addEventListener("click", closeReplay);
+      document.getElementById("replayOverlay").addEventListener("click", function (e) {
+        if (e.target === this) closeReplay();
+      });
+      document.getElementById("replayPrev").addEventListener("click", function () {
+        stopReplayTimer();
+        if (replay && replay.frame > 0) renderReplayFrame(replay.frame - 1);
+      });
+      document.getElementById("replayNext").addEventListener("click", function () {
+        stopReplayTimer();
+        if (replay && replay.frame < replay.frames.length - 1) renderReplayFrame(replay.frame + 1);
+      });
+
+      /* ---------- Sticky queue strip visibility ----------
+         The strip shows only while the real queue panel is scrolled out
+         of the game view and the entrance is not covering the game. It is
+         a fixed overlay, so the board's geometry never depends on it. */
+      var queueVisible = true;
+      function updateQueueStrip() {
+        if (!queueStripEl) return;
+        var show = !queueVisible && !document.body.classList.contains("at-entrance");
+        queueStripEl.classList.toggle("show", !!show);
+      }
+      if ("IntersectionObserver" in window && el.queueCard && queueStripEl) {
+        new IntersectionObserver(function (entries) {
+          queueVisible = entries[0].isIntersecting;
+          updateQueueStrip();
+        }, { threshold: 0.05 }).observe(el.queueCard);
+      }
+      new MutationObserver(updateQueueStrip).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
       /* ---------- Entrance (start screen) ----------
          Purely additive over the game behind it, which initializes exactly
