@@ -293,6 +293,36 @@
   .confetti i{position:absolute; top:-14px; width:9px; height:14px; border-radius:2px; opacity:0; animation:cfall linear forwards;}
   @keyframes cfall{0%{opacity:1; transform:translateY(0) rotate(0deg);}100%{opacity:.9; transform:translateY(108vh) rotate(560deg);}}
 
+
+  /* review build: quick start, example strip, staged reveal */
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .exstrip{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; background:var(--card); border:2px dashed var(--line); border-radius:12px; padding:7px 11px; font-size:13.5px; margin-bottom:10px;}
+  .exstrip .xw{font-weight:800; color:var(--plum);}
+  .exstrip .xw.struck{position:relative; color:#a2947e;}
+  .exstrip .xw.struck::after{content:""; position:absolute; left:-2px; right:-2px; top:52%; height:3px; border-radius:2px; background:var(--red);}
+  .exstrip .xtag{color:var(--red); font-size:11.5px; font-weight:800;}
+  .exstrip .xpts{color:var(--green); font-weight:800;}
+  .exstrip .xnote{color:var(--ink-soft); font-weight:600;}
+  .quick{display:flex; flex-direction:column; gap:8px; margin-bottom:4px;}
+  .quickline{font-size:12.5px; color:var(--ink-soft); font-weight:600; text-align:center;}
+  .quick .wbtn{align-self:center;}
+  #screen-reveal .cols{align-items:flex-start;}
+  #screen-reveal .col{max-height:100%;}
+  .wrow{transition:opacity .25s ease;}
+  .wrow.pre{opacity:0;}
+  .wrow.pre .pts{animation:none !important;}
+  .wrow.dup .w::after{animation:none;}
+  .wrow.dup.hit .w::after{animation:strike .4s ease forwards;}
+  .revnote{font-size:14.5px; font-weight:700; color:var(--plum); text-align:center; line-height:1.5; padding:8px 4px 0; min-height:24px;}
+  .revfoot{display:flex; gap:8px; align-items:stretch;}
+  .revfoot .ghostbtn{flex:0 0 104px; width:auto;}
+  .revfoot .bigbtn{flex:1 1 auto; width:auto;}
+  .wrow .pts{margin-left:auto;}
+  .wrow .btag{font-size:11px; font-weight:800; color:var(--violet); white-space:nowrap;}
+  .wrow .btag.gold{color:#b97a0f;}
+  .wrow.best{background:#fdf3d0; border-radius:6px;}
+  .sheetlist button.wchip{font-family:inherit; cursor:pointer; background:#fff;}
+  .sheetlist button.wchip.sel{background:var(--violet); border-color:var(--violet); color:#fff;}
   @media (max-width:480px){
     .stile{width:25px; height:31px; font-size:16px; border-radius:7px;}
     .stile.space{width:9px;}
@@ -329,6 +359,19 @@
     <section class="screen on" id="screen-setup">
       <div class="scrollcol" id="setupScroll">
         <p class="hint" style="margin-bottom:2px">Build words from the source letters. If anyone else has your word, it is a twin, and twins cancel each other out. Only unique words score, and long words pay extra.</p>
+        <div class="exstrip" aria-hidden="true">
+          <span><span class="xw struck">ONE</span> <span class="xw struck">ONE</span> <span class="xtag">Twin!</span></span>
+          <span class="xnote">both cancel</span>
+          <span><span class="xw">TONE</span> <span class="xpts">+4</span></span>
+          <span class="xnote">only you had it, so it scores</span>
+        </div>
+        <div class="quick">
+          <button class="bigbtn" id="quickSoloBtn" type="button">Play solo · 2 min</button>
+          <button class="ghostbtn" id="quickPassBtn" type="button">Pass and Play</button>
+          <div class="quickline" id="quickLine"></div>
+          <button class="wbtn" id="rulesBtn" type="button">Change rules</button>
+        </div>
+        <div id="rulesWrap" style="display:none">
         <div class="lbl">Players</div>
         <div class="seg" id="modeSeg">
           <button type="button" data-v="solo">Solo vs Computer</button>
@@ -353,6 +396,7 @@
             <button type="button" data-v="standard">Standard</button>
             <button type="button" data-v="sharp">Sharp</button>
           </div>
+          <p class="hint" id="cpuHint" style="margin-top:2px"></p>
         </div>
         <div class="grid2">
           <div>
@@ -396,6 +440,13 @@
             <div class="lbl">Volume</div>
             <input type="range" class="vol" id="volSlider" min="0" max="100" step="1" value="80" aria-label="Sound volume">
           </div>
+          <div>
+            <div class="lbl">Secret Pick (experiment)</div>
+            <div class="seg" id="secretSeg">
+              <button type="button" data-v="off">Off</button>
+              <button type="button" data-v="on">On</button>
+            </div>
+          </div>
         </div>
         <div class="lbl">Source word</div>
         <div class="seg" id="sourceSeg">
@@ -406,8 +457,9 @@
           <input type="text" id="customSrc" maxlength="40" placeholder="Your word or phrase, 9+ letters" autocomplete="off">
         </div>
         <p class="err" id="setupErr"></p>
+        </div>
       </div>
-      <div class="setupfoot">
+      <div class="setupfoot" id="setupFoot" style="display:none">
         <button class="bigbtn" id="startBtn" type="button">Start game</button>
       </div>
     </section>
@@ -443,6 +495,7 @@
       <div class="listpanel"><div class="chips" id="chipList"></div></div>
       <div class="turnfoot">
         <button class="ghostbtn" id="myWordsBtn" type="button">My words</button>
+        <button class="ghostbtn" id="pickBtn" type="button" style="display:none">Secret pick</button>
         <button class="ghostbtn" id="doneBtn" type="button">I am done</button>
       </div>
     </section>
@@ -451,7 +504,10 @@
     <section class="screen" id="screen-reveal">
       <h2 id="revealTitle">The reveal</h2>
       <div class="cols" id="revealCols"></div>
-      <div class="setupfoot">
+      <div class="revnote" id="revealNote"></div>
+      <div class="sr" id="revealLive" aria-live="polite"></div>
+      <div class="setupfoot revfoot">
+        <button class="ghostbtn" id="skipBtn" type="button" style="display:none">Skip</button>
         <button class="bigbtn" id="nextBtn" type="button">Next round</button>
       </div>
     </section>
@@ -464,9 +520,12 @@
         <div class="winner" id="winnerLine">Player 1 wins</div>
         <div class="totals" id="finalTotals"></div>
         <div class="statline" id="finalStat"></div>
+        <div class="statline" id="finalSession"></div>
         <div class="finalbtns">
+          <button class="bigbtn" id="rematchBtn" type="button">Rematch · New word, same rules</button>
+          <button class="ghostbtn" id="replayBtn" type="button">Replay this source</button>
           <button class="ghostbtn" id="shareBtn" type="button">Share result</button>
-          <button class="bigbtn" id="againBtn" type="button">Play again</button>
+          <button class="ghostbtn" id="againBtn" type="button">Change rules</button>
         </div>
         <div class="statline" id="shareMsg"></div>
       </div>
@@ -561,6 +620,7 @@ function sfx(name){
   if (name === "add"){ tone(660, .09, "sine", 0, 880); }
   else if (name === "buzz"){ tone(130, .18, "sawtooth", 0, 90); }
   else if (name === "del"){ tone(420, .07, "sine", 0, 300); }
+  else if (name === "twin"){ tone(233,.1,"triangle",0,196); tone(175,.16,"triangle",.06,147); }
   else if (name === "reveal"){ tone(523,.1,"sine",0); tone(659,.1,"sine",.09); tone(784,.12,"sine",.18); tone(1047,.18,"triangle",.28); }
   else if (name === "win"){ tone(523,.12,"triangle",0); tone(659,.12,"triangle",.11); tone(784,.12,"triangle",.22); tone(1047,.14,"triangle",.33); tone(1319,.3,"triangle",.44); }
   else if (name === "tick"){ tone(980, .05, "sine", 0); }
@@ -573,7 +633,7 @@ var ICON_SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 /* ---------- settings / setup ---------- */
 var S = {
   mode:"solo", playerCount:2, names:["Player 1","Player 2","Player 3","Player 4"], soloName:"You",
-  cpu:"standard", rounds:1, minutes:2, letters:"strict", dict:"scrabble", arrange:"inorder",
+  cpu:"standard", rounds:1, minutes:2, letters:"strict", dict:"scrabble", arrange:"inorder", secretPick:false,
   sourceMode:"curated", sound:true, volume:0.8
 };
 var $ = function(id){ return document.getElementById(id); };
@@ -598,12 +658,21 @@ function setupBind(){
   paints.push(segBind("dictSeg", function(){return S.dict;}, function(v){ S.dict=v; }));
   paints.push(segBind("arrangeSeg", function(){return S.arrange;}, function(v){ S.arrange=v; }));
   paints.push(segBind("sourceSeg", function(){return S.sourceMode;}, function(v){ S.sourceMode=v; }));
+  paints.push(segBind("secretSeg", function(){return S.secretPick ? "on" : "off";}, function(v){ S.secretPick = (v === "on"); }));
   $("soundBtn").addEventListener("click", function(){
     S.sound = !S.sound; paintSound(); if (S.sound) sfx("add");
   });
   $("volSlider").addEventListener("input", function(){ S.volume = parseInt($("volSlider").value, 10) / 100; });
   $("volSlider").addEventListener("change", function(){ sfx("add"); });
   $("startBtn").addEventListener("click", startMatch);
+  $("quickSoloBtn").addEventListener("click", function(){ S.mode = "solo"; quickStart(); });
+  $("quickPassBtn").addEventListener("click", function(){ S.mode = "pass"; quickStart(); });
+  $("rulesBtn").addEventListener("click", function(){
+    var w = $("rulesWrap"), open = w.style.display !== "none";
+    w.style.display = open ? "none" : "";
+    $("rulesBtn").textContent = open ? "Change rules" : "Hide rules";
+    paintStartFoot();
+  });
 }
 function paintSound(){
   var b = $("soundBtn");
@@ -632,13 +701,26 @@ function setupSync(){
   }
   $("soloName").value = S.soloName;
   $("volSlider").value = Math.round((typeof S.volume === "number" ? S.volume : 0.8) * 100);
+  var cpuName = (CPU_PERSONAS[S.cpu] || CPU_PERSONAS.standard).name + " (" + (S.cpu.charAt(0).toUpperCase() + S.cpu.slice(1)) + ")";
+  var dictName = (S.dict === "generous") ? "Generous dictionary" : "Standard dictionary";
+  var letName = (S.letters === "strict") ? "Strict letters" : "Loose letters";
+  var roundsName = S.rounds + (S.rounds === 1 ? " round" : " rounds");
+  $("quickSoloBtn").textContent = "Play solo · " + S.minutes + " min";
+  $("quickPassBtn").textContent = "Pass and Play · " + S.playerCount + " players";
+  $("quickLine").textContent = (S.mode === "solo")
+    ? ("You vs " + cpuName + " · " + letName + " · " + dictName + " · " + roundsName)
+    : (S.playerCount + " players · " + letName + " · " + dictName + " · " + roundsName + " · " + S.minutes + " min each");
+  var persona = CPU_PERSONAS[S.cpu] || CPU_PERSONAS.standard;
+  $("cpuHint").textContent = persona.name + ": " + persona.style + ".";
 }
 $("soloName").addEventListener("input", function(){ S.soloName = $("soloName").value; });
 
 /* ---------- match state ---------- */
 var M = null;         // match state, saved to localStorage
+var SESSION = {matches: 0, wins: {}}; // page-session tally across rematches; never saved
 var timerId = null;
 function show(id){
+  if (id !== "screen-reveal" && typeof clearRevealTimers === "function"){ clearRevealTimers(); revealStaging = false; }
   ["screen-setup","screen-pass","screen-turn","screen-reveal","screen-final"].forEach(function(s){
     $(s).classList.toggle("on", s === id);
   });
@@ -708,6 +790,11 @@ function pickSome(pool, n, into){
     if (into.indexOf(w) === -1) into.push(w);
   }
 }
+var CPU_PERSONAS = {
+  casual: {name:"Pip", style:"plays the obvious words a person finds first"},
+  standard: {name:"Juno", style:"a balanced list of familiar words"},
+  sharp: {name:"Sterling", style:"hunts the long words and digs deeper"}
+};
 function cpuWordList(src, level){
   var valid = allValidWords(src);
   valid.sort(function(a,b){
@@ -732,7 +819,12 @@ function cpuWordList(src, level){
     pickSome(band2, 5, out);
     pickSome(longPool, 3, out);
     if (Math.random() < 0.55 && longPool8.length) pickSome(longPool8, 1, out);
-    pickSome(band3, Math.max(0, total - out.length), out);
+    // Sterling digs for length first: leftover slots come from the long
+    // pool and the familiar band, and the deep obscure band never
+    // contributes more than two words.
+    pickSome(longPool, Math.max(0, total - out.length - 2), out);
+    pickSome(band2, Math.max(0, total - out.length - 2), out);
+    pickSome(band3, Math.min(2, Math.max(0, total - out.length)), out);
   } else { // standard
     total = 12 + rnd(6);
     pickSome(obvious, 8, out);
@@ -755,6 +847,35 @@ function pickSource(){
   if (!pool.length) pool = SOURCES.slice();
   return pool[rnd(pool.length)];
 }
+function paintStartFoot(){ $("setupFoot").style.display = ($("rulesWrap").style.display === "none") ? "none" : ""; }
+function openRules(){ $("rulesWrap").style.display = ""; $("rulesBtn").textContent = "Hide rules"; paintStartFoot(); }
+function quickStart(){
+  if (S.sourceMode === "custom"){
+    openRules();
+    $("setupErr").textContent = "Type your custom source below, then tap Start game.";
+    $("customSrc").focus();
+    return;
+  }
+  startMatch();
+}
+function pickSourceStandalone(){
+  if (S.sourceMode === "custom") return lettersOf($("customSrc").value || "");
+  return SOURCES[rnd(SOURCES.length)];
+}
+function freshSource(){
+  var pool = SOURCES.filter(function(s){ return lettersOf(s) !== lettersOf(M.source); });
+  if (!pool.length) pool = SOURCES.slice();
+  return pool[rnd(pool.length)];
+}
+function beginMatch(players, source){
+  M = {
+    players: players, round: 1, usedSources: [lettersOf(source)], source: source, phase: "pass",
+    turnIdx: 0, lists: {}, cur: [], picks: players.map(function(){ return null; }), timeLeft: S.minutes*60, results: null,
+    history: players.map(function(){ return []; })
+  };
+  beginTurnFlow();
+  save();
+}
 function startMatch(){
   $("setupErr").textContent = "";
   if (S.sourceMode === "custom"){
@@ -770,17 +891,9 @@ function startMatch(){
     }
   } else {
     players.push({name:(S.soloName || "").trim() || "You", cpu:false, total:0});
-    players.push({name:"Computer", cpu:true, total:0});
+    players.push({name:(CPU_PERSONAS[S.cpu] || CPU_PERSONAS.standard).name, cpu:true, total:0});
   }
-  M = {
-    players: players, round: 1, usedSources: [], source: "", phase: "pass",
-    turnIdx: 0, lists: {}, cur: [], timeLeft: S.minutes*60, results: null,
-    history: players.map(function(){ return []; })
-  };
-  M.source = pickSource();
-  M.usedSources.push(lettersOf(M.source));
-  beginTurnFlow();
-  save();
+  beginMatch(players, pickSourceStandalone());
 }
 function humanTurnOrder(){
   // indices of players who take a live turn (the CPU never does)
@@ -940,7 +1053,43 @@ function renderTurn(){
   buildSourceTiles();
   paintTimer();
   paintChips();
+  paintPickBtn();
 }
+function curPlayerIdx(){ var order = humanTurnOrder(); return order[M.turnIdx]; }
+function paintPickBtn(){
+  var b = $("pickBtn");
+  if (!S.secretPick){ b.style.display = "none"; return; }
+  b.style.display = "";
+  var pick = (M.picks && M.picks[curPlayerIdx()]) || null;
+  b.textContent = pick ? ("Secret pick: " + disp(pick)) : "Secret pick";
+}
+function openPick(){
+  var pIdx = curPlayerIdx();
+  if (!M.picks) M.picks = M.players.map(function(){ return null; });
+  $("wordsTitle").textContent = "Secret pick: star one word";
+  var box = $("wordsList"); box.innerHTML = "";
+  var note = document.createElement("div"); note.className = "wempty";
+  note.textContent = "Pick one of your words. If it scores as uniquely yours, it earns +5. If it twins or is not a word, no bonus. Nobody else sees your pick.";
+  box.appendChild(note);
+  if (!M.cur.length){
+    var e = document.createElement("div"); e.className = "wempty"; e.textContent = "Add some words first."; e.style.marginTop = "8px";
+    box.appendChild(e);
+  }
+  var w = document.createElement("div"); w.className = "wwords"; w.style.marginTop = "8px";
+  M.cur.forEach(function(word){
+    var c = document.createElement("button"); c.type = "button";
+    c.className = "wchip" + (M.picks[pIdx] === word ? " sel" : "");
+    c.textContent = word;
+    c.addEventListener("click", function(){
+      M.picks[pIdx] = (M.picks[pIdx] === word) ? null : word;
+      save(); paintPickBtn(); openPick();
+    });
+    w.appendChild(c);
+  });
+  box.appendChild(w);
+  $("wordsOverlay").classList.add("on");
+}
+$("pickBtn").addEventListener("click", function(){ openPick(); });
 function paintChips(){
   var wrap = $("chipList"); wrap.innerHTML = "";
   if (!M.cur.length){
@@ -952,7 +1101,11 @@ function paintChips(){
     var chip = document.createElement("span"); chip.className = "chip";
     var b = document.createElement("b"); b.textContent = w;
     var x = document.createElement("button"); x.type="button"; x.textContent = "×"; x.setAttribute("aria-label","Remove " + w);
-    x.addEventListener("click", function(){ M.cur.splice(idx,1); sfx("del"); paintChips(); save(); focusWordInput(); });
+    x.addEventListener("click", function(){
+      var removed = M.cur.splice(idx,1)[0];
+      if (M.picks && S.secretPick && M.picks[curPlayerIdx()] === removed){ M.picks[curPlayerIdx()] = null; paintPickBtn(); }
+      sfx("del"); paintChips(); save(); focusWordInput();
+    });
     chip.appendChild(b); chip.appendChild(x); wrap.appendChild(chip);
   });
   $("countPill").textContent = M.cur.length + (M.cur.length === 1 ? " word" : " words");
@@ -1022,6 +1175,17 @@ function computeReveal(){
     return {entries: entries, roundScore: roundScore};
   });
   M.results = results;
+  if (S.secretPick && M.picks){
+    M.players.forEach(function(p, i){
+      var pick = M.picks[i];
+      if (!pick) return;
+      var entry = null;
+      results[i].entries.forEach(function(e){ if (e.w === pick) entry = e; });
+      if (!entry) return;
+      entry.pick = true;
+      if (entry.status === "ok"){ entry.bonus = 5; results[i].roundScore += 5; p.total += 5; }
+    });
+  }
   // Record the round's raw lists so each player can view their complete
   // list across all rounds (reveal and finish screens). Padded so round
   // numbers line up even for saves made before history existed.
@@ -1033,7 +1197,7 @@ function computeReveal(){
   });
   M.phase = "reveal";
   save();
-  renderReveal();
+  renderReveal(false);
   sfx("reveal");
 }
 /* ---------- words overlay (view only; no scoring effect) ---------- */
@@ -1079,10 +1243,70 @@ $("myWordsBtn").addEventListener("click", function(){
   openWords("My words (" + M.cur.length + ")", [{label:"", words: M.cur.slice()}]);
 });
 
-function renderReveal(){
+var revealTimers = [], revealStaging = false, revealFinisher = null;
+function clearRevealTimers(){ revealTimers.forEach(function(t){ clearTimeout(t); }); revealTimers = []; }
+function later(fn, ms){ revealTimers.push(setTimeout(fn, ms)); }
+function reducedMotion(){ try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){ return false; } }
+function sortedEntries(res){
+  var dup = [], ok = [], bad = [];
+  res.entries.forEach(function(e){ if (e.status === "dup") dup.push(e); else if (e.status === "ok") ok.push(e); else bad.push(e); });
+  dup.sort(function(a,b){ return scoreFor(b.w.length) - scoreFor(a.w.length) || (a.w < b.w ? -1 : 1); });
+  ok.sort(function(a,b){ return b.pts - a.pts || (a.w < b.w ? -1 : 1); });
+  bad.sort(function(a,b){ return a.w < b.w ? -1 : 1; });
+  return dup.concat(ok, bad);
+}
+function okList(i){
+  return M.results[i].entries.filter(function(e){ return e.status === "ok"; })
+    .sort(function(a,b){ return b.pts - a.pts || (a.w < b.w ? -1 : 1); });
+}
+function revealStory(){
+  if (M.players.length === 2){
+    var A = okList(0), B = okList(1);
+    if (!A.length && !B.length) return "Nothing survived: every word was a twin or outside the dictionary.";
+    var lines = [], aRest = A, bRest = B;
+    if (A.length && B.length){
+      if (A[0].pts === B[0].pts){ lines.push(disp(A[0].w) + " and " + disp(B[0].w) + " were worth " + A[0].pts + " each."); aRest = A.slice(1); bRest = B.slice(1); }
+      else { var hi = A[0].pts > B[0].pts ? A[0] : B[0]; lines.push(disp(hi.w) + " was the best find of the round, +" + hi.pts + "."); }
+    }
+    var sa = aRest.reduce(function(s,e){ return s + e.pts; }, 0), sb = bRest.reduce(function(s,e){ return s + e.pts; }, 0);
+    if (sa !== sb){
+      var winSide = sa > sb ? aRest : bRest, loseSide = sa > sb ? bRest : aRest;
+      var wtxt = winSide.map(function(e){ return disp(e.w); }).join(" and ");
+      if (!loseSide.length) lines.push(wtxt + " scored alone, " + Math.max(sa, sb) + " points.");
+      else lines.push(wtxt + " edged out " + loseSide.map(function(e){ return disp(e.w); }).join(" and ") + ", " + Math.max(sa, sb) + " to " + Math.min(sa, sb) + ".");
+    }
+    if (!lines.length) lines.push("Every surviving word matched: a dead-even round.");
+    return lines.join(" ");
+  }
+  var lu = longestUnique();
+  return lu.w ? ("Best find of the round: " + disp(lu.w) + " (+" + lu.pts + "), by " + lu.who + ".") : "";
+}
+function countUpScores(scoreEls){
+  var steps = 10, n = 0;
+  var iv = setInterval(function(){
+    n++;
+    scoreEls.forEach(function(s){
+      var v = Math.round(s.base + (s.final - s.base) * (n / steps));
+      var rv = Math.round(s.rfinal * (n / steps));
+      s.el.innerHTML = "Round <b>+" + rv + "</b> · Total " + v;
+    });
+    if (n >= steps) clearInterval(iv);
+  }, 45);
+}
+function renderReveal(instant){
   show("screen-reveal");
+  clearRevealTimers();
+  revealStaging = false; revealFinisher = null;
   $("revealTitle").textContent = "Round " + M.round + " reveal: " + M.source;
+  $("revealNote").textContent = "";
+  $("revealLive").textContent = "";
   var cols = $("revealCols"); cols.innerHTML = "";
+  var rowMap = [], scoreEls = [];
+  var dictName = (S.dict === "generous") ? "Generous" : "Standard";
+  var bestOk = null;
+  M.results.forEach(function(res){ res.entries.forEach(function(e){
+    if (e.status === "ok" && (!bestOk || e.w.length > bestOk.w.length || (e.w.length === bestOk.w.length && e.pts > bestOk.pts))) bestOk = e;
+  }); });
   M.players.forEach(function(p, i){
     var res = M.results[i], col0 = pColor(p, i);
     var col = document.createElement("div"); col.className = "col";
@@ -1093,26 +1317,41 @@ function renderReveal(){
     var dot = document.createElement("span"); dot.className = "dot";
     nm.appendChild(dot); nm.appendChild(document.createTextNode(p.name));
     var sc = document.createElement("div"); sc.className = "sc";
-    sc.innerHTML = "Round <b>+" + res.roundScore + "</b> · Total " + p.total;
+    var base = p.total - res.roundScore;
+    sc.innerHTML = "Round <b>+0</b> · Total " + base;
+    scoreEls.push({el: sc, base: base, final: p.total, rfinal: res.roundScore});
     head.appendChild(nm); head.appendChild(sc); col.appendChild(head);
     var body = document.createElement("div"); body.className = "colbody";
+    var map = {dup: {}, ok: [], bad: []};
     if (!res.entries.length){
       var none = document.createElement("div"); none.className = "colnone"; none.textContent = "No words.";
       body.appendChild(none);
     }
-    res.entries.forEach(function(e, ei){
-      var row = document.createElement("div"); row.className = "wrow" + (e.status === "ok" ? "" : " " + e.status);
+    sortedEntries(res).forEach(function(e){
+      var row = document.createElement("div"); row.className = "wrow pre" + (e.status === "ok" ? "" : " " + e.status);
       var w = document.createElement("span"); w.className = "w"; w.textContent = e.w;
       row.appendChild(w);
       if (e.status === "ok"){
         var pts = document.createElement("span"); pts.className = "pts"; pts.textContent = "+" + e.pts;
-        pts.style.animationDelay = (ei*0.05) + "s";
         row.appendChild(pts);
+        if (e.pick && e.bonus){ var bt = document.createElement("span"); bt.className = "btag"; bt.textContent = "Secret pick +5"; row.appendChild(bt); }
+        if (bestOk && e === bestOk){ row.classList.add("best"); var gt = document.createElement("span"); gt.className = "btag gold"; gt.textContent = "Best find"; row.appendChild(gt); }
+        row.title = disp(e.w) + ": " + e.w.length + " letters, " + e.pts + " points";
+        map.ok.push(row);
       } else {
+        if (e.pick){ var pt = document.createElement("span"); pt.className = "btag"; pt.textContent = "Secret pick"; row.appendChild(pt); }
         var tag = document.createElement("span"); tag.className = "tag";
         tag.textContent = (e.status === "dup") ? "Twin!" : "not a word";
-        if (e.status === "dup") w.style.animationDelay = (ei*0.05) + "s";
         row.appendChild(tag);
+        if (e.status === "dup"){
+          var others = [];
+          M.players.forEach(function(q, j){ if (j !== i && (M.lists[j] || []).indexOf(e.w) !== -1) others.push(q.name); });
+          row.title = disp(e.w) + ": a twin, also on " + others.join(" and ") + (others.length > 1 ? "' lists" : "'s list");
+          map.dup[e.w] = row;
+        } else {
+          row.title = disp(e.w) + ": not in the " + dictName + " dictionary";
+          map.bad.push(row);
+        }
       }
       body.appendChild(row);
     });
@@ -1120,13 +1359,74 @@ function renderReveal(){
     var foot = document.createElement("div"); foot.className = "colfoot";
     var wb = document.createElement("button"); wb.type = "button"; wb.className = "wbtn";
     wb.textContent = "See all words";
+    wb.setAttribute("aria-label", "See all of " + possessive(p.name) + " words");
     wb.addEventListener("click", function(){ openWords(p.name + ": all words", playerGroups(i)); });
     foot.appendChild(wb); col.appendChild(foot);
     cols.appendChild(col);
+    rowMap.push(map);
   });
   $("nextBtn").textContent = (M.round < S.rounds) ? "Next round" : "Final result";
+  var finished = false;
+  function finish(){
+    if (finished) return; finished = true;
+    clearRevealTimers(); revealStaging = false; revealFinisher = null;
+    rowMap.forEach(function(m){
+      Object.keys(m.dup).forEach(function(w){ m.dup[w].classList.remove("pre"); m.dup[w].classList.add("hit"); });
+      m.ok.forEach(function(r){ r.classList.remove("pre"); });
+      m.bad.forEach(function(r){ r.classList.remove("pre"); });
+    });
+    scoreEls.forEach(function(s){ s.el.innerHTML = "Round <b>+" + s.rfinal + "</b> · Total " + s.final; });
+    var note = revealStory();
+    var pickNotes = [];
+    M.results.forEach(function(res, i){
+      res.entries.forEach(function(e){
+        if (e.pick) pickNotes.push(M.players[i].name + "'s secret pick " + disp(e.w) + (e.bonus ? " landed, +5." : " missed."));
+      });
+    });
+    if (pickNotes.length) note = (note ? note + " " : "") + pickNotes.join(" ");
+    $("revealNote").textContent = note;
+    $("revealLive").textContent = "Round " + M.round + " scores: " + M.players.map(function(p){ return p.name + " " + p.total; }).join(", ") + ".";
+    $("skipBtn").style.display = "none";
+  }
+  revealFinisher = finish;
+  if (instant || reducedMotion()){ finish(); return; }
+  revealStaging = true;
+  $("skipBtn").style.display = "";
+  var twinWords = [];
+  M.results.forEach(function(res){ res.entries.forEach(function(e){ if (e.status === "dup" && twinWords.indexOf(e.w) === -1) twinWords.push(e.w); }); });
+  twinWords.sort(function(a,b){ return scoreFor(b.length) - scoreFor(a.length) || (a < b ? -1 : 1); });
+  var maxOk = 0, maxBad = 0;
+  rowMap.forEach(function(m){ if (m.ok.length > maxOk) maxOk = m.ok.length; if (m.bad.length > maxBad) maxBad = m.bad.length; });
+  var t = 400;
+  twinWords.forEach(function(w){
+    later(function(){
+      rowMap.forEach(function(m){ var r = m.dup[w]; if (r){ r.classList.remove("pre"); r.classList.add("hit"); } });
+      sfx("twin");
+    }, t);
+    t += 560;
+  });
+  if (twinWords.length) t += 250;
+  for (var k = 0; k < maxOk; k++){
+    (function(k){ later(function(){
+      rowMap.forEach(function(m){ if (m.ok[k]) m.ok[k].classList.remove("pre"); });
+      sfx("tick");
+    }, t); })(k);
+    t += 120;
+  }
+  later(function(){ countUpScores(scoreEls); }, t);
+  t += 550;
+  for (var j = 0; j < maxBad; j++){
+    (function(j){ later(function(){
+      rowMap.forEach(function(m){ if (m.bad[j]) m.bad[j].classList.remove("pre"); });
+    }, t); })(j);
+    t += 70;
+  }
+  later(finish, t + 150);
 }
+function finishReveal(){ if (revealFinisher) revealFinisher(); }
+$("skipBtn").addEventListener("click", finishReveal);
 $("nextBtn").addEventListener("click", function(){
+  if (revealStaging){ finishReveal(); return; }
   if (M.round < S.rounds){
     M.round += 1;
     M.source = pickSource();
@@ -1138,15 +1438,22 @@ $("nextBtn").addEventListener("click", function(){
   }
 });
 function longestUnique(){
-  var best = 0, who = "";
-  if (!M.results) return {len:0, who:""};
+  var best = null;
+  if (!M.results) return {w:"", len:0, pts:0, who:""};
   M.results.forEach(function(res, i){
     res.entries.forEach(function(e){
-      if (e.status === "ok" && e.w.length > best){ best = e.w.length; who = M.players[i].name; }
+      if (e.status !== "ok") return;
+      if (!best || e.w.length > best.len || (e.w.length === best.len && e.pts > best.pts))
+        best = {w: e.w, len: e.w.length, pts: e.pts, who: M.players[i].name};
     });
   });
-  return {len:best, who:who};
+  return best || {w:"", len:0, pts:0, who:""};
 }
+function possessive(name){
+  if (name === "You") return "your";
+  return /s$/i.test(name) ? name + "'" : name + "'s";
+}
+function disp(w){ return String(w).toUpperCase(); }
 function spawnConfetti(){
   var box = $("confetti"); box.innerHTML = "";
   var reduced = false;
@@ -1168,9 +1475,10 @@ function showFinal(){
   M.phase = "final";
   var sorted = M.players.map(function(p,i){ return {p:p, i:i}; }).sort(function(a,b){ return b.p.total - a.p.total; });
   var top = sorted[0].p, tied = sorted.filter(function(x){ return x.p.total === top.total; });
-  var line = (tied.length > 1)
-    ? ("It is a tie: " + tied.map(function(x){return x.p.name;}).join(" and ") + ", " + top.total + " points")
-    : (top.name + " wins with " + top.total + " points");
+  var line;
+  if (tied.length > 1) line = "It is a tie: " + tied.map(function(x){ return x.p.name; }).join(" and ") + ", " + top.total + " points each";
+  else if (M.players.length === 2) line = (top.name === "You" ? "You win " : top.name + " wins ") + top.total + " to " + sorted[1].p.total;
+  else line = top.name + " wins with " + top.total + " points";
   $("winnerLine").textContent = line;
   var tt = $("finalTotals"); tt.innerHTML = "";
   sorted.forEach(function(x){
@@ -1181,14 +1489,34 @@ function showFinal(){
     var b = document.createElement("b"); b.textContent = x.p.total;
     var wb = document.createElement("button"); wb.type = "button"; wb.className = "wbtn";
     wb.textContent = "Words";
-    wb.setAttribute("aria-label", "See all of " + x.p.name + "'s words");
+    wb.setAttribute("aria-label", "See all of " + possessive(x.p.name) + " words");
     wb.addEventListener("click", function(){ openWords(x.p.name + ": all words", playerGroups(x.i)); });
     r.appendChild(a); r.appendChild(b); r.appendChild(wb); tt.appendChild(r);
   });
   var lu = longestUnique();
-  var stat = "Longest unique word this round: " + (lu.len ? (lu.len + " letters, by " + lu.who) : "none");
-  if (S.rounds > 1) stat = "Final round longest unique: " + (lu.len ? (lu.len + " letters, by " + lu.who) : "none");
-  $("finalStat").textContent = stat;
+  var parts = [];
+  if (lu.w) parts.push((lu.who === "You" ? "Your best find" : "Best find") + " · " + disp(lu.w) + " · +" + lu.pts + (lu.who === "You" ? "" : ", by " + lu.who));
+  if (tied.length === 1 && M.players.length > 2) parts.push("won by " + (top.total - sorted[1].p.total) + " over " + sorted[1].p.name);
+  if (!parts.length) parts.push("No unique words survived the reveal.");
+  $("finalStat").textContent = parts.join(" · ");
+  $("rematchBtn").textContent = (S.sourceMode === "custom") ? "Rematch · Same source, same rules" : "Rematch · New word, same rules";
+  $("replayBtn").textContent = "Replay " + M.source;
+  if (!M.sessionCounted){
+    M.sessionCounted = true;
+    SESSION.matches += 1;
+    if (tied.length === 1) SESSION.wins[top.name] = (SESSION.wins[top.name] || 0) + 1;
+  }
+  var sessTxt = "";
+  if (SESSION.matches > 1){
+    if (M.players.length === 2){
+      var n0 = M.players[0].name, n1 = M.players[1].name;
+      var w0 = SESSION.wins[n0] || 0, w1 = SESSION.wins[n1] || 0;
+      sessTxt = (w0 === w1) ? ("Session: level at " + w0 + " each") : ("Session: " + (w0 > w1 ? n0 : n1) + " leads " + Math.max(w0, w1) + " to " + Math.min(w0, w1));
+    } else {
+      sessTxt = "Session wins: " + M.players.map(function(p){ return p.name + " " + (SESSION.wins[p.name] || 0); }).join(" · ");
+    }
+  }
+  $("finalSession").textContent = sessTxt;
   $("shareMsg").textContent = "";
   show("screen-final");
   spawnConfetti();
@@ -1202,10 +1530,10 @@ $("shareBtn").addEventListener("click", function(){
   var txt;
   if (S.mode === "solo"){
     var me = M.players[0];
-    txt = "Twinnow: I scored " + me.total + " and my longest unique word was " + lu.len + " letters.";
+    txt = "Twinnow: I scored " + me.total + (lu.w ? ". My best find was " + disp(lu.w) + " (+" + lu.pts + ")." : ".");
   } else {
     txt = "Twinnow: " + sorted[0].name + " won our " + M.players.length + " player game with " + sorted[0].total +
-          " points. Longest unique word: " + lu.len + " letters.";
+          " points." + (lu.w ? " Best find: " + disp(lu.w) + " (+" + lu.pts + "), by " + lu.who + "." : "");
   }
   txt += "\nScores: " + sorted.map(function(p){ return p.name + " " + p.total; }).join(", ") + ".";
   if (navigator.share){
@@ -1220,6 +1548,18 @@ $("shareBtn").addEventListener("click", function(){
 $("againBtn").addEventListener("click", function(){
   M = null; stopTimer(); clearSave();
   setupSync(); paintSound(); show("screen-setup");
+});
+$("rematchBtn").addEventListener("click", function(){
+  var players = M.players.map(function(p){ return {name: p.name, cpu: p.cpu, total: 0}; });
+  var src = (S.sourceMode === "custom") ? M.source : freshSource();
+  stopTimer();
+  beginMatch(players, src);
+});
+$("replayBtn").addEventListener("click", function(){
+  var players = M.players.map(function(p){ return {name: p.name, cpu: p.cpu, total: 0}; });
+  var src = M.source;
+  stopTimer();
+  beginMatch(players, src);
 });
 $("quitBtn").addEventListener("click", function(){
   if (!M) return;
@@ -1264,7 +1604,7 @@ function restore(){
     } else if (M.phase === "turn"){
       show("screen-turn"); renderTurn(); startTimer();
     } else if (M.phase === "reveal"){
-      renderReveal();
+      renderReveal(true);
     } else { return false; }
     return true;
   } catch(e){ clearSave(); return false; }
