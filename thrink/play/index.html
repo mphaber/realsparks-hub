@@ -557,6 +557,53 @@
       }
       .over-cell .k { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
       .over-cell .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+      /* Daily result: the finished game's best chain, when it chained. */
+      .over-best-chain {
+        display: flex; align-items: baseline; justify-content: space-between;
+        background: var(--cell); border: 1px solid var(--cell-edge); border-radius: 12px;
+        box-shadow: inset 0 2px 5px rgba(64, 52, 28, 0.10);
+        padding: 10px 12px 11px; margin: -8px 0 18px;
+      }
+      .over-best-chain[hidden] { display: none; }
+      .over-best-chain .k { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+      .over-best-chain .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+
+      /* Phase 2: the challenge set list and the personal stats view,
+         both in the game's recessed-cell language. */
+      .ch-intro { font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); margin: 8px 0 4px; }
+      .ch-row {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--cell); border: 1px solid var(--cell-edge); border-radius: 12px;
+        box-shadow: inset 0 2px 5px rgba(64, 52, 28, 0.10);
+        padding: 10px 12px; margin-top: 10px;
+      }
+      .ch-info { flex: 1; min-width: 0; }
+      .ch-name { font-weight: 700; font-size: 15px; }
+      .ch-tag {
+        font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 700;
+        color: var(--good); border: 1px solid currentColor; border-radius: 999px;
+        padding: 1px 7px; margin-left: 8px; vertical-align: 2px; white-space: nowrap;
+      }
+      .ch-desc { font-size: 13px; line-height: 1.45; color: var(--ink-soft); margin-top: 2px; }
+      .ch-play { flex: 0 0 auto; }
+      .tut-challenges h3 { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+      .tut-challenges p { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+      .pstats-mode { margin-top: 16px; }
+      .pstats-mode h3 { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+      .pstats-empty { font-size: 14px; color: var(--ink-soft); margin: 0; }
+      .pstats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .pstats-cell {
+        background: var(--cell); border-radius: 10px; padding: 8px 4px 9px; text-align: center;
+        box-shadow: inset 0 2px 5px rgba(64, 52, 28, 0.10);
+        display: flex; flex-direction: column;
+      }
+      .pstats-cell .k { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); line-height: 1.3; }
+      .pstats-cell .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; margin-top: auto; }
+      .pstats-totals {
+        margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 9px 12px; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft);
+      }
+      .pstats-totals b { color: var(--ink); }
       .over-actions { display: flex; gap: 8px; align-items: center; }
       .over-actions .btn:not(.primary) {
         flex: 0 0 auto;
@@ -674,6 +721,9 @@
         box-shadow: var(--card-shadow), inset 0 1px 0 var(--board-hi);
       }
       .coach.open { display: flex; }
+      /* Challenge captions run longer than walkthrough steps, so the
+         challenge card grows to fit its text instead of clipping it. */
+      .coach.challenge { height: auto; min-height: 248px; }
       .coach-head { display: flex; align-items: flex-start; gap: 10px; }
       .coach-title { font-family: Georgia, "Iowan Old Style", serif; font-size: 19px; font-weight: 600; line-height: 1.25; }
       .coach-x {
@@ -729,6 +779,11 @@
         }
         .coach.open.dock-bottom { bottom: calc(10px + env(safe-area-inset-bottom)); }
         .coach.open.dock-top { top: calc(10px + env(safe-area-inset-top)); }
+        /* The challenge card never docks: every board cell must stay
+           tappable, so it stays in flow under the board and is reached
+           by scrolling. (Without this it was fixed with no top or
+           bottom, parked offscreen below the fold.) */
+        .coach.challenge.open { position: static; max-height: none; margin-top: 14px; }
         .coach.open .coach-title { font-size: 17px; }
         .coach.open .coach-text { font-size: 13.5px; line-height: 1.5; overflow-y: auto; }
         .coach.open .coach-foot { min-height: 36px; margin-top: 8px; flex-wrap: wrap; }
@@ -1047,6 +1102,8 @@
             <span class="help-sep" aria-hidden="true">·</span>
             <button type="button" id="entWalk" class="ent-link">Walkthrough</button>
             <span class="help-sep" aria-hidden="true">·</span>
+            <button type="button" id="entStatsBtn" class="ent-link">Your stats</button>
+            <span class="help-sep" aria-hidden="true">·</span>
             <button type="button" id="entSoundBtn" class="ent-sound" aria-pressed="true" aria-label="Sound on">
               <svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9.5v5h3.5L12 19.5v-15L6.5 9.5H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
               <svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9.5v5h3.5L12 19.5v-15L6.5 9.5H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
@@ -1154,6 +1211,7 @@
               <div class="over-cell"><div class="k">Highest tile</div><div class="v" id="overHigh">–</div></div>
               <div class="over-cell"><div class="k">Turns</div><div class="v" id="overTurns">0</div></div>
             </div>
+            <div class="over-best-chain" id="overBestChain" hidden><div class="k">Best chain</div><div class="v" id="overBestChainValue">0</div></div>
             <div class="over-actions">
               <button class="btn primary" id="againBtn" type="button">Play again</button>
               <button class="btn share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15V4.5M8.3 7.2 12 3.5l3.7 3.7"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7.5"/></svg>Share</button>
@@ -1199,7 +1257,9 @@
         <span class="help-sep" aria-hidden="true">·</span>
         <button type="button" class="help-link" id="walkLink">Walk me through it</button>
         <span class="help-sep" aria-hidden="true">·</span>
-        <button type="button" class="help-link" id="challengeLink">Chain challenge</button>
+        <button type="button" class="help-link" id="challengeLink">Challenges</button>
+        <span class="help-sep" aria-hidden="true">·</span>
+        <button type="button" class="help-link" id="statsLink">Your stats</button>
       </div>
 
       <div class="tut-overlay" id="tutOverlay">
@@ -1240,7 +1300,14 @@
           </div>
           <p class="tut-end">The game ends when the board is full. In Daily, everyone gets the same tiles that day.</p>
           <button class="btn tut-walk" id="tutWalkBtn" type="button">Walk me through it</button>
-          <button class="btn tut-walk" id="tutChallengeBtn" type="button">Chain challenge</button>
+          <div class="tut-step tut-challenges">
+            <h3>Challenges</h3>
+            <p>One move each, on a copy of the board. Your game waits, untouched.</p>
+            <button class="btn tut-walk" type="button" data-challenge-round="1">The first chain</button>
+            <button class="btn tut-walk" type="button" data-challenge-round="3">Keep the corridor open</button>
+            <button class="btn tut-walk" type="button" data-challenge-round="4">The patient pair</button>
+          </div>
+          <button class="btn tut-walk" id="tutStatsBtn" type="button">Your stats</button>
           <button class="btn primary tut-close" id="tutClose" type="button">Got it</button>
         </div>
       </div>
@@ -1258,6 +1325,26 @@
             <span class="spacer"></span>
             <button class="btn primary" id="replayClose" type="button">Done</button>
           </div>
+        </div>
+      </div>
+
+      <div class="tut-overlay" id="challengesOverlay">
+        <div class="tut-panel" role="dialog" aria-modal="true" aria-labelledby="challengesTitle">
+          <button class="tut-x" id="challengesX" type="button" aria-label="Close challenges">×</button>
+          <h2 id="challengesTitle">Challenges</h2>
+          <p class="ch-intro">One move each, on a copy of the board. Your game waits, untouched.</p>
+          <div id="challengeList"></div>
+          <button class="btn primary tut-close" id="challengesClose" type="button">Done</button>
+        </div>
+      </div>
+
+      <div class="tut-overlay" id="statsOverlay">
+        <div class="tut-panel" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+          <button class="tut-x" id="statsX" type="button" aria-label="Close stats">×</button>
+          <h2 id="statsTitle">Your stats</h2>
+          <div id="pstatsBody"></div>
+          <button class="btn tut-walk" id="pstatsReset" type="button">Reset stats</button>
+          <button class="btn primary tut-close" id="pstatsClose" type="button">Done</button>
         </div>
       </div>
 
@@ -1410,6 +1497,153 @@
         if (document.visibilityState === "hidden") saveBest();
       });
 
+      /* ---------- Personal stats (Phase 2) ----------
+         Lifetime counters per mode under one new key,
+         "chain-placement-stats" (versioned payload): games finished,
+         highest tile reached, longest chain in stages, total chains of
+         2+, total merges, total tiles placed. Best score is NOT stored
+         here: it already lives in "chain-placement-best" and the stats
+         view reads it from there, so the two never disagree. Counters
+         settle at the same points saves do (each placement once its
+         chains resolve, plus once at game over for the games count), and
+         the walkthrough and the challenges stand down behind the same
+         guard the saves use, so practice never moves a number. A Daily
+         finish counts once per completed run; replays are allowed and
+         each finished run counts, matching the game's replay-friendly
+         Daily. A missing or corrupt payload degrades to zeros, silently.
+         The per-game longest chain (gameLongestChain) lives in memory
+         only: it resets on New game and on resume (a resumed game counts
+         its chains from the resume onward), which keeps the save
+         payload byte-compatible with earlier builds. */
+      var PSTATS_KEY = "chain-placement-stats";
+      var PSTATS_VERSION = 1;
+      var PSTATS_FIELDS = ["games", "highest", "longestChain", "chains", "merges", "placed"];
+      function pstatsZero() {
+        return { games: 0, highest: 0, longestChain: 0, chains: 0, merges: 0, placed: 0 };
+      }
+      function pstatsClean(o) {
+        var z = pstatsZero();
+        if (o && typeof o === "object") {
+          PSTATS_FIELDS.forEach(function (k) {
+            if (typeof o[k] === "number" && isFinite(o[k]) && o[k] >= 0) z[k] = Math.floor(o[k]);
+          });
+        }
+        return z;
+      }
+      function loadPStats() {
+        try {
+          var raw = window.localStorage.getItem(PSTATS_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && p.v === PSTATS_VERSION) {
+              return { free: pstatsClean(p.free), daily: pstatsClean(p.daily) };
+            }
+          }
+        } catch (e) { /* storage unavailable or payload corrupt: zeros */ }
+        return { free: pstatsZero(), daily: pstatsZero() };
+      }
+      var pstats = loadPStats();
+      var gameLongestChain = 0;   // this game's longest chain, in stages
+      function savePStats() {
+        try {
+          window.localStorage.setItem(PSTATS_KEY, JSON.stringify({ v: PSTATS_VERSION, free: pstats.free, daily: pstats.daily }));
+        } catch (e) { /* storage unavailable: in-memory only */ }
+      }
+      function pstatsInLesson() {
+        return (typeof walk !== "undefined" && walk) ||
+               (typeof challenge !== "undefined" && challenge);
+      }
+      /* One settled placement in a real game. `step` is the number of
+         merge stages the placement resolved through (0 = no merge). */
+      function notePStatsPlacement(step) {
+        if (pstatsInLesson()) return;
+        var s = pstats[mode];
+        s.placed += 1;
+        s.merges += step;
+        if (step >= 2) s.chains += 1;
+        if (step > gameLongestChain) gameLongestChain = step;
+        if (gameLongestChain > s.longestChain) s.longestChain = gameLongestChain;
+        if (highest > s.highest) s.highest = highest;
+        savePStats();
+      }
+      /* A real game just ended: count it, once. */
+      function notePStatsFinish() {
+        if (pstatsInLesson()) return;
+        var s = pstats[mode];
+        s.games += 1;
+        if (highest > s.highest) s.highest = highest;
+        if (gameLongestChain > s.longestChain) s.longestChain = gameLongestChain;
+        savePStats();
+      }
+
+      /* ---------- Stats view ---------- */
+      var pstatsOverlay = document.getElementById("statsOverlay");
+      var pstatsBody = document.getElementById("pstatsBody");
+      var pstatsResetBtn = document.getElementById("pstatsReset");
+      var pstatsResetArmed = false;
+      var pstatsResetTimer = null;
+      function pstatsCell(k, v) {
+        return '<div class="pstats-cell"><div class="k">' + k + '</div><div class="v">' + v + "</div></div>";
+      }
+      function pstatsModeHTML(label, key) {
+        var s = pstats[key];
+        var head = '<div class="pstats-mode"><h3>' + label + "</h3>";
+        if (s.games <= 0) return head + '<p class="pstats-empty">No finished games yet</p></div>';
+        return head + '<div class="pstats-grid">' +
+          pstatsCell("Games", fmt(s.games)) +
+          pstatsCell("Best", fmt(best[key])) +
+          pstatsCell("Highest tile", s.highest > 0 ? fmt(s.highest) : "–") +
+          pstatsCell("Longest chain", fmt(s.longestChain)) +
+          "</div></div>";
+      }
+      function renderPStats() {
+        var merges = pstats.free.merges + pstats.daily.merges;
+        var chains = pstats.free.chains + pstats.daily.chains;
+        var placed = pstats.free.placed + pstats.daily.placed;
+        pstatsBody.innerHTML =
+          pstatsModeHTML("Free Play", "free") +
+          pstatsModeHTML("Daily", "daily") +
+          '<div class="pstats-totals">Across both modes: <b>' + fmt(merges) + "</b> merges · <b>" +
+          fmt(chains) + "</b> chains of 2 or more · <b>" + fmt(placed) + "</b> tiles placed</div>";
+      }
+      function pstatsDisarmReset() {
+        pstatsResetArmed = false;
+        if (pstatsResetTimer) { clearTimeout(pstatsResetTimer); pstatsResetTimer = null; }
+        pstatsResetBtn.textContent = "Reset stats";
+      }
+      function openPStats() {
+        renderPStats();
+        pstatsDisarmReset();
+        pstatsOverlay.classList.add("open");
+      }
+      function closePStats() {
+        pstatsOverlay.classList.remove("open");
+        pstatsDisarmReset();
+      }
+      pstatsResetBtn.addEventListener("click", function () {
+        if (!pstatsResetArmed) {
+          pstatsResetArmed = true;
+          pstatsResetBtn.textContent = "Tap again to reset";
+          pstatsResetTimer = setTimeout(pstatsDisarmReset, 3500);
+          return;
+        }
+        /* Two-tap confirm: clears ONLY the stats key. Saves, Best, and
+           every other key are left exactly as they were. */
+        pstats = { free: pstatsZero(), daily: pstatsZero() };
+        try { window.localStorage.removeItem(PSTATS_KEY); } catch (e) { /* nothing stored */ }
+        pstatsDisarmReset();
+        renderPStats();
+      });
+      document.getElementById("pstatsClose").addEventListener("click", closePStats);
+      document.getElementById("statsX").addEventListener("click", closePStats);
+      pstatsOverlay.addEventListener("click", function (e) { if (e.target === pstatsOverlay) closePStats(); });
+      document.getElementById("statsLink").addEventListener("click", openPStats);
+      document.getElementById("entStatsBtn").addEventListener("click", openPStats);
+      document.getElementById("tutStatsBtn").addEventListener("click", function () {
+        closeTut();
+        openPStats();
+      });
+
       /* ---------- In-progress game persistence ----------
          Each mode's unfinished game is saved under its own key
          ("chain-placement-save-free" / "chain-placement-save-daily"), so a
@@ -1501,6 +1735,7 @@
         nextBagId = s.nextBagId; shuffleCharges = s.shuffleCharges; bagsStarted = s.bagsStarted;
         pendingShuffleNote = !!s.pendingShuffleNote;
         score = s.score; turns = s.turns; highest = s.highest;
+        gameLongestChain = 0;   // a resumed game counts its chains from the resume onward
         busy = false; over = false;
         el.overlay.classList.remove("open");
         el.copyStatus.textContent = "";
@@ -1550,6 +1785,8 @@
         overScore: document.getElementById("overScore"),
         overHigh: document.getElementById("overHigh"),
         overTurns: document.getElementById("overTurns"),
+        overBestChain: document.getElementById("overBestChain"),
+        overBestChainValue: document.getElementById("overBestChainValue"),
         copyStatus: document.getElementById("copyStatus"),
         shareText: document.getElementById("shareText"),
         tabFree: document.getElementById("tabFree"),
@@ -2211,6 +2448,7 @@
         }
 
         noteBest();
+        notePStatsPlacement(step);
         var endMarks = {};
         if (chained) endMarks[r + "," + c] = "chain-celebrated";
         renderAll(endMarks);
@@ -2249,6 +2487,7 @@
         hand = []; handBag = []; pool = []; poolBags = []; poolBag = -1; nextBagId = 0;
         shuffleCharges = 1; bagsStarted = 0; pendingShuffleNote = false;
         score = 0; turns = 0; highest = 0;
+        gameLongestChain = 0;
         busy = false; over = false;
         el.overlay.classList.remove("open");
         el.copyStatus.textContent = "";
@@ -2270,6 +2509,7 @@
            walkthrough never ends a real game, so it stays silent there. */
         if (!(typeof walk !== "undefined" && walk)) playGameOver();
         noteBest();
+        notePStatsFinish();
         renderStats();
         renderShuffleBtn();
         el.overMode.textContent = mode === "daily"
@@ -2278,12 +2518,22 @@
         el.overScore.textContent = fmt(score);
         el.overHigh.textContent = highest > 0 ? fmt(highest) : "–";
         el.overTurns.textContent = String(turns);
+        /* Daily results carry the game's best chain once it chained;
+           below 2 stages the card stays exactly as it was. */
+        var showBestChain = mode === "daily" && gameLongestChain >= 2;
+        el.overBestChain.hidden = !showBestChain;
+        if (showBestChain) el.overBestChainValue.textContent = String(gameLongestChain);
         el.overlay.classList.add("open");
       }
       function shareString() {
         var label = mode === "daily" ? "Daily " + dailyDate : "Free Play";
-        return "Thrink (" + label + ") - Score " + score +
+        var s = "Thrink (" + label + ") - Score " + score +
           ", Highest tile " + highest + ", Turns " + turns;
+        /* A Daily result also carries the game's best chain, in the
+           result card's style. The moves themselves stay private, so
+           the shared Daily stays fair. */
+        if (mode === "daily" && gameLongestChain >= 2) s += ", Best chain: " + gameLongestChain;
+        return s;
       }
 
       /* ---------- Controls ---------- */
@@ -2376,6 +2626,8 @@
       document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
         if (tutOverlay.classList.contains("open")) closeTut();
+        else if (document.getElementById("challengesOverlay").classList.contains("open")) closeChallenges();
+        else if (document.getElementById("statsOverlay").classList.contains("open")) closePStats();
         else if (document.getElementById("replayOverlay").classList.contains("open")) closeReplay();
         else if (typeof walk !== "undefined" && walk) exitWalkthrough();
         else if (typeof challenge !== "undefined" && challenge) exitChallenge();
@@ -2716,18 +2968,97 @@
          position included. Ordinary play keeps its no-undo rule; the
          Try again reset exists only inside the practice. */
       var challenge = null;   // { round, phase: "play" | "done", outcome, lastPlace, snapshot }
+      /* Solved marks live for the session only: persistence of challenge
+         completion across sessions is deliberately not part of this
+         phase, so nothing here is ever written to storage. */
+      var challengeSolved = { 1: false, 2: false, 3: false };
+      var CHALLENGE_LIST = [
+        { n: 1, name: "The first chain", desc: "Five squares make a 4. Only one makes an 8.", round: 1 },
+        { n: 2, name: "Keep the corridor open", desc: "Spring the chain, and leave column 3 standing open.", round: 3 },
+        { n: 3, name: "The patient pair", desc: "Two 64s are waiting. From 64 up, a pair is enough.", round: 4 }
+      ];
+      var CH1_CAPTIONS = {
+        "four-bait": "You made a 4. Can it land beside the other two?",
+        "four": "You made a 4, worth 4 points. A 4 that lands beside the waiting pair of 4s merges again and scores a second time.",
+        "none": "No merge there. The 2 has to touch both of its partners at once: the dashed cells show every spot that completes the pair."
+      };
+      /* Every round is solve-verified against the real engine by
+         enumerating all placements of the held tile (see the Phase 2
+         verification report): each position has exactly one placement
+         that reaches its goal. */
       var CHALLENGE_ROUNDS = [
         {
-          title: "Chain challenge",
+          challenge: 1,
+          title: "The first chain",
+          stepLabel: "Practice · one move",
           prompt: "Can you make an 8 with one 2?",
+          extra: " Five dashed cells complete the pair of 2s. One of them does more.",
           tiles: [[0, 0, 8], [1, 4, 8], [1, 1, 4], [1, 2, 4], [4, 4, 4], [2, 1, 2], [3, 1, 2]],
-          bait: [3, 2]
+          hand: [2, 2, 4, 2], pool: [2, 2, 2, 2, 4, 8],
+          score: 20, turns: 16, highest: 8,
+          turnLine: "Practice: score 20, turn 17. The board is a copy; your real game is waiting.",
+          baitCells: [[3, 2]], baitOutcome: "four-bait",
+          captions: CH1_CAPTIONS
         },
         {
-          title: "Chain challenge · shifted",
+          challenge: 1,
+          title: "The first chain · shifted",
+          stepLabel: "Practice · shifted",
           prompt: "Same puzzle, shifted one column to the right. Can you make an 8 with one 2?",
+          extra: " Five dashed cells complete the pair of 2s. One of them does more.",
           tiles: [[0, 0, 8], [1, 4, 8], [1, 2, 4], [1, 3, 4], [4, 4, 4], [2, 2, 2], [3, 2, 2]],
-          bait: [3, 3]
+          hand: [2, 2, 4, 2], pool: [2, 2, 2, 2, 4, 8],
+          score: 20, turns: 16, highest: 8,
+          turnLine: "Practice: score 20, turn 17. The board is a copy; your real game is waiting.",
+          baitCells: [[3, 3]], baitOutcome: "four-bait",
+          captions: CH1_CAPTIONS
+        },
+        {
+          /* Keep the corridor open: six cells complete the pair of 2s,
+             exactly one chains (row 4, column 2: 4 + 16 = 20), and two
+             of the non-chaining merges land in column 3, the corridor,
+             which the chaining move leaves completely empty. */
+          challenge: 2,
+          title: "Keep the corridor open",
+          stepLabel: "Practice · one move",
+          prompt: "Can you spring the chain and keep the corridor open?",
+          extra: " Column 3, top to bottom, is the corridor: it only stays a corridor while every square in it is empty. Six dashed cells complete the pair of 2s. One of them chains, and it is not in the corridor.",
+          tiles: [[1, 1, 2], [2, 1, 2], [4, 0, 4], [4, 1, 4], [0, 4, 8], [4, 4, 4]],
+          hand: [2, 2, 4, 2], pool: [2, 2, 2, 2, 4, 8],
+          score: 36, turns: 21, highest: 8,
+          turnLine: "Practice: score 36, turn 22. The board is a copy; your real game is waiting.",
+          baitCells: [[1, 2], [2, 2]], baitOutcome: "corridor",
+          captions: {
+            "corridor": "You made a 4, but it is standing in column 3. That column was the corridor: a tile parked in it closes the board down. Spring the chain from outside the column and the lane stays open.",
+            "four": "You made a 4, worth 4 points. A 4 that lands beside the waiting pair of 4s merges again and scores a second time.",
+            "none": "No merge there. The 2 has to touch both of its partners at once: the dashed cells show every spot that completes the pair."
+          },
+          successTail: " And look at column 3: every square still empty. The chain fired and the corridor never closed."
+        },
+        {
+          /* The patient pair: the held 8 must climb 8 -> 16 -> 32 -> 64
+             around the center square, where the final stage is a pair
+             merge with the waiting 64 into a 128 (16 + 64 + 192 + 512
+             = 784). Exactly one placement reaches 128; the tempting
+             square beside the 16s chains only as far as a 32. The 64 in
+             the corner can never be reached this move. */
+          challenge: 3,
+          title: "The patient pair",
+          stepLabel: "Practice · one move",
+          prompt: "Can you bring a 64 to its partner?",
+          extra: " Two 64s sit on this board, too far apart to touch, and tiles never move. But from 64 up, tiles are unstable: a connected pair is enough to merge. Your 8 has to climb to 64 beside one of them: each merge doubles it, and it only keeps climbing while the next group is waiting around the same square.",
+          tiles: [[0, 0, 64], [0, 2, 16], [1, 2, 16], [2, 0, 8], [2, 1, 8], [2, 3, 32], [2, 4, 32], [3, 2, 64]],
+          hand: [8, 2, 2, 4], pool: [2, 2, 2, 2, 2, 4],
+          score: 200, turns: 63, highest: 64,
+          turnLine: "Practice: score 200, turn 64. The board is a copy; your real game is waiting.",
+          goalValue: 128,
+          baitCells: [], baitOutcome: "four",
+          captions: {
+            "chain-short": "A real chain, and it climbed to a 32, but the 64s never met. The climb has to finish beside a waiting 64: look for the square the 8s, the 16s, the 32s and a 64 all gather around.",
+            "four": "The 8 merged once, into a 16, and stopped. It only keeps climbing when the next group of its new number is already waiting around the same square.",
+            "none": "No merge there. The 8 needs its own kind around it: two more 8s touching the square, or a path to them, before it can start to climb."
+          },
+          successTail: " And notice the last step: it needed only two tiles. From 64 up, a pair is enough, so the 64 your tile became and the 64 waiting below it merged into a 128. The other 64 was never reachable this move; the meeting had to be built, not found."
         }
       ];
       var challengeCardEl = document.getElementById("challengeCard");
@@ -2750,17 +3081,17 @@
         board = [];
         for (var r = 0; r < BOARD_SIZE; r++) board.push(new Array(BOARD_SIZE).fill(0));
         def.tiles.forEach(function (t) { board[t[0]][t[1]] = t[2]; });
-        /* A coherent fixed bag behind the held 2: hand plus pool is one
-           full bag of ten (seven 2s, two 4s, one 8), so the Place Next
-           panel and the bag counts read exactly as in a real game. The
-           position resolves in one move, so the queue is never dealt. */
-        hand = [2, 2, 4, 2]; handBag = [0, 0, 0, 0];
-        pool = [2, 2, 2, 2, 4, 8]; poolBags = [0, 0, 0, 0, 0, 0];
+        /* A coherent fixed bag behind the held tile: hand plus pool is
+           one full bag of ten (seven 2s, two 4s, one 8), so the Place
+           Next panel and the bag counts read exactly as in a real game.
+           The position resolves in one move, so the queue is never dealt. */
+        hand = def.hand.slice(); handBag = def.hand.map(function () { return 0; });
+        pool = def.pool.slice(); poolBags = def.pool.map(function () { return 0; });
         poolBag = 0; nextBagId = 1; bagsStarted = 1;
         shuffleCharges = 0; pendingShuffleNote = false;
-        score = 20; turns = 16; highest = 8; over = false; busy = false;
+        score = def.score; turns = def.turns; highest = def.highest; over = false; busy = false;
         el.overlay.classList.remove("open");
-        el.turnLine.textContent = "Practice: score 20, turn 17. The board is a copy; your real game is waiting.";
+        el.turnLine.textContent = def.turnLine;
       }
       function enterChallenge(round) {
         if ((typeof walk !== "undefined" && walk) || challenge || busy) return;
@@ -2803,21 +3134,17 @@
         if (!challenge) return;
         var def = CHALLENGE_ROUNDS[challenge.round - 1];
         challengeTitleEl.textContent = def.title;
-        challengeStepEl.textContent = challenge.round === 1 ? "Practice · one move" : "Practice · shifted";
+        challengeStepEl.textContent = def.stepLabel;
         challengeActionsEl.innerHTML = "";
         if (challenge.phase === "play") {
-          challengeTextEl.textContent = def.prompt + " Five dashed cells complete the pair of 2s. One of them does more.";
+          challengeTextEl.textContent = def.prompt + def.extra;
           addChallengeBtn("Back to my game", false, exitChallenge);
           return;
         }
         var lp = challenge.lastPlace;
         var oc = challenge.outcome;
         if (oc === "chain" && lp && lp.stages.length >= 2) {
-          var s1 = lp.stages[0], s2 = lp.stages[1];
-          challengeTextEl.textContent = "That's the chain. The first merge scored " + fmt(s1.points) +
-            "; the second scored " + fmt(s2.created) + " × 2 = " + fmt(s2.points) + ". " +
-            fmt(s1.points) + " + " + fmt(s2.points) + " = " + fmt(lp.total) +
-            " points from one tile, and your score reads " + fmt(score) + ".";
+          challengeTextEl.textContent = chainCaption(lp) + (def.successTail || "");
           if (challenge.round === 1) {
             addChallengeBtn("Same puzzle, shifted", true, function () {
               challenge.round = 2;
@@ -2825,31 +3152,51 @@
             });
           }
           addChallengeBtn("Back to my game", challenge.round !== 1, exitChallenge);
-        } else if (oc === "four-bait") {
-          challengeTextEl.textContent = "You made a 4. Can it land beside the other two?";
-          addChallengeBtn("Try again", true, resetChallenge);
-          addChallengeBtn("Back to my game", false, exitChallenge);
-        } else if (oc === "four") {
-          challengeTextEl.textContent = "You made a 4, worth 4 points. A 4 that lands beside the waiting pair of 4s merges again and scores a second time.";
-          addChallengeBtn("Try again", true, resetChallenge);
-          addChallengeBtn("Back to my game", false, exitChallenge);
-        } else {
-          challengeTextEl.textContent = "No merge there. The 2 has to touch both of its partners at once: the dashed cells show every spot that completes the pair.";
+        } else if (def.captions && def.captions[oc]) {
+          challengeTextEl.textContent = def.captions[oc];
           addChallengeBtn("Try again", true, resetChallenge);
           addChallengeBtn("Back to my game", false, exitChallenge);
         }
+      }
+      /* The success caption, generalized from Phase 1's two-stage text:
+         for a two-stage chain it reproduces Phase 1's exact wording. */
+      function chainCaption(lp) {
+        var ord = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
+        var parts = lp.stages.map(function (s, i) {
+          if (i === 0) return "The first merge scored " + fmt(s.points);
+          return "the " + ord[i] + " scored " + fmt(s.created) + " × " + (i + 1) + " = " + fmt(s.points);
+        });
+        var arith = lp.stages.map(function (s) { return fmt(s.points); }).join(" + ");
+        return "That's the chain. " + parts.join("; ") + ". " +
+          arith + " = " + fmt(lp.total) +
+          " points from one tile, and your score reads " + fmt(score) + ".";
       }
       function challengePlaceDone(r, c) {
         if (!challenge || challenge.phase !== "play") return;
         challenge.phase = "done";
         challenge.lastPlace = lastPlace;
         var def = CHALLENGE_ROUNDS[challenge.round - 1];
-        if (lastPlace && lastPlace.step >= 2) {
+        var lp = lastPlace;
+        /* Success is the round's goal: a chain of 2+ stages, or, for a
+           round with a goal tile, a chain that actually creates it. */
+        var reached = false;
+        if (lp) {
+          reached = def.goalValue
+            ? lp.stages.some(function (s) { return s.created === def.goalValue; })
+            : lp.step >= 2;
+        }
+        if (lp && reached) {
           challenge.outcome = "chain";
+          challengeSolved[def.challenge] = true;
           renderChallenge();
-          retraceStages(lastPlace.stages);
-        } else if (lastPlace && lastPlace.total > 0) {
-          challenge.outcome = (r === def.bait[0] && c === def.bait[1]) ? "four-bait" : "four";
+          retraceStages(lp.stages);
+        } else if (lp && lp.step >= 2) {
+          challenge.outcome = "chain-short";   // a real chain, but short of the goal
+          renderChallenge();
+          retraceStages(lp.stages);
+        } else if (lp && lp.total > 0) {
+          var isBait = (def.baitCells || []).some(function (p) { return p[0] === r && p[1] === c; });
+          challenge.outcome = isBait ? def.baitOutcome : "four";
           renderChallenge();
         } else {
           challenge.outcome = "none";
@@ -2887,10 +3234,63 @@
         retraceTimers.push(setTimeout(function () { if (!challenge) clearRetraceClasses(); }, 500 + stages.length * 900 + 1600));
       }
       document.getElementById("challengeExit").addEventListener("click", exitChallenge);
-      document.getElementById("challengeLink").addEventListener("click", function () { enterChallenge(1); });
-      document.getElementById("tutChallengeBtn").addEventListener("click", function () {
-        closeTut();
-        enterChallenge(1);
+
+      /* ---------- The challenge set: one small list over all three ----------
+         Reached from the help row's Challenges link and from the How to
+         Play panel's three named buttons. Solving marks the entry for
+         the session (the "Solved" tag); the marks are never persisted. */
+      var challengesOverlay = document.getElementById("challengesOverlay");
+      var challengeListEl = document.getElementById("challengeList");
+      function renderChallengeList() {
+        challengeListEl.innerHTML = "";
+        CHALLENGE_LIST.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "ch-row";
+          var info = document.createElement("div");
+          info.className = "ch-info";
+          var name = document.createElement("div");
+          name.className = "ch-name";
+          name.textContent = item.name;
+          if (challengeSolved[item.n]) {
+            var tag = document.createElement("span");
+            tag.className = "ch-tag";
+            tag.textContent = "Solved";
+            name.appendChild(tag);
+          }
+          var desc = document.createElement("div");
+          desc.className = "ch-desc";
+          desc.textContent = item.desc;
+          info.appendChild(name);
+          info.appendChild(desc);
+          var play = document.createElement("button");
+          play.type = "button";
+          play.className = "btn ch-play";
+          play.textContent = "Play";
+          play.addEventListener("click", function () {
+            closeChallenges();
+            enterChallenge(item.round);
+          });
+          row.appendChild(info);
+          row.appendChild(play);
+          challengeListEl.appendChild(row);
+        });
+      }
+      function openChallenges() {
+        renderChallengeList();
+        challengesOverlay.classList.add("open");
+      }
+      function closeChallenges() {
+        challengesOverlay.classList.remove("open");
+      }
+      document.getElementById("challengeLink").addEventListener("click", openChallenges);
+      document.getElementById("challengesClose").addEventListener("click", closeChallenges);
+      document.getElementById("challengesX").addEventListener("click", closeChallenges);
+      challengesOverlay.addEventListener("click", function (e) { if (e.target === challengesOverlay) closeChallenges(); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-challenge-round]"), function (b) {
+        b.addEventListener("click", function () {
+          closeTut();
+          enterChallenge(parseInt(b.getAttribute("data-challenge-round"), 10));
+        });
       });
 
       /* ---------- Show last chain: a read-only replay ----------
