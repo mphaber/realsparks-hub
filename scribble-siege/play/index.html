@@ -981,6 +981,49 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
   #viewGame #turnBar .btn.small{font-size:14px;}
 }
 </style>
+<style>
+/* ================= PHASE 1 (Dec 14, 2026 playtest) =================
+   The on-paper score strip, the Try One Turn bar, battle-log event
+   stamps and the entrance match-length chips. All chrome here is
+   styled as pencil on the sheet: paper ground, ink borders, the
+   game's own hand-lettered face. */
+/* The strip: a slim pencil band at the head of the play area, clear
+   of the field (it is chrome above the board column, never over the
+   paper the flicks cross). Left: whose turn and which phase, in the
+   OWNER's color with the owner's mark. Middle: base hits this round,
+   one outlined mark per base hit point, filled as hits land. Right:
+   rounds won and the target. The note line carries the one-time
+   caption, the turn-cap warning and the tied-round explanation. */
+#scoreStrip{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:#fdfdf8;background-image:linear-gradient(rgba(84,124,184,.28),rgba(84,124,184,.28));background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%;border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:2px 3px 0 rgba(43,43,51,.35);padding:5px 12px 7px;margin-bottom:8px;font-weight:700;}
+#ssPhase{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+#ssMark{display:inline-block;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #2b2b33;}
+#ssHits{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;}
+#ssHits .ssSide{display:inline-flex;align-items:center;gap:4px;}
+#ssHits .ssLbl{font-size:13.5px;color:var(--muted);margin-right:1px;}
+#ssHits .ssHit{display:inline-block;width:13px;height:13px;border:2.5px solid #2b2b33;border-radius:50% 46% 55% 48%;background:transparent;}
+#ssRounds{margin-left:auto;white-space:nowrap;color:var(--ink);}
+#ssStamp{display:inline-block;padding:1px 9px 2px;border:2.5px solid currentColor;border-radius:255px 12px 225px 12px/12px 225px 12px 255px;transform:rotate(-2deg);font-size:13.5px;background:rgba(255,253,244,.85);}
+#ssNote{flex:1 1 100%;font-size:14.5px;color:#4a4436;border-top:1.5px dashed rgba(43,43,51,.35);padding-top:3px;}
+/* Try One Turn bar: the encounter's own strip of paper under the
+   board, carrying the current cue and its few controls. */
+#tryBar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 rgba(0,0,0,.25);padding:9px 12px;margin-top:8px;}
+#tryCue{font-size:16px;font-weight:700;}
+/* Battle-log event stamps: the line itself wears the stamp: a
+   colored frame and a small rotated tag, one per event kind, so a
+   saved hit, a prize claim and a scoring hit never read alike. */
+.logBox>div.ssStampScore,.logBox>div.ssStampSave,.logBox>div.ssStampPrize{border:2px solid;border-radius:8px 3px 9px 4px/4px 9px 3px 8px;padding:2px 8px;margin:3px 0;}
+.logBox>div.ssStampScore{border-color:#c1271b;background:rgba(226,73,47,.08);}
+.logBox>div.ssStampSave{border-color:#2e8b57;background:rgba(46,139,87,.09);}
+.logBox>div.ssStampPrize{border-color:#b97d10;background:rgba(233,161,59,.13);}
+.logBox>div .ssTag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.4px;border:2px solid currentColor;border-radius:255px 10px 225px 10px/10px 225px 10px 255px;padding:0 6px;margin-right:6px;transform:rotate(-2deg);vertical-align:1px;}
+.logBox>div.ssStampScore .ssTag{color:#c1271b;}
+.logBox>div.ssStampSave .ssTag{color:#2e8b57;}
+.logBox>div.ssStampPrize .ssTag{color:#b97d10;}
+/* Entrance match-length chips ride the existing chip language. */
+#lengthRow .chip{min-height:34px;padding:4px 12px;font-size:14px;}
+html.ss-av560 #lengthRow, html.ss-av700 #lengthRow{margin-top:4px !important;}
+html.ss-av560 #lengthRow .chip{min-height:32px;padding:3px 10px;}
+</style>
 <style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:92px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
 </head>
 <body class="onEntrance">
@@ -1026,8 +1069,14 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
     <div class="row" id="recordRow" style="display:none;margin-top:8px;"><span class="small" id="recordText"></span></div>
     <div class="row entActions">
       <button class="btn primary big" id="btnStart" style="flex:1 1 240px;">Play!</button>
+      <button class="btn big" id="btnTry" style="flex:0 1 auto;">Try one turn</button>
       <button class="btn big" id="btnRandom" style="flex:0 1 auto;"><span aria-hidden="true"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.6"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.25" fill="currentColor" stroke="none"/></svg></span><span>Random</span></button>
       <button class="btn big" id="btnVariants" style="flex:0 1 auto;">Variants</button>
+    </div>
+    <div class="row" id="lengthRow" style="margin-top:6px;align-items:center;gap:6px;flex-wrap:nowrap;">
+      <span class="small" style="white-space:nowrap;">Match length</span>
+      <button class="chip sel" id="lenFull" type="button">Full match</button>
+      <button class="chip" id="lenOne" type="button">One round</button>
     </div>
     <p class="small" id="setupRollSummary" style="display:none;"></p>
    </div>
@@ -1055,6 +1104,13 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
         </span>
         <button class="btn small" id="btnQuit"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.6H8a1.6 1.6 0 0 0-1.6 1.6v11.6A1.6 1.6 0 0 0 8 19.4h5.5"/><path d="M10.8 12h9.7M17.2 8.6l3.4 3.4-3.4 3.4"/></svg> Quit to Setup</button>
       </span>
+    </div>
+    <div id="scoreStrip" style="display:none;">
+      <span id="ssPhase"><span id="ssMark"></span><span id="ssPhaseTxt"></span></span>
+      <span id="ssHits" title="Base hits this round"></span>
+      <span id="ssStamp" style="display:none;"></span>
+      <span id="ssRounds"></span>
+      <div id="ssNote" style="display:none;"></div>
     </div>
     <div id="viewBoardBar" style="display:none;margin-bottom:8px;align-items:center;gap:8px;flex-wrap:wrap;">
       <span class="turnBadge"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21.6V2.8"/><path d="M6 3.6h11.6v8.2H6"/><path d="M6 7.7h11.6M9.9 3.6v8.2M13.8 3.6v8.2"/></svg> Final board</span>
@@ -1086,10 +1142,20 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
       <div class="row" style="margin-top:8px;">
         <button class="btn small gold" id="btnTurretFire" style="display:none;"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 19a6.6 6.2 0 0 1 13.2 0"/><path d="M3.4 19h17.2"/><path d="M13.6 12.8 19.2 5.6"/><circle cx="13.4" cy="13" r="1.7"/></svg> Fire turret</button>
         <button class="btn small blue" id="btnLaunch" style="display:none;"><svg class="moveIco" data-glyph="rocket" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 43 Q13 41 21 32" stroke-dasharray="0.5 6" stroke-width="3.6"/><g transform="rotate(38 33 17)"><path d="M33 3 C37.5 8.5 38.5 14.5 38.5 20.5 L27.5 20.5 C27.5 14.5 28.5 8.5 33 3 Z" fill="currentColor" fill-opacity="0.14"/><circle cx="33" cy="12.5" r="3.1"/><path d="M27.5 20.5 C24.8 23 23.8 26 23.6 28.6 L27.5 25.4 Z"/><path d="M38.5 20.5 C41.2 23 42.2 26 42.4 28.6 L38.5 25.4 Z"/><path d="M30.3 24.5 C31 28 33 31 33 31 C33 31 35 28 35.7 24.5"/></g></svg> Launch fighter (uses turn)</button>
+        <button class="btn small" id="btnLastTurn" style="display:none;">Last turn</button>
         <button class="btn small" id="btnEndTurn">End turn <svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5.6v12.8L14.5 12Z" fill="currentColor" stroke="none"/><path d="M17.5 5.6v12.8"/></svg></button>
         <span class="small" id="selInfo" style="flex:1 1 160px;"></span>
       </div>
       </div>
+    <div id="tryBar" style="display:none;">
+      <span id="tryCue"></span>
+      <span class="row" style="gap:6px;flex-wrap:nowrap;">
+        <button class="btn small gold" id="btnTryRetry" style="display:none;">Try that flick again</button>
+        <button class="btn small primary" id="btnTryOneRound" style="display:none;">Play one round</button>
+        <button class="btn small" id="btnTryFull" style="display:none;">Full match</button>
+        <button class="btn small" id="btnTrySkip">Skip</button>
+      </span>
+    </div>
   </section>
 
   <!-- ================= PRACTICE ================= -->
@@ -1128,6 +1194,7 @@ html.ss-av560 #viewSetup .themeCard b{font-size:14px !important;}
   <h2><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4.5H19a.8.8 0 0 1 .8.8V18a2.8 2.8 0 0 1-2.8 2.8H8.5"/><path d="M8.5 4.5a2.8 2.8 0 0 0-2.8 2.8v.9h5.6"/><path d="M8.5 20.8a2.8 2.8 0 0 1-2.8-2.8v-.9h5.6"/><path d="M12 9.5h5M12 13.5h5"/></svg> Battle Log &amp; Match Card</h2>
   <div id="matchCard" class="small" style="color:var(--ink);margin-bottom:10px;"></div>
   <div class="logBox" id="logBox" style="max-height:46vh;"></div>
+  <button class="btn" id="btnLastTurnLog" style="margin-top:12px;display:none;">Last turn</button>
   <button class="btn primary" data-close="logModal" style="margin-top:12px;">Close</button>
 </div></div>
 
@@ -1674,7 +1741,7 @@ function buildMatchSave(){
       mirror:!!G.mirror,
       editor:G.editor ? {mode:G.editor.mode, stampType:G.editor.stampType, stampSize:G.editor.stampSize} : null
     },
-    match: MATCH ? { rounds:(MATCH.rounds||[0,0]).slice(), round:MATCH.round||1, cpuEsc:MATCH.cpuEsc||0, starter:MATCH.starter||0, fieldObs:(MATCH.fieldObs===undefined?null:MATCH.fieldObs), hulls:(MATCH.hulls||["classic","classic"]).slice() } : null, // MOTHERSHIP VARIETIES: each side's hull is match identity — it rides the save and comes back exactly
+    match: MATCH ? { rounds:(MATCH.rounds||[0,0]).slice(), round:MATCH.round||1, cpuEsc:MATCH.cpuEsc||0, starter:MATCH.starter||0, fieldObs:(MATCH.fieldObs===undefined?null:MATCH.fieldObs), hulls:(MATCH.hulls||["classic","classic"]).slice(), roundsToWin:(MATCH.roundsToWin||3), capShown:!!MATCH.capShown } : null, // MOTHERSHIP VARIETIES: each side's hull is match identity: it rides the save and comes back exactly. PHASE 1 (additive v2 fields): the one-round win target and the first-ship-hit caption flag ride along, so a resumed one-round match still ends at one round; saves written before they existed read back as a full match with the caption unshown
     log:logLines
   };
 }
@@ -1759,7 +1826,7 @@ function resumeMatch(){
     // d.names is ignored since Dec 1, 2026 (the entrance name fields are retired); old saves carrying names still load, the values are simply never read.
     MATCH_STYLE=d.matchStyle||"triangles";
     FW=d.fw||760; FH=d.fh||960; MIRROR_THIS_MATCH=!!d.mirror;
-    MATCH={ rounds:(d.match.rounds||[0,0]).slice(), round:d.match.round||1, cpuEsc:d.match.cpuEsc||0, starter:(d.match.starter==null?0:d.match.starter), mirror:!!d.mirror, fieldObs:(d.match.fieldObs===undefined?null:d.match.fieldObs), hulls:(d.match.hulls||["classic","classic"]).slice() }; // TIER 2: the match frame comes back before anything reads it (badge, tallies, next round)
+    MATCH={ rounds:(d.match.rounds||[0,0]).slice(), round:d.match.round||1, cpuEsc:d.match.cpuEsc||0, starter:(d.match.starter==null?0:d.match.starter), mirror:!!d.mirror, fieldObs:(d.match.fieldObs===undefined?null:d.match.fieldObs), hulls:(d.match.hulls||["classic","classic"]).slice(), roundsToWin:(d.match.roundsToWin||3), capShown:!!d.match.capShown }; // TIER 2: the match frame comes back before anything reads it (badge, tallies, next round). PHASE 1: the win target and caption flag restore leniently (absent in older saves: full match, caption armed)
     MATCH_HULLS=(MATCH.hulls&&MATCH.hulls.length===2)?MATCH.hulls.slice():["classic","classic"]; // MOTHERSHIP VARIETIES: the hulls return with the match (lenient: a save without them flies Classics)
     var sg=d.g;
     G={
@@ -2535,7 +2602,7 @@ function renderVariants(){
 
 
 }
-document.getElementById("btnStart").addEventListener("click", function(){ audioInit(); startMatch(); });
+document.getElementById("btnStart").addEventListener("click", function(){ audioInit(); startMatch(window.SS_ONE_ROUND?1:undefined); }); // PHASE 1: the entrance match-length choice rides along; unset (the default) is the full match
 function vTabShow(n){
   var vm=document.getElementById("varModal");
   vm.classList.toggle("vPage2", n===2); vm.classList.toggle("vPage3", n===3);
@@ -3886,7 +3953,7 @@ function updateHUD(){
     "Shared tools: "+CFG.p1.flicker+" flicker · "+CFG.p1.medium+" traces — both sides, only the colors differ"+
     (CFG.theme==="space" ? "<br>"+MOVE_ICONS.space+" Fighter style: <b>"+FIGHTER_STYLE_NAMES[MATCH_STYLE]+"</b>"+((SETTINGS.fighterStyle||"rotate")==="rotate"?" (rotating — change it in Variants)":"") : "")+
     (CFG.theme==="space" && MATCH_HULLS ? "<br>"+ICO.saucer+" Motherships: <b>"+HULL_NAMES[MATCH_HULLS[0]]+"</b> vs <b>"+HULL_NAMES[MATCH_HULLS[1]]+"</b>"+((SETTINGS.mothershipStyle||"rotate")==="rotate"?" (rolled per side for this match)":"") : "")+
-    (MATCH && !G.editor ? "<br>Rounds: "+MATCH.rounds[0]+" – "+MATCH.rounds[1]+" (first to 3)"+(CFG.mode==="1p" ? " · "+ICO.trophy+" "+RECORD.wins+" wins, streak "+RECORD.streak : "") : "");
+    (MATCH && !G.editor ? "<br>Rounds: "+MATCH.rounds[0]+" – "+MATCH.rounds[1]+" (first to "+(MATCH.roundsToWin||3)+")"+(CFG.mode==="1p" ? " · "+ICO.trophy+" "+RECORD.wins+" wins, streak "+RECORD.streak : "") : "");
   var sel=G.selected?findThing(G.selected):null;
   document.getElementById("selInfo").textContent = sel ? thingLabel(sel) : ""; // MINIMAL WORDING: selection speaks through its drawn cue, not a sentence;
   saveMatch(); // MID-MATCH SAVE: every turn / phase / hit / launch funnels through updateHUD, so the saved match tracks the live one (a dirty check inside keeps it cheap; a finished match never writes)
@@ -6473,7 +6540,8 @@ function drawBase(c,p){
 function drawTrace(c,tr){
   var pc=ownerHex(tr.color); // the owner's own ink — pale gel on dark paper (light ink), standard elsewhere
   c.save();
-  c.globalAlpha = Math.max(0.14, 0.92 - tr.age*0.13);
+  var _ta=[0.95,0.62,0.45,0.34]; // PHASE 1 (Dec 14, 2026 playtest): STEPPED trace fade: the current action is darkest, older strokes step down hard so the newest mark is always the one that reads; carved holes, craters and wrecks are changes to the paper, not strokes, and never take this fade
+  c.globalAlpha = tr.age<_ta.length ? _ta[tr.age] : 0.24;
   c.strokeStyle=pc; c.lineCap="round"; c.lineJoin="round";
   c.lineWidth = tr.width;
   if(tr.dash){ c.setLineDash(tr.dash==="shot" ? [12,5] : [3,7]); } // aim cue styling follows the mode: fine dots = Move, long dashes = Shoot
@@ -7271,7 +7339,7 @@ function endRound(winner){
   if(!MATCH){ endMatch(winner); return; } // defensive: no match frame (practice edges) — behave exactly as before Tier 2
   MATCH.rounds[winner]++;
   if(CFG.mode==="1p") MATCH.cpuEsc=MATCH.rounds[0]; // D6: escalation IS the tally of rounds the CPU has lost — set from the tally here, never incremented anywhere else
-  if(MATCH.rounds[winner]>=3){ endMatch(winner); return; }
+  if(MATCH.rounds[winner]>=(MATCH.roundsToWin||3)){ endMatch(winner); return; } // PHASE 1: a one-round match ends here, at its first round
   G.over=true; G.roundEnd=true; G.roundWinner=winner; G.clock=null;
   if(CFG.theme==="space" && !SETTINGS.turretHintDone){ SETTINGS.turretHintDone=true; saveSettings(); } // the one-time turret hint never outlives the first match
   log("[[ico:trophy]] "+playerName(winner)+" takes round "+MATCH.round+". Rounds: "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+".");
@@ -7312,10 +7380,10 @@ function showRoundEnd(winner, reshown){
       ? ICO.burst+" "+subjectName(winner)+" take"+(secondPerson(winner)?"":"s")+" round "+MATCH.round+"!"
       : (winner===0 ? ICO.burst+" Round "+MATCH.round+" to you!" : ICO.burst+" Round "+MATCH.round+" to the CPU.");
     var t;
-    if(MATCH.rounds[0]===MATCH.rounds[1]) t="Level at "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". First to 3 takes the match.";
-    else if(CFG.mode==="2p") t=subjectName(0)+" "+MATCH.rounds[0]+" · "+MATCH.rounds[1]+" "+subjectName(1)+". First to 3 takes the match.";
-    else if(MATCH.rounds[0]>MATCH.rounds[1]) t="You lead "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". First to 3 takes the match.";
-    else t="The CPU leads "+MATCH.rounds[1]+" to "+MATCH.rounds[0]+". First to 3 takes the match.";
+    if(MATCH.rounds[0]===MATCH.rounds[1]) t="Level at "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". First to "+(MATCH.roundsToWin||3)+" takes the match.";
+    else if(CFG.mode==="2p") t=subjectName(0)+" "+MATCH.rounds[0]+" · "+MATCH.rounds[1]+" "+subjectName(1)+". First to "+(MATCH.roundsToWin||3)+" takes the match.";
+    else if(MATCH.rounds[0]>MATCH.rounds[1]) t="You lead "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+". First to "+(MATCH.roundsToWin||3)+" takes the match.";
+    else t="The CPU leads "+MATCH.rounds[1]+" to "+MATCH.rounds[0]+". First to "+(MATCH.roundsToWin||3)+" takes the match.";
     document.getElementById("overText").textContent=t;
     rematchBtn.innerHTML=ICO.play+" Next round";
   }
@@ -8582,14 +8650,14 @@ function showCoinFlip(onDone){
   flipTimers.push(setTimeout(dismiss, 2100));
   m.onclick=function(){ dismiss(); };
 }
-function startMatch(){
+function startMatch(r2w){
   applyMoveIcon();
   audioInit();
   clearMatchSave(); // MID-MATCH SAVE: a new match (or Rematch) replaces any saved one — the fresh match writes its own save as it is built
   viewingFinalBoard=false; setViewBoardBar(false); // a fresh match never inherits the final-board view
   if(CFG.theme==="space") MATCH_STYLE=resolveFighterStyle(); // pinned choice, or the next style in the rotation
   MATCH_HULLS=resolveMatchHulls(); // MOTHERSHIP VARIETIES: a named pick flies both sides; Rotate rolls each side's hull on its own, once, here
-  MATCH={rounds:[0,0], round:1, cpuEsc:0, starter:0, mirror:false, fieldObs:null, hulls:MATCH_HULLS.slice()}; // TIER 2: a fresh match frame — created BEFORE newGame so everything downstream (badge, tallies, saves) can read it
+  MATCH={rounds:[0,0], round:1, cpuEsc:0, starter:0, mirror:false, fieldObs:null, hulls:MATCH_HULLS.slice(), roundsToWin:(r2w===1?1:3), capShown:false}; // TIER 2: a fresh match frame: created BEFORE newGame so everything downstream (badge, tallies, saves) can read it. PHASE 1: roundsToWin is 1 only for a Play One Round match (the entrance length choice or the Try One Turn exit); every other path keeps the full match's first-to-3
   showView("viewGame");
   requestFs(); // FULL SCREEN (matches only): starting a match is a tap, so the request rides this gesture
   var needEditor = (CFG.battlefield==="stamps"||CFG.battlefield==="freehand");
@@ -8644,7 +8712,7 @@ document.getElementById("overRematch").addEventListener("click", function(){
   document.getElementById("overModal").classList.remove("open");
   if(overMode==="round") nextRound(false);
   else if(overMode==="replay") nextRound(true);
-  else startMatch();
+  else startMatch(MATCH&&MATCH.roundsToWin===1?1:undefined); // PHASE 1: a Rematch keeps the match length it just played: a one-round match rematches as one round
 });
 document.getElementById("overShare").addEventListener("click", function(){ doShare(shareResultText(), this); });
 document.getElementById("overSetup").addEventListener("click", function(){ document.getElementById("overModal").classList.remove("open"); leaveMatchBed(); showView("viewSetup"); });
@@ -9012,5 +9080,436 @@ fetchCrowdClips(); // recorded cheer/aww clips: fetch needs no gesture; decoding
 document.addEventListener("pointerdown", function(){ audioInit(); }, {passive:true});
 refreshResumeUI(); // MID-MATCH SAVE: if a match was left in progress, the entrance offers its Resume before anything else happens (a corrupt or stale-version save is discarded quietly inside the check)
 </script>
+<script>
+/* ============================================================
+   PHASE 1: Dec 14, 2026 playtest build (Space first).
+   Everything in this block is additive: it wraps the game's own
+   functions (the same reassignment pattern afterAction already
+   uses) and adds three things on top of the untouched machinery:
+   1) TRY ONE TURN: a fixed Space opening on the real match code,
+      with margin cues. It never calls startMatch, never writes or
+      clears the match save (buildMatchSave and clearMatchSave are
+      gated on it below), and restores the entrance state whole
+      when it ends.
+   2) THE ON-PAPER SCORE STRIP: Space matches only in this pass:
+      turn and phase in the OWNER's color, base hits as fill-in
+      marks, rounds apart, event stamps, the one-time ship-down
+      caption, the turn-cap warning and the tied-round line.
+   3) LAST TURN: a still overlay of the previous turn (its traces
+      in plain pencil, its events numbered), drawn read-only over
+      the live sheet. It reads state; it never writes it.
+   Plus the trace freshness steps (in drawTrace itself) and the
+   Play One Round win target (in startMatch / endRound / the save).
+   ============================================================ */
+(function(){
+"use strict";
+var P1={ lastTurn:null, evts:[], traceMark:0, stillOn:false, tieNote:null, captionUntil:0, stampTimer:0 };
+var TRY=null;
+
+/* ---------- entrance match length: Full match / One round ---------- */
+window.SS_ONE_ROUND=false;
+var lenFull=document.getElementById("lenFull"), lenOne=document.getElementById("lenOne");
+function setLen(one){ window.SS_ONE_ROUND=!!one; if(lenFull) lenFull.classList.toggle("sel",!one); if(lenOne) lenOne.classList.toggle("sel",!!one); }
+if(lenFull) lenFull.addEventListener("click", function(){ audioInit(); setLen(false); });
+if(lenOne) lenOne.addEventListener("click", function(){ audioInit(); setLen(true); });
+
+/* ---------- the score strip ---------- */
+function stripOn(){ return !!(G && MATCH && CFG && CFG.theme==="space" && !(TRY&&TRY.active) && !G.editor); }
+function sideHex(p){ return PLAYER_COLORS[playerCfg(p).color].hex; }
+function phaseName(){
+  if(G.matchOver) return "Match over";
+  if(G.roundEnd) return "Round over";
+  if(CFG.theme==="knights") return "Charge";
+  if(CFG.turnStructure==="fast") return G.fastPhase==="shoot" ? "Shoot" : "Move";
+  if(CFG.turnStructure==="ramming") return "Move";
+  return G.action==="shoot" ? "Shoot" : "Move";
+}
+function updateScoreStrip(){
+  var strip=document.getElementById("scoreStrip");
+  if(!strip) return;
+  if(!stripOn()){ strip.style.display="none"; return; }
+  strip.style.display="flex";
+  var side=G.turn, hex=sideHex(side);
+  document.getElementById("ssMark").style.borderBottomColor=hex;
+  var who = CFG.mode==="1p" ? (side===0?"You":"CPU") : playerName(side);
+  var pt=document.getElementById("ssPhaseTxt");
+  pt.textContent = (G.matchOver||G.roundEnd) ? phaseName() : (who+" · "+phaseName());
+  pt.style.color=hex;
+  /* the Move/Shoot switch wears the side to move's own color too:
+     the playtest caught the active MOVE control rendering blue on
+     the red player's turn; the switch and the strip now agree. */
+  document.querySelectorAll("#actionSeg button").forEach(function(b){
+    if(b.classList.contains("on")){ b.style.background=hex; b.style.color="#fff"; }
+    else { b.style.background=""; b.style.color=""; }
+  });
+  var html='<span class="ssLbl">Base hits</span>', maxH=baseMaxHp();
+  for(var p=0;p<2;p++){
+    html+='<span class="ssSide"><span class="ssLbl">'+badgeName(p)+'</span>';
+    for(var i=0;i<maxH;i++) html+='<span class="ssHit" style="border-color:'+sideHex(p)+(i<(G.baseDamage[p]||0)?';background:'+sideHex(p):'')+'"></span>';
+    html+='</span>';
+  }
+  document.getElementById("ssHits").innerHTML=html;
+  document.getElementById("ssRounds").textContent="Rounds "+MATCH.rounds[0]+"\u2013"+MATCH.rounds[1]+" \u00B7 First to "+(MATCH.roundsToWin||3);
+  var note=document.getElementById("ssNote"), txt="";
+  if(P1.tieNote) txt=P1.tieNote;
+  else if(Date.now()<P1.captionUntil) txt="Ship down. Three base hits take the round.";
+  else if(!G.over){ var left=ROUND_TURN_CAP-(G.turnCount||0); if(left<=5&&left>0) txt=left+" turn"+(left===1?"":"s")+" left this round."; }
+  if(txt){ note.textContent=txt; note.style.display=""; } else note.style.display="none";
+  var avail=!!(P1.lastTurn && (P1.lastTurn.events.length||P1.lastTurn.traces.length));
+  document.getElementById("btnLastTurn").style.display=avail?"":"none";
+  var bl=document.getElementById("btnLastTurnLog"); if(bl) bl.style.display=avail?"":"none";
+}
+function stripStamp(text, color){
+  var st=document.getElementById("ssStamp"); if(!st) return;
+  st.textContent=text; st.style.color=color; st.style.display="inline-block";
+  clearTimeout(P1.stampTimer);
+  P1.stampTimer=setTimeout(function(){ st.style.display="none"; }, 2600);
+}
+
+/* ---------- battle-log stamps: the event lines wear a tag ---------- */
+var _log=log;
+log=function(msg){
+  _log(msg);
+  var lb=document.getElementById("logBox"); if(!lb||!lb.firstChild) return;
+  var cls=null, tag=null;
+  if(/ARMOR! The golden star/.test(msg)){ cls="ssStampSave"; tag="ARMOR SAVE"; }
+  else if(/grabs a golden ARMOR STAR/.test(msg)){ cls="ssStampPrize"; tag="STAR CLAIMED"; }
+  else if(/FORCEFIELD DOWN/.test(msg)||/base is cracked and smoking/.test(msg)||/base is BURNING/.test(msg)||/base BLOWS UP/.test(msg)){ cls="ssStampScore"; tag="BASE HIT"; }
+  if(cls){ var d=lb.firstChild; d.classList.add(cls); var sp=document.createElement("span"); sp.className="ssTag"; sp.textContent=tag; d.insertBefore(sp, d.firstChild); }
+};
+
+/* ---------- event recording for the Last Turn still ---------- */
+function p1Evt(x, y, kind){ if(!MATCH||!G||G.over||(TRY&&TRY.active)) return; P1.evts.push({x:x, y:y, kind:kind}); }
+var _db=damageBase;
+damageBase=function(owner, byPlayer, opts){
+  var before=G ? (G.baseDamage[byPlayer]||0) : 0;
+  var r=_db(owner, byPlayer, opts);
+  if(r && G && byPlayer!==owner){
+    p1Evt(baseCenter(owner).x, baseCenter(owner).y, "basehit");
+    if((G.baseDamage[byPlayer]||0)>before && stripOn()) stripStamp("Base hit!", "#c1271b");
+  }
+  return r;
+};
+var _aa2=armorAbsorb;
+armorAbsorb=function(t){
+  var r=_aa2(t);
+  if(r && t){ p1Evt(t.x, t.y, "save"); if(stripOn()) stripStamp("Armor saved it!", "#2e8b57"); }
+  return r;
+};
+var _cp=checkPrizes;
+checkPrizes=function(u, pts){
+  var takenBefore=G&&G.stars ? G.stars.map(function(s){ return !!(s&&s.taken); }) : [];
+  var prz=G&&G.prisoners ? G.prisoners[u.owner] : null, hadFree=!!(prz&&prz.freed);
+  _cp(u, pts);
+  if(G&&G.stars) for(var i=0;i<G.stars.length;i++){ if(G.stars[i]&&G.stars[i].taken&&!takenBefore[i]){ p1Evt(G.stars[i].x, G.stars[i].y, "prize"); if(stripOn()) stripStamp("Star claimed!", "#b97d10"); } }
+  if(prz && !hadFree && prz.freed) p1Evt(prz.x, prz.y, "prize");
+};
+var _kt=killThing;
+killThing=function(t, why){
+  _kt(t, why);
+  if(t && !t.alive){
+    p1Evt(t.x, t.y, "kill");
+    if(MATCH && CFG && CFG.theme==="space" && !t.turret && t.kind==="ship" && !MATCH.capShown){
+      MATCH.capShown=true; P1.captionUntil=Date.now()+6000; saveMatch();
+      setTimeout(updateScoreStrip, 6150);
+    }
+  }
+};
+
+/* ---------- turn bookkeeping: finalize the still at every turn end ---------- */
+var _af=afterAction;
+afterAction=function(thing, action){
+  if(TRY&&TRY.active){ tryAfterAction(thing, action); return; }
+  if(G && !G._noEnd && MATCH && !G.over){
+    if(action==="move") p1Evt(thing.x, thing.y, "move");
+    else if(action==="shoot") p1Evt(thing.x, thing.y, "shot");
+  }
+  _af(thing, action);
+};
+var _et=endTurn;
+endTurn=function(){
+  if(TRY&&TRY.active) return; // the encounter never passes a turn
+  if(G && MATCH && !G.over) P1.lastTurn={ side:G.turn, traces:G.traces.slice(P1.traceMark), events:P1.evts.slice() };
+  P1.evts=[]; P1.stillOn=false;
+  _et();
+  P1.traceMark=G ? G.traces.length : 0;
+};
+var _sm=startMatch;
+startMatch=function(r2w){
+  P1.lastTurn=null; P1.evts=[]; P1.traceMark=0; P1.stillOn=false; P1.tieNote=null; P1.captionUntil=0;
+  _sm(r2w);
+  P1.traceMark=G ? G.traces.length : 0;
+};
+var _nr=nextRound;
+nextRound=function(replay){
+  P1.tieNote=null; P1.evts=[]; P1.stillOn=false; P1.lastTurn=null;
+  _nr(replay);
+  P1.traceMark=G ? G.traces.length : 0;
+};
+var _rm=resumeMatch;
+resumeMatch=function(){
+  _rm();
+  P1.lastTurn=null; P1.evts=[]; P1.traceMark=G ? G.traces.length : 0; P1.tieNote=null; P1.stillOn=false;
+};
+var _erd=endRoundDraw;
+endRoundDraw=function(why){
+  if(TRY&&TRY.active) return;
+  if(MATCH) P1.tieNote="Round "+MATCH.round+" tied. It replays on a fresh sheet, same round number.";
+  _erd(why);
+};
+var _er=endRound;
+endRound=function(w){
+  if(TRY&&TRY.active) return;
+  P1.tieNote=null;
+  _er(w);
+};
+
+/* ---------- the encounter can never end, save or clear a match ---------- */
+var _bms=buildMatchSave;
+buildMatchSave=function(){ if(TRY&&TRY.active) return null; return _bms(); };
+var _cms=clearMatchSave;
+clearMatchSave=function(){ if(TRY&&TRY.active) return; _cms(); };
+var _ec=evaluateClock;
+evaluateClock=function(){ if(TRY&&TRY.active) return; _ec(); };
+var _em=endMatch;
+endMatch=function(w){ if(TRY&&TRY.active) return; _em(w); };
+var _emd=endMatchDraw;
+endMatchDraw=function(w){ if(TRY&&TRY.active) return; _emd(w); };
+
+/* ---------- HUD + draw hooks ---------- */
+var _uh=updateHUD;
+updateHUD=function(){ _uh(); updateScoreStrip(); };
+var _draw=draw;
+draw=function(){
+  _draw();
+  if(!G || typeof ctx==="undefined" || !ctx) return;
+  ctx.save();
+  if(PRES_ROT){ ctx.translate(FH,0); ctx.rotate(Math.PI/2); }
+  if(P1.stillOn && P1.lastTurn) drawStill(ctx);
+  if(TRY&&TRY.active) drawTryOverlay(ctx);
+  ctx.restore();
+};
+
+/* ---------- Last Turn still ---------- */
+function drawStill(c){
+  var lt=P1.lastTurn; if(!lt) return;
+  lt.traces.forEach(function(tr){
+    c.save(); c.globalAlpha=0.75; c.strokeStyle="rgba(70,70,80,0.9)"; c.lineCap="round"; c.lineJoin="round"; c.lineWidth=tr.width+0.6;
+    if(tr.shot) c.setLineDash([12,6]);
+    c.beginPath(); tr.points.forEach(function(pt,i){ i?c.lineTo(pt.x,pt.y):c.moveTo(pt.x,pt.y); }); c.stroke(); c.restore();
+  });
+  lt.events.forEach(function(ev, i){
+    c.save();
+    c.beginPath(); c.arc(ev.x, ev.y, 14, 0, 6.29);
+    c.fillStyle="rgba(253,253,248,0.92)"; c.fill();
+    c.strokeStyle="rgba(70,70,80,0.9)"; c.lineWidth=2.2; c.stroke();
+    c.fillStyle="#2b2b33"; c.font="700 15px 'Patrick Hand','Chalkboard SE','Comic Sans MS',cursive"; c.textAlign="center"; c.textBaseline="middle";
+    c.fillText(String(i+1), ev.x, ev.y+1);
+    c.restore();
+  });
+  c.save(); c.translate(24, FH*0.5); c.rotate(-Math.PI/2);
+  c.font="24px 'Patrick Hand','Chalkboard SE','Comic Sans MS',cursive"; c.fillStyle="rgba(70,70,80,0.7)"; c.textAlign="center";
+  c.fillText("last turn", 0, 0); c.restore();
+}
+function openStill(){ if(!P1.lastTurn) return; P1.stillOn=true; draw(); }
+function closeStill(){ if(P1.stillOn){ P1.stillOn=false; if(G) draw(); } }
+document.getElementById("btnLastTurn").addEventListener("click", function(){ if(P1.stillOn) closeStill(); else openStill(); });
+var blLog=document.getElementById("btnLastTurnLog");
+if(blLog) blLog.addEventListener("click", function(){ document.getElementById("logModal").classList.remove("open"); openStill(); });
+document.addEventListener("pointerdown", function(e){
+  if(!P1.stillOn) return;
+  if(e.target && e.target.closest && e.target.closest("#btnLastTurn,#btnLastTurnLog")) return;
+  closeStill();
+}, true);
+
+/* ============================================================
+   TRY ONE TURN: the fixed opening. Player first, one ship, one
+   asteroid, clear paper beyond. The enemy is on the sheet but
+   never takes a turn. Aimed rules, whatever the saved control.
+   ============================================================ */
+function tryShip(){ if(!TRY||!G) return null; for(var i=0;i<G.units[0].length;i++) if(G.units[0][i].id===TRY.shipId) return G.units[0][i]; return null; }
+function tryAst(){ return G.obstacles[TRY.astIdx]; }
+function takeSnap(){
+  return { state: JSON.stringify({units:G.units, obstacles:G.obstacles, craters:G.craters, bases:G.bases}),
+           traces: G.traces.slice(), carved: tryAst().carved };
+}
+function applySnap(sn){
+  var s=JSON.parse(sn.state);
+  G.units=s.units; G.obstacles=s.obstacles; G.craters=s.craters; G.bases=s.bases;
+  G.traces=sn.traces.slice(); G.particles=[]; G.stickmen=[]; G.pods=[]; G.anim=null; G.mortarAnim=null; G.selected=null;
+}
+function tryCue(txt){ var el=document.getElementById("tryCue"); if(el) el.textContent=txt; }
+function startTryTurn(){
+  if(TRY&&TRY.active) return;
+  audioInit();
+  var prevCFG=CFG, prevG=G, prevMATCH=MATCH;
+  var prevLog=document.getElementById("logBox").innerHTML;
+  var nc=defaultCfg();
+  nc.theme="space"; nc.mode="1p"; nc.paper="looseleaf"; nc.battlefield="random"; // a drawn sheet: plateCfg stays false, so the fixed opening below is the only geometry on it
+  nc.control="aimed"; nc.turnStructure="fast"; nc.deployment="none"; nc.prizes=false; nc.layout="auto"; nc.boardMirror="drawn";
+  nc.p1.flicker=prevCFG.p1.flicker; nc.p1.medium=prevCFG.p1.medium; nc.p1.color=prevCFG.p1.color;
+  nc.cpu.flicker=prevCFG.p1.flicker; nc.cpu.medium=prevCFG.p1.medium;
+  nc.cpu.color=(prevCFG.mode==="1p"?prevCFG.cpu:prevCFG.p2).color;
+  if(nc.cpu.color===nc.p1.color) nc.cpu.color=(nc.p1.color+1)%PLAYER_COLORS.length;
+  CFG=nc; MATCH=null;
+  MATCH_STYLE=resolveFighterStyle();
+  MATCH_HULLS=resolveMatchHulls();
+  FW=760; FH=1520; MIRROR_THIS_MATCH=false;
+  PRES_ROT=computePresRot(); applyCanvasSize();
+  var ship={ id:"0-try", owner:0, x:380, y:1080, angle:-Math.PI/2, alive:true, kind:"ship", cls:null, hp:CFG.shipHp, mounted:true, onHill:false };
+  var foe1={ id:"1-0", owner:1, x:288, y:352, angle:Math.PI/2, alive:true, kind:"ship", cls:null, hp:CFG.shipHp, mounted:true, onHill:false };
+  var foe2={ id:"1-1", owner:1, x:472, y:352, angle:Math.PI/2, alive:true, kind:"ship", cls:null, hp:CFG.shipHp, mounted:true, onHill:false };
+  var ast={ type:"asteroid", x:380, y:770, r:58, rot:1.1, hp:999, carved:0, points:null, holes:[] };
+  G={ turn:0, phase:"select", action:"move", fastPhase:"move", movedId:null, stickyAction:"move",
+    units:[[ship],[foe1,foe2]], turrets:[[],[]],
+    bases:[{hp:baseMaxHp(), armor:false},{hp:baseMaxHp(), armor:false}],
+    obstacles:[ast], traces:[], craters:[], particles:[], stickmen:[], pods:[], selected:null,
+    over:false, winner:null, reserve:[0,0], editor:null, anim:null, mortarAnim:null, shake:0, flashShield:-1, lastRoll:null, clock:null, draw:false,
+    prodCd:[0,0], turnCount:0, baseDamage:[0,0], sdNote:null, roundEnd:false, roundWinner:null, matchOver:false, mirror:false,
+    stars:null, star:null, prisoners:null };
+  TRY={ active:true, step:"move", shipId:"0-try", astIdx:0, prevCFG:prevCFG, prevG:prevG, prevMATCH:prevMATCH, prevLog:prevLog,
+        ghostT0:Date.now(), ghostDone:false, circleT0:0, snapMove:null, snapShot:null };
+  TRY.snapMove=takeSnap();
+  showView("viewGame");
+  document.getElementById("turnBar").style.display="none";
+  document.getElementById("scoreStrip").style.display="none";
+  document.getElementById("tryBar").style.display="flex";
+  document.getElementById("btnTryRetry").style.display="none";
+  document.getElementById("btnTryOneRound").style.display="none";
+  document.getElementById("btnTryFull").style.display="none";
+  tryCue("Flick this ship forward to move.");
+  applyMoveIcon();
+  setAction("move", true);
+  updateHUD(); draw(); fitBoard();
+  bedTheme="space"; startThemedBed("space");
+}
+function tryFail(msg){
+  document.getElementById("btnTryRetry").style.display="";
+  tryCue(msg);
+  updateHUD(); draw();
+}
+function tryAfterAction(thing, action){
+  var ship=tryShip(); if(!ship){ updateHUD(); draw(); return; }
+  if(TRY.step==="move" && action==="move"){
+    if(!ship.alive){ tryFail("That one crumpled the ship. No harm done: this sheet is for trying."); return; }
+    TRY.snapShot=takeSnap();
+    TRY.step="shoot"; TRY.ghostDone=true;
+    G.fastPhase="shoot"; G.movedId=ship.id; setAction("shoot", true);
+    tryCue("Flick again to leave your mark.");
+    updateHUD(); draw(); return;
+  }
+  if(TRY.step==="shoot" && action==="shoot"){
+    var ast=tryAst();
+    if(ast.carved > (TRY.snapShot ? TRY.snapShot.carved : 0)){
+      TRY.step="done"; TRY.circleT0=Date.now();
+      tryCue("That hole stays for the whole battle.");
+      updateHUD(); draw();
+      setTimeout(function(){ if(TRY&&TRY.active&&TRY.step==="done") showTryExits(); }, 1250);
+      return;
+    }
+    var reach=maxLen(ship, "shoot");
+    var gap=Math.hypot(ast.x-ship.x, ast.y-ship.y)-ast.r;
+    if(gap>reach){
+      applySnap(TRY.snapMove); TRY.step="move"; G.fastPhase="move"; G.movedId=null; setAction("move", true);
+      tryFail("That flight took you too far from the rock. Try the move again.");
+      return;
+    }
+    tryFail("The shot missed the rock. Try that flick again.");
+    return;
+  }
+  updateHUD(); draw();
+}
+function showTryExits(){
+  document.getElementById("btnTryOneRound").style.display="";
+  document.getElementById("btnTryFull").style.display="";
+  document.getElementById("btnTrySkip").textContent="Back to setup";
+}
+function exitTryTurn(){
+  if(!TRY) return;
+  var prevCFG=TRY.prevCFG, prevG=TRY.prevG, prevMATCH=TRY.prevMATCH, prevLog=TRY.prevLog;
+  TRY=null;
+  CFG=prevCFG; G=prevG; MATCH=prevMATCH;
+  document.getElementById("tryBar").style.display="none";
+  document.getElementById("turnBar").style.display="";
+  document.getElementById("btnTryRetry").style.display="none";
+  document.getElementById("btnTryOneRound").style.display="none";
+  document.getElementById("btnTryFull").style.display="none";
+  document.getElementById("btnTrySkip").textContent="Skip";
+  var lb=document.getElementById("logBox"); if(lb && prevLog!=null) lb.innerHTML=prevLog;
+  leaveMatchBed();
+}
+function drawTryOverlay(c){
+  var ship=tryShip(); if(!ship) return;
+  var now=Date.now();
+  var cue = TRY.step==="move" ? "Flick this ship forward to move." : TRY.step==="shoot" ? "Flick again to leave your mark." : "That hole stays for the whole battle.";
+  c.save();
+  c.translate(26, ship.y); c.rotate(-Math.PI/2);
+  c.font="26px 'Patrick Hand','Chalkboard SE','Comic Sans MS',cursive";
+  c.fillStyle="rgba(70,70,80,0.78)"; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(cue, 0, 0);
+  c.restore();
+  if(ship.alive){
+    var pu=0.5+0.5*Math.sin(now/300);
+    c.save();
+    c.strokeStyle=ownerHex(playerCfg(0).color); c.globalAlpha=0.55+0.35*pu; c.lineWidth=3; c.lineCap="round";
+    c.beginPath(); c.arc(ship.x, ship.y, 30+3*pu, 0, 6.29); c.stroke();
+    c.restore();
+  }
+  if(TRY.step==="move" && !TRY.ghostDone && ship.alive){
+    var gt=(now-TRY.ghostT0)/1700;
+    if(gt>=1) TRY.ghostDone=true;
+    else {
+      var gl=130*Math.min(1, gt*1.2), gy=ship.y-gl;
+      c.save();
+      c.strokeStyle="rgba(70,70,80,0.55)"; c.lineWidth=2.4; c.setLineDash([2,7]); c.lineCap="round";
+      c.beginPath(); c.moveTo(ship.x, ship.y); c.lineTo(ship.x, gy); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.arc(ship.x, gy, 11, 0, 6.29); c.stroke();
+      c.restore();
+    }
+  }
+  if(TRY.circleT0){
+    var ast=tryAst(), holeR=Math.max(10, ast.r*0.42*(ast.carved||0));
+    var cp=Math.min(1, (now-TRY.circleT0)/950), rr=(holeR+16)*(0.7+0.3*cp);
+    c.save();
+    c.strokeStyle="rgba(70,70,80,0.9)"; c.lineWidth=2.6; c.lineCap="round";
+    c.beginPath();
+    var steps=Math.max(6, Math.floor(26*cp));
+    for(var i=0;i<=steps;i++){
+      var a=-Math.PI/2 + (i/26)*Math.PI*2*1.08, wob=1+0.05*Math.sin(i*2.7+ast.x);
+      var px=ast.x+Math.cos(a)*rr*wob, py=ast.y+Math.sin(a)*rr*0.92*wob;
+      if(i) c.lineTo(px,py); else c.moveTo(px,py);
+    }
+    c.stroke(); c.restore();
+  }
+}
+document.getElementById("btnTry").addEventListener("click", function(){ startTryTurn(); });
+document.getElementById("btnTrySkip").addEventListener("click", function(){
+  if(!TRY) return;
+  exitTryTurn(); showView("viewSetup"); refreshUI(); refreshResumeUI();
+});
+document.getElementById("btnTryRetry").addEventListener("click", function(){
+  if(!TRY||!TRY.active) return;
+  document.getElementById("btnTryRetry").style.display="none";
+  if(TRY.step==="shoot"){ applySnap(TRY.snapShot); G.fastPhase="shoot"; var s=tryShip(); G.movedId=s?s.id:null; setAction("shoot", true); tryCue("Flick again to leave your mark."); }
+  else if(TRY.step==="move"){ applySnap(TRY.snapMove); G.fastPhase="move"; G.movedId=null; setAction("move", true); tryCue("Flick this ship forward to move."); }
+  updateHUD(); draw();
+});
+document.getElementById("btnTryOneRound").addEventListener("click", function(){
+  if(!TRY) return;
+  exitTryTurn(); CFG.theme="space"; CFG.paper="looseleaf"; refreshUI(); startMatch(1);
+});
+document.getElementById("btnTryFull").addEventListener("click", function(){
+  if(!TRY) return;
+  exitTryTurn(); refreshUI(); startMatch();
+});
+document.getElementById("btnQuit").addEventListener("click", function(){
+  if(TRY&&TRY.active){ exitTryTurn(); refreshUI(); refreshResumeUI(); }
+});
+
+/* debug + test handle (read-only views of the phase-1 state) */
+window.__SS_P1={ P1:P1, getTRY:function(){ return TRY; }, startTryTurn:startTryTurn, exitTryTurn:exitTryTurn, openStill:openStill, closeStill:closeStill, updateScoreStrip:updateScoreStrip };
+})();
+</script>
+
 </body>
 </html>
