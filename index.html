@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4EZLX43MP8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -12,221 +11,180 @@
   gtag('config', 'G-4EZLX43MP8');
 </script>
 <title>Real Sparks Games</title>
-<meta name="description" content="Small, calm games from Real Sparks. Fun, simple, low pressure.">
+<meta name="description" content="Browser games by Matthew Haber: word games, puzzles, a paper flick game and a hex strategy campaign. Play on your own, pass the phone or get happily sidetracked.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://games.realsparks.net/">
 <meta property="og:title" content="Real Sparks Games">
-<meta property="og:description" content="Small, calm games from Real Sparks. Fun, simple, low pressure.">
+<meta property="og:description" content="Browser games by Matthew Haber. Play on your own, pass the phone or get happily sidetracked.">
 <meta property="og:image" content="https://games.realsparks.net/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Real Sparks Games">
-<meta name="twitter:description" content="Small, calm games from Real Sparks. Fun, simple, low pressure.">
-<meta name="twitter:image" content="https://games.realsparks.net/og-image.png">
+<link rel="canonical" href="https://games.realsparks.net/">
 <style>
-  :root{
-    --ink:#1d2733; --soft:#5a6a7a; --card:#ffffff; --bg:#F2EDE3;
-    --accent:#F6CD2D; --accent-ink:#23272F; --line:#D9D2C0;
-  }
+  :root{--ink:#1d2733; --soft:#5a6a7a; --card:#ffffff; --bg:#F2EDE3;
+    --accent:#F6CD2D; --accent-ink:#23272F; --line:#D9D2C0; --link:#775900}
   *{box-sizing:border-box}
   body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.5}
-  header{max-width:880px;margin:0 auto;padding:56px 24px 8px;text-align:center}
+    background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--link)}
+  a:focus-visible,.play:focus-visible,button:focus-visible{outline:3px solid #775900;outline-offset:2px}
+  .rs-nav{background:linear-gradient(180deg,#14181F,#1B2027);color:#F2EDE3}
+  .rs-nav .rs-in{box-sizing:border-box;max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 40px 22px;flex-wrap:wrap}
+  .rs-nav a.rs-logo{display:flex;align-items:center}
+  .rs-nav img.rs-logoimg{height:54px;width:auto;display:block}
+  .rs-links{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+  .rs-links a{color:#F2EDE3;text-decoration:none;font-size:.95rem;letter-spacing:.04em}
+  .rs-links a:hover{color:#F6CD2D}
+  .rs-links a.rs-cur{color:#F6CD2D;font-weight:700}
+  .rs-links a.rs-start{background:var(--accent);color:var(--accent-ink);font-weight:700;padding:9px 18px;border-radius:999px}
+  .rs-links a.rs-start:hover{color:var(--accent-ink);opacity:.92}
+  @media (max-width:680px){.rs-nav .rs-in{padding:20px 22px 22px}.rs-nav img.rs-logoimg{height:44px}.rs-links{gap:18px}}
+  footer{max-width:1160px;margin:56px auto 0;padding:20px 40px 34px;border-top:1px solid var(--line);color:#5a6a7a;font-size:.88rem;line-height:1.7}
+  footer a{color:var(--link)}
+  @media (max-width:680px){footer{padding:20px 22px 34px}}
+
+  header{max-width:1160px;margin:0 auto;padding:44px 40px 4px}
   header h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.6rem;margin:0 0 10px;letter-spacing:.5px}
   header h1 .spark{color:#B8930F}
-  header p{color:var(--soft);font-size:1.1rem;max-width:560px;margin:0 auto}
-  main{max-width:880px;margin:0 auto;padding:32px 24px 16px;
-    display:grid;grid-template-columns:1fr;gap:20px}
-  @media(min-width:640px){main{grid-template-columns:1fr 1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:22px;display:flex;flex-direction:column;gap:12px}
-  .card .top{display:flex;align-items:center;gap:14px}
-  .card img{width:56px;height:56px;border-radius:14px;flex:none}
-  .tw-mark{display:inline-flex;gap:2px;background:linear-gradient(120deg,#2e1a5e,#4b2386 70%,#5c2ea6);padding:9px 8px;border-radius:14px;flex:none;font-family:"Arial Rounded MT Bold","Helvetica Rounded",ui-rounded,sans-serif}
-  .tw-mark i{font-style:normal;width:15px;height:17px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3);box-shadow:inset 0 1px 2px rgba(255,255,255,.35)}
-  .tw-mark .c1{background:#ff5d5d}.tw-mark .cg{background:linear-gradient(180deg,#ffc63f,#f59e0b)}.tw-mark .c3{background:#12b5a5}.tw-mark .c4{background:#3e9be9}.tw-mark .c5{background:#7c5cff}.tw-mark .c6{background:#ff8fab}.tw-mark .fl{transform:scaleX(-1)}
+  header p{color:var(--soft);font-size:1.12rem;max-width:620px;margin:0}
+  header p a{font-weight:600}
+  main{max-width:1160px;margin:0 auto;padding:28px 40px 8px;display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:720px){main{grid-template-columns:1fr 1fr}}
+  @media (max-width:680px){header{padding:32px 22px 4px} main{padding:22px 22px 8px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card-img{display:block;line-height:0}
+  .card-img img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block}
+  .card-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:7px;flex:1}
   .card h2{font-size:1.35rem;margin:0}
-  .card p{color:var(--soft);margin:0;flex:1}
-  .play{align-self:flex-start;background:var(--accent);color:var(--accent-ink);
-    text-decoration:none;font-weight:600;padding:10px 22px;border-radius:999px}
+  .card h2 a{color:var(--ink);text-decoration:none}
+  .card h2 a:hover{text-decoration:underline}
+  .label{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--link)}
+  .invite{margin:0;color:var(--soft);flex:1}
+  .actions{display:flex;align-items:center;gap:18px;margin-top:12px}
+  .play{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:10px 26px;border-radius:999px}
   .play:hover{opacity:.9}
-  .btnrow{display:flex;gap:10px;flex-wrap:wrap}.stores{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.stores .lbl{font-size:.82rem;color:#6B7686;font-weight:600}.store{display:inline-flex;align-items:center;border:1px solid #E0DCD2;border-radius:9px;padding:5px 9px;background:#fff;line-height:0}.store:hover{border-color:#C9C2B4}.store svg{height:18px;width:auto;display:block}
-  .play.alt{background:transparent;color:var(--ink);border:2px solid var(--accent)}
-  footer{max-width:880px;margin:48px auto 0;padding:20px 24px 34px;border-top:1px solid var(--line);text-align:left;color:#8A96A3;font-size:.85rem;line-height:1.7}
-  footer a{color:#8A96A3}
+  .details{font-weight:600}
+  .note{max-width:1160px;margin:0 auto;padding:26px 40px 0}
+  .note blockquote{margin:0;max-width:680px;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.65;color:var(--ink)}
+  .note .sig{font-family:Georgia,serif;font-style:italic;margin-top:12px;color:var(--soft)}
+  .note .closing{margin-top:26px;color:var(--soft);font-size:.95rem}
+  @media (max-width:680px){.note{padding:22px 22px 0}}
 </style>
-  <link rel="canonical" href="https://games.realsparks.net/">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Games by Real Sparks",
-  "itemListElement": [
-    {
-      "@type": "VideoGame",
-      "position": 1,
-      "name": "Popeka!",
-      "url": "https://games.realsparks.net/popeka/",
-      "description": "A relaxing bubble-pop game with 500 levels: tap matching bubbles, clear the board, and unlock new worlds."
-    },
-    {
-      "@type": "VideoGame",
-      "position": 2,
-      "name": "Thrink",
-      "url": "https://games.realsparks.net/thrink/",
-      "description": "A quick, brain-teasing tile puzzle for grown-ups: place tiles, link matching groups of three, and chase chain reactions."
-    },
-    {
-      "@type": "VideoGame",
-      "position": 3,
-      "name": "Scribble Siege",
-      "url": "https://games.realsparks.net/scribble-siege/",
-      "description": "A hand-drawn paper flick game: strategic flick battles on notebook paper across Space, Knights, and Tanks. Land 3 hits on the enemy base to take the round; first to 3 rounds wins."
-    },
-    {
-      "@type": "VideoGame",
-      "position": 4,
-      "name": "Twinnow",
-      "url": "https://games.realsparks.net/twinnow/",
-      "description": "The word game where duplicates die. Build words from a source word's letters against the clock: any word another player also found cancels, only unique words score, and long words pay extra. Play with 2 to 4 players passing one device, or go solo against the computer."
-    },
-    {
-      "@type": "VideoGame",
-      "position": 5,
-      "name": "Breadcrumb",
-      "url": "https://games.realsparks.net/breadcrumb/",
-      "description": "A calm daily link game: start from one article, follow the breadcrumb trail of links to reach the target in as few hops as you can. No timer, ever."
-    },
-    {
-      "@type": "VideoGame",
-      "position": 6,
-      "name": "Xenofront",
-      "url": "https://games.realsparks.net/xenofront/",
-      "description": "A turn-based strategy game of hex warfare: command miniature armies, capture territory, and outsmart the enemy across alien worlds."
-    },
-    {
-      "@type": "VideoGame",
-      "position": 7,
-      "name": "Creature Park",
-      "url": "https://games.realsparks.net/creature-park/",
-      "description": "A learning adventure game for kids: answer questions, earn coins, and collect one-of-a-kind creatures in your own park."
-    },
-    {
-      "@type": "VideoGame",
-      "position": 8,
-      "name": "Starlit Pasture",
-      "url": "https://games.realsparks.net/starlit-pasture/",
-      "description": "The stars have drifted out of their pictures and scattered across the night pasture. Tap to send a ripple through the sky, nudge each star home into its glowing ring, and watch the picture take shape."
-    }
-  ]
-}
-</script>
-<style>.rs-nav{background:linear-gradient(180deg,#14181F,#1B2027);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#F2EDE3}.rs-nav .rs-in{box-sizing:border-box;max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 40px 22px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:54px;width:auto;display:block}.rs-links{display:flex;gap:30px;flex-wrap:wrap}.rs-links a{color:#F2EDE3;text-decoration:none;font-size:.95rem;letter-spacing:.04em}.rs-links a:hover{color:#F6CD2D}@media (max-width:680px){.rs-nav .rs-in{padding:20px 22px 22px}.rs-logoimg{height:44px}.rs-links{gap:18px}}.rs-subnav{background:#23272F;border-top:1px solid rgba(246,205,45,.25);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{box-sizing:border-box;max-width:1160px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(242,237,227,.45);color:#fff}.rs-subnav .rs-cur{color:#F6CD2D;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
 </head>
 <body>
-<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://games.realsparks.net/logo-light.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://realsparks.net/work.html">Work</a><a href="https://games.realsparks.net/">Games</a><a href="https://realsparks.net/contact.html">Contact</a></div></div></nav>
-<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><span class="rs-cur" aria-current="page">All games</span><a href="https://games.realsparks.net/popeka/">Popeka!</a><a href="https://games.realsparks.net/thrink/">Thrink</a><a href="https://games.realsparks.net/twinnow/">Twinnow</a><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/creature-park/">Creature Park</a><a href="https://games.realsparks.net/starlit-pasture/">Starlit Pasture</a></div></nav>
+<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="logo-light.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/" class="rs-cur" aria-current="page">Games</a><a class="rs-start" href="https://realsparks.net/contact.html">Start a project</a></div></div></nav>
 <header>
   <h1>Real Sparks <span class="spark">Games</span></h1>
-  <p>Real Sparks makes small, calm games. Fun, simple, low pressure. Just games that respect your evening.</p>
+  <p>Browser games by <a href="https://realsparks.net/about.html">Matthew Haber</a>. Play on your own, pass the phone or get happily sidetracked.</p>
 </header>
 <main>
   <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/popeka/" aria-label="Popeka!"><img src="https://mphaber.github.io/popeka/icon-512.png" alt="Popeka! icon"></a>
-      <h2><a href="https://games.realsparks.net/popeka/" style="color:inherit;text-decoration:none">Popeka!</a></h2>
-    </div>
-    <p>A relaxing bubble-pop game with 500 levels: tap matching bubbles, clear the board, and unlock new worlds.</p>
-    <div class="btnrow">
-      <a class="play" href="https://mphaber.github.io/popeka/">Play</a>
-      <a class="play alt" href="https://www.youtube.com/watch?v=pkRV5AP27ac" target="_blank" rel="noopener">Trailer</a>
-    </div>
-    <div class="stores"><span class="lbl">Also on</span><a class="store" href="https://realsparks.itch.io/popeka" aria-label="Popeka! on itch.io"><svg viewBox="0 0 56 18" aria-hidden="true"><text x="0" y="14" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#3F4653">itch<tspan fill="#FA5C5C">.io</tspan></text></svg></a><a class="store" href="https://www.gamepix.com/play/popeka" aria-label="Popeka! on GamePix"><svg viewBox="0 0 94 18" aria-hidden="true"><defs><linearGradient id="gpxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37D67A"/><stop offset="1" stop-color="#1E88E5"/></linearGradient></defs><path d="M2 1 L13 9 L2 17 Z" fill="url(#gpxg)"/><text x="18" y="13.5" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3F4653">GamePix</text></svg></a></div>
-  </section>
-  <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/thrink/" aria-label="Thrink"><img src="https://mphaber.github.io/chain-placement/icon-512.png" alt="Thrink icon"></a>
-      <h2><a href="https://games.realsparks.net/thrink/" style="color:inherit;text-decoration:none">Thrink</a></h2>
-    </div>
-    <p>A quick, brain-teasing tile puzzle for grown-ups: place tiles, link matching groups of three, and chase chain reactions.</p>
-    <div class="btnrow">
-      <a class="play" href="https://games.realsparks.net/thrink/play/">Play</a>
-      <a class="play alt" href="https://youtube.com/shorts/F5y8G8paWeA" target="_blank" rel="noopener">Trailer</a>
-    </div>
-    <div class="stores"><span class="lbl">Also on</span><a class="store" href="https://realsparks.itch.io/thrink" aria-label="Thrink on itch.io"><svg viewBox="0 0 56 18" aria-hidden="true"><text x="0" y="14" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#3F4653">itch<tspan fill="#FA5C5C">.io</tspan></text></svg></a><a class="store" href="https://www.gamepix.com/play/thrink" aria-label="Thrink on GamePix"><svg viewBox="0 0 94 18" aria-hidden="true"><defs><linearGradient id="gpxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37D67A"/><stop offset="1" stop-color="#1E88E5"/></linearGradient></defs><path d="M2 1 L13 9 L2 17 Z" fill="url(#gpxg)"/><text x="18" y="13.5" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3F4653">GamePix</text></svg></a></div>
-  </section>
-  <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/twinnow/"><img src="https://games.realsparks.net/twinnow/icon-512.png" alt="Twinnow icon"></a>
-      <h2><a href="https://games.realsparks.net/twinnow/" style="color:inherit;text-decoration:none">Twinnow</a></h2>
-    </div>
-    <p>The word game where duplicates die. Build words from a source word's letters against the clock: any word another player also found cancels, only unique words score, and long words pay extra. Play with 2 to 4 players passing one device, or go solo against the computer.</p>
-    <div class="btnrow">
-      <a class="play" href="https://games.realsparks.net/twinnow/play/">Play</a>
-      <a class="play alt" href="https://youtube.com/shorts/0nFdVO2tK00" target="_blank" rel="noopener">Trailer</a>
-    </div>
-    <div class="stores"><span class="lbl">Also on</span><a class="store" href="https://realsparks.itch.io/twinnow" aria-label="Twinnow on itch.io"><svg viewBox="0 0 56 18" aria-hidden="true"><text x="0" y="14" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#3F4653">itch<tspan fill="#FA5C5C">.io</tspan></text></svg></a><a class="store" href="https://www.gamepix.com/play/twinnow" aria-label="Twinnow on GamePix"><svg viewBox="0 0 94 18" aria-hidden="true"><defs><linearGradient id="gpxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37D67A"/><stop offset="1" stop-color="#1E88E5"/></linearGradient></defs><path d="M2 1 L13 9 L2 17 Z" fill="url(#gpxg)"/><text x="18" y="13.5" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3F4653">GamePix</text></svg></a></div>
-  </section>
-  <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/scribble-siege/" aria-label="Scribble Siege"><img src="https://games.realsparks.net/scribble-siege/icon-512.png" alt="Scribble Siege icon"></a>
-      <h2><a href="https://games.realsparks.net/scribble-siege/" style="color:inherit;text-decoration:none">Scribble Siege</a></h2>
-    </div>
-    <p>A hand-drawn paper flick game: flick fighters across the page in Space, Knights, and Tanks battles, and destroy the enemy base in 3 hits.</p>
-    <div class="btnrow">
-      <a class="play" href="https://games.realsparks.net/scribble-siege/play/">Play</a>
-      <a class="play alt" href="https://youtu.be/NKVIS-Os9gQ" target="_blank" rel="noopener">Trailer</a>
-    </div>
-    <div class="stores"><span class="lbl">Also on</span><a class="store" href="https://realsparks.itch.io/scribble-siege" aria-label="Scribble Siege on itch.io"><svg viewBox="0 0 56 18" aria-hidden="true"><text x="0" y="14" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#3F4653">itch<tspan fill="#FA5C5C">.io</tspan></text></svg></a><a class="store" href="https://www.gamepix.com/play/scribble-siege" aria-label="Scribble Siege on GamePix"><svg viewBox="0 0 94 18" aria-hidden="true"><defs><linearGradient id="gpxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37D67A"/><stop offset="1" stop-color="#1E88E5"/></linearGradient></defs><path d="M2 1 L13 9 L2 17 Z" fill="url(#gpxg)"/><text x="18" y="13.5" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3F4653">GamePix</text></svg></a></div>
-  </section>
-  <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/breadcrumb/" aria-label="Breadcrumb"><img src="https://games.realsparks.net/breadcrumb/icon-512.png" alt="Breadcrumb icon"></a>
-      <h2><a href="https://games.realsparks.net/breadcrumb/" style="color:inherit;text-decoration:none">Breadcrumb</a></h2>
-    </div>
-    <p>A calm daily link game: start from one article, follow the breadcrumb trail of links to reach the target in as few hops as you can. No timer, ever.</p>
-    <div class="btnrow">
-      <a class="play" href="https://games.realsparks.net/breadcrumb/play/">Play</a>
-      <a class="play alt" href="https://www.youtube.com/watch?v=NUetEyY0Zcg" target="_blank" rel="noopener">Trailer</a>
-    </div>
-    <div class="stores"><span class="lbl">Also on</span><a class="store" href="https://realsparks.itch.io/breadcrumb" aria-label="Breadcrumb on itch.io"><svg viewBox="0 0 56 18" aria-hidden="true"><text x="0" y="14" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#3F4653">itch<tspan fill="#FA5C5C">.io</tspan></text></svg></a></div>
-  </section>
-  <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/xenofront/" aria-label="Xenofront"><img src="https://games.realsparks.net/xenofront/icon-512.png" alt="Xenofront icon"></a>
-      <h2><a href="https://games.realsparks.net/xenofront/" style="color:inherit;text-decoration:none">Xenofront</a></h2>
-    </div>
-    <p>A turn-based strategy game of hex warfare: command miniature armies, capture territory, and outsmart the enemy across alien worlds.</p>
-    <a class="play" href="https://games.realsparks.net/xenofront/play/">Play</a>
-  </section>
-  <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/creature-park/" aria-label="Creature Park"><img src="https://games.realsparks.net/creature-park/icon-512.png" alt="Creature Park icon"></a>
-      <h2><a href="https://games.realsparks.net/creature-park/" style="color:inherit;text-decoration:none">Creature Park</a></h2>
-    </div>
-    <p>A learning adventure game for kids: answer questions, earn coins, and collect one-of-a-kind creatures in your own park.</p>
-    <div class="btnrow">
-      <a class="play" href="https://games.realsparks.net/creature-park/play/">Play</a>
-      <a class="play alt" href="https://games.realsparks.net/creature-park/">Trailer</a>
+    <a class="card-img" href="https://games.realsparks.net/twinnow/" aria-label="Twinnow details"><img src="twinnow/card.jpg" alt="Twinnow reveal screen showing two players’ word lists side by side" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/twinnow/">Twinnow</a></h2>
+      <p class="label">Word game · 1–4 players</p>
+      <p class="invite">Find a word nobody else did. If you both wrote it down, it’s gone.</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/twinnow/play/" aria-label="Play Twinnow">Play</a>
+        <a class="details" href="https://games.realsparks.net/twinnow/" aria-label="Twinnow details">Details</a>
+      </div>
     </div>
   </section>
   <section class="card">
-    <div class="top">
-      <a href="https://games.realsparks.net/starlit-pasture/" aria-label="Starlit Pasture"><img src="https://games.realsparks.net/starlit-pasture/logo-mark.svg" alt="Starlit Pasture icon"></a>
-      <h2><a href="https://games.realsparks.net/starlit-pasture/" style="color:inherit;text-decoration:none">Starlit Pasture</a></h2>
+    <a class="card-img" href="https://games.realsparks.net/starlit-pasture/" aria-label="Starlit Pasture details"><img src="starlit-pasture/card.jpg" alt="Starlit Pasture night sky with glowing stars and their target rings" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/starlit-pasture/">Starlit Pasture</a></h2>
+      <p class="label">Star puzzle · Nightly sky</p>
+      <p class="invite">Can you guide two stars home with a single ripple?</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/starlit-pasture/play/" aria-label="Play Starlit Pasture">Play</a>
+        <a class="details" href="https://games.realsparks.net/starlit-pasture/" aria-label="Starlit Pasture details">Details</a>
+      </div>
     </div>
-    <p>The stars have drifted out of their pictures and scattered across the night pasture. Tap to send a ripple through the sky, nudge each star home into its glowing ring, and watch the picture take shape.</p>
-    <div class="btnrow">
-      <a class="play" href="https://games.realsparks.net/starlit-pasture/play/">Play</a>
-      <a class="play alt" href="https://youtube.com/shorts/2PYehl5-V_k" target="_blank" rel="noopener">Trailer</a>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/scribble-siege/" aria-label="Scribble Siege details"><img src="scribble-siege/card.jpg" alt="A Scribble Siege knights battle in progress on notebook paper" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a></h2>
+      <p class="label">Paper flick game · Three themes</p>
+      <p class="invite">Flick a piece across the notebook and see where it bounces.</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/scribble-siege/play/" aria-label="Play Scribble Siege">Play</a>
+        <a class="details" href="https://games.realsparks.net/scribble-siege/" aria-label="Scribble Siege details">Details</a>
+      </div>
     </div>
-    <div class="stores"><span class="lbl">Also on</span><a class="store" href="https://realsparks.itch.io/starlit-pasture" aria-label="Starlit Pasture on itch.io"><svg viewBox="0 0 56 18" aria-hidden="true"><text x="0" y="14" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#3F4653">itch<tspan fill="#FA5C5C">.io</tspan></text></svg></a><a class="store" href="https://www.gamepix.com/play/starlit-pasture" aria-label="Starlit Pasture on GamePix"><svg viewBox="0 0 94 18" aria-hidden="true"><defs><linearGradient id="gpxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37D67A"/><stop offset="1" stop-color="#1E88E5"/></linearGradient></defs><path d="M2 1 L13 9 L2 17 Z" fill="url(#gpxg)"/><text x="18" y="13.5" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3F4653">GamePix</text></svg></a></div>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/breadcrumb/" aria-label="Breadcrumb details"><img src="breadcrumb/card.jpg" alt="A Breadcrumb daily puzzle showing a start article and a target article" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a></h2>
+      <p class="label">Daily puzzle · No timer</p>
+      <p class="invite">How would you get from Whale to Mermaid using only Wikipedia links?</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/breadcrumb/play/" aria-label="Play Breadcrumb">Play</a>
+        <a class="details" href="https://games.realsparks.net/breadcrumb/" aria-label="Breadcrumb details">Details</a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/popeka/" aria-label="Popeka! details"><img src="popeka/card.jpg" alt="A Popeka! board full of colorful bubbles just before a move" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/popeka/">Popeka!</a></h2>
+      <p class="label">Bubble puzzle · 500 levels</p>
+      <p class="invite">Pop a group of matching bubbles and see what falls into place.</p>
+      <div class="actions">
+        <a class="play" href="https://mphaber.github.io/popeka/" aria-label="Play Popeka!">Play</a>
+        <a class="details" href="https://games.realsparks.net/popeka/" aria-label="Popeka! details">Details</a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/thrink/" aria-label="Thrink details"><img src="thrink/card.jpg" alt="The Thrink opening challenge board: five squares will make a 4, only one makes an 8" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/thrink/">Thrink</a></h2>
+      <p class="label">Tile puzzle · Daily or free play</p>
+      <p class="invite">Several moves make a four. Can you spot the one that makes an eight?</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/thrink/play/" aria-label="Play Thrink">Play</a>
+        <a class="details" href="https://games.realsparks.net/thrink/" aria-label="Thrink details">Details</a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/creature-park/" aria-label="Creature Park details"><img src="creature-park/card.jpg" alt="Creatures playing in the park in Creature Park" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/creature-park/">Creature Park</a></h2>
+      <p class="label">Learning game · For kids</p>
+      <p class="invite">Answer questions, earn coins and meet the next creature in your park.</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/creature-park/play/" aria-label="Play Creature Park">Play</a>
+        <a class="details" href="https://games.realsparks.net/creature-park/" aria-label="Creature Park details">Details</a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/xenofront/" aria-label="Xenofront details"><img src="xenofront/card.jpg" alt="A Xenofront hex map at the start of a turn" width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/xenofront/">Xenofront</a></h2>
+      <p class="label">Turn-based strategy · Campaign</p>
+      <p class="invite">Lead your drone squad across a hex map where every choice of terrain matters.</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/xenofront/play/" aria-label="Play Xenofront">Play</a>
+        <a class="details" href="https://games.realsparks.net/xenofront/" aria-label="Xenofront details">Details</a>
+      </div>
+    </div>
   </section>
 </main>
+<section class="note" aria-label="A note from Matthew Haber">
+  <blockquote>
+    <p>I gave Twinnow a timer. I left it out of Breadcrumb. Ten seconds left to find a word nobody else thought of? That’s fun. Ten seconds left to finish reading about dugongs on your way to mermaids? That seems a little rude.</p>
+  </blockquote>
+  <p class="sig">Matthew Haber</p>
+  <p class="closing">Games that respect your evening.</p>
+</section>
 <footer>
   Real Sparks / Games by Matthew Haber / &copy; 2026 Real Sparks. All rights reserved.<br>
-  <a href="https://realsparks.net/about.html">About Real Sparks</a> · <a href="https://games.realsparks.net/sitemap.html">Sitemap</a><div style="display:flex;gap:8px;margin-top:6px;align-items:center"><a href="https://realsparks.itch.io" target="_blank" rel="noopener" aria-label="Real Sparks on itch.io" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FA5C5C"/><rect x="3.6" y="8.6" width="15.9" height="6.5" rx="3.1" fill="#ffffff"/><rect x="6.3" y="10.1" width="1.5" height="3.6" fill="#FA5C5C"/><rect x="5.2" y="11.1" width="3.8" height="1.5" fill="#FA5C5C"/><circle cx="15.6" cy="10.8" r="0.95" fill="#FA5C5C"/><circle cx="17.3" cy="12.7" r="0.95" fill="#FA5C5C"/></svg></a><a href="https://www.youtube.com/@Realsparksgames" target="_blank" rel="noopener" aria-label="Real Sparks on YouTube" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FF0000"/><path d="M10.1 8.6 L16 12 L10.1 15.4 Z" fill="#ffffff"/></svg></a><a href="https://www.linkedin.com/company/realsparks/" target="_blank" rel="noopener" aria-label="Real Sparks on LinkedIn" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#0A66C2"/><text x="12" y="16.9" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">in</text></svg></a><a href="https://bsky.app/profile/realsparksgames.bsky.social" target="_blank" rel="noopener" aria-label="Real Sparks on Bluesky" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#0285FF"/><g transform="translate(4,4) scale(0.6667)"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.048 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026" fill="#ffffff"/></g></svg></a><a href="https://www.reddit.com/user/realsparksgames/" target="_blank" rel="noopener" aria-label="Real Sparks on Reddit" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#FF4500"/><g transform="translate(4.5,4.5) scale(0.625)"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z" fill="#ffffff"/></g></svg></a><a href="https://www.facebook.com/realsparksgames/" target="_blank" rel="noopener" aria-label="Real Sparks on Facebook" style="text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#1877F2"/><g transform="translate(4.5,4.5) scale(0.625)"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 17.99 24 12.073z" fill="#ffffff"/></g></svg></a></div>
+  <a href="https://realsparks.net/about.html">About Real Sparks</a> &middot; <a href="https://games.realsparks.net/sitemap.html">Sitemap</a><br>
+  <a href="https://realsparks.itch.io" target="_blank" rel="noopener">itch.io</a> &middot; <a href="https://www.youtube.com/@Realsparksgames" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://www.linkedin.com/company/realsparks/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://bsky.app/profile/realsparksgames.bsky.social" target="_blank" rel="noopener">Bluesky</a> &middot; <a href="https://www.reddit.com/user/realsparksgames/" target="_blank" rel="noopener">Reddit</a> &middot; <a href="https://www.facebook.com/realsparksgames/" target="_blank" rel="noopener">Facebook</a>
 </footer>
 </body>
 </html>

@@ -1,0 +1,151 @@
+{
+  "updated": "2026-12-15",
+  "games": [
+    {
+      "title": "Twinnow",
+      "slug": "twinnow",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/twinnow/play/",
+      "detail_url": "https://games.realsparks.net/twinnow/",
+      "approved_image": "twinnow/card.jpg",
+      "label": "Word game · 1–4 players",
+      "invitation": "Find a word nobody else did. If you both wrote it down, it’s gone.",
+      "trailer": "https://www.youtube.com/watch?v=0nFdVO2tK00",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/twinnow"
+        },
+        {
+          "name": "GamePix",
+          "url": "https://www.gamepix.com/play/twinnow"
+        }
+      ]
+    },
+    {
+      "title": "Starlit Pasture",
+      "slug": "starlit-pasture",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/starlit-pasture/play/",
+      "detail_url": "https://games.realsparks.net/starlit-pasture/",
+      "approved_image": "starlit-pasture/card.jpg",
+      "label": "Star puzzle · Nightly sky",
+      "invitation": "Can you guide two stars home with a single ripple?",
+      "trailer": "https://www.youtube.com/watch?v=2PYehl5-V_k",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/starlit-pasture"
+        },
+        {
+          "name": "GamePix",
+          "url": "https://www.gamepix.com/play/starlit-pasture"
+        }
+      ]
+    },
+    {
+      "title": "Scribble Siege",
+      "slug": "scribble-siege",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/scribble-siege/play/",
+      "detail_url": "https://games.realsparks.net/scribble-siege/",
+      "approved_image": "scribble-siege/card.jpg",
+      "label": "Paper flick game · Three themes",
+      "invitation": "Flick a piece across the notebook and see where it bounces.",
+      "trailer": "https://www.youtube.com/watch?v=NKVIS-Os9gQ",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/scribble-siege"
+        },
+        {
+          "name": "GamePix",
+          "url": "https://www.gamepix.com/play/scribble-siege"
+        }
+      ]
+    },
+    {
+      "title": "Breadcrumb",
+      "slug": "breadcrumb",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/breadcrumb/play/",
+      "detail_url": "https://games.realsparks.net/breadcrumb/",
+      "approved_image": "breadcrumb/card.jpg",
+      "label": "Daily puzzle · No timer",
+      "invitation": "How would you get from Whale to Mermaid using only Wikipedia links?",
+      "trailer": "https://www.youtube.com/watch?v=NUetEyY0Zcg",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/breadcrumb"
+        }
+      ]
+    },
+    {
+      "title": "Popeka!",
+      "slug": "popeka",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://mphaber.github.io/popeka/",
+      "detail_url": "https://games.realsparks.net/popeka/",
+      "approved_image": "popeka/card.jpg",
+      "label": "Bubble puzzle · 500 levels",
+      "invitation": "Pop a group of matching bubbles and see what falls into place.",
+      "trailer": "https://www.youtube.com/watch?v=pkRV5AP27ac",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/popeka"
+        },
+        {
+          "name": "GamePix",
+          "url": "https://www.gamepix.com/play/popeka"
+        }
+      ]
+    },
+    {
+      "title": "Thrink",
+      "slug": "thrink",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/thrink/play/",
+      "detail_url": "https://games.realsparks.net/thrink/",
+      "approved_image": "thrink/card.jpg",
+      "label": "Tile puzzle · Daily or free play",
+      "invitation": "Several moves make a four. Can you spot the one that makes an eight?",
+      "trailer": "https://www.youtube.com/watch?v=F5y8G8paWeA",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/thrink"
+        },
+        {
+          "name": "GamePix",
+          "url": "https://www.gamepix.com/play/thrink"
+        }
+      ]
+    },
+    {
+      "title": "Creature Park",
+      "slug": "creature-park",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/creature-park/play/",
+      "detail_url": "https://games.realsparks.net/creature-park/",
+      "approved_image": "creature-park/card.jpg",
+      "label": "Learning game · For kids",
+      "invitation": "Answer questions, earn coins and meet the next creature in your park.",
+      "trailer": "trailer.mp4",
+      "platforms": []
+    },
+    {
+      "title": "Xenofront",
+      "slug": "xenofront",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/xenofront/play/",
+      "detail_url": "https://games.realsparks.net/xenofront/",
+      "approved_image": "xenofront/card.jpg",
+      "label": "Turn-based strategy · Campaign",
+      "invitation": "Lead your drone squad across a hex map where every choice of terrain matters.",
+      "trailer": null,
+      "platforms": []
+    }
+  ]
+}
