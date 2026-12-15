@@ -292,6 +292,10 @@
   .hook-line{position:relative; margin:10px 0 0; color:#EAF4EC; font-style:italic; font-size:15px;}
   .hook-line[hidden]{display:none;}
   .win-route{display:flex; flex-wrap:wrap; gap:5px; align-items:center; justify-content:center; margin:10px 0 2px;}
+  .win-route-label{margin:10px 0 0; text-align:center; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+  .win-route-label + .win-route{margin-top:4px;}
+  .win-duo{margin:8px 0 0; text-align:center; font-style:italic; color:var(--ink-soft); font-size:14px;}
+  #levelsPanel .levels-head{position:sticky; top:0; background:var(--card); z-index:2; padding:2px 0 6px;}
   .win-stop{background:#EFE3BC; border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:4px 10px; font-size:13.5px; cursor:pointer; font-family:inherit;}
   .win-stop.last{background:var(--gold-soft); border-color:var(--gold-soft); font-weight:600;}
   .win-route-sep{color:var(--ink-soft); font-size:12px;}
@@ -597,7 +601,11 @@
     <button class="win-close" type="button" id="winCloseBtn" aria-label="Close">×</button>
     <svg class="x-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M4 4 L26 26 M26 4 L4 26" stroke="#BE3A2B" stroke-width="3.4" stroke-linecap="round"/></svg>
     <p class="arrived-word">You arrived.</p>
+    <p class="win-route-label" id="winRoute1Label" hidden></p>
     <div class="win-route" id="winRoute" aria-label="The route you took"></div>
+    <p class="win-route-label" id="winRoute2Label" hidden></p>
+    <div class="win-route" id="winRoute2"></div>
+    <p class="win-duo" id="winDuoLine" hidden></p>
     <p class="win-congrats" id="winCongrats"></p>
     <div class="stars" id="winStars"></div>
     <p class="win-meta" id="winMeta"></p>
@@ -954,6 +962,7 @@
       streak: { count: 0, lastDate: null },
       practice: null,
       levels: {},
+      challenges: {},
       level: null,
       seen: {},
       settings: { style: "casual", music: "off", sound: true, view: "article" }
@@ -968,6 +977,7 @@
       if (!s.history) s.history = {};
       if (!s.streak) s.streak = { count: 0, lastDate: null };
       if (!s.levels) s.levels = {};
+      if (!s.challenges) s.challenges = {};
       if (!s.seen) s.seen = {};
       if (!s.settings) s.settings = { style: "casual" };
       if (typeof s.settings.sound !== "boolean") s.settings.sound = true;
@@ -1007,6 +1017,8 @@
   var finishKind = null; /* null | "exact" | "close" */
   var closeArticle = null; /* the close-enough article a close finish landed on */
   var altRun = false; /* a Find another way side trip is on stage */
+  var challenge = false; /* a dated shared wander, unranked, today untouched */
+  var challengeKey = null; /* the date key the challenge replays */
   var altBanned = null; /* the article the side trip must not use */
   var pendingAltBan = null; /* the article the win panel is offering to ban */
   var admiring = null; /* an article being admired read-only after a finish */
@@ -1027,6 +1039,7 @@
    "dailyBtn","resultBtn","winBackdrop","winCloseBtn","winCongrats","winFact","winAdmireBtn",
    "levelsPanel","levelsList","levelsProgress","historyLine","exitPracticeBtn","settingsPanel","settingsBtn",
    "hookLine","admireBar","admireText","admireBackBtn","seeNote","winRoute","winAltLine","winAltBtn","levelsCloseBtn","levelsBackdrop",
+   "winRoute1Label","winRoute2","winRoute2Label","winDuoLine",
    "coachCard","coachKicker","coachText","coachSkipBtn","coachTodayBtn","coachLevelsBtn",
    "viaPill","banPill","viaNote",
    "styleCasualBtn","styleRankedBtn","styleNote",
@@ -1050,6 +1063,7 @@
   function activePair(){
     if (mode === "practice") return TUTORIAL_PAIR;
     if (mode === "level") return LEVELS[levelIndex];
+    if (challenge) return PAIRS[dailyPairIndex(challengeKey)];
     var d = ensureDaily();
     return PAIRS[d.pairIndex];
   }
@@ -1090,7 +1104,7 @@
 
   function renderHeader(){
     var pair = activePair();
-    els.dateLine.textContent = prettyDate(todayKey());
+    els.dateLine.textContent = prettyDate(challenge ? challengeKey : todayKey());
     els.startName.textContent = pair.start;
     els.targetName.textContent = pair.target;
     els.targetNote.hidden = !pair.targetNote;
@@ -1114,10 +1128,12 @@
         els.starPill.textContent = "Finish for a star";
       }
     }
-    els.practiceBanner.classList.toggle("show", mode === "level");
+    els.practiceBanner.classList.toggle("show", mode === "level" || challenge);
     if (mode === "level"){
       els.modeBannerText.textContent = "Level " + (levelIndex + 1) + " of " + LEVELS.length + " · " + pair.start + " to " + pair.target
         + (pair.via ? " · Waypoint level" : "") + (pair.banned ? " · Banned-word level" : "");
+    } else if (challenge){
+      els.modeBannerText.textContent = "A shared wander from " + prettyDate(challengeKey) + " · unranked, and today stays untouched";
     }
     els.viaPill.hidden = !pair.via;
     if (pair.via){
@@ -1656,7 +1672,7 @@
     closeArticle = null;
     hideCloseOffer();
     viaChimed = false;
-    runRanked = playStyle() === "ranked";
+    runRanked = challenge ? false : playStyle() === "ranked";
     hideWin();
     persistProgress();
     renderHeader();
@@ -1667,7 +1683,7 @@
     /* A Find another way side trip never writes over the real
        wander's saved progress; it keeps its own small record when
        it finishes (see recordFinish). */
-    if (altRun) return;
+    if (altRun || challenge) return;
     if (mode === "daily"){
       var d = ensureDaily();
       d.path = currentPath.slice();
@@ -1702,6 +1718,16 @@
       var ak = activePair().start + "|" + activePair().target;
       var aprev = state.altRoutes[ak];
       if (!aprev || hops() < aprev.hops) state.altRoutes[ak] = { hops: hops(), path: currentPath.slice() };
+      saveState();
+      return;
+    }
+    if (challenge){
+      /* A shared wander keeps only its own souvenir: no history
+         entry, no streak, no stars. Today is exactly as it was. */
+      if (!state.challenges) state.challenges = {};
+      var ck = challengeKey;
+      var cprev = state.challenges[ck];
+      if (!cprev || hops() < cprev.hops) state.challenges[ck] = { hops: hops(), path: currentPath.slice() };
       saveState();
       return;
     }
@@ -1790,12 +1816,23 @@
     var n = hops();
     var q = "Can you get from " + pair.start + " to " + pair.target + " in " + n + (n === 1 ? " link?" : " links?");
     var meta;
+    var link = PLAY_URL;
     if (mode === "level") meta = "Breadcrumb · Level " + (levelIndex + 1);
     else if (mode === "practice") meta = "Breadcrumb · Practice";
-    else meta = "Breadcrumb · " + shortDate(todayKey());
+    else {
+      /* A daily share names its date, and the link carries that
+         date with it: opened the same day it is today's wander;
+         opened later it replays that pair as an unranked shared
+         challenge and leaves the visitor's today untouched. The
+         visitor lands on the host the sharer played on, because
+         saves never travel between hosts. */
+      var dk = challenge ? challengeKey : todayKey();
+      meta = "Breadcrumb · " + shortDate(dk);
+      link = PLAY_URL + "?d=" + dk;
+    }
     if (altRun) meta += " · another way";
     if (finishKind === "close") meta += " · close enough";
-    return { q: q, meta: meta };
+    return { q: q, meta: meta, link: link };
   }
 
   function resetAlt(){ altRun = false; altBanned = null; pendingAltBan = null; }
@@ -1907,6 +1944,12 @@
          instead of sending the player back to a completed daily. */
       winAltAction = ensureDaily().finished ? "levels" : "daily";
       els.winPracticeBtn.textContent = ensureDaily().finished ? "Try the levels" : "Play today's wander";
+    } else if (challenge){
+      els.winMeta.textContent = "A shared wander from " + prettyDate(challengeKey) + ", played as an unranked challenge. Today's streak and result are exactly as they were.";
+      label = "Breadcrumb " + challengeKey;
+      els.winNextBtn.hidden = true;
+      winAltAction = "daily";
+      els.winPracticeBtn.textContent = "Play today's wander";
     } else {
       els.winMeta.textContent = runRanked
         ? hopWord + ", par " + pair.par + ". Ranked finish. Come back tomorrow for a new wander, or try the levels any time."
@@ -1919,7 +1962,7 @@
       els.winPracticeBtn.textContent = "Try the levels";
     }
     var sp = shareParts();
-    els.shareText.textContent = sp.q + "\n" + sp.meta + "\n" + PLAY_URL;
+    els.shareText.textContent = sp.q + "\n" + sp.meta + "\n" + sp.link;
     if (finishKind === "close"){
       els.winMeta.textContent = "You reached " + closeArticle + ", and the exact target was " + pair.target + ". " + els.winMeta.textContent;
     }
@@ -1947,20 +1990,60 @@
     /* The route the player actually took, kept as a souvenir above
        the result line. Each stop can be admired read-only; the win
        itself is already recorded and cannot be undone from here. */
-    els.winRoute.innerHTML = "";
-    currentPath.forEach(function(t, i){
-      if (i){
-        var ar = document.createElement("span");
-        ar.className = "win-route-sep"; ar.textContent = "→";
-        els.winRoute.appendChild(ar);
+    function buildRouteChips(container, path){
+      container.innerHTML = "";
+      path.forEach(function(t, i){
+        if (i){
+          var ar = document.createElement("span");
+          ar.className = "win-route-sep"; ar.textContent = "→";
+          container.appendChild(ar);
+        }
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "win-stop" + (i === path.length - 1 ? " last" : "");
+        chip.textContent = t;
+        chip.addEventListener("click", function(){ applyAudioSession(); admireStop(t); });
+        container.appendChild(chip);
+      });
+    }
+    buildRouteChips(els.winRoute, currentPath);
+    /* Two routes on one private card: when this pair also has a
+       Find another way souvenir (or this finish IS the side trip),
+       show both journeys, labeled, with the one fact that makes
+       the pair of them memorable. The official result never
+       changes: the first route keeps its score and its streak
+       credit, even when the second route is shorter. */
+    var duoOther = null, duoOtherIsFirst = false;
+    if (mode !== "practice" && finishKind === "exact"){
+      if (altRun){
+        var orig = null;
+        if (challenge){ orig = (state.challenges && state.challenges[challengeKey]) ? state.challenges[challengeKey].path : null; }
+        else if (mode === "daily" && state.daily && state.daily.finished) orig = state.daily.path;
+        else if (mode === "level" && state.level && state.level.index === levelIndex && state.level.finished) orig = state.level.path;
+        if (orig && orig.join("|") !== currentPath.join("|")){ duoOther = orig; duoOtherIsFirst = true; }
+      } else {
+        var altRec = state.altRoutes ? state.altRoutes[pair.start + "|" + pair.target] : null;
+        if (altRec && altRec.path && altRec.path.join("|") !== currentPath.join("|")) duoOther = altRec.path;
       }
-      var chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "win-stop" + (i === currentPath.length - 1 ? " last" : "");
-      chip.textContent = t;
-      chip.addEventListener("click", function(){ applyAudioSession(); admireStop(t); });
-      els.winRoute.appendChild(chip);
-    });
+    }
+    if (duoOther){
+      els.winRoute1Label.hidden = false;
+      els.winRoute1Label.textContent = duoOtherIsFirst ? "Another way" : "My first route";
+      els.winRoute2Label.hidden = false;
+      els.winRoute2Label.textContent = duoOtherIsFirst ? "My first route" : "Another way";
+      buildRouteChips(els.winRoute2, duoOther);
+      var midA = currentPath.slice(1, -1), midB = duoOther.slice(1, -1);
+      var shared = midA.filter(function(t){ return midB.indexOf(t) !== -1; });
+      els.winDuoLine.hidden = false;
+      els.winDuoLine.textContent = shared.length === 0
+        ? "Two routes, no shared stops in between."
+        : "Two routes, sharing " + shared.join(", ") + " in between.";
+    } else {
+      els.winRoute1Label.hidden = true;
+      els.winRoute2Label.hidden = true;
+      els.winRoute2.innerHTML = "";
+      els.winDuoLine.hidden = true;
+    }
     /* Find another way: offered only when the verified snapshot
        holds a shortest route avoiding the article the player
        arrived through. The original result stays exactly as is. */
@@ -2018,7 +2101,34 @@
     finishKind = null; closeArticle = null; return false;
   }
 
+  function resetChallenge(){ challenge = false; challengeKey = null; }
+
+  /* A dated share link replays that day's pair as an unranked
+     shared challenge. It starts fresh on every open, keeps only
+     its own souvenir, and never touches today's saved wander,
+     history, or streak. */
+  function startChallenge(key){
+    challenge = true;
+    challengeKey = key;
+    mode = "daily";
+    var pair = PAIRS[dailyPairIndex(key)];
+    currentPath = [pair.start];
+    finished = false;
+    finishKind = null; closeArticle = null;
+    runRanked = false;
+    hideWin(); hideCloseOffer();
+    resetAlt(); resetAdmire();
+    els.levelsPanel.classList.remove("show");
+    els.levelsBackdrop.classList.remove("show");
+    els.settingsPanel.classList.remove("show");
+    viaChimed = false;
+    renderHeader();
+    refreshMusic();
+    loadCurrent();
+  }
+
   function startDaily(){
+    resetChallenge();
     mode = "daily";
     var d = ensureDaily();
     currentPath = (d.path && d.path.length) ? d.path.slice() : [PAIRS[d.pairIndex].start];
@@ -2037,6 +2147,7 @@
   }
 
   function startPractice(){
+    resetChallenge();
     mode = "practice";
     var p = state.practice;
     if (p && p.path && p.path.length && p.path[0] === TUTORIAL_PAIR.start){
@@ -2063,6 +2174,7 @@
   }
 
   function startLevel(idx){
+    resetChallenge();
     mode = "level";
     levelIndex = idx;
     var lv = state.level;
@@ -2202,6 +2314,7 @@
     applyAudioSession();
     if (mode === "level"){ hideWin(); toggleLevelsPanel(true); }
     else if (winAltAction === "levels"){ hideWin(); toggleLevelsPanel(true); }
+    else if (winAltAction === "daily"){ startDaily(); }
     else if (mode === "practice"){ startDaily(); }
     else { startPractice(); }
   });
@@ -2293,7 +2406,7 @@
          player has. The invitation and the link travel as separate
          fields so each app presents them its own way, and the text
          matches the copied result exactly. */
-      navigator.share({ title: "Breadcrumb", text: sp.q + "\n" + sp.meta, url: PLAY_URL }).then(function(){
+      navigator.share({ title: "Breadcrumb", text: sp.q + "\n" + sp.meta, url: sp.link }).then(function(){
         els.copiedNote.textContent = "Shared. Thanks for spreading the word.";
       }).catch(function(){ /* the player closed the sheet; nothing to say */ });
     } else {
@@ -2351,11 +2464,22 @@
     startLevel: function(i){ startLevel(i); },
     startPractice: function(){ startPractice(); },
     startDaily: function(){ startDaily(); },
+    startChallenge: function(k){ startChallenge(k); },
+    getChallenge: function(){ return { challenge: challenge, key: challengeKey }; },
     setStyle: function(s){ setStyle(s); }
   };
 
   ensureDaily();
-  startDaily();
+  var bootChallenge = null;
+  try{
+    var dm = /[?&]d=(\d{4})-(\d{2})-(\d{2})(?:[&#]|$)/.exec(location.search || "");
+    if (dm){
+      var cand = dm[1] + "-" + dm[2] + "-" + dm[3];
+      var probe = new Date(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3]));
+      if (dateKeyLocal(probe) === cand && cand < todayKey()) bootChallenge = cand;
+    }
+  }catch(e){ /* a malformed link just opens today's wander */ }
+  if (bootChallenge) startChallenge(bootChallenge); else startDaily();
 })();
 </script>
 </body>
