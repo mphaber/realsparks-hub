@@ -209,6 +209,13 @@
       }
       .stat .k { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); line-height: 1.3; }
       .stat .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; margin-top: auto; }
+      /* Phase 4: while a chain challenge runs, the strip is a practice
+         strip: the score cell widens to hold "Start N - Earned +M", the
+         Turns cell steps aside, and the real Best is labeled by mode so
+         a practice score never sits beside an unlabeled record. */
+      .stats.practice #statScoreCell { grid-column: span 2; }
+      .stats.practice #statTurnsCell { display: none; }
+      .stats.practice #statScore { font-size: 15px; white-space: nowrap; }
 
       /* Tile queue: a tray-toned panel in board language. The Shuffle
          control lives in the panel's footer row, under a dashed bronze
@@ -1062,6 +1069,7 @@
         .stat { padding: 4px 4px 5px; }
         .stat .k { font-size: 10px; }
         .stat .v { font-size: 18px; line-height: 1.2; }
+        .stats.practice #statScore { font-size: 13px; }
         .queue { height: 124px; padding: 8px 10px; margin-bottom: 5px; }
         .queue .now-label, .queue .next-label { margin-bottom: 3px; font-size: 10px; }
         .mini-tile.now { width: 46px; height: 46px; font-size: 20px; }
@@ -1085,7 +1093,7 @@
   </head>
   <body class="at-entrance">
 <nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://games.realsparks.net/logo.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/">Games</a><a href="https://www.linkedin.com/in/matthewhaber/" target="_blank" rel="noopener">LinkedIn</a></div></div></nav>
-<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><a class="rs-all" href="https://games.realsparks.net/">All games</a><a href="https://games.realsparks.net/popeka/">Popeka!</a><span class="rs-cur" aria-current="page">Thrink</span><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a><a href="https://games.realsparks.net/abutlas/">Abutlas</a><a href="https://games.realsparks.net/creature-park/">Creature Park</a></div></nav>
+<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><a class="rs-all" href="https://games.realsparks.net/">All games</a><a href="https://games.realsparks.net/popeka/">Popeka!</a><span class="rs-cur" aria-current="page">Thrink</span><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a><a href="https://games.realsparks.net/creature-park/">Creature Park</a></div></nav>
     <div id="entrance">
       <div class="ent-field" id="entField" aria-hidden="true"></div>
       <div class="ent-main">
@@ -1160,11 +1168,11 @@
         </button>
       </div>
 
-      <section class="stats" aria-label="Game statistics">
-        <div class="stat"><div class="k">Score</div><div class="v" id="statScore">0</div></div>
-        <div class="stat"><div class="k">Best</div><div class="v" id="statBest">0</div></div>
+      <section class="stats" id="statsBar" aria-label="Game statistics">
+        <div class="stat" id="statScoreCell"><div class="k" id="statScoreK">Score</div><div class="v" id="statScore">0</div></div>
+        <div class="stat"><div class="k" id="statBestK">Best</div><div class="v" id="statBest">0</div></div>
         <div class="stat"><div class="k">Highest tile</div><div class="v" id="statHigh">–</div></div>
-        <div class="stat"><div class="k">Turns</div><div class="v" id="statTurns">0</div></div>
+        <div class="stat" id="statTurnsCell"><div class="k">Turns</div><div class="v" id="statTurns">0</div></div>
       </section>
 
       <div class="queue-strip" id="queueStrip" aria-hidden="true">
@@ -1782,6 +1790,9 @@
           "4": document.getElementById("bagBadge4"),
           "8": document.getElementById("bagBadge8")
         },
+        statsBar: document.getElementById("statsBar"),
+        statScoreK: document.getElementById("statScoreK"),
+        statBestK: document.getElementById("statBestK"),
         statScore: document.getElementById("statScore"),
         statBest: document.getElementById("statBest"),
         statHigh: document.getElementById("statHigh"),
@@ -2305,7 +2316,26 @@
         qsShuffleEl.innerHTML = pips;
       }
       function renderStats() {
-        el.statScore.textContent = fmt(score);
+        /* Phase 4: during a chain challenge the strip speaks practice,
+           never records: the score cell reads "Start N - Earned +M"
+           under a Practice label, and the player's real Best is labeled
+           with its mode ("Daily best") so the practice score can never
+           be mistaken for a record that failed to save. Leaving the
+           challenge restores the ordinary strip exactly. (The separator
+           is a middle dot in the string itself.) */
+        var ch = (typeof challenge !== "undefined" && challenge) ? challenge : null;
+        if (ch) {
+          var chDef = CHALLENGE_ROUNDS[ch.round - 1];
+          el.statsBar.classList.add("practice");
+          el.statScoreK.textContent = "Practice";
+          el.statScore.textContent = "Start " + fmt(chDef.score) + " · Earned +" + fmt(score - chDef.score);
+          el.statBestK.textContent = mode === "daily" ? "Daily best" : "Free Play best";
+        } else {
+          el.statsBar.classList.remove("practice");
+          el.statScoreK.textContent = "Score";
+          el.statScore.textContent = fmt(score);
+          el.statBestK.textContent = "Best";
+        }
         el.statBest.textContent = fmt(best[mode]);
         el.statHigh.textContent = highest > 0 ? fmt(highest) : "–";
         el.statTurns.textContent = String(turns);
