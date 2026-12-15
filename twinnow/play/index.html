@@ -318,6 +318,8 @@
   .revfoot .ghostbtn{flex:0 0 104px; width:auto;}
   .revfoot .bigbtn{flex:1 1 auto; width:auto;}
   .wrow .pts{margin-left:auto;}
+  .wrow .w{min-width:0; overflow:hidden; text-overflow:ellipsis;}
+  .wrow .tag, .wrow .btag{flex:none;}
   .wrow .btag{font-size:11px; font-weight:800; color:var(--violet); white-space:nowrap;}
   .wrow .btag.gold{color:#b97a0f;}
   .wrow.best{background:#fdf3d0; border-radius:6px;}
@@ -456,6 +458,7 @@
         <div id="customWrap" style="display:none; margin-top:7px">
           <input type="text" id="customSrc" maxlength="40" placeholder="Your word or phrase, 9+ letters" autocomplete="off">
         </div>
+        <p class="hint">One rule for everyone: the starting word itself does not count, for you or the computer. In scrambled play it is marked at the reveal.</p>
         <p class="err" id="setupErr"></p>
         </div>
       </div>
@@ -796,7 +799,7 @@ var CPU_PERSONAS = {
   sharp: {name:"Sterling", style:"hunts the long words and digs deeper"}
 };
 function cpuWordList(src, level){
-  var valid = allValidWords(src);
+  var valid = allValidWords(src).filter(function(w){ return w !== sourceKeyOf(src); });
   valid.sort(function(a,b){
     var ra = COMMON_RANK.has(a) ? COMMON_RANK.get(a) : 100000 + a.length;
     var rb = COMMON_RANK.has(b) ? COMMON_RANK.get(b) : 100000 + b.length;
@@ -1118,6 +1121,7 @@ $("entryForm").addEventListener("submit", function(e){
   e.preventDefault();
   var inp = $("wordInput");
   var raw = (inp.value || "").trim().toLowerCase();
+  if (S.arrange === "inorder" && raw === sourceKeyOf(M.source)){ turnMsg("That's the starting word. Find another."); sfx("buzz"); shakeTiles(null); focusWordInput(); return; }
   if (!raw){ focusWordInput(); return; }
   if (/[^a-z]/.test(raw)){ turnMsg("Letters only, please."); sfx("buzz"); shakeTiles(null); focusWordInput(); return; }
   if (raw.length < 3){ turnMsg("Too short. Words need 3 or more letters."); sfx("buzz"); shakeTiles(null); focusWordInput(); return; }
@@ -1166,6 +1170,7 @@ function computeReveal(){
   });
   var results = M.players.map(function(p, i){
     var entries = (M.lists[i] || []).map(function(w){
+      if (w === sourceKeyOf(M.source)) return {w:w, status:"bad", src:true, pts:0};
       if (!dict.has(w)) return {w:w, status:"bad", pts:0};
       if (seen[w] > 1) return {w:w, status:"dup", pts:0};
       return {w:w, status:"ok", pts:scoreFor(w.length)};
@@ -1361,9 +1366,9 @@ function renderReveal(instant){
         row.title = disp(e.w) + ": " + e.w.length + " letters, " + e.pts + " points";
         map.ok.push(row);
       } else {
-        if (e.pick){ var pt = document.createElement("span"); pt.className = "btag"; pt.textContent = "Secret pick"; row.appendChild(pt); }
+        if (e.pick && !e.src){ var pt = document.createElement("span"); pt.className = "btag"; pt.textContent = "Secret pick"; row.appendChild(pt); }
         var tag = document.createElement("span"); tag.className = "tag";
-        tag.textContent = (e.status === "dup") ? "Twin!" : "not a word";
+        tag.textContent = (e.status === "dup") ? "Twin!" : (e.src ? "starting word" : "not a word");
         row.appendChild(tag);
         if (e.status === "dup"){
           var others = [];
@@ -1371,7 +1376,7 @@ function renderReveal(instant){
           row.title = disp(e.w) + ": a twin, also on " + (others.length === 1 ? possessive(others[0]) + " list" : "the lists of " + joinNames(others.map(function(n){ return n === "You" ? "you" : n; })));
           map.dup[e.w] = row;
         } else {
-          row.title = disp(e.w) + ": not in the " + dictName + " dictionary";
+          row.title = e.src ? (disp(e.w) + ": the starting word does not count") : (disp(e.w) + ": not in the " + dictName + " dictionary");
           map.bad.push(row);
         }
       }
@@ -1486,6 +1491,7 @@ function possessive(name){
   return /s$/i.test(name) ? name + "'" : name + "'s";
 }
 function disp(w){ return String(w).toUpperCase(); }
+function sourceKeyOf(src){ return String(src).toLowerCase().replace(/[^a-z]/g, ""); }
 function joinNames(names){
   if (names.length <= 1) return names.join("");
   if (names.length === 2) return names.join(" and ");
