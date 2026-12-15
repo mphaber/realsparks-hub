@@ -1308,7 +1308,7 @@ function showWin(){
   var bel2 = el('ss-win-best');
   if(prevRip !== undefined && pulsesUsed > prevRip){
     bel2.style.display = '';
-    bel2.textContent = 'Best here: ' + prevRip + (prevRip === 1 ? ' ripple.' : ' ripples.');
+    bel2.textContent = 'Standard best: ' + prevRip + (prevRip === 1 ? ' ripple.' : ' ripples.');
   } else {
     bel2.style.display = 'none';
     bel2.textContent = '';
@@ -1975,13 +1975,13 @@ function buildLevelGrid(){
             bestSpan.appendChild(ring);
           }
           var bt = document.createElement('span');
-          bt.textContent = 'best ' + br;
+          bt.textContent = 'standard ' + br;
           bestSpan.appendChild(bt);
           if(save.deep[String(i)] !== undefined){
             var dp = document.createElement('span');
             dp.className = 'ss-lvl-deep';
             var mdb = save.deepBestRipples[i];
-            dp.textContent = mdb !== undefined ? '\u00B7 Deep best ' + mdb : '\u00B7 Deep';
+            dp.textContent = mdb !== undefined ? '\u00B7 Deep ' + mdb : '\u00B7 Deep';
             bestSpan.appendChild(dp);
           }
           b.appendChild(bestSpan);
@@ -2118,9 +2118,9 @@ function buildGallery(){
           tring.innerHTML = '<svg width="10" height="10" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.2" fill="none" stroke-width="2"/></svg>';
           tunit.appendChild(tring);
         }
-        tunit.appendChild(document.createTextNode('best ' + br));
+        tunit.appendChild(document.createTextNode('standard ' + br));
         var tdb = save.deepBestRipples[i];
-        if(save.deep[String(i)] !== undefined && tdb !== undefined){ tunit.appendChild(document.createTextNode(' \u00B7 deep best ' + tdb)); }
+        if(save.deep[String(i)] !== undefined && tdb !== undefined){ tunit.appendChild(document.createTextNode(' \u00B7 deep ' + tdb)); }
         st.appendChild(tunit);
       }
     } else {
@@ -2168,14 +2168,14 @@ function showGalleryDetail(i){
       var best = document.createElement('p');
       best.className = 'ss-detail-best';
       var gk = graceKind(i, br);
-      best.textContent = 'Best here: ' + br + (br === 1 ? ' ripple' : ' ripples') + (gk ? ', a ' + gk + ' ring.' : '.');
+      best.textContent = 'Standard best: ' + br + (br === 1 ? ' ripple' : ' ripples') + (gk ? ', a ' + gk + ' ring.' : '.');
       d.appendChild(best);
     }
     var dbr2 = save.deepBestRipples[i];
     if(save.deep[String(i)] !== undefined && dbr2 !== undefined){
       var dbp2 = document.createElement('p');
       dbp2.className = 'ss-detail-best';
-      dbp2.textContent = 'Deep Sky best: ' + dbr2 + (dbr2 === 1 ? ' ripple.' : ' ripples.');
+      dbp2.textContent = 'Deep best: ' + dbr2 + (dbr2 === 1 ? ' ripple.' : ' ripples.');
       d.appendChild(dbp2);
     }
     if(save.deep[String(i)] === undefined){
@@ -2762,13 +2762,8 @@ function ssRenderWinBests(){
   var sb = save.bestRipples[key], db = save.deepBestRipples[key];
   function frag(label, v){ return label + ': ' + v + (v === 1 ? ' ripple' : ' ripples'); }
   var parts = [];
-  if(deepMode){
-    if(db !== undefined) parts.push(frag('Deep Sky best', db));
-    if(sb !== undefined) parts.push(frag('Best here', sb));
-  } else {
-    if(sb !== undefined) parts.push(frag('Best here', sb));
-    if(db !== undefined) parts.push(frag('Deep Sky best', db));
-  }
+  if(sb !== undefined) parts.push(frag('Standard best', sb));
+  if(db !== undefined) parts.push(frag('Deep best', db));
   if(parts.length){ bel.style.display = ''; bel.textContent = parts.join(' \u00B7 ') + '.'; }
   else { bel.style.display = 'none'; bel.textContent = ''; }
 }
