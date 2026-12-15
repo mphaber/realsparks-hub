@@ -1058,7 +1058,8 @@ html.ss-av560 #lengthRow .chip{min-height:32px;padding:3px 10px;}
       <h2>Paper</h2>
       <select id="paperSel" aria-label="Paper surface"></select>
       <div id="paperExtra"></div>
-      <h2>Ships</h2>
+      <div id="themePanel"></div>
+      <h2 id="shipsLbl">Ships</h2>
       <select id="fighterSel" aria-label="Fighter style"></select>
       <h2 id="motherLbl">Mothership</h2>
       <select id="motherSel" aria-label="Mothership style"></select>
@@ -1069,7 +1070,7 @@ html.ss-av560 #lengthRow .chip{min-height:32px;padding:3px 10px;}
     <div class="row" id="recordRow" style="display:none;margin-top:8px;"><span class="small" id="recordText"></span></div>
     <div class="row entActions">
       <button class="btn primary big" id="btnStart" style="flex:1 1 240px;">Play!</button>
-      <button class="btn big" id="btnTry" style="flex:0 1 auto;">Try one turn</button>
+      <button class="btn big" id="btnTry" style="flex:0 1 auto;">Try Space</button>
       <button class="btn big" id="btnRandom" style="flex:0 1 auto;"><span aria-hidden="true"><svg class="uiIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.6"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.25" fill="currentColor" stroke="none"/></svg></span><span>Random</span></button>
       <button class="btn big" id="btnVariants" style="flex:0 1 auto;">Variants</button>
     </div>
@@ -2356,11 +2357,11 @@ var PAPERS=[
 ];
 var CONSTRUCTION_COLORS=["#f2b8c6","#a8d5a2","#a9c7ec","#f7e08a","#e8a87c","#cdb4e0"];
 var PRESETS={
-  classic:{label:"Classic", desc:"The standard game exactly as designed: Move + Shoot turns, forcefield, tunneling, wrap in Space.", cfg:{defense:"player", obstacle:"tunnel", deployment:"all", friendly:"partial", shipHp:1, spaceBase:"forcefield"}},
-  ramming:{label:"Ramming", desc:"One flick moves you AND attacks what it crosses (Tanks folk style).", cfg:{turnStructure:"ramming"}},
-  competitive:{label:"Competitive", desc:"Pure skill, standard switches. (Shared tools are the house rule everywhere now.)", cfg:{sameTools:true}},
-  hardcore:{label:"Hardcore", desc:"No reinforcements — every fighter you lose is gone for good. The harsh original game.", cfg:{deployment:"none"}},
-  launchbay:{label:"Launch Bay", desc:"Start with about half your force; launch the rest as turn actions.", cfg:{deployment:"launchbay"}}
+  classic:{label:"Classic", desc:"The standard game: Move + Shoot turns, player-fired defenses, tunneling, build replacements, partial friendly fire, forcefield in Space.", cfg:{turnStructure:"fast", siege:true, prizes:true, defense:"player", obstacle:"tunnel", deployment:"produce", friendly:"partial", shipHp:1, spaceBase:"forcefield", edge:"wrap"}},
+  ramming:{label:"Ramming", desc:"One flick only: move to hit. What your path crosses takes the collision. There is no separate shot.", cfg:{turnStructure:"ramming"}},
+  competitive:{label:"Competitive", desc:"Standard rule switches, shared tools on. Keeps your theme, players, paper, battlefield, fighter count, tank mix, flick control, layout and CPU level.", cfg:{sameTools:true}},
+  hardcore:{label:"Hardcore", desc:"No replacements: every fighter you lose is gone for good. Defenses are a separate choice (No turrets turns those off).", cfg:{deployment:"none"}},
+  launchbay:{label:"Launch Bay", desc:"Start with about half your force on the sheet; launch the rest from reserve, one per turn action, until the reserve runs out.", cfg:{deployment:"launchbay"}}
 };
 
 /* ---------- Config (the full variation menu) ---------- */
@@ -2384,7 +2385,7 @@ CFG = defaultCfg();
 function applyPreset(key){
   CFG.preset=key;
   var base=defaultCfg();
-  for(var k in base){ if(k!=="mode"&&k!=="theme"&&k!=="paper"&&k!=="p1"&&k!=="p2"&&k!=="cpu"&&k!=="control"&&k!=="fighterCount"&&k!=="layout"&&k!=="cpuDiff"&&k!=="battlefield"&&k!=="constructionColor"&&k!=="tankMix"&&k!=="lunch"&&k!=="lunchCustom") CFG[k]=base[k]; }
+  for(var k in base){ if(k!=="preset"&&k!=="mode"&&k!=="theme"&&k!=="paper"&&k!=="p1"&&k!=="p2"&&k!=="cpu"&&k!=="control"&&k!=="fighterCount"&&k!=="layout"&&k!=="cpuDiff"&&k!=="battlefield"&&k!=="constructionColor"&&k!=="tankMix"&&k!=="lunch"&&k!=="lunchCustom") CFG[k]=base[k]; }
   CFG.sameTools=false;
   var c = PRESETS[key].cfg;
   for(var k2 in c) CFG[k2]=c[k2];
@@ -2530,11 +2531,11 @@ function renderVariants(){
   }
   var g=document.createElement("div"); g.className="grid vSwitchStart"; g.style.marginTop="8px";
   var c1=document.createElement("div"), c2=document.createElement("div");
-  c1.appendChild(selRow("Turn structure","turnStructure",[["fast","Move + Shoot (default)"],["classic","Classic"],["ramming","Ramming"]]));
+  c1.appendChild(selRow("Turn structure","turnStructure",[["fast","Move + Shoot (default)"],["classic","One flick: move or shoot"],["ramming","Ramming"]]));
   (function(){
     var w=document.createElement("div");
     var l=document.createElement("label"); l.className="lbl"; l.textContent="Siege Momentum"; w.appendChild(l);
-    w.appendChild(chipRow([{v:true,t:ICO.swords+" On (default)"},{v:false,t:"Off — classic"}], CFG.siege, function(v){ CFG.siege=v; }));
+    w.appendChild(chipRow([{v:true,t:ICO.swords+" On (default)"},{v:false,t:"Off"}], CFG.siege, function(v){ CFG.siege=v; }));
  c1.appendChild(w);
   })();
   (function(){
@@ -2655,7 +2656,7 @@ function pickRoll(a){ return a[Math.floor(Math.random()*a.length)]; }
 var ROLL_PAPER_NAMES={looseleaf:"looseleaf", graph:"graph paper", plain:"plain paper", construction:"construction paper", ripped:"ripped paper", newspaper:"old newspaper", comic:"newspaper + comic strip"};
 function rollSummaryText(){
   var parts=[
-    CFG.turnStructure==="fast" ? "Move + Shoot turns" : CFG.turnStructure==="classic" ? "Classic turns" : "Ramming turns",
+    CFG.turnStructure==="fast" ? "Move + Shoot turns" : CFG.turnStructure==="classic" ? "One-flick turns" : "Ramming turns",
     {tunnel:"tunneling obstacles", block:"blocking obstacles", destroy:"destructible obstacles"}[CFG.obstacle],
     {wrap:"wrap edges", off:"deadly page edges", stop:"stop-at-edge"}[CFG.edge],
     {partial:"partial friendly fire", full:"full friendly fire", none:"no friendly fire"}[CFG.friendly],
@@ -3948,7 +3949,7 @@ function updateHUD(){
     } else tf.style.display="none";
   }
   var mc=document.getElementById("matchCard");
-  mc.innerHTML = "<b>"+CFG.theme.toUpperCase()+"</b> · "+PRESETS[CFG.preset].label+" · "+CFG.control+" flicks<br>"+
+  mc.innerHTML = "<b>"+CFG.theme.toUpperCase()+"</b> · "+((PRESETS[CFG.preset]||{}).label||(CFG.preset==="random"?"Random rules":"Custom"))+" · "+CFG.control+" flicks<br>"+
     "Turn: "+CFG.turnStructure+" · FF: "+CFG.friendly+" · Edge: "+CFG.edge+"<br>"+
     "Shared tools: "+CFG.p1.flicker+" flicker · "+CFG.p1.medium+" traces — both sides, only the colors differ"+
     (CFG.theme==="space" ? "<br>"+MOVE_ICONS.space+" Fighter style: <b>"+FIGHTER_STYLE_NAMES[MATCH_STYLE]+"</b>"+((SETTINGS.fighterStyle||"rotate")==="rotate"?" (rotating — change it in Variants)":"") : "")+
@@ -7144,7 +7145,7 @@ function damageBase(owner, byPlayer, opts){
   if(byPlayer===owner && CFG.friendly!=="full"){ log(playerName(byPlayer)+"'s own base is safe from their own fire (Partial friendly fire)."); return false; }
   if(CFG.theme==="tanks" && G.bases[owner].armor && !opts.mortar){
     G.bases[owner].armor=false; SFX.thunk(); haptic([30,40,30]);
-    log("[[ico:bag]] Sandbags absorb the cannon hit on "+playerName(owner)+"'s bunker! Mortars would have skipped them…");
+    log("[[ico:bag]] Sandbags absorbed it \u00B7 0/3. The bunker is unharmed; mortars skip the sandbags.");
     spawnBoom(baseCenter(owner).x, baseCenter(owner).y, false);
     noteBaseHit(owner);
     return true;
@@ -7155,9 +7156,9 @@ function damageBase(owner, byPlayer, opts){
   if(byPlayer!==owner) G.baseDamage[byPlayer]++; // sudden-death tally: a landed base hit (a shield pop counts — the forcefield IS hit 1)
   noteBaseHit(owner);
   if(wasShield){ G.flashShield=owner; SFX.shield(); setTimeout(function(){ G.flashShield=-1; draw(); },450);
-    log("[[ico:shield]] FORCEFIELD DOWN! "+playerName(owner)+"'s mothership is naked now."); }
+    log(CFG.spaceBase==="extra" ? (G.bases[owner].hp>=3 ? "[[ico:shield]] Shield weakened \u00B7 1/4. The extra shield still stands." : "[[ico:shield]] Shield down \u00B7 2/4. Two hits left on the mothership.") : "[[ico:shield]] Shield down \u00B7 1/3. The mothership is open now."); }
   else if(G.bases[owner].hp===2){ SFX.boom(false); log("[[ico:burst]] Hit! "+playerName(owner)+"'s base is cracked and smoking. (2 hits left)"); }
-  else if(G.bases[owner].hp===1){ SFX.boom(false); log("[[ico:fire]] Hit! "+playerName(owner)+"'s base is BURNING. One more hit ends it!"); }
+  else if(G.bases[owner].hp===1){ SFX.boom(false); log("[[ico:fire]] "+(CFG.theme==="space"&&CFG.spaceBase==="extra" ? "One hit left \u00B7 3/4." : "One hit left \u00B7 2/3.")+" "+playerName(owner)+"'s base is BURNING."); }
   var bc=baseCenter(owner);
   spawnBoom(bc.x, bc.y, G.bases[owner].hp<=0);
   spawnFireball(bc.x, bc.y, G.bases[owner].hp<=0); // FEEL PASS: every base hit opens with the fireball too — the killing blow gets the big one
@@ -8417,8 +8418,8 @@ function rammingHits(mover, end){
 function startEditor(){
   G.editor={ mode:CFG.battlefield, stampType: defaultStampType(), stampSize:44, drawing:null, pts:[] };
   var hintEl=document.getElementById("hintLine"); if(hintEl) hintEl.innerHTML =
-    CFG.battlefield==="stamps" ? ICO.diamond+" <b>Setup mode:</b> pick a stamp below the paper, tap the middle zone to place it. Tap a placed stamp to rotate it. When happy, press <b>Done — start!</b>" :
-    ICO.sketch+" <b>Setup mode:</b> draw closed shapes in the middle zone — they fill in as obstacles. Press <b>Done — start!</b> when happy.";
+    CFG.battlefield==="stamps" ? ICO.diamond+" <b>Setup mode:</b> pick a stamp below the paper, tap the middle zone to place it. Tap a placed stamp to rotate it. When happy, press <b>Done: start!</b>" :
+    ICO.sketch+" <b>Setup mode:</b> draw closed shapes in the middle zone — they fill in as obstacles. Press <b>Done: start!</b> when happy.";
   showEditorBar();
   fitBoard(); // the editor bar takes a row of the stage — the board refits around it
   draw();
@@ -8445,7 +8446,7 @@ function showEditorBar(){
   }
   var clear=document.createElement("button"); clear.className="btn small"; clear.innerHTML=ICO.trash+" Clear field";
   clear.addEventListener("click", function(){ G.obstacles=[]; draw(); saveMatch(); });
-  var done=document.createElement("button"); done.className="btn small primary"; done.textContent="Done — start! →"; done.style.marginLeft="8px";
+  var done=document.createElement("button"); done.className="btn small primary"; done.textContent="Done: start! →"; done.style.marginLeft="8px";
   done.addEventListener("click", finishEditor);
   bar.appendChild(clear); bar.appendChild(done);
   document.getElementById("editorSlot").appendChild(bar);
@@ -8956,7 +8957,7 @@ var PC={targets:[], traces:[], hits:0, thing:{x:380,y:820,angle:-1.57,alive:true
    at the fighter's NEW shot range (maxLen ship shoot = 172, the 40%
    tuning) so practice matches real play; Knights and Tanks practice
    keeps the legacy 430 cap exactly as before. */
-function practiceCap(){ return CFG.theme==="space" ? maxLen({kind:"ship"},"shoot") : 430; }
+function practiceCap(){ return CFG.theme==="space" ? maxLen({kind:"ship"},"shoot") : CFG.theme==="knights" ? 350 : 430; }
 var cvP=document.getElementById("cvP"), ctxP=cvP.getContext("2d");
 function practiceReset(){
   var keepW=FW, keepH=FH; FW=760; FH=960; // PRACTICE SHEET SIZE: the sheet is its own 760x960 (see practiceDraw) — placement is figured on THAT size, never on whatever field the last match used (a plate match, and since FIELD UNIFICATION every face-layout match, leaves FH=1520 behind; figuring the ship and targets on it would put them off the practice sheet entirely)
@@ -9114,7 +9115,7 @@ if(lenFull) lenFull.addEventListener("click", function(){ audioInit(); setLen(fa
 if(lenOne) lenOne.addEventListener("click", function(){ audioInit(); setLen(true); });
 
 /* ---------- the score strip ---------- */
-function stripOn(){ return !!(G && MATCH && CFG && CFG.theme==="space" && !(TRY&&TRY.active) && !G.editor); }
+function stripOn(){ return !!(G && MATCH && CFG && !(TRY&&TRY.active) && !G.editor); }
 function sideHex(p){ return PLAYER_COLORS[playerCfg(p).color].hex; }
 function phaseName(){
   if(G.matchOver) return "Match over";
@@ -9496,7 +9497,7 @@ document.getElementById("btnTryRetry").addEventListener("click", function(){
 });
 document.getElementById("btnTryOneRound").addEventListener("click", function(){
   if(!TRY) return;
-  exitTryTurn(); CFG.theme="space"; CFG.paper="looseleaf"; refreshUI(); startMatch(1);
+  exitTryTurn(); refreshUI(); startMatch(1);
 });
 document.getElementById("btnTryFull").addEventListener("click", function(){
   if(!TRY) return;
@@ -9511,5 +9512,1134 @@ window.__SS_P1={ P1:P1, getTRY:function(){ return TRY; }, startTryTurn:startTryT
 })();
 </script>
 
+<!-- CONSISTENCY PASS BLOCK -->
+<script>
+/* ============================================================
+   CONSISTENCY PASS: Dec 15, 2026 playtest (preview build).
+   One resolved-settings source feeds setup, the strip, Help,
+   the Match Card, Resume and Rematch. Next-match settings are
+   kept apart from a saved game and from practice. Everything
+   here wraps the game's own functions; no balance, physics,
+   art or save-key changes. Version: consistency-2026-12-15.
+   ============================================================ */
+(function(){
+"use strict";
+window.SS_VERSION="consistency-2026-12-15";
+function $(id){ return document.getElementById(id); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+var SS_RESOLVED=null, SS_SETUP_STASH=null, SS_NOTE=null, SS_NOTE_UNTIL=0;
+var SS_DECISIVE=null, SS_LAST_BASE=null, SS_ACTOR=null, SS_LESSON=null;
+var SS_UNDO=[], SS_SUPPRESS=false, SS_RESET=false;
+
+function themeName(t){ return t==="knights"?"Knights":t==="tanks"?"Tanks":"Space"; }
+function presetLabel(cfg){
+  if(!cfg) return "Custom";
+  if(cfg.preset==="custom") return "Custom";
+  if(cfg.preset==="random") return "Random rules";
+  return (PRESETS[cfg.preset]||{}).label||"Custom";
+}
+function inMatch(){ var v=$("viewGame"); return !!(MATCH && v && v.style.display!=="none"); }
+function resolvedCfg(){ return (inMatch() && SS_RESOLVED) ? SS_RESOLVED : CFG; }
+function roundsTarget(cfg){ if(inMatch() && MATCH) return MATCH.roundsToWin||3; return window.SS_ONE_ROUND?1:3; }
+function hitsToWin(cfg){ return (cfg.theme==="space"&&cfg.spaceBase==="extra")?4:3; }
+function baseNoun(cfg){ return cfg.theme==="knights"?"castle":cfg.theme==="tanks"?"bunker":"mothership"; }
+function structNoun(cfg){ return cfg.theme==="knights"?"archer towers":cfg.theme==="tanks"?"bunker cannons":"gun turrets"; }
+function controlName(c){ return c==="aimed"?"Aimed":c==="hybrid"?"Hybrid":"True Flick"; }
+function controlDesc(c){
+  return c==="aimed" ? "Aimed: drag and a dotted preview shows the full flick, capped at max length. Release to flick."
+    : c==="hybrid" ? "Hybrid: drag shows direction only; distance is your skill, from swipe speed."
+    : "True Flick: swipe speed is power, with no preview at all.";
+}
+function turnRuleText(cfg){
+  if(cfg.theme==="knights") return "Charge: one flick per turn. A mounted knight moves and hits in the same flick, then the turn passes. Firing a tower, or training a knight, is a whole turn instead. (The Move + Shoot and one-flick choices do not apply to Knights.)";
+  if(cfg.turnStructure==="ramming") return "Ramming: one flick per turn, and it is a move that hits. There is no separate shot: what your path crosses takes the collision, then the turn passes. Firing a structure, or building, is a whole turn instead.";
+  if(cfg.turnStructure==="classic") return "One flick per turn: move or shoot, your pick, and the pick sticks until you flip it. Firing a structure, or building, is a whole turn instead.";
+  return "Move + Shoot: flick one fighter to move, then flick the same fighter to shoot. Firing a structure, or building, is a whole turn instead.";
+}
+function deploymentText(cfg){
+  if(cfg.deployment==="none") return "No replacements (Hardcore): losses are permanent. Nothing is built, trained or launched, all match. This is separate from the defenses choice: No turrets is what removes structures.";
+  if(cfg.deployment==="launchbay"){
+    var dep=Math.ceil(cfg.fighterCount/2), res=cfg.fighterCount-dep;
+    return "Launch Bay: each side starts with "+dep+" deployed and "+res+" in reserve, cap "+cfg.fighterCount+". Launching a reserve fighter is a whole turn. When the reserve runs out, there are no more replacements: what is on the sheet is all that is left.";
+  }
+  return "Build replacements: spend a whole turn to build a fresh fighter at your base, up to the cap of "+cfg.fighterCount+" per side. Losses can be replaced, one build at a time, with a turn of cooldown between builds.";
+}
+function defenseText(cfg){
+  if(cfg.defense==="none") return "No "+structNoun(cfg)+": structures are off for this match. (That is the No turrets choice; Hardcore is the separate no-replacements rule.)";
+  if(cfg.defense==="auto") return "Auto-firing "+structNoun(cfg)+": they shoot the nearest enemy at the end of your turn, then reload through your next turn.";
+  return "Player-fired "+structNoun(cfg)+": firing one is your whole turn, then it reloads through your next turn.";
+}
+function edgeText(cfg){
+  if(cfg.edge==="off") return "Deadly page edges: a fighter that leaves the page is destroyed.";
+  if(cfg.edge==="wrap" && cfg.theme==="space") return "Wrap-around edges: fighters and shots wrap to the other side of the sheet.";
+  if(cfg.edge==="wrap") return "Stop at the edge: wrapping is a Space rule, so in "+themeName(cfg.theme)+" fighters stop at the page edge.";
+  return "Stop at the edge: fighters stop at the page edge.";
+}
+function obstacleText(cfg){
+  if(cfg.theme==="tanks") return "Hills and ruins always block straight cannon shots. Heavy Mortars lob over them. From a hilltop, cannon fire clears low cover.";
+  if(cfg.theme==="knights") return cfg.obstacle==="tunnel" ? "Forests shelter knights (only 1-in-4 arrows get through) and never stop a charge. Arrows tunnel through rocks." :
+    cfg.obstacle==="block" ? "Forests shelter knights (only 1-in-4 arrows get through) and never stop a charge. Rocks block arrows and charges." :
+    "Forests shelter knights (only 1-in-4 arrows get through) and never stop a charge. An arrow that hits a rock destroys it.";
+  return cfg.obstacle==="tunnel" ? "Shots tunnel through asteroids, carving permanent holes." :
+    cfg.obstacle==="block" ? "Asteroids block shots completely." : "A shot that hits an asteroid destroys it.";
+}
+function tankList(mix,n){
+  if(mix==="allL"){ var a=[]; for(var i=0;i<n;i++)a.push("light"); return a; }
+  if(mix==="allH"){ var b=[]; for(var j=0;j<n;j++)b.push("heavy"); return b; }
+  if(mix==="1L2H") return ["light","heavy","heavy","light","heavy"].slice(0,n);
+  return ["light","light","heavy","light","heavy"].slice(0,n);
+}
+function tankCounts(mix,n){ var l=tankList(mix,n), L=0,H=0; l.forEach(function(c){ if(c==="heavy")H++; else L++; }); return {L:L,H:H}; }
+function mixName(mix){ return mix==="allL"?"All Light Cannon":mix==="allH"?"All Heavy Mortar":mix==="1L2H"?"1 Light + 2 Heavy":"2 Light + 1 Heavy"; }
+function lineupText(cfg){
+  var c=tankCounts(cfg.tankMix,cfg.fighterCount);
+  var s="Tank mix "+mixName(cfg.tankMix)+" at cap "+cfg.fighterCount+": "+c.L+" Light, "+c.H+" Heavy per side.";
+  if(cfg.deployment==="launchbay"){
+    var dep=Math.ceil(cfg.fighterCount/2), opening=tankList(cfg.tankMix,cfg.fighterCount).slice(0,dep);
+    var oL=opening.filter(function(x){return x==="light";}).length;
+    s+=" Launch Bay opening lineup: "+oL+" Light, "+(dep-oL)+" Heavy on the sheet, "+(cfg.fighterCount-dep)+" in reserve. Reserve tanks are chosen when launched, so the full roster can differ from the opening mix.";
+  }
+  s+=" Building a replacement can change the mix: you pick Light or Heavy each time, up to the cap.";
+  return s;
+}
+function friendlyText(cfg){
+  return cfg.friendly==="full" ? "Full friendly fire: even your own base can fall to your own shots."
+    : cfg.friendly==="none" ? "No friendly fire: your flicks pass over your own side."
+    : "Partial friendly fire: your fighters can be hit by your own shots, but your base is safe from you.";
+}
+function resolvedSummaryLines(cfg){
+  var lines=[];
+  lines.push("<b>"+themeName(cfg.theme)+"</b> · "+presetLabel(cfg)+" · "+(cfg.mode==="2p"?"2P Pass-and-Play":"1P vs CPU")+" · "+controlName(cfg.control)+" flicks");
+  lines.push("Turn: "+turnRuleText(cfg));
+  lines.push("Win the round: "+hitsToWin(cfg)+" hits on the enemy "+baseNoun(cfg)+". Win the match: first to "+roundsTarget(cfg)+" round"+(roundsTarget(cfg)===1?" (one-round match)":"s")+". A round also ends at the 30-turn limit: most base damage takes it, level damage replays it.");
+  lines.push("Edges: "+edgeText(cfg));
+  lines.push("Structures: "+defenseText(cfg));
+  lines.push("Replacements: "+deploymentText(cfg));
+  if(cfg.theme==="tanks") lines.push(lineupText(cfg));
+  lines.push("Obstacles: "+obstacleText(cfg));
+  lines.push(friendlyText(cfg)+" Siege Momentum "+(cfg.siege?"on (moves toward the enemy base travel up to 20 percent farther; each base hit also brings down the nearest guard structure)":"off")+". Field prizes "+(cfg.prizes?"on (armor stars and a captive to rescue, above the cap)":"off")+".");
+  if(cfg.theme==="space") lines.push("Mothership defense: "+(cfg.spaceBase==="extra"?"Extra shield: the shield takes 2 hits, so the mothership falls in 4 hits (shield weakened, shield down, one hit left, then the win).":cfg.spaceBase==="wall"?"Wall with a door gap: thread the door or no hit. The mothership falls in 3 hits.":cfg.spaceBase==="none"?"No shield: a plain 3 hits.":"Forcefield: the shield is hit 1 of 3.")+" Ships take "+cfg.shipHp+" hit"+(cfg.shipHp===2?"s":"")+".");
+  if(cfg.theme==="knights") lines.push("A castle hit unhorses the charger unless armor from a star absorbs it, in which case he stays mounted. On foot, a knight walks home on his own at the end of each of his owner's turns and remounts at the castle.");
+  if(cfg.theme==="tanks") lines.push("Sandbags absorb the bunker's first straight hit (0/3, no score); mortars skip them. Light Cannon: fast, long, straight shots, 1 hit. Heavy Mortar: slow, lobs over cover, 2 hits and smoking after the first.");
+  return lines;
+}
+
+/* ---------- preset / Custom / Random tracking ---------- */
+var RULE_FIELDS=["turnStructure","siege","prizes","fighterCount","tankMix","shipHp","spaceBase","defense","obstacle","edge","deployment","friendly"];
+function snapRules(cfg){
+  var o={}; RULE_FIELDS.forEach(function(k){ o[k]=String(cfg[k]); });
+  o.paper=cfg.paper; o.medium=cfg.p1?cfg.p1.medium:"";
+  return JSON.stringify(o);
+}
+var SS_PRESET_SNAP=snapRules(CFG);
+function checkCustom(){
+  if(SS_SUPPRESS) return;
+  if(SS_RESET){ SS_PRESET_SNAP=snapRules(CFG); SS_RESET=false; return; }
+  if(!CFG || (CFG.preset!=="custom" && !PRESETS[CFG.preset] && CFG.preset!=="random")) return;
+  if(CFG.preset==="custom") return;
+  var now=JSON.parse(snapRules(CFG)), was=JSON.parse(SS_PRESET_SNAP), diff=false;
+  RULE_FIELDS.forEach(function(k){ if(now[k]!==was[k]) diff=true; });
+  if(CFG.preset==="random" && (now.paper!==was.paper || now.medium!==was.medium)) diff=true;
+  if(diff){ CFG.preset="custom"; CFG.rolledNote=null; }
+}
+var _applyPreset=applyPreset;
+applyPreset=function(key){ _applyPreset(key); SS_PRESET_SNAP=snapRules(CFG); };
+var _roll=rollRandomRules;
+rollRandomRules=function(){
+  SS_SUPPRESS=true; _roll(); SS_SUPPRESS=false;
+  CFG.preset="random"; SS_PRESET_SNAP=snapRules(CFG); refreshUI();
+};
+var _refreshUI=refreshUI;
+refreshUI=function(){ checkCustom(); _refreshUI(); };
+var resetBtn=$("btnResetDefaults");
+if(resetBtn) resetBtn.addEventListener("click", function(){ SS_RESET=true; }, true);
+
+/* ---------- resolved settings: match vs next match vs practice ---------- */
+var _startMatch=startMatch;
+startMatch=function(r2w){
+  SS_RESOLVED=clone(CFG); SS_SETUP_STASH=clone(CFG);
+  SS_DECISIVE=null; SS_NOTE=null;
+  _startMatch(r2w);
+};
+var _resumeMatch=resumeMatch;
+resumeMatch=function(){
+  SS_SETUP_STASH=clone(CFG);
+  _resumeMatch();
+  if(MATCH) SS_RESOLVED=clone(CFG);
+};
+function restoreSetup(){
+  if(SS_LESSON) return;
+  if(SS_SETUP_STASH){ CFG=clone(SS_SETUP_STASH); }
+  setTimeout(function(){ refreshUI(); refreshResumeUI(); },0);
+}
+["btnQuit","overSetup"].forEach(function(id){
+  var b=$(id); if(b) b.addEventListener("click", restoreSetup, true);
+});
+var rematchBtn=$("overRematch");
+if(rematchBtn) rematchBtn.addEventListener("click", function(){
+  if(typeof overMode!=="undefined" && overMode==="match" && SS_RESOLVED) CFG=clone(SS_RESOLVED);
+}, true);
+
+/* ---------- setup: theme-appropriate controls only ---------- */
+function assetImg(path, alt, h){
+  var src=(window.__SS_ASSETS&&window.__SS_ASSETS[path])||path;
+  return '<img src="'+src+'" alt="'+esc(alt)+'" style="height:'+(h||52)+'px;width:auto;max-width:86px;object-fit:contain;mix-blend-mode:multiply;">';
+}
+function colorSlug(p){ return (PLAYER_COLORS[playerCfg(p).color].name||"red").toLowerCase(); }
+function themePanelHTML(){
+  var slug=colorSlug(0);
+  if(CFG.theme==="knights"){
+    return '<div class="ssThemePanel"><div class="ssFig">'+assetImg("assets/pieces/knights/mounted-"+slug+".webp","Mounted rider")+'<span>Mounted rider<br><small>charges: move and hit in one flick</small></span></div>'+
+      '<div class="ssFig">'+assetImg("assets/pieces/knights/foot-"+slug+".webp","Rider on foot")+'<span>On foot<br><small>walks home alone, then remounts</small></span></div>'+
+      '<div class="ssFig">'+assetImg("assets/pieces/castle.webp","Castle")+'<span>Castle<br><small>3 hits take the round</small></span></div></div>';
+  }
+  if(CFG.theme==="tanks"){
+    var c=tankCounts(CFG.tankMix,CFG.fighterCount);
+    return '<div class="ssThemePanel"><div class="ssFig">'+assetImg("assets/pieces/tanks/light-"+slug+".webp","Light Cannon tank")+'<span>Light Cannon<br><small>fast, straight shots, 1 hit</small></span></div>'+
+      '<div class="ssFig">'+assetImg("assets/pieces/tanks/heavy-"+slug+".webp","Heavy Mortar tank")+'<span>Heavy Mortar<br><small>slow, lobs over cover, 2 hits</small></span></div>'+
+      '<div class="ssFig ssLineup"><b>Lineup</b><span>'+c.L+' Light, '+c.H+' Heavy per side<br><small>cap '+CFG.fighterCount+' · '+esc(mixName(CFG.tankMix))+'</small></span></div></div>';
+  }
+  return "";
+}
+var _renderHome=renderHome;
+renderHome=function(){
+  _renderHome();
+  var space=CFG.theme==="space";
+  ["shipsLbl","fighterSel","motherLbl","motherSel"].forEach(function(id){
+    var el=$(id); if(el) el.style.display=space?"":"none";
+  });
+  var panel=$("themePanel");
+  if(panel){ panel.innerHTML=themePanelHTML(); panel.style.display=space?"none":""; }
+  var tryBtn=$("btnTry");
+  if(tryBtn) tryBtn.textContent="Try "+themeName(CFG.theme);
+  document.querySelectorAll('[data-menu="practice"]').forEach(function(b){
+    var nodes=b.childNodes;
+    for(var i=nodes.length-1;i>=0;i--){ if(nodes[i].nodeType===3){ nodes[i].textContent=" Target practice ("+themeName(CFG.theme)+")"; break; } }
+  });
+  var sum=$("setupRollSummary");
+  if(sum && CFG.preset==="random" && CFG.rolledNote){
+    sum.style.display="block";
+    sum.innerHTML=ICO.dice+" <b>Random rules.</b> "+esc(CFG.rolledNote.replace(/^Rolled: /,""))+" Play starts exactly this pack. Tweaking a rule in Variants marks it Custom.";
+  }
+};
+
+/* ---------- Variants: explanations, counts, hide no-effect settings ---------- */
+function labelWrap(body, text){
+  var found=null;
+  body.querySelectorAll("label.lbl").forEach(function(l){ if(l.textContent===text) found=l.parentNode; });
+  return found;
+}
+function noteDiv(html, cls){
+  var d=document.createElement("div"); d.className="ssNote "+(cls||""); d.innerHTML=html; return d;
+}
+var PRESET_NOTES={
+  classic:"<b>Classic</b> sets the standard rules: Move + Shoot, player-fired defenses, tunneling obstacles, build replacements, partial friendly fire, wrap edges in Space, forcefield in Space. It keeps your theme, players, paper, battlefield, fighter count, tank mix, flick control, layout and CPU level.",
+  ramming:"<b>Ramming</b> sets the turn to one flick that moves and hits, and returns the other rule switches to standard. There is no Shoot action to pick. It keeps your theme, players, paper, battlefield, fighter count, tank mix, flick control, layout and CPU level.",
+  competitive:"<b>Competitive</b> returns the rule switches to standard and turns shared tools on. It keeps your theme, players, paper, battlefield (an Empty sheet stays empty), fighter count, tank mix, flick control, layout and CPU level. That is why those choices survive the preset.",
+  hardcore:"<b>Hardcore</b> sets replacements to none, and returns the other rule switches to standard. Losses are permanent. It does not remove defenses: No turrets, under Defenses, is the separate choice that does that. It keeps your theme, players, paper, battlefield, fighter count, tank mix, flick control, layout and CPU level.",
+  launchbay:"<b>Launch Bay</b> sets replacements to a finite reserve, and returns the other rule switches to standard. It keeps your theme, players, paper, battlefield, fighter count, tank mix, flick control, layout and CPU level."
+};
+var _renderVariants=renderVariants;
+renderVariants=function(){
+  _renderVariants();
+  var body=$("variantsBody"); if(!body) return;
+  /* preset descriptions + Custom/Random chip + what it changes and keeps */
+  body.querySelectorAll(".themeCard").forEach(function(b){
+    var label=b.textContent.trim();
+    Object.keys(PRESETS).forEach(function(k){
+      if(PRESETS[k].label===label && !b.querySelector(".ssPresetDesc")){
+        var s=document.createElement("span"); s.className="ssPresetDesc"; s.textContent=PRESETS[k].desc; b.appendChild(s);
+      }
+    });
+  });
+  var grid=body.querySelector(".grid");
+  if(grid){
+    if(CFG.preset==="custom" || CFG.preset==="random"){
+      var chip=document.createElement("div"); chip.className="themeCard sel ssCustomChip";
+      chip.innerHTML="<b>"+presetLabel(CFG)+"</b><span class=\"ssPresetDesc\">"+(CFG.preset==="random"?"Rolled rules, shown below. Any manual rule change marks this Custom.":"Your own mix. Pick a preset above to reset the rule switches.")+"</span>";
+      grid.appendChild(chip);
+    }
+    var note=PRESET_NOTES[CFG.preset];
+    if(note) grid.parentNode.insertBefore(noteDiv(note), grid.nextSibling);
+    if(CFG.preset==="random" && CFG.rolledNote){
+      grid.parentNode.insertBefore(noteDiv("<b>Random rules summary:</b> "+esc(CFG.rolledNote.replace(/^Rolled: /,""))+"<br>Random on the setup screen and Roll random rules here are the same roll, two doors to it. Starting never re-rolls, and a Rematch keeps the resolved rules exactly."), grid.nextSibling);
+    } else {
+      grid.parentNode.insertBefore(noteDiv("Random (setup) and Roll random rules (here) are the same roll. The pack is summarized before play; a Rematch keeps it."), grid.nextSibling);
+    }
+  }
+  /* Knights: turn structure has no effect, charge is the turn */
+  var turnWrap=labelWrap(body,"Turn structure");
+  if(turnWrap && CFG.theme==="knights"){
+    turnWrap.style.display="none";
+    turnWrap.parentNode.insertBefore(noteDiv("<b>Turn:</b> Charge. Knights always take one flick that moves and hits together, so the Move + Shoot and one-flick choices do not apply here. Firing a tower, or training a knight, is a whole turn."), turnWrap.nextSibling);
+  }
+  if(turnWrap && CFG.turnStructure==="ramming" && CFG.theme!=="knights"){
+    turnWrap.parentNode.insertBefore(noteDiv("<b>Ramming:</b> your one flick is a move that hits. The Shoot control is hidden in the match because there is no separate shot. "+(CFG.theme==="tanks"?"A heavier tank wins a ram; equal tanks wreck each other.":"Ships that collide wreck each other.")+" Firing a structure, or building, is still a whole turn."), turnWrap.nextSibling);
+  }
+  /* edge wrap is Space-only in effect */
+  var edgeWrap=labelWrap(body,"Edge rule");
+  if(edgeWrap && CFG.theme!=="space"){
+    edgeWrap.querySelectorAll("option").forEach(function(o){
+      if(o.value==="wrap") o.textContent="Wrap (Space only: here fighters stop at the edge)";
+    });
+  }
+  /* obstacle switch: no effect in Tanks, rock arrows in Knights */
+  var obWrap=labelWrap(body,"Obstacle behavior (projectiles)");
+  if(obWrap && CFG.theme==="tanks"){
+    obWrap.style.display="none";
+    obWrap.parentNode.insertBefore(noteDiv("<b>Obstacles:</b> hills and ruins always block straight cannon shots, and Heavy Mortars lob over them. There is no obstacle switch to set in Tanks."), obWrap.nextSibling);
+  } else if(obWrap && CFG.theme==="knights"){
+    var l=obWrap.querySelector("label.lbl"); if(l) l.textContent="Rock behavior (arrows)";
+  }
+  /* deployment explanation, incl. Launch Bay counts and Hardcore vs No turrets */
+  var depWrap=labelWrap(body,"Production & reinforcements");
+  if(depWrap){
+    var sel=depWrap.querySelector("select");
+    if(sel) sel.querySelectorAll("option").forEach(function(o){
+      if(o.value==="produce") o.textContent="Build replacements: your base builds a fresh fighter, up to the cap (default)";
+      if(o.value==="launchbay") o.textContent="Launch Bay: start with about half, launch the rest from reserve";
+      if(o.value==="none") o.textContent="No replacements: HARDCORE, losses are permanent";
+    });
+    depWrap.parentNode.insertBefore(noteDiv("<b>Replacements:</b> "+esc(deploymentText(CFG))), depWrap.nextSibling);
+  }
+  var defWrap=labelWrap(body,"Defense turrets / towers / cannons");
+  if(defWrap){
+    defWrap.parentNode.insertBefore(noteDiv("<b>Defenses:</b> "+esc(defenseText(CFG))), defWrap.nextSibling);
+  }
+  /* tank mix counts for every mix and cap */
+  if(CFG.theme==="tanks"){
+    var mixWrap=labelWrap(body,"Tank mix (Lights + Heavies)");
+    if(mixWrap){
+      var mixes=["allL","2L1H","1L2H","allH"];
+      var html='<b>Actual lineup per side</b> (Light / Heavy) at each cap:<table class="ssMixTable"><tr><th>Mix</th><th>Cap 2</th><th>Cap 3</th><th>Cap 4</th><th>Cap 5</th></tr>';
+      mixes.forEach(function(m){
+        html+="<tr"+(m===CFG.tankMix?' class="ssMixCur"':"")+"><td>"+esc(m==="allL"?"All Light":m==="allH"?"All Heavy":m==="1L2H"?"1L + 2H":"2L + 1H")+"</td>";
+        [2,3,4,5].forEach(function(n){ var c=tankCounts(m,n); html+="<td>"+c.L+"L / "+c.H+"H</td>"; });
+        html+="</tr>";
+      });
+      html+="</table>"+esc(lineupText(CFG));
+      mixWrap.parentNode.insertBefore(noteDiv(html), mixWrap.nextSibling);
+    }
+  }
+  var ver=noteDiv("Preview build "+window.SS_VERSION+". The same identifier is in the Real Sparks and GamePix candidates.", "ssVer");
+  body.appendChild(ver);
+};
+
+var _syncRollSummary=syncRollSummary;
+syncRollSummary=function(){
+  _syncRollSummary();
+  var sum=$("setupRollSummary");
+  if(sum && CFG.preset==="random" && CFG.rolledNote){
+    sum.style.display="block";
+    sum.innerHTML=ICO.dice+" <b>Random rules.</b> "+esc(CFG.rolledNote.replace(/^Rolled: /,""))+" Play starts exactly this pack. Tweaking a rule in Variants marks it Custom.";
+  }
+};
+
+/* ---------- target practice names its theme and piece ---------- */
+function practiceNoun(){ return CFG.theme==="knights"?"knight":CFG.theme==="tanks"?"Light Cannon tank":"ship"; }
+var _practiceReset=practiceReset;
+practiceReset=function(){
+  _practiceReset();
+  var badge=document.querySelector("#viewPractice .turnBadge");
+  if(badge){
+    var nodes=badge.childNodes;
+    for(var i=nodes.length-1;i>=0;i--){ if(nodes[i].nodeType===3){ nodes[i].textContent=" Target practice ("+themeName(CFG.theme)+")"; break; } }
+  }
+  var scheme=$("practiceScheme");
+  if(scheme) scheme.textContent=controlName(CFG.control);
+  practiceScore();
+};
+var _practiceScore=practiceScore;
+practiceScore=function(){
+  var el=$("practiceScore"); if(!el) return;
+  el.textContent="Targets popped: "+PC.hits+" / 6. Flick from the "+practiceNoun()+" at your end of the sheet. This is "+themeName(CFG.theme)+" target practice; it does not change your match or your setup.";
+};
+
+/* ---------- strip, controls and Match Card: same story, every theme ---------- */
+function sideHex2(p){ return PLAYER_COLORS[playerCfg(p).color].hex; }
+function sideWord(p){
+  var name=CFG.mode==="1p" ? (p===0?"You":"CPU") : playerName(p);
+  return name+" ("+PLAYER_COLORS[playerCfg(p).color].name+")";
+}
+function legalActionText(){
+  if(!G) return "";
+  if(G.matchOver) return "Match over";
+  if(G.roundEnd) return "Round over";
+  if(G.editor) return "Editing the sheet";
+  var sel=G.selected?findThing(G.selected):null;
+  if(sel && sel.turret) return CFG.theme==="knights"?"Fire tower":CFG.theme==="tanks"?"Fire cannon":"Fire turret";
+  if(CFG.theme==="knights") return "Charge";
+  if(CFG.turnStructure==="ramming") return "Ram (move to hit)";
+  if(CFG.turnStructure==="classic") return (G.action==="shoot"?"Shoot":"Move")+" (one flick: move or shoot)";
+  return G.fastPhase==="shoot" ? "Shoot" : "Move";
+}
+function setNote(txt, color, holdMs){
+  SS_NOTE=txt; SS_NOTE_UNTIL=Date.now()+(holdMs||9000);
+  var st=$("ssStamp");
+  if(st){ st.textContent=txt; st.style.color=color||"#2b2b33"; st.style.display="inline-block"; }
+  var note=$("ssNote");
+  if(note){ note.textContent=txt; note.style.display=""; }
+}
+function matchCardHTML(){
+  var cfg=resolvedCfg();
+  var lines=resolvedSummaryLines(cfg);
+  var html="<b>Match Card</b> · "+esc(lines[0].replace(/<[^>]+>/g,""))+"<br>";
+  html+=lines.slice(1).map(function(l){ return esc(l); }).join("<br>");
+  html+="<br>Paper: "+esc((PAPERS.filter(function(x){return x.id===cfg.paper;})[0]||{}).label||cfg.paper)+
+    " · Field: "+esc(cfg.battlefield==="preset"?"Ready-made":cfg.battlefield==="random"?"Random":cfg.battlefield==="stamps"?"Stamps (yours)":cfg.battlefield==="freehand"?"Freehand (yours)":"Empty sheet")+
+    " · Shared tools: "+esc(cfg.p1.flicker)+" flicker, "+esc(cfg.p1.medium)+" traces, both sides; only colors differ ("+esc(PLAYER_COLORS[playerCfg(0).color].name)+" vs "+esc(PLAYER_COLORS[playerCfg(1).color].name)+")";
+  if(cfg.theme==="space" && typeof MATCH_STYLE!=="undefined") html+="<br>Fighter style: "+esc(FIGHTER_STYLE_NAMES[MATCH_STYLE]||MATCH_STYLE)+((SETTINGS.fighterStyle||"rotate")==="rotate"?" (rotating)":"");
+  if(cfg.theme==="space" && typeof MATCH_HULLS!=="undefined" && MATCH_HULLS) html+="<br>Motherships: "+esc(HULL_NAMES[MATCH_HULLS[0]])+" vs "+esc(HULL_NAMES[MATCH_HULLS[1]])+((SETTINGS.mothershipStyle||"rotate")==="rotate"?" (rolled per side for this match)":"");
+  if(cfg.deployment==="launchbay" && G && G.reserve){
+    html+="<br>Launch Bay now: "+esc(sideWord(0))+" deployed "+allUnits(0).length+", reserve "+G.reserve[0]+", cap "+cfg.fighterCount+
+      " · "+esc(sideWord(1))+" deployed "+allUnits(1).length+", reserve "+G.reserve[1]+", cap "+cfg.fighterCount;
+  }
+  if(MATCH) html+="<br>Rounds: "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+" (first to "+(MATCH.roundsToWin||3)+")"+
+    (cfg.mode==="1p" ? " · Match wins "+RECORD.wins+", win streak "+RECORD.streak+" (career, secondary)" : "");
+  html+="<br><small>Build "+window.SS_VERSION+"</small>";
+  return html;
+}
+var _updateHUD=updateHUD;
+updateHUD=function(){
+  _updateHUD();
+  if(!G || !CFG) return;
+  var cfg=resolvedCfg();
+  /* Match Card from resolved settings */
+  var mc=$("matchCard"); if(mc && MATCH) mc.innerHTML=matchCardHTML();
+  /* editor: no play actions while editing */
+  var turnBar=$("turnBar");
+  if(turnBar && !SS_LESSON) turnBar.style.display=G.editor?"none":"";
+  /* strip post-process (phase 1 updater already ran for every theme) */
+  var strip=$("scoreStrip");
+  if(strip && MATCH && !G.editor && !SS_LESSON){
+    strip.style.display="flex";
+    var side=G.turn, hex=sideHex2(side);
+    var mark=$("ssMark");
+    if(mark){
+      mark.style.borderBottomColor=side===0?hex:"transparent";
+      mark.style.borderTop=side===1?("14px solid "+hex):"0";
+      mark.style.borderBottom=side===0?("14px solid "+hex):"0";
+    }
+    var pt=$("ssPhaseTxt");
+    if(pt){
+      pt.textContent=(G.matchOver||G.roundEnd) ? legalActionText() : sideWord(side)+" · "+legalActionText();
+      pt.style.color=hex;
+    }
+    var maxH=baseMaxHp(), hitsHtml='<span class="ssLbl">'+(cfg.theme==="knights"?"Castle hits":cfg.theme==="tanks"?"Bunker hits":"Base hits")+'</span>';
+    for(var p=0;p<2;p++){
+      var scored=G.baseDamage[p]||0;
+      hitsHtml+='<span class="ssSide"><span class="ssLbl">'+esc(CFG.mode==="1p"?(p===0?"You":"CPU"):playerName(p))+'</span>';
+      for(var i=0;i<maxH;i++) hitsHtml+='<span class="ssHit" style="border-color:'+sideHex2(p)+(i<scored?';background:'+sideHex2(p):'')+'"></span>';
+      hitsHtml+='<span class="ssLbl">'+scored+"/"+maxH+"</span></span>";
+    }
+    if(cfg.deployment==="launchbay" && G.reserve){
+      hitsHtml+='<span class="ssLbl">Launch Bay: deployed '+allUnits(side).length+' · reserve '+G.reserve[side]+' · cap '+cfg.fighterCount+'</span>';
+    }
+    var hitsEl=$("ssHits"); if(hitsEl) hitsEl.innerHTML=hitsHtml;
+    var roundsEl=$("ssRounds");
+    if(roundsEl) roundsEl.textContent="Rounds "+MATCH.rounds[0]+"-"+MATCH.rounds[1]+" · First to "+(MATCH.roundsToWin||3)+((MATCH.roundsToWin||3)===1?" (one round)":"");
+    if(SS_NOTE && Date.now()<SS_NOTE_UNTIL){
+      var note=$("ssNote"); if(note){ note.textContent=SS_NOTE; note.style.display=""; }
+    }
+  }
+  /* action controls wear the active player's color; Ramming hides Shoot */
+  var hex2=sideHex2(G.turn);
+  document.querySelectorAll("#actionSeg button").forEach(function(b){
+    if(b.dataset.act==="shoot"){
+      b.style.display=(cfg.turnStructure==="ramming" && cfg.theme!=="knights")?"none":"";
+    }
+    if(b.dataset.act==="move"){
+      var lbl=b.childNodes[b.childNodes.length-1];
+      if(lbl && lbl.nodeType===3) lbl.textContent=(cfg.turnStructure==="ramming"&&cfg.theme!=="knights")?"RAM":"MOVE";
+    }
+    if(b.classList.contains("on")){ b.style.background=hex2; b.style.color="#fff"; }
+    else { b.style.background=""; b.style.color=""; }
+    b.disabled=!!G.editor;
+  });
+  var charge=$("chargeNote");
+  if(charge && cfg.theme==="knights"){
+    charge.style.display=G.editor?"none":"block";
+    charge.style.borderColor=hex2; charge.style.color=hex2;
+    var cn=charge.childNodes[charge.childNodes.length-1];
+    if(cn && cn.nodeType===3) cn.textContent=" Charge: one flick moves and hits."+(cfg.defense==="player"?" Towers shoot as a whole turn.":cfg.defense==="auto"?" Towers fire on their own at end of turn.":" No towers in this match.");
+  }
+  ["btnTurretFire","btnEndTurn"].forEach(function(id){
+    var b=$(id); if(!b) return;
+    b.style.borderColor=hex2; b.style.color=hex2;
+    if(G.editor){ b.style.display="none"; b.disabled=true; }
+    else if(id==="btnEndTurn"){ b.style.display=""; b.disabled=false; }
+    else b.disabled=false;
+  });
+  /* selection tells the piece story */
+  var sel=G.selected?findThing(G.selected):null, selInfo=$("selInfo");
+  if(selInfo && sel){
+    var extra="";
+    if(sel.turret) extra=turretReady(sel)?" · ready to fire (whole turn)":" · reloading, ready the turn after next";
+    else if(sel.kind==="knight") extra=(sel.mounted?" · mounted, Charge":" · on foot, walks home alone")+(sel.armored?" · armored (star)":"")+(sel.rescued?" · rescued rider":"");
+    else if(sel.kind==="tank") extra=sel.cls==="heavy" ? " · slow mortar over cover · "+sel.hp+" hit"+(sel.hp===1?"":"s")+" left"+(sel.hp===1?" (damaged, smoking)":"") : " · fast straight shots · 1 hit";
+    else if(sel.kind==="ship") extra=" · "+sel.hp+" hit"+(sel.hp===1?"":"s")+" left"+(sel.armored?" · armored (star)":"");
+    selInfo.textContent=thingLabel(sel)+extra;
+    selInfo.style.color=sideHex2(sel.owner);
+  }
+};
+
+/* ---------- log grammar + event tags ---------- */
+function fixGrammar(msg){
+  return String(msg)
+    .replace(/\bYou's\b/g,"Your").replace(/\bYou goes\b/g,"You go")
+    .replace(/\bYou trains\b/g,"You train").replace(/\bYou takes\b/g,"You take")
+    .replace(/\bYou launches\b/g,"You launch").replace(/\bYou rolls\b/g,"You roll")
+    .replace(/\bYou has\b/g,"You have").replace(/\bYou is\b/g,"You are")
+    .replace(/\bYou grabs\b/g,"You grab").replace(/\bYou wins\b/g,"You win");
+}
+var _log2=log;
+log=function(msg){
+  _log2(fixGrammar(msg));
+  var lb=$("logBox"); if(!lb||!lb.firstChild) return;
+  var d=lb.firstChild;
+  if(d.querySelector(".ssTag")) return;
+  var cls=null, tag=null, m=String(msg);
+  if(/Castle hit|castle.*hit/i.test(m) && /· \d\/3/.test(m)){ cls="ssStampScore"; tag="CASTLE HIT"; }
+  else if(/Sandbags absorbed/.test(m)){ cls="ssStampSave"; tag="SANDBAGS"; }
+  else if(/Shield weakened|Shield down|One hit left/.test(m)){ cls="ssStampScore"; tag="SHIELD"; }
+  else if(/Bunker hit/.test(m)){ cls="ssStampScore"; tag="BUNKER HIT"; }
+  else if(/Heavy .*damaged|smoking and slower/.test(m)){ cls="ssStampSave"; tag="HEAVY DAMAGED"; }
+  else if(/RESCUE/.test(m)){ cls="ssStampPrize"; tag="RESCUED"; }
+  else if(/walks home|trudges home|trudged home/.test(m)){ cls="ssStampSave"; tag="WALK HOME"; }
+  if(cls){ d.classList.add(cls); var sp=document.createElement("span"); sp.className="ssTag"; sp.textContent=tag; d.insertBefore(sp,d.firstChild); }
+};
+
+/* ---------- event captions: sequence told as it happens ---------- */
+var _damageBase=damageBase;
+damageBase=function(owner, byPlayer, opts){
+  var beforeHp=G?G.bases[owner].hp:0, beforeArmor=G?!!G.bases[owner].armor:false;
+  var beforeScore=G?(G.baseDamage[byPlayer]||0):0;
+  var r=_damageBase(owner, byPlayer, opts);
+  if(!G || SS_LESSON) return r;
+  var cfg=resolvedCfg(), maxH=baseMaxHp(), scored=G.baseDamage[byPlayer]||0;
+  if(cfg.theme==="tanks" && beforeArmor && !G.bases[owner].armor && G.bases[owner].hp===beforeHp){
+    SS_LAST_BASE={kind:"sandbag", owner:owner, by:byPlayer};
+    setNote("Sandbags absorbed it · 0/3", "#8a6d2f");
+    return r;
+  }
+  if(r && byPlayer!==owner && scored>beforeScore){
+    SS_LAST_BASE={kind:"hit", owner:owner, by:byPlayer, scored:scored, max:maxH, hpLeft:G.bases[owner].hp};
+    if(G.bases[owner].hp<=0){
+      SS_DECISIVE="The enemy "+baseNoun(cfg)+" fell: "+scored+"/"+maxH+" hits, finished by "+sideWord(byPlayer)+".";
+      setNote((cfg.theme==="knights"?"Castle down":cfg.theme==="tanks"?"Bunker down":"Mothership down")+" · "+scored+"/"+maxH, sideHex2(byPlayer));
+    } else if(cfg.theme==="space" && cfg.spaceBase==="extra"){
+      setNote(scored===1?"Shield weakened · 1/4":scored===2?"Shield down · 2/4":"One hit left · 3/4", sideHex2(byPlayer));
+    } else if(cfg.theme==="space" && cfg.spaceBase==="forcefield" && scored===1){
+      setNote("Shield down · 1/3", sideHex2(byPlayer));
+    } else if(cfg.theme==="knights"){
+      setNote("Castle hit · "+scored+"/3", sideHex2(byPlayer));
+    } else if(cfg.theme==="tanks"){
+      setNote("Bunker hit · "+scored+"/3", sideHex2(byPlayer));
+      log("Bunker hit · "+scored+"/3. "+(G.bases[owner].hp===1?"One hit left.":G.bases[owner].hp+" hits left."));
+    } else {
+      setNote("Base hit · "+scored+"/"+maxH, sideHex2(byPlayer));
+    }
+  }
+  return r;
+};
+var _killThing=killThing;
+killThing=function(t, why){
+  var wasAlive=t&&t.alive, armored=t&&t.armored;
+  _killThing(t, why);
+  if(!SS_LESSON && wasAlive && t && !t.alive && !t.turret){
+    var label=t.kind==="tank"?(t.cls==="heavy"?"Heavy Mortar tank lost":"Light Cannon tank lost"):
+      t.kind==="knight"?"Knight lost":"Ship lost";
+    setNote(label+" ("+sideWord(t.owner)+")"+(resolvedCfg().deployment==="none"?" · Hardcore: no replacement":""), sideHex2(1-t.owner));
+    if(resolvedCfg().deployment==="none") SS_DECISIVE=SS_DECISIVE||null;
+  }
+};
+var _hitFighter=hitFighter;
+hitFighter=function(o, byPlayer, opts){
+  var beforeHp=o?o.hp:0;
+  var r=_hitFighter(o, byPlayer, opts);
+  if(!SS_LESSON && o && o.alive && o.kind==="tank" && o.cls==="heavy" && o.hp<beforeHp){
+    setNote("Heavy damaged · 1 hit left (smoking, slower)", sideHex2(byPlayer));
+    log("Heavy Mortar damaged · 1 hit left. It is smoking and slower; one more hit wrecks it.");
+  }
+  return r;
+};
+var _unhorse=unhorse;
+unhorse=function(k, why){
+  var wasMounted=k&&k.mounted, wasArmored=k&&k.armored;
+  _unhorse(k, why);
+  if(!SS_LESSON && wasMounted && k && !k.mounted){
+    setNote("Unhorsed. On foot he walks home on his own at the end of his owner's turns and remounts at the castle.", sideHex2(k.owner), 11000);
+  }
+};
+var _freePrisoner=freePrisoner;
+freePrisoner=function(p, spot){
+  var before=G?G.units[p].length:0;
+  _freePrisoner(p, spot);
+  if(G && G.units[p].length>before){
+    var nu=G.units[p][G.units[p].length-1];
+    nu.rescued=true;
+    if(!SS_LESSON) setNote("Rescued "+(CFG.theme==="knights"?"rider":CFG.theme==="tanks"?"tank":"ship")+" joins above the cap. Look for the gold ring.", sideHex2(p));
+  }
+};
+var _launch=launchReinforcement;
+launchReinforcement=function(cls){
+  var p=G?G.turn:0, beforeReserve=G&&G.reserve?G.reserve[p]:0;
+  _launch(cls);
+  if(!SS_LESSON && G && resolvedCfg().deployment==="launchbay" && G.reserve && beforeReserve>0 && G.reserve[p]===0){
+    log("Launch Bay reserve empty for "+sideWord(p)+": no more replacements. What is on the sheet is all that is left.");
+    setNote("Reserve empty: no more replacements for "+sideWord(p)+".", sideHex2(p), 11000);
+  }
+};
+var _doAction=doAction;
+doAction=function(t, act, end, dir){
+  SS_ACTOR=t?{id:t.id, armored:!!t.armored, mounted:!!t.mounted, kind:t.kind}:null;
+  SS_LAST_BASE=null;
+  _doAction(t, act, end, dir);
+};
+var _afterAction=afterAction;
+afterAction=function(thing, action){
+  if(SS_LESSON){ lessonAfterAction(thing, action); return; }
+  _afterAction(thing, action);
+  /* Knights castle sequence, finalized once armor/mounted are known */
+  if(CFG && CFG.theme==="knights" && SS_LAST_BASE && SS_LAST_BASE.kind==="hit" && thing && thing.kind==="knight"){
+    var n=SS_LAST_BASE.scored;
+    var txt;
+    if(SS_ACTOR && SS_ACTOR.armored && thing.mounted) txt="Castle hit · "+n+"/3. Armor spent. Still mounted.";
+    else if(thing.mounted) txt="Castle hit · "+n+"/3. Still mounted.";
+    else txt="Castle hit · "+n+"/3. Unhorsed: he walks home on his own and remounts at the castle.";
+    setNote(txt, sideHex2(thing.owner), 11000);
+    log(txt);
+  }
+  SS_LAST_BASE=null;
+};
+
+/* ---------- results lead with winner, round score, decisive event ---------- */
+function decisiveText(winner){
+  if(SS_DECISIVE) return SS_DECISIVE;
+  if(G && G.baseDamage) return "Base hits in the final round: "+sideWord(0)+" "+G.baseDamage[0]+", "+sideWord(1)+" "+G.baseDamage[1]+".";
+  return "";
+}
+var _endMatch=endMatch;
+endMatch=function(winner){
+  _endMatch(winner);
+  setTimeout(function(){
+    var cfg=resolvedCfg();
+    var score=MATCH?("Rounds "+MATCH.rounds[winner]+" to "+MATCH.rounds[1-winner]+"."):"";
+    var html="<b>"+esc(score)+"</b> "+esc(decisiveText(winner));
+    if(cfg.mode==="1p") html+="<br><small>Career vs CPU (secondary): "+RECORD.wins+" match wins, win streak "+RECORD.streak+".</small>";
+    var el=$("overText"); if(el) el.innerHTML=html;
+  }, 980);
+};
+var _endMatchDraw=endMatchDraw;
+endMatchDraw=function(why){
+  SS_DECISIVE=why||"The stalemate clock ran out with no base hit.";
+  _endMatchDraw(why);
+  setTimeout(function(){
+    var el=$("overText");
+    if(el) el.innerHTML="<b>Draw.</b> "+esc(SS_DECISIVE)+" "+esc(decisiveText(null));
+  }, 980);
+};
+var _showRoundEnd=showRoundEnd;
+showRoundEnd=function(winner, reshown){
+  _showRoundEnd(winner, reshown);
+  var el=$("overText"); if(!el || !MATCH) return;
+  if(winner==null){
+    el.innerHTML="<b>Round "+MATCH.round+" tied.</b> "+esc(SS_DECISIVE||"Level base damage at the limit.")+" No tally: it replays on a fresh sheet, same round number. Rounds "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+".";
+  } else {
+    el.innerHTML="<b>Rounds "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+"</b> (first to "+(MATCH.roundsToWin||3)+"). "+esc(decisiveText(winner));
+  }
+};
+var _resolveRoundCap=resolveRoundCap;
+resolveRoundCap=function(){
+  if(G) SS_DECISIVE="30-turn limit: base damage "+sideWord(0)+" "+G.baseDamage[0]+", "+sideWord(1)+" "+G.baseDamage[1]+(G.baseDamage[0]===G.baseDamage[1]?", level, so the round replays.":". Most damage takes the round.");
+  _resolveRoundCap();
+};
+var _endRoundDraw=endRoundDraw;
+endRoundDraw=function(why){
+  if(!SS_LESSON && why && !SS_DECISIVE) SS_DECISIVE=why;
+  _endRoundDraw(why);
+};
+var _nextRound=nextRound;
+nextRound=function(replay){ SS_DECISIVE=null; SS_NOTE=null; _nextRound(replay); };
+
+/* ---------- How to Play opens with This match ---------- */
+howHTML=function(){
+  var cfg=resolvedCfg();
+  var lines=resolvedSummaryLines(cfg);
+  var html="<h3>This match</h3>";
+  lines.forEach(function(l){ html+="<p>"+l+"</p>"; });
+  html+="<p>"+esc(controlDesc(cfg.control))+"</p>";
+  html+="<p><b>Preset:</b> "+esc(presetLabel(cfg))+". "+(cfg.preset==="custom"?"These are your own settings; the Match Card names them Custom.":cfg.preset==="random"?"Rolled rules, summarized on setup before play. A Rematch keeps them exactly.":"Picking a preset resets the rule switches it names and keeps theme, players, paper, battlefield, fighter count, tank mix, flick control, layout and CPU level. Changing a rule afterward marks it Custom.")+"</p>";
+  html+="<h3>General rules (the defaults, for reference)</h3>";
+  html+="<p><b>The heart of it:</b> flick your fighters across the paper and destroy the enemy base. By default that is 3 hits and first to 3 rounds; this match may differ, and This match above is the authority. You never have to mop up their fighters.</p>";
+  html+="<p><b>Space:</b> ships, gun turrets, tunneling shots through asteroids, a forcefield that is hit 1 of 3 by default. Flying into a raised forcefield core wrecks the ship and scores no base hit. Turrets pulse gold when ready, then reload through your next turn.</p>";
+  html+="<p><b>Knights:</b> no ranged shot for riders. The flick is a Charge: crossing an enemy unhorses him, reaching the castle scores and unhorses the charger unless armor absorbs it. On foot he walks home alone, one step at the end of each of his owner's turns, and remounts. Towers fire arrows as a whole turn. Forests shelter, rocks block.</p>";
+  html+="<p><b>Tanks:</b> Light Cannon is fast with long straight shots that cover blocks, 1 hit. Heavy Mortar is slow, lobs over cover, 2 hits. Heavier tank wins a ram. Sandbags absorb the bunker's first straight hit; mortars skip them. Building a tank lets you pick the class each time, which can change your mix.</p>";
+  html+="<p><b>Prizes:</b> two armor stars and one captive per side, when Field prizes are on. Crossing a star armors that fighter for one hit. Crossing your captive frees a bonus fighter above the cap; look for its gold ring. Fresh prizes are dealt each round.</p>";
+  html+="<p><b>Limits:</b> a round ends at 30 turns if no base falls: most base damage takes it, level damage replays the round on a fresh sheet. Lose your last fighter and the stalemate clock gives the other side a few of its own turns to land a base hit. A side that can do nothing at all loses the round.</p>";
+  html+="<p><b>Tools:</b> both sides share the same flicker and drawing medium; only color differs. Traces stay and fade. The strip on the sheet names the active player, the legal action, base hits and the match target in every theme.</p>";
+  html+="<p><b>Random:</b> Random on setup and Roll random rules in Variants are the same roll. It summarizes the pack before play, never re-rolls when you start, and a Rematch preserves the resolved rules. Tweaking a rule after a roll marks it Custom.</p>";
+  return html;
+};
+
+/* ---------- custom sheet editor: Undo, prize notice, no play actions ---------- */
+function editorSnapshot(){ return G?JSON.stringify(G.obstacles):"[]"; }
+function editorPushUndo(before){
+  if(before!==editorSnapshot()){ SS_UNDO.push(before); if(SS_UNDO.length>40) SS_UNDO.shift(); }
+  syncUndoBtn();
+}
+function syncUndoBtn(){
+  var b=$("btnEditorUndo");
+  if(b) b.disabled=!SS_UNDO.length;
+}
+var _showEditorBar=showEditorBar;
+showEditorBar=function(){
+  _showEditorBar();
+  var bar=$("editorBar"); if(!bar) return;
+  var undo=document.createElement("button");
+  undo.className="btn small"; undo.id="btnEditorUndo"; undo.textContent="Undo";
+  undo.addEventListener("click", function(){
+    if(!G || !SS_UNDO.length) return;
+    G.obstacles=JSON.parse(SS_UNDO.pop());
+    syncUndoBtn(); draw(); saveMatch();
+  });
+  bar.appendChild(document.createTextNode(" ")); bar.appendChild(undo);
+  var note=document.createElement("div");
+  note.className="ssNote"; note.style.marginTop="6px";
+  note.textContent="Stars and captives are dealt at kickoff, after you press Done. They are placed clear of the obstacles you set, so their spots may differ from any preview. Play actions are hidden while editing.";
+  bar.appendChild(note);
+  syncUndoBtn();
+  var turnBar=$("turnBar"); if(turnBar) turnBar.style.display="none";
+};
+var _startEditor=startEditor;
+startEditor=function(){ SS_UNDO=[]; _startEditor(); };
+var _editorDown=editorDown;
+editorDown=function(pt){ var before=editorSnapshot(); _editorDown(pt); editorPushUndo(before); };
+var _editorUp=editorUp;
+editorUp=function(pt){ var before=editorSnapshot(); _editorUp(pt); editorPushUndo(before); };
+document.addEventListener("click", function(e){
+  if(G && G.editor && e.target && e.target.closest){
+    var b=e.target.closest("#editorBar button");
+    if(b && /Clear field/.test(b.textContent)) editorPushUndo(editorSnapshot());
+  }
+}, true);
+var _finishEditor=finishEditor;
+finishEditor=function(){
+  SS_UNDO=[];
+  _finishEditor();
+  var turnBar=$("turnBar"); if(turnBar) turnBar.style.display="";
+};
+
+var _drawPrizes=drawPrizes;
+drawPrizes=function(c){ if(G && G.editor) return; _drawPrizes(c); };
+
+/* ---------- landscape handoff: equal reserved edge space ---------- */
+var _updateTurnIndicator=updateTurnIndicator;
+updateTurnIndicator=function(){
+  _updateTurnIndicator();
+  var left=$("turnEdgeLeft"), right=$("turnEdgeRight");
+  if(!left||!right) return;
+  var sideLayout=CFG && (CFG.layout==="side" || (typeof PRES_ROT!=="undefined" && PRES_ROT));
+  if(G && CFG.mode==="2p" && sideLayout && !G.over){
+    [left,right].forEach(function(el){
+      el.style.display="flex";
+      var pill=el.querySelector(".turnEdgePill");
+      if(pill) pill.style.visibility=(el.style.display==="flex" && pill.textContent && turnScreenSide(G.turn)===(el===left?"left":"right"))?"visible":"hidden";
+    });
+  }
+};
+
+/* ---------- rescued marker + lesson overlay drawing ---------- */
+var _draw=draw;
+draw=function(){
+  _draw();
+  if(!G || typeof ctx==="undefined" || !ctx) return;
+  ctx.save();
+  if(typeof PRES_ROT!=="undefined" && PRES_ROT){ ctx.translate(FH,0); ctx.rotate(Math.PI/2); }
+  [0,1].forEach(function(p){
+    (G.units[p]||[]).forEach(function(u){
+      if(!u.alive || !u.rescued) return;
+      ctx.save();
+      ctx.strokeStyle="#b97d10"; ctx.lineWidth=3.5; ctx.setLineDash([7,5]);
+      ctx.beginPath(); ctx.arc(u.x,u.y,34,0,6.29); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle="#8a5f08"; ctx.font="700 17px 'Patrick Hand','Chalkboard SE','Comic Sans MS',cursive";
+      ctx.textAlign="center"; ctx.fillText("rescued", u.x, u.y-42);
+      ctx.restore();
+    });
+  });
+  if(SS_LESSON) drawLessonOverlay(ctx);
+  ctx.restore();
+};
+
+/* ---------- CSS for the consistency additions ---------- */
+(function(){
+  var st=document.createElement("style");
+  st.textContent=
+  ".ssThemePanel{display:flex;gap:10px;justify-content:space-around;align-items:flex-start;padding:6px 2px 2px;}"+
+  ".ssFig{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-weight:700;font-size:14px;max-width:32%;}"+
+  ".ssFig small{font-weight:400;color:var(--muted);font-size:12px;line-height:1.15;}"+
+  ".ssLineup{justify-content:center;padding-top:8px;}"+
+  ".ssNote{font-size:12px;line-height:1.3;background:rgba(255,255,255,.55);border:2px dashed rgba(43,43,51,.5);border-radius:10px;padding:5px 8px;margin:4px 0 7px;}"+
+  ".ssPresetDesc{display:block;font-size:10.5px;font-weight:400;color:var(--muted);line-height:1.18;margin-top:2px;}"+
+  ".ssMixTable{border-collapse:collapse;margin:4px 0;font-size:11.5px;}"+
+  ".ssMixTable th,.ssMixTable td{border:1.5px solid rgba(43,43,51,.45);padding:2px 6px;text-align:center;white-space:nowrap;}"+
+  ".ssMixTable .ssMixCur{background:rgba(233,161,59,.35);font-weight:700;}"+
+  ".ssVer{opacity:.75;}"+
+  "@media (max-width:520px){#scoreStrip{gap:2px 7px;padding:4px 8px 5px;font-size:12.5px;}#ssPhaseTxt{font-size:12.5px;}#ssHits{gap:6px;}#ssHits .ssLbl{font-size:11.5px;}#ssHits .ssHit{width:11px;height:11px;}#ssRounds{font-size:12px;}.ssFig{font-size:12.5px;}.ssFig img{height:42px !important;}#viewSetup .entActions{gap:6px;}#viewSetup .entActions .btn{font-size:13px;padding:8px 4px;min-width:0 !important;flex:1 1 0 !important;white-space:nowrap;}#howBody{font-size:13px;line-height:1.35;}}"+
+  /* Top chrome fix (Dec 15, 2026, phone screenshot): at 390 wide the
+     nowrap hudbar squeezed the round pill to a clipped stub, solo
+     pushed Quit off the right edge, and the Mirrored tag clipped
+     too. Narrow portrait now uses short labels (R1 score pill,
+     Quit), the Mirrored note rides the strip rounds line instead
+     of the top row, and the stalemate clock, when it shows, takes
+     the round pill slot (the strip still carries the rounds).
+     Short landscape compacts the chrome to one row so the sheet
+     keeps the height. Desktop sizes are untouched. */
+  ".ssShort{display:none;}#ssRounds .ssMirrorNote{display:none;}"+
+  "@media (orientation:portrait) and (max-width:520px){"+
+  "#viewGame .hudbar{gap:5px;}"+
+  "#viewGame .hudbar .turnBadge{font-size:13.5px;padding:5px 8px;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}"+
+  "#viewGame #mirrorTag{display:none !important;}"+
+  "#viewGame #roundBadge{height:38px;flex:0 0 auto;max-width:none;overflow:visible;padding:0 8px;font-size:13.5px;}"+
+  "#viewGame .hudbar.ssClockOn #roundBadge{display:none;}"+
+  "#viewGame #clockPips{font-size:13.5px;flex:0 0 auto;overflow:visible;}"+
+  "#viewGame .hudbar .row{gap:5px;flex:0 0 auto;}"+
+  "#viewGame .hudbar .btn.small{font-size:13.5px;padding:4px 7px;min-height:38px;flex:0 0 auto;}"+
+  "#viewGame .ssLong{display:none;}#viewGame .ssShort{display:inline;}"+
+  "#ssRounds .ssMirrorNote{display:inline;}}"+
+  "@media (orientation:landscape) and (max-height:520px){"+
+  "#viewGame{padding:6px 8px;}"+
+  "#viewGame .hudbar{flex-wrap:nowrap;gap:6px;margin-bottom:5px;}"+
+  "#viewGame .hudbar .turnBadge{font-size:13.5px;padding:4px 9px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}"+
+  "#viewGame #roundBadge{height:36px;flex:0 0 auto;max-width:none;overflow:visible;padding:0 9px;font-size:13.5px;}"+
+  "#viewGame #clockPips{font-size:13.5px;flex:0 0 auto;overflow:visible;}"+
+  "#viewGame .hudbar .row{gap:6px;flex:0 0 auto;}"+
+  "#viewGame .hudbar .btn.small{font-size:13.5px;padding:4px 8px;min-height:36px;flex:0 0 auto;}"+
+  "#scoreStrip{gap:3px 10px;padding:4px 10px 5px;margin-bottom:5px;font-size:13px;}"+
+  "#viewGame #turnBar{padding:6px 8px;margin-top:5px;}"+
+  "#viewGame #turnBar .seg button{min-height:40px;font-size:15px;padding:5px 2px;}"+
+  "#viewGame #turnBar .btn.small{min-height:36px;}}"+
+  "@media (orientation:landscape) and (max-height:520px) and (max-width:720px){"+
+  "#viewGame #mirrorTag{display:none !important;}"+
+  "#viewGame .hudbar.ssClockOn #roundBadge{display:none;}"+
+  "#viewGame .ssLong{display:none;}#viewGame .ssShort{display:inline;}"+
+  "#ssRounds .ssMirrorNote{display:inline;}}";
+  document.head.appendChild(st);
+})();
+
+/* ---------- top chrome short labels (see CSS above) ---------- */
+(function(){
+  var quit=$("btnQuit");
+  if(quit && !quit.querySelector(".ssShort")){
+    quit.setAttribute("aria-label","Quit to Setup");
+    quit.childNodes.forEach(function(n){
+      if(n.nodeType===3 && /Quit to Setup/.test(n.textContent)){
+        var long=document.createElement("span"); long.className="ssLong"; long.textContent=" Quit to Setup";
+        var short=document.createElement("span"); short.className="ssShort"; short.textContent=" Quit";
+        n.replaceWith(long, short);
+      }
+    });
+  }
+})();
+var _updateHUD2=updateHUD;
+updateHUD=function(){
+  _updateHUD2();
+  if(!G || !CFG) return;
+  var hud=document.querySelector("#viewGame .hudbar");
+  var cp=$("clockPips"), clockOn=!!(cp && cp.textContent.trim());
+  if(hud) hud.classList.toggle("ssClockOn", clockOn);
+  if(clockOn && !cp.querySelector(".ssShort")){
+    var m=/Draw in (\d+)/.exec(cp.textContent);
+    if(m){
+      var long=document.createElement("span"); long.className="ssLong";
+      while(cp.firstChild) long.appendChild(cp.firstChild);
+      var short=document.createElement("span"); short.className="ssShort";
+      short.textContent="Draw in "+m[1];
+      cp.appendChild(long); cp.appendChild(short);
+    }
+  }
+  var rb=$("roundBadge");
+  if(rb && MATCH && !G.editor && rb.style.display!=="none" && !rb.querySelector(".ssShort")){
+    var full=rb.textContent;
+    rb.setAttribute("aria-label", full);
+    rb.title=full;
+    rb.innerHTML='<span class="ssLong">'+esc(full)+'</span>'+
+      '<span class="ssShort">R'+MATCH.round+' \u00B7 '+MATCH.rounds[0]+'-'+MATCH.rounds[1]+'</span>';
+  }
+  var roundsEl=$("ssRounds");
+  if(roundsEl && G.mirror && !roundsEl.querySelector(".ssMirrorNote")){
+    var note=document.createElement("span");
+    note.className="ssMirrorNote";
+    note.textContent=" \u00B7 Mirrored";
+    roundsEl.appendChild(note);
+  }
+};
+
+/* ---------- one characteristic lesson per theme ----------
+   Space keeps the Phase 1 carve lesson. Knights: collect armor
+   on the charge and stay mounted after the castle hit. Tanks:
+   compare Light and Heavy on the same short puzzle. Lessons
+   never write or clear the Resume slot, and leaving restores
+   theme, players, paper, input and rules exactly. A Play one
+   round exit changes only the match length. */
+function lessonCue(txt){ var el=$("tryCue"); if(el) el.textContent=txt; }
+function lessonSnap(){
+  return JSON.stringify({units:G.units,obstacles:G.obstacles,craters:G.craters,bases:G.bases,stars:G.stars,baseDamage:G.baseDamage,traces:G.traces});
+}
+function lessonRestore(snap){
+  var s=JSON.parse(snap);
+  G.units=s.units; G.obstacles=s.obstacles; G.craters=s.craters; G.bases=s.bases;
+  G.stars=s.stars; G.baseDamage=s.baseDamage; G.traces=s.traces;
+  G.particles=[]; G.stickmen=[]; G.pods=[]; G.anim=null; G.mortarAnim=null; G.selected=null; G.over=false;
+}
+function lessonUnit(id){
+  for(var p=0;p<2;p++) for(var i=0;i<G.units[p].length;i++) if(G.units[p][i].id===id) return G.units[p][i];
+  return null;
+}
+function startLesson(theme){
+  if(SS_LESSON) return;
+  audioInit();
+  var prevCFG=CFG, prevG=G, prevMATCH=MATCH;
+  var prevLog=$("logBox").innerHTML;
+  var nc=defaultCfg();
+  nc.theme=theme; nc.mode="1p"; nc.paper="looseleaf"; nc.battlefield="random";
+  nc.control="aimed"; nc.deployment="none"; nc.defense="none"; nc.layout="auto"; nc.boardMirror="drawn";
+  nc.turnStructure=theme==="tanks"?"classic":"fast";
+  nc.prizes=theme==="knights";
+  nc.p1.flicker=prevCFG.p1.flicker; nc.p1.medium=prevCFG.p1.medium; nc.p1.color=prevCFG.p1.color;
+  nc.cpu.flicker=prevCFG.p1.flicker; nc.cpu.medium=prevCFG.p1.medium;
+  nc.cpu.color=(prevCFG.mode==="1p"?prevCFG.cpu:prevCFG.p2).color;
+  if(nc.cpu.color===nc.p1.color) nc.cpu.color=(nc.p1.color+1)%PLAYER_COLORS.length;
+  CFG=nc; MATCH=null;
+  MATCH_STYLE=resolveFighterStyle(); MATCH_HULLS=resolveMatchHulls();
+  FW=760; FH=1520; MIRROR_THIS_MATCH=false;
+  PRES_ROT=computePresRot(); applyCanvasSize();
+  var units, obstacles=[], stars=null;
+  if(theme==="knights"){
+    units=[
+      [{id:"0-lesson",owner:0,x:395,y:540,angle:-Math.PI/2,alive:true,kind:"knight",cls:null,hp:1,mounted:true,onHill:false}],
+      [{id:"1-0",owner:1,x:250,y:330,angle:Math.PI/2,alive:true,kind:"knight",cls:null,hp:1,mounted:true,onHill:false},
+       {id:"1-1",owner:1,x:545,y:330,angle:Math.PI/2,alive:true,kind:"knight",cls:null,hp:1,mounted:true,onHill:false}]
+    ];
+    stars=[{x:395,y:400,taken:false}];
+  } else {
+    units=[
+      [{id:"0-light",owner:0,x:250,y:860,angle:-Math.PI/2,alive:true,kind:"tank",cls:"light",hp:1,mounted:true,onHill:false},
+       {id:"0-heavy",owner:0,x:510,y:860,angle:-Math.PI/2,alive:true,kind:"tank",cls:"heavy",hp:2,mounted:true,onHill:false}],
+      [{id:"1-target",owner:1,x:380,y:590,angle:Math.PI/2,alive:true,kind:"tank",cls:"light",hp:1,mounted:true,onHill:false}]
+    ];
+    obstacles=[{type:"ruin",x:315,y:725,r:48,rot:0.4,hp:999,carved:0,points:null,holes:[]}];
+  }
+  G={ turn:0, phase:"select", action:theme==="tanks"?"shoot":"move", fastPhase:"move", movedId:null, stickyAction:"shoot",
+    units:units, turrets:[[],[]],
+    bases:[{hp:3,armor:theme==="tanks"},{hp:3,armor:theme==="tanks"}],
+    obstacles:obstacles, traces:[], craters:[], particles:[], stickmen:[], pods:[], selected:null,
+    over:false, winner:null, reserve:[0,0], editor:null, anim:null, mortarAnim:null, shake:0, flashShield:-1, lastRoll:null, clock:null, draw:false,
+    prodCd:[0,0], turnCount:0, baseDamage:[0,0], sdNote:null, roundEnd:false, roundWinner:null, matchOver:false, mirror:false,
+    stars:stars, star:null, prisoners:null };
+  SS_LESSON={ theme:theme, step:theme==="knights"?"charge":"light", prevCFG:prevCFG, prevG:prevG, prevMATCH:prevMATCH, prevLog:prevLog,
+    snapStart:lessonSnap(), snapStep:null, ghostT0:Date.now() };
+  showView("viewGame");
+  $("turnBar").style.display="none";
+  $("scoreStrip").style.display="none";
+  $("tryBar").style.display="flex";
+  $("btnTryRetry").style.display="none";
+  $("btnTryOneRound").style.display="none";
+  $("btnTryFull").style.display="none";
+  $("btnTrySkip").textContent="Skip";
+  lessonCue(theme==="knights"
+    ? "Charge through the gold star and into the castle."
+    : "Flick the Light Cannon at the enemy tank. Cover is in the way.");
+  applyMoveIcon();
+  setAction(theme==="tanks"?"shoot":"move", true);
+  updateHUD(); draw(); fitBoard();
+  bedTheme=theme; startThemedBed(theme);
+}
+function lessonFail(msg){
+  $("btnTryRetry").style.display="";
+  lessonCue(msg);
+  updateHUD(); draw();
+}
+function lessonDone(msg){
+  SS_LESSON.step="done";
+  lessonCue(msg);
+  $("btnTryRetry").style.display="none";
+  $("btnTryOneRound").style.display="";
+  $("btnTryFull").style.display="";
+  $("btnTrySkip").textContent="Back to setup";
+  updateHUD(); draw();
+}
+function lessonAfterAction(thing, action){
+  var L=SS_LESSON; if(!L) return;
+  if(L.theme==="knights"){
+    var k=lessonUnit("0-lesson");
+    if(L.step==="charge"){
+      if(G.baseDamage[0]>=1 && k && k.mounted && !k.armored){
+        lessonDone("Castle hit · 1/3. Armor spent. Still mounted. That is why the star matters: one more charge, no walk home.");
+        log("Castle hit · 1/3. Armor spent. Still mounted.");
+        return;
+      }
+      if(G.baseDamage[0]>=1 && k && !k.mounted){
+        lessonFail("Castle hit, but you missed the star, so the impact unhorsed you. On foot he would walk home alone. Try the charge again, through the star.");
+        return;
+      }
+      lessonFail("No castle hit yet. Charge straight through the gold star and into the castle, one long flick.");
+      return;
+    }
+  } else {
+    var target=lessonUnit("1-target");
+    if(L.step==="light"){
+      if(thing.id!=="0-light"){
+        lessonRestore(L.snapStart);
+        lessonFail("Start with the Light Cannon on the left. Flick it at the enemy tank.");
+        return;
+      }
+      if(target && !target.alive){
+        lessonRestore(L.snapStart);
+        lessonFail("That shot went around the ruin. Aim straight at the enemy tank, through the cover, and see what stops it.");
+        return;
+      }
+      L.snapStep=lessonSnap(); L.step="heavy"; L.ghostT0=Date.now();
+      setAction("shoot", true);
+      lessonCue("Blocked by the ruin. Now flick the Heavy Mortar at the same tank: it lobs over cover.");
+      updateHUD(); draw(); return;
+    }
+    if(L.step==="heavy"){
+      if(thing.id!=="0-heavy"){
+        if(L.snapStep) lessonRestore(L.snapStep);
+        lessonFail("Now the Heavy Mortar on the right. Flick it at the same enemy tank.");
+        return;
+      }
+      if(target && !target.alive){
+        lessonDone("Same puzzle, different piece: the mortar cleared the ruin and wrecked the tank. Pick the piece for the shot in front of you.");
+        return;
+      }
+      lessonFail("The mortar missed. Aim the landing ring right on the enemy tank and try that flick again.");
+      return;
+    }
+  }
+  updateHUD(); draw();
+}
+function exitLesson(){
+  if(!SS_LESSON) return;
+  var L=SS_LESSON; SS_LESSON=null;
+  CFG=L.prevCFG; G=L.prevG; MATCH=L.prevMATCH;
+  $("tryBar").style.display="none";
+  $("turnBar").style.display="";
+  $("btnTryRetry").style.display="none";
+  $("btnTryOneRound").style.display="none";
+  $("btnTryFull").style.display="none";
+  $("btnTrySkip").textContent="Skip";
+  var lb=$("logBox"); if(lb && L.prevLog!=null) lb.innerHTML=L.prevLog;
+  leaveMatchBed();
+}
+function drawLessonOverlay(c){
+  var L=SS_LESSON; if(!L) return;
+  var focusId=L.theme==="knights"?"0-lesson":(L.step==="heavy"?"0-heavy":"0-light");
+  var u=lessonUnit(focusId);
+  var cue=$("tryCue")?$("tryCue").textContent:"";
+  if(u){
+    c.save();
+    c.translate(26,u.y); c.rotate(-Math.PI/2);
+    c.font="26px 'Patrick Hand','Chalkboard SE','Comic Sans MS',cursive";
+    c.fillStyle="rgba(70,70,80,0.78)"; c.textAlign="center"; c.textBaseline="middle";
+    c.fillText(cue,0,0);
+    c.restore();
+    if(u.alive && L.step!=="done"){
+      var pu=0.5+0.5*Math.sin(Date.now()/300);
+      c.save();
+      c.strokeStyle=ownerHex(playerCfg(0).color); c.globalAlpha=0.55+0.35*pu; c.lineWidth=3;
+      c.beginPath(); c.arc(u.x,u.y,34+3*pu,0,6.29); c.stroke();
+      c.restore();
+      var gt=(Date.now()-L.ghostT0)/1700;
+      if(gt<1){
+        var tx=L.theme==="knights"?395:380, ty=L.theme==="knights"?230:590;
+        var fx=u.x+(tx-u.x)*Math.min(1,gt*1.15), fy=u.y+(ty-u.y)*Math.min(1,gt*1.15);
+        c.save();
+        c.strokeStyle="rgba(70,70,80,0.55)"; c.lineWidth=2.4; c.setLineDash([2,7]); c.lineCap="round";
+        c.beginPath(); c.moveTo(u.x,u.y); c.lineTo(fx,fy); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.arc(fx,fy,11,0,6.29); c.stroke();
+        c.restore();
+      }
+    }
+  }
+  if(L.theme==="tanks"){
+    var t=lessonUnit("1-target");
+    if(t && t.alive){
+      c.save(); c.strokeStyle="#b97d10"; c.lineWidth=3; c.setLineDash([7,5]);
+      c.beginPath(); c.arc(t.x,t.y,36,0,6.29); c.stroke(); c.restore();
+    }
+  }
+}
+/* lesson entry and exits intercept the shared try bar */
+var tryBtnEl=$("btnTry");
+if(tryBtnEl) tryBtnEl.addEventListener("click", function(e){
+  if(CFG.theme==="knights" || CFG.theme==="tanks"){
+    e.stopImmediatePropagation(); e.preventDefault();
+    startLesson(CFG.theme);
+  }
+}, true);
+$("btnTrySkip").addEventListener("click", function(e){
+  if(SS_LESSON){ e.stopImmediatePropagation(); exitLesson(); showView("viewSetup"); refreshUI(); refreshResumeUI(); }
+}, true);
+$("btnTryRetry").addEventListener("click", function(e){
+  if(!SS_LESSON) return;
+  e.stopImmediatePropagation();
+  $("btnTryRetry").style.display="none";
+  if(SS_LESSON.theme==="tanks" && SS_LESSON.step==="heavy" && SS_LESSON.snapStep){
+    lessonRestore(SS_LESSON.snapStep); setAction("shoot", true);
+    lessonCue("Flick the Heavy Mortar at the same tank: it lobs over cover.");
+  } else if(SS_LESSON.theme==="tanks"){
+    lessonRestore(SS_LESSON.snapStart); SS_LESSON.step="light"; setAction("shoot", true);
+    lessonCue("Flick the Light Cannon at the enemy tank. Cover is in the way.");
+  } else {
+    lessonRestore(SS_LESSON.snapStart); SS_LESSON.step="charge"; setAction("move", true);
+    lessonCue("Charge through the gold star and into the castle.");
+  }
+  SS_LESSON.ghostT0=Date.now();
+  updateHUD(); draw();
+}, true);
+$("btnTryOneRound").addEventListener("click", function(e){
+  if(SS_LESSON){ e.stopImmediatePropagation(); exitLesson(); refreshUI(); startMatch(1); }
+}, true);
+$("btnTryFull").addEventListener("click", function(e){
+  if(SS_LESSON){ e.stopImmediatePropagation(); exitLesson(); refreshUI(); startMatch(); }
+}, true);
+var quitBtn=$("btnQuit");
+if(quitBtn) quitBtn.addEventListener("click", function(){
+  if(SS_LESSON){ exitLesson(); refreshUI(); refreshResumeUI(); }
+}, true);
+/* a lesson can never end, save or clear a match */
+var _bms2=buildMatchSave;
+buildMatchSave=function(){ if(SS_LESSON) return null; return _bms2(); };
+var _cms2=clearMatchSave;
+clearMatchSave=function(){ if(SS_LESSON) return; _cms2(); };
+var _et2=endTurn;
+endTurn=function(){ if(SS_LESSON) return; _et2(); };
+var _er2=endRound;
+endRound=function(w){ if(SS_LESSON) return; _er2(w); };
+var _ec2=evaluateClock;
+evaluateClock=function(){ if(SS_LESSON) return; _ec2(); };
+
+/* ---------- tank picker explains the mix change ---------- */
+(function(){
+  var modal=$("tankPickModal"); if(!modal) return;
+  var inner=modal.querySelector(".modal"); if(!inner) return;
+  var p=document.createElement("p");
+  p.className="small"; p.id="tankPickNote";
+  p.textContent="Building can change your mix: you choose the class each time, up to the cap. In Launch Bay the reserve tank is chosen the same way when launched.";
+  inner.appendChild(p);
+})();
+
+/* debug + test handle */
+window.__SS_CONS={ version:window.SS_VERSION, resolvedCfg:resolvedCfg, presetLabel:presetLabel,
+  tankCounts:tankCounts, startLesson:startLesson, exitLesson:exitLesson,
+  getLesson:function(){ return SS_LESSON; }, setNote:setNote };
+refreshUI();
+})();
+</script>
+
+<!-- /CONSISTENCY PASS BLOCK -->
 </body>
 </html>
