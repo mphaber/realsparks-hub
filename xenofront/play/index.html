@@ -142,6 +142,8 @@ button:active{transform:scale(.97);}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;bottom:6px;z-index:30;background:rgba(10,15,30,.94);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 -8px 28px rgba(0,0,0,.45);}
 .controls .wide{grid-column:1 / -1;}
 .buildmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.buildmenu button.inspected{outline:2px solid var(--gold);outline-offset:-2px;}
+.buildmenu button.cantafford{opacity:.45;}
 .hidden{display:none !important;}
 .overlay{position:fixed;inset:0;background:rgba(4,8,20,.78);display:flex;align-items:center;justify-content:center;
   padding:18px;z-index:40;overflow-y:auto;}
@@ -594,6 +596,7 @@ var state = null;          /* live battle state, or null between battles */
 var campaign = { unlocked:1, stars:{}, completed:{}, flags:{} };
 var inspectedId = null;
 var lastBBFactory = null;
+var inspectBuild = null, lastInspectFactory = null;
 var selectedId = null;     /* selected player unit id */
 var selectedFactory = null;/* structure object selected for building */
 var pendingAttack = null;  /* {attackerId, targetId, calc} */
@@ -906,7 +909,8 @@ function noteLoss(u, counter){
   if (!state.events) state.events = [];
   var s = structAt(u.c, u.r), loc = s ? " at " + structLabel(s) : "";
   state.events.push(TYPES[u.type].name + " lost" + loc + (counter ? " to a counterattack" : "") + ".");
-  if (state.mapId === 1 && u.cap && s && s.type === "outpost") state.events.push("Recording interrupted.");
+  if (u.cap && s && isSignalStruct(s) && state.recording && !state.recording.recovered && !fragArchived(state.mapId))
+    state.events.push(state.mapId === 1 ? "Recording interrupted." : cap(mapX(state.mapId).fragName) + " transfer interrupted.");
 }
 function resolveCaptures(side){
   var flipped = [];
@@ -919,15 +923,21 @@ function resolveCaptures(side){
       state.events.push(structLabel(s) + (side === "player" ? " taken." : " lost to the Array."));
       if (side === "player" && isSignalStruct(s) && state.recording && !state.recording.recovered){
         var mx = mapX(state.mapId);
+        var alreadyArchived = fragArchived(state.mapId);
         state.recording.recovered = true; state.recording.courierName = TYPES[u.type].name;
-        state.transmission = true;
-        state.log.push(fragTextFor(state.mapId) + " " + TYPES[u.type].name + " got it through.");
         if (!campaign.flags) campaign.flags = {};
         if (!campaign.flags.fragments) campaign.flags.fragments = {};
         if (!campaign.flags.couriers) campaign.flags.couriers = {};
         campaign.flags.fragments[state.mapId] = true;
-        campaign.flags.couriers[state.mapId] = TYPES[u.type].name;
+        if (!campaign.flags.couriers[state.mapId]) campaign.flags.couriers[state.mapId] = TYPES[u.type].name;
         if (state.mapId === 1) campaign.flags.recording = true;
+        if (alreadyArchived){
+          state.events.push(cap(mx.fragName) + " was already in the Log; this run's goal is scored.");
+          state.log.push(cap(mx.sigLabel) + " claimed again. " + cap(mx.fragName) + " was already in the Log.");
+        } else {
+          state.transmission = true;
+          state.log.push(fragTextFor(state.mapId) + " " + TYPES[u.type].name + " got it through.");
+        }
       }
     }
     u.cap = false;
@@ -1696,19 +1706,38 @@ function renderControls(){
   el("btn-endturn").disabled = !myTurn;
   /* Build menu */
   var bb = el("buildbox");
+  if (selectedFactory !== lastInspectFactory){ inspectBuild = null; lastInspectFactory = selectedFactory; }
   if (selectedFactory && myTurn){
+    var mxF = mapX(state.mapId);
+    var eHQF = null;
+    for (var qi = 0; qi < state.structures.length; qi++) if (state.structures[qi].type === "hq" && state.structures[qi].owner === "enemy") eHQF = state.structures[qi];
     var html = "<div class='panel'><span class='big' style='font-size:17px;font-weight:700;'>Factory: build a unit</span>" +
-      "<div class='sub' style='color:var(--dim);font-size:14px;'>Credits: " + state.credits.player + ". New units rest until next turn.</div><div class='buildmenu'>";
+      "<div class='sub' style='color:var(--dim);font-size:14px;'>Credits: " + state.credits.player + ". Tap a unit to inspect it; tap it again to build. New units rest until next turn.</div><div class='buildmenu'>";
     var keys = Object.keys(TYPES);
     for (var i = 0; i < keys.length; i++){
       var t = TYPES[keys[i]];
       if ((t.unlock || 1) > state.mapId) continue;
-      html += "<button data-build='" + t.key + "'" + (state.credits.player < t.cost ? " disabled" : "") + ">" + unitIconSVG(t.key, "player", 42) + "<br>" + t.name + "<br><small style='color:var(--gold);'>" + t.cost + " credits</small><br><small style='color:var(--dim);'>" + domainTag(t) + "</small></button>";
+      var tgtF = t.air ? eHQF : structAt(mxF.sig[0], mxF.sig[1]);
+      var kF = tgtF ? Math.max(1, Math.ceil(hexDist(selectedFactory.c, selectedFactory.r, tgtF.c, tgtF.r) / t.move)) : 1;
+      var afford = state.credits.player >= t.cost;
+      html += "<button data-build='" + t.key + "' class='" + (inspectBuild === t.key ? "inspected" : "") + (afford ? "" : " cantafford") + "'>" + unitIconSVG(t.key, "player", 42) + "<br>" + t.name + "<br><small style='color:var(--gold);'>" + t.cost + " credits</small><br><small style='color:var(--dim);'>" + domainTag(t) + "</small><br><small style='color:var(--dim);'>Ready turn " + (state.turn + 1) + " · " + (t.air ? "their HQ" : mxF.board) + " ~turn " + (state.turn + kF) + "</small></button>";
     }
     html += "</div></div>";
     bb.innerHTML = html; bb.classList.remove("hidden");
     var bs = bb.querySelectorAll("[data-build]");
-    for (var j = 0; j < bs.length; j++) bs[j].addEventListener("click", function(){ buildUnit(this.getAttribute("data-build")); });
+    for (var j = 0; j < bs.length; j++) bs[j].addEventListener("click", function(){
+      var keyB = this.getAttribute("data-build"), tB = TYPES[keyB];
+      if (inspectBuild === keyB && state.credits.player >= tB.cost){ inspectBuild = null; buildUnit(keyB); return; }
+      inspectBuild = keyB; renderControls();
+      var mxB2 = mapX(state.mapId);
+      var tgtB = tB.air ? null : structAt(mxB2.sig[0], mxB2.sig[1]);
+      var eHQB = null;
+      for (var q2 = 0; q2 < state.structures.length; q2++) if (state.structures[q2].type === "hq" && state.structures[q2].owner === "enemy") eHQB = state.structures[q2];
+      if (tB.air) tgtB = eHQB;
+      var kB = tgtB ? Math.max(1, Math.ceil(hexDist(selectedFactory.c, selectedFactory.r, tgtB.c, tgtB.r) / tB.move)) : 1;
+      setReadout("<span class='big'>" + tB.name + " · " + tB.cost + " credits</span><br><span class='sub'>" + esc(tB.blurb) + "</span><br><span class='sub'>Move " + tB.move + " · Range " + (tB.minR === tB.maxR ? tB.maxR : tB.minR + " to " + tB.maxR) + " · Attack " + (tB.atkAir ? (tB.atk + " (" + tB.atkAir + " vs air)") : tB.atk) + ". " + domainText({ type:keyB, side:"player" }) + "</span><br><span class='sub'>It rests this turn and is ready on turn " + (state.turn + 1) + ". From this Factory it can reach " + (tB.air ? "the Array HQ" : mxB2.sigLabel) + " on about turn " + (state.turn + kB) + ".</span>" +
+        (state.credits.player >= tB.cost ? "<br>Tap <b>" + tB.name + "</b> again to build it." : "<br><span class='sub'>You need " + (tB.cost - state.credits.player) + " more credits.</span>"));
+    });
   } else { bb.innerHTML = ""; bb.classList.add("hidden"); }
   var sbEl = el("screen-battle");
   if (selectedFactory && myTurn){
@@ -1735,14 +1764,26 @@ function describeSelection(){
     (u.vet ? "<span class='sub' style='color:var(--gold);'>Veteran: +1 attack.</span><br>" : "") +
     (u.side === "player" ? "<span class='sub' style='color:var(--gold);'>" + ((state.crewIds || []).indexOf(u.id) >= 0 ? "◆ Original crew." : "Replacement, built during the campaign.") + "</span><br>" : "") +
     "<span class='sub'>On " + terr.name + (terr.def ? " (defense " + Math.round(terr.def * 100) + "%)" : "") + (st ? " · " + STRUCT_INFO[st.type].name + " (" + st.owner + ")" : "") + ".</span>";
-  if (st && isSignalStruct(st) && st.owner !== "player")
-    html += "<br><span class='sub' style='color:#7dd3fc;'>Holding " + mapX(state.mapId).sigLabel + ": " + mapX(state.mapId).fragName + " is recovered at the start of your next turn if this unit survives the Array turn.</span>";
+  if (st && isSignalStruct(st) && st.owner !== "player"){
+    var mxSel = mapX(state.mapId);
+    if (state.recording.recovered) html += "<br><span class='sub' style='color:#7dd3fc;'>" + cap(mxSel.fragName) + " is already in the Log. Hold until next turn to claim the outpost.</span>";
+    else if (fragArchived(state.mapId)) html += "<br><span class='sub' style='color:#7dd3fc;'>Recording saved. Hold until next turn to claim the outpost and score this run's " + mxSel.goal + " goal.</span>";
+    else html += "<br><span class='sub' style='color:#7dd3fc;'>Holding " + mxSel.sigLabel + ": " + mxSel.fragName + " is recovered at the start of your next turn if this unit survives the Array turn.</span>";
+  }
   if (u.spent){
     var readyN = state.units.filter(function(x){ return x.side === "player" && x.hp > 0 && !x.spent && x.id !== u.id; }).length;
     html += "<br><span class='sub'>This unit is done for the turn." + (readyN ? " " + readyN + (readyN === 1 ? " unit is" : " units are") + " still ready." : " All units are done: End Turn when ready.") + "</span>";
   }
   else if (u.type === "cannon" && u.moved) html += "<br><span class='sub'>It moved, so it cannot fire this turn.</span>";
-  else if (capturableBy(u)) html += "<br>Tap <b>Hold Position</b> to end its turn here. The structure flips at the start of your next turn if your unit survives. Holding is automatic whenever a unit ends its turn on the hex.";
+  else if (capturableBy(u)){
+    html += "<br>Tap <b>Hold Position</b> to end its turn here. The structure flips at the start of your next turn if your unit survives. Holding is automatic whenever a unit ends its turn on the hex.";
+    var stCap = structAt(u.c, u.r);
+    if (stCap && isSignalStruct(stCap)){
+      if (state.recording.recovered) html += "<br><span class='sub'>The recording from here is already in the Log; this claims the outpost.</span>";
+      else if (fragArchived(state.mapId)) html += "<br><span class='sub'>The recording is already saved; this claims the outpost and scores this run's " + mapX(state.mapId).goal + " goal.</span>";
+      else html += "<br><span class='sub'>" + cap(mapX(state.mapId).fragName) + " transfers when the outpost flips.</span>";
+    }
+  }
   else {
     var anyT = false;
     for (var ti = 0; ti < state.units.length; ti++){ var eu = state.units[ti]; if (eu.side !== u.side && eu.hp > 0 && canUnitAttack(u, eu)){ anyT = true; break; } }
@@ -1755,7 +1796,12 @@ function describeHex(c, r){
   var terr = terrainAt(c, r), st = structAt(c, r);
   if (st && state && isSignalStruct(st)){
     var mxH = mapX(state.mapId);
-    setReadout("<span class='big'>" + cap(mxH.sigLabel) + "</span><br><span class='sub'>Held by " + (st.owner === "neutral" ? "nobody" : (st.owner === "player" ? "you" : "the Array")) + ". " + cap(mxH.fragName) + " is still inside. End a unit's turn on it and keep that unit alive through the Array turn: at the start of your next turn it flips to you and " + mxH.fragName + " is recovered." + (state.recording.recovered ? " " + cap(mxH.fragName) + " is already recovered." : "") + "</span>");
+    var heldBy = "Held by " + (st.owner === "neutral" ? "nobody" : (st.owner === "player" ? "you" : "the Array")) + ". ";
+    var body;
+    if (state.recording.recovered) body = cap(mxH.fragName) + " is recovered and kept in the Log. The outpost itself still pays " + STRUCT_INFO[st.type].income + " a turn while you hold it.";
+    else if (fragArchived(state.mapId)) body = "Recording saved: " + mxH.fragName + " is already in your Log and cannot be lost. Control is separate. Hold the outpost through an Array turn to claim it (" + STRUCT_INFO[st.type].income + " a turn) and to score this run's " + mxH.goal + " goal.";
+    else body = cap(mxH.fragName) + " is still inside. End a unit's turn on it and keep that unit alive through the Array turn: at the start of your next turn it flips to you and " + mxH.fragName + " is recovered.";
+    setReadout("<span class='big'>" + cap(mxH.sigLabel) + "</span><br><span class='sub'>" + heldBy + body + "</span>");
     return;
   }
   var html = "<span class='big'>" + terr.name + "</span><br><span class='sub'>" +
