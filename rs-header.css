@@ -1,0 +1,83 @@
+/* ============================================================
+   Real Sparks shared header: rs-header.css
+   ONE header component for realsparks.net and games.realsparks.net.
+   This file is byte-identical in both repositories. When it changes,
+   copy the new version into the other repo in the same pass.
+
+   Spec (desktop):
+   - Band height 96px, logo height 54px on every page of both sites
+   - Content edge: max-width 1160px, 40px side padding (22px mobile)
+   - Nav: 30px gaps (18px mobile), .95rem, letter-spacing .04em
+   - CTA pill: 40px tall, gold fill, 999px radius
+   - Current section link: gold, bold (.rs-cur)
+   Mobile (max-width 680px): logo stays 54px, nav wraps under the
+   logo in the same pattern on both sites.
+   The page-title standard (.rs-h1) also lives here: Georgia 400,
+   40px desktop / 32px mobile, line-height 1.15.
+   ============================================================ */
+.rs-head{
+  --rs-cream:#F2EDE3;
+  --rs-gold:#F6CD2D;
+  --rs-gold-hover:#FFD94D;
+  --rs-ink:#23272F;
+  background:linear-gradient(180deg,#14181F,#1B2027);
+  color:var(--rs-cream);
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  line-height:1.2;
+}
+.rs-head-in{
+  box-sizing:border-box;
+  max-width:1160px;
+  margin:0 auto;
+  min-height:96px;
+  padding:0 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.rs-head .rs-logo{display:flex;align-items:center;line-height:0}
+.rs-head .rs-logo img{height:54px;width:auto;display:block}
+.rs-head nav{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.rs-head nav a{
+  color:var(--rs-cream);
+  text-decoration:none;
+  font-size:.95rem;
+  letter-spacing:.04em;
+}
+.rs-head nav a:visited{color:var(--rs-cream)}
+.rs-head nav a:hover{color:var(--rs-gold);text-decoration:none}
+.rs-head nav a:focus-visible{outline:3px solid var(--rs-gold);outline-offset:2px;border-radius:2px}
+.rs-head nav a.rs-cur{color:var(--rs-gold);font-weight:700}
+.rs-head nav a.rs-cta{
+  background:var(--rs-gold);
+  color:var(--rs-ink);
+  font-weight:700;
+  height:40px;
+  padding:0 18px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+}
+.rs-head nav a.rs-cta:visited{color:var(--rs-ink)}
+.rs-head nav a.rs-cta:hover{background:var(--rs-gold-hover);color:var(--rs-ink)}
+/* Homepage variant: no band background; the header sits at the top
+   of the hero photograph with identical geometry. */
+.rs-head--overlay{background:transparent}
+/* Page-title standard for interior pages on both sites. */
+.rs-h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:40px;
+  line-height:1.15;
+  margin:0 0 8px;
+}
+@media (max-width:680px){
+  .rs-head-in{min-height:0;padding:16px 22px;row-gap:12px}
+  .rs-head nav{gap:18px}
+  .rs-h1{font-size:32px}
+  /* Wins over the hub pages' local .page-head h1 / .hero h1 rules,
+     so the mobile title size is the same on both sites. */
+  .page-head h1.rs-h1, .hero h1.rs-h1{font-size:32px}
+}

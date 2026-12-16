@@ -19,6 +19,7 @@
 <meta property="og:image" content="https://games.realsparks.net/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://games.realsparks.net/">
+<link rel="stylesheet" href="rs-header.css">
 <style>
   :root{--ink:#1d2733; --soft:#5a6a7a; --card:#ffffff; --bg:#F2EDE3;
     --accent:#F6CD2D; --accent-ink:#23272F; --line:#D9D2C0; --link:#775900}
@@ -27,29 +28,18 @@
     background:var(--bg);color:var(--ink);line-height:1.55}
   a{color:var(--link)}
   a:focus-visible,.play:focus-visible,button:focus-visible{outline:3px solid #775900;outline-offset:2px}
-  .rs-nav{background:linear-gradient(180deg,#14181F,#1B2027);color:#F2EDE3}
-  .rs-nav .rs-in{box-sizing:border-box;max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 40px 22px;flex-wrap:wrap}
-  .rs-nav a.rs-logo{display:flex;align-items:center}
-  .rs-nav img.rs-logoimg{height:54px;width:auto;display:block}
-  .rs-links{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
-  .rs-links a{color:#F2EDE3;text-decoration:none;font-size:.95rem;letter-spacing:.04em}
-  .rs-links a:hover{color:#F6CD2D}
-  .rs-links a.rs-cur{color:#F6CD2D;font-weight:700}
-  .rs-links a.rs-start{background:var(--accent);color:var(--accent-ink);font-weight:700;padding:9px 18px;border-radius:999px}
-  .rs-links a.rs-start:hover{color:var(--accent-ink);opacity:.92}
-  @media (max-width:680px){.rs-nav .rs-in{padding:20px 22px 22px}.rs-nav img.rs-logoimg{height:44px}.rs-links{gap:18px}}
   footer{max-width:1160px;margin:56px auto 0;padding:20px 40px 34px;border-top:1px solid var(--line);color:#5a6a7a;font-size:.88rem;line-height:1.7}
   footer a{color:var(--link)}
   @media (max-width:680px){footer{padding:20px 22px 34px}}
 
-  header{max-width:1160px;margin:0 auto;padding:44px 40px 4px}
-  header h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.6rem;margin:0 0 10px;letter-spacing:.5px}
-  header h1 .spark{color:#B8930F}
-  header p{color:var(--soft);font-size:1.12rem;max-width:620px;margin:0}
-  header p a{font-weight:600}
+  .page-head{max-width:1160px;margin:0 auto;padding:44px 40px 4px}
+  .page-head h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.5rem;line-height:1.15;margin:0 0 10px}
+  .page-head h1 .spark{color:#B8930F}
+  .page-head p{color:var(--soft);font-size:1.12rem;max-width:620px;margin:0}
+  .page-head p a{font-weight:600}
   main{max-width:1160px;margin:0 auto;padding:28px 40px 8px;display:grid;grid-template-columns:1fr;gap:22px}
   @media(min-width:720px){main{grid-template-columns:1fr 1fr}}
-  @media (max-width:680px){header{padding:32px 22px 4px} main{padding:22px 22px 8px}}
+  @media (max-width:680px){.page-head{padding:32px 22px 4px} main{padding:22px 22px 8px}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
   .card-img{display:block;line-height:0}
   .card-img img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block}
@@ -71,11 +61,11 @@
 </style>
 </head>
 <body>
-<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="logo-light.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/" class="rs-cur" aria-current="page">Games</a><a class="rs-start" href="https://realsparks.net/contact.html">Start a project</a></div></div></nav>
-<header>
-  <h1>Real Sparks <span class="spark">Games</span></h1>
+<header class="rs-head"><div class="rs-head-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img src="logo-light.svg" alt="Real Sparks"></a><nav aria-label="Real Sparks"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/" class="rs-cur" aria-current="page">Games</a><a class="rs-cta" href="https://realsparks.net/contact.html">Start a project</a></nav></div></header>
+<div class="page-head">
+  <h1 class="rs-h1">Real Sparks <span class="spark">Games</span></h1>
   <p>Browser games by <a href="https://realsparks.net/about.html">Matthew Haber</a>. Play on your own, pass the phone or get happily sidetracked.</p>
-</header>
+</div>
 <main>
   <section class="card">
     <a class="card-img" href="https://games.realsparks.net/twinnow/" aria-label="Twinnow details"><img src="twinnow/card.jpg" alt="Twinnow reveal screen showing two players’ word lists side by side" width="1000" height="500" loading="lazy"></a>
