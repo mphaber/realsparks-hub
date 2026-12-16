@@ -3376,18 +3376,70 @@ function checkPrizes(u, pts){
   var prz=G.prisoners && G.prisoners[u.owner];
   if(prz && !prz.freed && pathTouches(pts, prz.x, prz.y, 30)){
     prz.freed=true;
-    freePrisoner(u.owner, prz);
+    freePrisoner(u.owner, prz, u, pts[pts.length-1]); // the rescuer and the END of its move ride along: the freed fighter is placed clear of where the rescuer actually stops (see rescueSpot)
     log("[[ico:lock]] RESCUE! "+playerName(u.owner)+"'s captive is free and joins the fight — a bonus fighter, above the cap!");
     SFX.pop();
     evaluateClock();
   }
 }
-function freePrisoner(p, spot){
+/* RESCUE SPACING (fix, Dec 15, 2026 — Matthew, on device: "when you
+   rescue a ship it can be difficult to fire. It seems like the active
+   ship might get trapped under the new one"). He was right, in three
+   stacked ways, all reproduced headlessly against the shipped build:
+   (1) the freed fighter appeared exactly ON the captive spot, which
+   is where the rescuer's flick had just ended (measured separations
+   of 0-35px, sprites overlapping, the freed fighter drawn on top);
+   (2) under the default Partial friendly fire a shot samples from
+   5px out and hits any fighter within 20 + medium width (up to 29
+   for crayon), so at those separations the rescuer's first shot
+   crossed out the ship it had just rescued — even aimed directly
+   AWAY from it (the away shot killed it at 22px with crayon);
+   (3) picking is nearest-within-40, so a tap on the stack was a
+   coin flip, and in Move + Shoot the shot phase belongs to the
+   fighter that moved: grabbing the visible top ship was refused
+   ("the shot belongs to the fighter that moved") and the shot
+   could not be taken at all. The freed fighter now steps to the
+   nearest spot with standing room (rescueSpot), shots never hit a
+   friendly piece they start overlapped with (the stack grace in
+   resolveShot / simShotOutcome), and pickThing prefers the fighter
+   that moved during the shot phase and otherwise keeps the current
+   selection inside a stack. Same rescue, same side, same
+   above-the-cap rule — just room to act. */
+function rescueSpot(spot, rescuer, rescuerEnd){
+  function clear(x, y){
+    if(x<32||x>FW-32||y<32||y>FH-32) return false;
+    for(var p=0;p<2;p++){
+      var us=G.units[p];
+      for(var i=0;i<us.length;i++){ var u=us[i]; if(!u.alive) continue;
+        var ux=(u===rescuer && rescuerEnd)?rescuerEnd.x:u.x, uy=(u===rescuer && rescuerEnd)?rescuerEnd.y:u.y;
+        if(Math.hypot(x-ux, y-uy)<48) return false; } // a full fighter's width from every fighter (the rescuer at the END of its move)
+      var ts=G.turrets[p];
+      for(var j=0;j<ts.length;j++){ var t=ts[j]; if(t.alive && Math.hypot(x-t.x, y-t.y)<(t.r||24)+28) return false; }
+      if(baseHitAt({x:x,y:y}, p)) return false;
+      if(shieldIsUp(p) && shieldCoreHit({x:x,y:y}, p)) return false; // never fielded inside a raised bubble's kill core
+    }
+    for(var k=0;k<G.obstacles.length;k++){ var o=G.obstacles[k]; if(!o.erased && obsContains(o, {x:x,y:y}, 4)) return false; } // fully on open paper, like the prize placement discipline
+    if(G.coin && Math.hypot(x-G.coin.x, y-G.coin.y)<G.coin.r+28) return false;
+    return true;
+  }
+  if(clear(spot.x, spot.y)) return {x:spot.x, y:spot.y}; // already room here (a drive-by rescue): the spot stands, as it always has
+  for(var ring=10; ring<=420; ring+=10){
+    var steps=Math.max(12, Math.round(2*Math.PI*ring/12));
+    for(var s=0;s<steps;s++){
+      var a=(s/steps)*Math.PI*2, x=spot.x+Math.cos(a)*ring, y=spot.y+Math.sin(a)*ring;
+      if(clear(x, y)) return {x:x, y:y};
+    }
+  }
+  return {x:spot.x, y:spot.y}; // a sheet with no standing room anywhere keeps the old spot
+}
+function freePrisoner(p, spot, rescuer, rescuerEnd){
   var d=dirToEnemy(p);
   var nu={ id:p+"-rescue", owner:p, x:spot.x, y:spot.y, angle:Math.atan2(d.y,d.x), alive:true,
     kind: CFG.theme==="space"?"ship":CFG.theme==="knights"?"knight":"tank",
     cls: CFG.theme==="tanks"?"light":null,                       // Tanks rescue is always a Light Cannon Tank
     hp: CFG.theme==="space"?CFG.shipHp:1, mounted:true, onHill:false };
+  var placed=rescueSpot(spot, rescuer, rescuerEnd);
+  nu.x=placed.x; nu.y=placed.y;
   if(CFG.theme==="tanks") nu.onHill=onHill(nu);
   G.units[p].push(nu);
 }
@@ -3656,7 +3708,10 @@ function drawQuarter(c, q){
 function prodBtnPos(p){
   var bc=baseCenter(p), d=dirToEnemy(p), sd={x:-d.y, y:d.x};
   var lat=baseFootW()/2-10, back=baseFootH()/2+26;
-  return { x:Math.max(28, Math.min(FW-28, bc.x+sd.x*lat-d.x*back)), y:Math.max(28, Math.min(FH-28, bc.y+sd.y*lat-d.y*back)), r:23 };
+  // MOBILE MODE: the disc is drawn and tapped through this one function,
+  // so a phone gets a bigger disc (36 across the radius instead of 23 —
+  // at phone scale 23 logical units is a fingertip's edge) in the same spot.
+  return { x:Math.max(28, Math.min(FW-28, bc.x+sd.x*lat-d.x*back)), y:Math.max(28, Math.min(FH-28, bc.y+sd.y*lat-d.y*back)), r:(typeof ssMobile==="function" && ssMobile())?36:23 };
 }
 function prodPulseOn(){ return !!(G && !G.over && CFG.deployment!=="none"); }
 function drawProdButton(c, p){
@@ -6936,6 +6991,33 @@ function draw(){
   // aim preview / editor hints
   if(input.preview){ var pvAct=input.thing?effectiveAction(input.thing):"move"; // the cue is drawn from the SAME effectiveAction the flick will use — it cannot disagree with the switch
     drawTrace(ctx,{points:input.preview,color:playerCfg(G.turn).color,width:MEDIUMS[playerCfg(G.turn).medium].w,age:0,dash:(pvAct==="shoot"?"shot":true)}); }
+  if(ssMobile() && input.down && input.raw){ // MOBILE AIM FURNITURE: a ring where the fingertip actually is, so the lifted aim never feels detached from the hand
+    ctx.save(); ctx.strokeStyle="rgba(43,43,51,.55)"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(input.raw.x, input.raw.y, 34, 0, 6.29); ctx.stroke();
+    ctx.fillStyle="rgba(43,43,51,.55)"; ctx.beginPath(); ctx.arc(input.raw.x, input.raw.y, 4, 0, 6.29); ctx.fill(); ctx.restore(); }
+  if(ssMobile() && input.down && input.preview && input.thing && !input.previewLand){ // MOBILE AIM GUIDE: the true end of the flick gets a ring, a dotted direction tail runs past it, and the power reads as a percentage beside it — at phone scale the capped line alone is too short to judge
+    var pvPts=input.preview, pvS=pvPts[0], pvE=pvPts[pvPts.length-1];
+    var pvDx=pvE.x-pvS.x, pvDy=pvE.y-pvS.y, pvL=Math.hypot(pvDx,pvDy);
+    if(pvL>8){
+      var pvCol=playerCfg(G.turn).color;
+      ctx.save();
+      ctx.strokeStyle=inkOnPaper(PLAYER_COLORS[pvCol].hex, PLAYER_COLORS[pvCol].pale||PLAYER_COLORS[pvCol].hex); ctx.lineWidth=3; ctx.setLineDash([2,10]); ctx.lineCap="round";
+      ctx.beginPath(); ctx.arc(pvE.x, pvE.y, 13, 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
+      if(!(CFG.theme==="tanks" && pvAct==="shoot")){ // a straight cannon preview ends AT its blocker — a tail past it would lie
+        ctx.globalAlpha=.45; ctx.setLineDash([1,12]); ctx.lineWidth=5;
+        ctx.beginPath(); ctx.moveTo(pvE.x, pvE.y); ctx.lineTo(pvE.x+pvDx/pvL*pvL*0.35, pvE.y+pvDy/pvL*pvL*0.35); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+      }
+      if(input.aimCap){
+        var pct=Math.max(0, Math.min(100, Math.round(100*(input.aimLen||0)/input.aimCap)));
+        var upOff=(typeof PRES_ROT!=="undefined" && PRES_ROT)?{x:-62,y:0}:{x:0,y:-62};
+        var tx=Math.max(46, Math.min(FW-46, pvE.x+upOff.x)), ty=Math.max(50, Math.min(FH-20, pvE.y+upOff.y));
+        ctx.font="700 52px 'Patrick Hand','Chalkboard SE','Comic Sans MS',cursive"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.lineWidth=12; ctx.strokeStyle="rgba(253,250,238,.88)"; ctx.strokeText(pct+"%", tx, ty);
+        ctx.fillStyle="#2b2b33"; ctx.fillText(pct+"%", tx, ty);
+      }
+      ctx.restore();
+    }
+  }
   if(input.previewLand){ // HEAVY MORTAR aim: a landing ring at the arc's foot — this shot clears cover and lands HERE
     ctx.save(); ctx.strokeStyle=inkOnPaper("#c1271b", "#ff9d8f"); ctx.lineWidth=2.4; // dark paper: the ring lifts to a pale gel red with everything else on the sheet
     ctx.beginPath(); ctx.arc(input.previewLand.x, input.previewLand.y, 15+2*Math.sin(Date.now()/200), 0, 6.29); ctx.stroke();
@@ -7707,6 +7789,18 @@ function resolveShot(shooter, end, vec){
     G._fxStyle="cannon";
   }
   var stopped=false, carved=new Set();
+  /* STACK GRACE (Dec 15, 2026, the rescue fix's second half): a shot
+     never hits a friendly piece it starts overlapped with. Two
+     fighters can still end up stacked (a shove, a launch beside a
+     parked fighter, a rescue on a crowded sheet); without this, the
+     top fighter eats the bottom one's first shot from inside its
+     own hit radius, in every direction. simShotOutcome honors the
+     same grace, so the CPU plans with the rules that resolve. */
+  var stackGrace=new Set();
+  for(var gp=0;gp<2;gp++){
+    G.units[gp].forEach(function(o){ if(o.alive && o!==shooter && o.owner===owner && Math.hypot(o.x-start.x, o.y-start.y)<44) stackGrace.add(o); });
+    G.turrets[gp].forEach(function(t){ if(t.alive && t!==shooter && t.owner===owner && Math.hypot(t.x-start.x, t.y-start.y)<44) stackGrace.add(t); });
+  }
   var hitOnce=new Set(); // ONE hit event per fighter per shot (Oct 26, 2026 — found by the armor driven checks): a shell may pierce a whole LINE of fighters, but the old loop re-hit the SAME fighter at every 5px sample, so one arrow unhorsed AND killed, one shell always wrecked a Heavy, and armor could never leave a fighter unharmed. Turrets were already safe (dead is dead); fighters now dedupe per shot.
   var tracePts=[start];
   for(var s=1;s<pts.length&&!stopped;s++){
@@ -7767,13 +7861,13 @@ function resolveShot(shooter, end, vec){
     // fighters & turrets along the path (all intersections count — one hit each)
     for(var p3=0;p3<2;p3++){
       G.units[p3].forEach(function(o){
-        if(o.alive && o!==shooter && !hitOnce.has(o) && Math.hypot(pt.x-o.x,pt.y-o.y) < 20 + MEDIUMS[medium].w){
+        if(o.alive && o!==shooter && !stackGrace.has(o) && !hitOnce.has(o) && Math.hypot(pt.x-o.x,pt.y-o.y) < 20 + MEDIUMS[medium].w){
           if(o.owner===owner && CFG.friendly==="none") return;
           if(o.owner===owner && CFG.friendly==="partial"||o.owner!==owner||CFG.friendly==="full"){ if(hitFighter(o, owner, {})) hitOnce.add(o); }
         }
       });
       G.turrets[p3].forEach(function(t){
-        if(t.alive && t!==shooter && Math.hypot(pt.x-t.x,pt.y-t.y) < (t.r||17) + MEDIUMS[medium].w){
+        if(t.alive && t!==shooter && !stackGrace.has(t) && Math.hypot(pt.x-t.x,pt.y-t.y) < (t.r||17) + MEDIUMS[medium].w){
           if(t.owner===owner && CFG.friendly==="none") return;
           killThing(t, isArrow?"An arrow finds it!":"Shot clean through!");
         }
@@ -8091,6 +8185,11 @@ function simShotOutcome(shooter, end){
     return {kind: hit?"target":"miss"};
   }
   var pts=sampleLine(start,end,5), carved=new Set();
+  var stackGrace=new Set(); // STACK GRACE: the sim plans with the resolver's rule — a shot never hits a friendly piece it starts overlapped with
+  for(var gp=0;gp<2;gp++){
+    G.units[gp].forEach(function(o){ if(o.alive && o!==shooter && o.owner===owner && Math.hypot(o.x-start.x, o.y-start.y)<44) stackGrace.add(o); });
+    G.turrets[gp].forEach(function(t){ if(t.alive && t!==shooter && t.owner===owner && Math.hypot(t.x-start.x, t.y-start.y)<44) stackGrace.add(t); });
+  }
   for(var s=1;s<pts.length;s++){
     var pt=pts[s];
     if(CFG.edge==="wrap"&&CFG.theme==="space"&&(pt.x<0||pt.x>FW||pt.y<0||pt.y>FH)){ var wp={x:pt.x,y:pt.y}; wrapPoint(wp); pt.x=wp.x; pt.y=wp.y; }
@@ -8118,9 +8217,9 @@ function simShotOutcome(shooter, end){
     }
     var done=null;
     for(var p3=0;p3<2&&!done;p3++){
-      G.units[p3].forEach(function(o){ if(!done&&o.alive&&o!==shooter&&Math.hypot(pt.x-o.x,pt.y-o.y)<20+MEDIUMS[medium].w){
+      G.units[p3].forEach(function(o){ if(!done&&o.alive&&o!==shooter&&!stackGrace.has(o)&&Math.hypot(pt.x-o.x,pt.y-o.y)<20+MEDIUMS[medium].w){
         done = o.owner===owner ? (CFG.friendly==="none"? null : {kind:"own"}) : {kind:"target"}; } });
-      G.turrets[p3].forEach(function(t){ if(!done&&t.alive&&t!==shooter&&Math.hypot(pt.x-t.x,pt.y-t.y)<(t.r||17)+MEDIUMS[medium].w){
+      G.turrets[p3].forEach(function(t){ if(!done&&t.alive&&t!==shooter&&!stackGrace.has(t)&&Math.hypot(pt.x-t.x,pt.y-t.y)<(t.r||17)+MEDIUMS[medium].w){
         done = t.owner===owner ? (CFG.friendly==="none"? null : {kind:"own"}) : {kind:"target"}; } });
     }
     if(done) return done;
@@ -8264,20 +8363,78 @@ function cpuTurn(){
    INPUT — three flick control schemes
    ============================================================ */
 var input={down:false, sx:0, sy:0, x:0, y:0, t:0, thing:null, preview:null, path:[], pan:null};
+/* MOBILE AIM LIFT (Dec 15, 2026): in Aimed control on a phone, the
+   drag vector runs from the fighter to the fingertip — so the finger
+   sits exactly on the fighter and the first stretch of the aim line,
+   hiding both. In mobile mode the effective aim point rides up to
+   54 screen pixels ABOVE the fingertip (converted to logical units
+   at the current scale, along the screen's up, which is -y on a
+   portrait sheet and -x on the rotated landscape sheet). The lift
+   RAMPS IN with drag length (full at 1.6x the lift): a short drag is
+   never flipped across the fighter, and the full power range stays
+   reachable in every direction — the visible line and the power
+   readout always show the true effective vector. The lift feeds
+   only the aim vector and its preview; taps, picks and the
+   production disc keep the true point, True Flick and Hybrid read
+   the swipe (a difference, where a constant lift cancels), and the
+   physics that resolve the resulting vector are untouched. A ring
+   drawn at the raw touch (see draw) shows where the finger is. */
+var SS_LIFT_PX=54;
+function aimLiftPt(pt, from){
+  if(!ssMobile() || !cv || !from) return pt;
+  var r=cv.getBoundingClientRect();
+  var sc=r&&r.width? r.width/dispW() : 0.5;
+  var lift=SS_LIFT_PX/Math.max(0.2, sc);
+  var rawLen=Math.hypot(pt.x-from.x, pt.y-from.y);
+  var eff=lift*Math.min(1, rawLen/(lift*1.6));
+  return (typeof PRES_ROT!=="undefined" && PRES_ROT) ? {x:pt.x-eff, y:pt.y} : {x:pt.x, y:pt.y-eff};
+}
 function toLogical(e, canvas){
   var r=canvas.getBoundingClientRect();
   var cx=(e.clientX-r.left)*(canvas.width/r.width), cy=(e.clientY-r.top)*(canvas.height/r.height);
   if(canvas===cv && PRES_ROT){ return { x:cy, y:FH-cx }; } // inverse of the landscape presentation (screen (FH-y, x) -> board (x, y)): flicks, drag previews, taps and selections land where the player touched
   return { x:cx, y:cy };
 }
+/* MOBILE MODE predicate lives in the MOBILE MODE BLOCK at the end of
+   this file (SS_MOBILE); ssMobile() reads it safely from anywhere. */
+function ssMobile(){ return typeof SS_MOBILE!=="undefined" && !!SS_MOBILE; }
+/* How near a tap must land to grab a fighter, in logical units. On a
+   desktop the sheet renders near full size and 40 has always been
+   the reach. On a phone the same sheet can render at a third of
+   that, shrinking 40 units to a dozen screen pixels — so in mobile
+   mode the reach is figured in SCREEN pixels (about 46) and converted
+   back, floored and capped so it can never swallow the formation. */
+function grabRadius(){
+  if(ssMobile()){
+    var r=cv?cv.getBoundingClientRect():null;
+    var sc=r&&r.width? r.width/dispW() : 0.5;
+    return Math.max(64, Math.min(130, Math.round(46/Math.max(0.2, sc))));
+  }
+  return 40;
+}
 function pickThing(pt, p){
-  var best=null, bd=40;
+  var R=grabRadius(), cands=[];
   G.units[p].concat(G.turrets[p]).forEach(function(t){
     if(!t.alive) return;
     if(t.kind==="knight" && !t.mounted) return; // AUTO-WALK: an unhorsed knight is never selectable for movement — he trudges home on his own at the end of his owner's turns (autoWalkHome, in the turn flow)
-    var d=Math.hypot(t.x-pt.x,t.y-pt.y); if(d<bd){ bd=d; best=t; }
+    var d=Math.hypot(t.x-pt.x,t.y-pt.y); if(d<R) cands.push({t:t, d:d});
   });
-  return best;
+  if(!cands.length) return null;
+  cands.sort(function(a,b){ return a.d-b.d; });
+  /* STACKED PICKS (Dec 15, 2026, the rescue fix's third half): when two
+     fighters stand on the same spot, nearest-wins is a coin flip. In
+     Move + Shoot the shot belongs to the fighter that moved — when it
+     is under the tap it wins outright, so the shot can always be
+     taken. Otherwise the fighter already selected keeps the pick
+     unless the tap is clearly nearer the other one (14 units). A
+     lone fighter is picked exactly as before. */
+  if(G && CFG.turnStructure==="fast" && CFG.theme!=="knights" && G.fastPhase==="shoot" && G.movedId){
+    for(var i=0;i<cands.length;i++) if(cands[i].t.id===G.movedId) return cands[i].t;
+  }
+  if(G && G.selected){
+    for(var j=0;j<cands.length;j++) if(cands[j].t.id===G.selected && cands[j].d<=cands[0].d+14) return cands[j].t;
+  }
+  return cands[0].t;
 }
 function setupPointer(canvas, opts){
   canvas.addEventListener("pointerdown", function(e){
@@ -8300,7 +8457,7 @@ setupPointer(cv, {
        production action the hidden #btnLaunch carries for the CPU. */
     if(!G.over && (CFG.mode==="2p"||G.turn===0) && CFG.deployment!=="none" && G.bases[G.turn].hp>0){
       var pbp=prodBtnPos(G.turn);
-      if(Math.hypot(pt.x-pbp.x, pt.y-pbp.y) < pbp.r+12){ document.getElementById("btnLaunch").click(); return; }
+      if(Math.hypot(pt.x-pbp.x, pt.y-pbp.y) < pbp.r+(ssMobile()?30:12)){ document.getElementById("btnLaunch").click(); return; } // MOBILE MODE: the disc tap forgives a fingertip's width around the disc
     }
     /* A drag starting on one of the current player's fighters is the
        flick/aim gesture. Anything else — empty paper, an enemy piece, the
@@ -8316,16 +8473,18 @@ setupPointer(cv, {
       t=null;
     }
     if(t){ input.flipArmed = (G.selected===t.id) && modeChoiceApplies(t); // a plain re-TAP (no drag) on the picked fighter flips Move/Shoot on release
-      G.selected=t.id; input.thing=t; input.down=true; input.sx=pt.x; input.sy=pt.y; input.x=pt.x; input.y=pt.y; input.t=performance.now(); input.path=[pt]; updateHUD(); draw(); }
+      G.selected=t.id; input.thing=t; input.down=true; input.sx=pt.x; input.sy=pt.y; input.x=pt.x; input.y=pt.y; input.raw={x:pt.x, y:pt.y}; input.t=performance.now(); input.path=[pt]; updateHUD(); draw(); }
   },
   move: function(pt, e){
     if(G&&G.editor){ editorMove(pt); return; }
     if(!input.down||!input.thing) return;
-    input.x=pt.x; input.y=pt.y; input.path.push(pt);
+    input.x=pt.x; input.y=pt.y; input.path.push(pt); input.raw={x:pt.x, y:pt.y};
     var t=input.thing;
     if(t.turret && !turretReady(t)){ draw(); return; } // RELOAD RULE: no aim cue from a structure that cannot fire — the fire prompt never invites a reloading gun
     if(CFG.control==="aimed"){
-      var dx=pt.x-t.x, dy=pt.y-t.y, L=Math.hypot(dx,dy), cap=maxLen(t, effectiveAction(t));
+      var apt=aimLiftPt(pt, t); // MOBILE MODE: the aim reads the lifted point, clear of the fingertip (identity on desktop)
+      var dx=apt.x-t.x, dy=apt.y-t.y, L=Math.hypot(dx,dy), cap=maxLen(t, effectiveAction(t));
+      input.aimLen=L; input.aimCap=cap; // the power readout in draw() reads the same numbers
       var cl=Math.min(L,cap);
       if(L>1){ var pvEnd={x:t.x+dx/L*cl, y:t.y+dy/L*cl};
         var pvAct3=effectiveAction(t);
@@ -8352,11 +8511,12 @@ setupPointer(cv, {
   up: function(pt, e){
     if(G&&G.editor){ editorUp(pt); saveMatch(); return; }
     if(!input.down||!input.thing) return; // a plain empty-paper tap creates no trace, selects nothing, costs no turn
-    var t=input.thing; input.down=false; input.preview=null; input.previewLand=null;
+    var t=input.thing; input.down=false; input.preview=null; input.previewLand=null; input.raw=null;
     var act=effectiveAction(t);
     var vec, len;
     if(CFG.control==="aimed"){
-      vec={x:pt.x-t.x, y:pt.y-t.y}; len=Math.hypot(vec.x,vec.y);
+      var upt=aimLiftPt(pt, t); // MOBILE MODE: the release reads the same lifted point the preview showed
+      vec={x:upt.x-t.x, y:upt.y-t.y}; len=Math.hypot(vec.x,vec.y);
       if(len<14){ flipModeIfArmed(); draw(); return; }
       len=Math.min(len, maxLen(t,act));
     } else {
@@ -8379,7 +8539,7 @@ setupPointer(cv, {
     haptic(12); doAction(t, act, {x:t.x+dir.x*len, y:t.y+dir.y*len}, dir);
     draw();
   },
-  cancel: function(){ input.down=false; input.preview=null; input.previewLand=null; input.flipArmed=false; input.pan=null; if(G) draw(); }
+  cancel: function(){ input.down=false; input.preview=null; input.previewLand=null; input.raw=null; input.flipArmed=false; input.pan=null; if(G) draw(); }
 });
 /* Re-tapping the already-selected fighter flips the Move/Shoot pick.
    Only a plain tap reaches here (both too-short-release paths call it);
@@ -9520,11 +9680,11 @@ window.__SS_P1={ P1:P1, getTRY:function(){ return TRY; }, startTryTurn:startTryT
    the Match Card, Resume and Rematch. Next-match settings are
    kept apart from a saved game and from practice. Everything
    here wraps the game's own functions; no balance, physics,
-   art or save-key changes. Version: consistency-2026-12-15.
+   art or save-key changes. Version: mobile-2026-12-15.
    ============================================================ */
 (function(){
 "use strict";
-window.SS_VERSION="consistency-2026-12-15";
+window.SS_VERSION="mobile-2026-12-15";
 function $(id){ return document.getElementById(id); }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -9897,7 +10057,7 @@ function matchCardHTML(){
   }
   if(MATCH) html+="<br>Rounds: "+MATCH.rounds[0]+" to "+MATCH.rounds[1]+" (first to "+(MATCH.roundsToWin||3)+")"+
     (cfg.mode==="1p" ? " · Match wins "+RECORD.wins+", win streak "+RECORD.streak+" (career, secondary)" : "");
-  html+="<br><small>Build "+window.SS_VERSION+"</small>";
+  html+="<br><small>Build "+window.SS_VERSION+((typeof SS_MOBILE!=="undefined" && SS_MOBILE)?" · Phone layout":" · Standard layout")+"</small>"; // MOBILE MODE: the detected layout rides the version line, so a screenshot of the card says which experience ran
   return html;
 }
 var _updateHUD=updateHUD;
@@ -10073,9 +10233,9 @@ unhorse=function(k, why){
   }
 };
 var _freePrisoner=freePrisoner;
-freePrisoner=function(p, spot){
+freePrisoner=function(p, spot, rescuer, rescuerEnd){
   var before=G?G.units[p].length:0;
-  _freePrisoner(p, spot);
+  _freePrisoner(p, spot, rescuer, rescuerEnd);
   if(G && G.units[p].length>before){
     var nu=G.units[p][G.units[p].length-1];
     nu.rescued=true;
@@ -10641,5 +10801,95 @@ refreshUI();
 </script>
 
 <!-- /CONSISTENCY PASS BLOCK -->
+
+<script>
+/* ============================================================
+   MOBILE MODE (Dec 15, 2026 — Matthew: "the game is super difficult
+   to play on mobile. I think we need a version that detects when
+   accessed via mobile and is optimized for a mobile experience
+   instead of iPad or desktop")
+
+   One predicate decides: SS_MOBILE. A phone is a coarse-pointer
+   touch device whose SMALLER screen dimension is phone-sized
+   (560 CSS px or under — every iPhone and Android phone, portrait
+   or landscape; an iPad's smaller dimension is 768+, a desktop is
+   neither coarse nor small, so both keep the standard experience
+   byte-for-byte: with SS_MOBILE false, every hook below and in the
+   input code is the identity).
+
+   What the mode changes is presentation and input only — the same
+   rules, the same saves, one screen, no scrolling:
+   - grab reach figured in screen pixels (grabRadius, in pickThing)
+   - the Aimed drag point lifted above the fingertip, with a touch
+     ring, a direction tail and a power readout (aimLiftPt + draw)
+   - a bigger production disc (prodBtnPos) and a forgiving tap ring
+   - finger-sized chrome: the CSS below restores the sizes the
+     phone compaction tiers traded away for fit (strip and turn-bar
+     text back up, 44px+ targets everywhere), keyed on the
+     html.ss-mobile class the predicate sets — never on a media
+     query, so the mode is one switch, testable end to end.
+   The detected layout rides the Match Card's build line ("Phone
+   layout" / "Standard layout") so any screenshot says which ran.
+   window.__SS_MOBILE_OVERRIDE (boolean) forces the mode for tests.
+   ============================================================ */
+var SS_MOBILE=(function(){
+  try{
+    if(typeof window.__SS_MOBILE_OVERRIDE==="boolean") return window.__SS_MOBILE_OVERRIDE;
+    var coarse=!!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    var touch=("ontouchstart" in window) || (navigator.maxTouchPoints||0)>0;
+    var small=Math.min(window.innerWidth||9999, window.innerHeight||9999)<=560;
+    return !!(coarse && touch && small);
+  }catch(e){ return false; }
+})();
+window.__SS_MOBILE=SS_MOBILE;
+if(SS_MOBILE){
+  document.documentElement.classList.add("ss-mobile");
+  if(document.body) document.body.classList.add("ss-mobile");
+  var ssMobileStyle=document.createElement("style");
+  ssMobileStyle.id="ssMobileStyle";
+  ssMobileStyle.textContent=
+  /* entrance: taller rows and targets, paid for with a smaller logo */
+  "html.ss-mobile #viewSetup select{min-height:52px;}"+
+  "html.ss-mobile #viewSetup .btn.big{min-height:58px;}"+
+  "html.ss-mobile #viewSetup .btn.small{min-height:48px;}"+
+  "html.ss-mobile #viewSetup .chip{min-height:44px;}"+
+  "html.ss-mobile #viewSetup .themeCard{padding:12px 8px;}"+
+  "html.ss-mobile #viewSetup .entActions .btn{font-size:15px;padding:10px 6px;}"+
+  "html.ss-mobile #viewSetup .entLogo{width:min(236px,68vw,calc(var(--ss-avail,100svh)*0.30));}"+
+  "html.ss-mobile #viewSetup h2{font-size:18px;}"+
+  /* in-match chrome: readable strip, finger-sized controls */
+  "html.ss-mobile #scoreStrip{font-size:14.5px;padding:6px 11px 8px;gap:4px 10px;}"+
+  "html.ss-mobile #ssPhaseTxt{font-size:14.5px;}"+
+  "html.ss-mobile #ssHits .ssLbl{font-size:12.5px;}"+
+  "html.ss-mobile #ssHits .ssHit{width:13px;height:13px;}"+
+  "html.ss-mobile #ssRounds{font-size:13.5px;}"+
+  "html.ss-mobile #ssNote{font-size:13.5px;line-height:1.35;}"+
+  "html.ss-mobile #ssStamp{font-size:13px;}"+
+  "html.ss-mobile #viewGame .hudbar .btn.small{min-height:44px;font-size:15px;padding:6px 10px;}"+
+  "html.ss-mobile #viewGame .turnBadge{font-size:15px;padding:7px 11px;}"+
+  "html.ss-mobile #viewGame #roundBadge{font-size:14.5px;}"+
+  "html.ss-mobile #viewGame #clockPips{font-size:15px;}"+
+  "html.ss-mobile #viewGame #turnBar .seg button{min-height:58px;font-size:17px;}"+
+  "html.ss-mobile #viewGame #turnBar .btn.small{min-height:48px;font-size:15px;}"+
+  "html.ss-mobile #selInfo{font-size:14px;}"+
+  "html.ss-mobile .turnEdgePill{font-size:17px;padding:9px 24px;}"+
+  "html.ss-mobile #tryBar .btn.small{min-height:48px;font-size:15px;}"+
+  "html.ss-mobile #tryCue{font-size:15.5px;line-height:1.3;}"+
+  "html.ss-mobile .menuPanel button{min-height:52px;}"+
+  "html.ss-mobile #coach{font-size:14.5px;max-width:320px;}"+
+  "html.ss-mobile #editorSlot .btn{min-height:48px;}"+
+  /* modals and secondary views */
+  "html.ss-mobile .logBox{font-size:15px;}"+
+  "html.ss-mobile #howBody{font-size:14.5px;line-height:1.42;}"+
+  "html.ss-mobile #variantsBody select{min-height:48px;font-size:15px;}"+
+  "html.ss-mobile #variantsBody .chip{min-height:42px;}"+
+  "html.ss-mobile .pickBtn{padding:14px 10px;}"+
+  "html.ss-mobile #viewPractice .btn.small{min-height:48px;}";
+  document.head.appendChild(ssMobileStyle);
+}
+window.__SS_MOBILE_MODE={ mobile:SS_MOBILE, grabRadius:(typeof grabRadius==="function"?grabRadius:null), aimLiftPt:(typeof aimLiftPt==="function"?aimLiftPt:null) };
+</script>
+
+<!-- /MOBILE MODE BLOCK -->
 </body>
 </html>
