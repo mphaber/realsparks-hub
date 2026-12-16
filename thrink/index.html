@@ -18,6 +18,7 @@
 <meta property="og:description" content="Several moves make a four. Can you spot the one that makes an eight?">
 <meta property="og:image" content="https://games.realsparks.net/thrink/card.jpg">
 <link rel="canonical" href="https://games.realsparks.net/thrink/">
+<link rel="stylesheet" href="../rs-header.css">
 <style>
   :root{--ink:#1d2733; --soft:#5a6a7a; --card:#ffffff; --bg:#F2EDE3;
     --accent:#F6CD2D; --accent-ink:#23272F; --line:#D9D2C0; --link:#775900}
@@ -26,17 +27,6 @@
     background:var(--bg);color:var(--ink);line-height:1.55}
   a{color:var(--link)}
   a:focus-visible,.play:focus-visible,button:focus-visible{outline:3px solid #775900;outline-offset:2px}
-  .rs-nav{background:linear-gradient(180deg,#14181F,#1B2027);color:#F2EDE3}
-  .rs-nav .rs-in{box-sizing:border-box;max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 40px 22px;flex-wrap:wrap}
-  .rs-nav a.rs-logo{display:flex;align-items:center}
-  .rs-nav img.rs-logoimg{height:54px;width:auto;display:block}
-  .rs-links{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
-  .rs-links a{color:#F2EDE3;text-decoration:none;font-size:.95rem;letter-spacing:.04em}
-  .rs-links a:hover{color:#F6CD2D}
-  .rs-links a.rs-cur{color:#F6CD2D;font-weight:700}
-  .rs-links a.rs-start{background:var(--accent);color:var(--accent-ink);font-weight:700;padding:9px 18px;border-radius:999px}
-  .rs-links a.rs-start:hover{color:var(--accent-ink);opacity:.92}
-  @media (max-width:680px){.rs-nav .rs-in{padding:20px 22px 22px}.rs-nav img.rs-logoimg{height:44px}.rs-links{gap:18px}}
   footer{max-width:1160px;margin:56px auto 0;padding:20px 40px 34px;border-top:1px solid var(--line);color:#5a6a7a;font-size:.88rem;line-height:1.7}
   footer a{color:var(--link)}
   @media (max-width:680px){footer{padding:20px 22px 34px}}
@@ -47,12 +37,12 @@
   .allgames:hover{text-decoration:underline}
   .hero{display:grid;grid-template-columns:1fr;gap:24px;margin-top:16px}
   @media(min-width:820px){.hero{grid-template-columns:1fr 1.15fr;align-items:start}}
-  .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.4rem;margin:0 0 6px}
+  .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.5rem;line-height:1.15;margin:0 0 8px}
   .hero .label{font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--link);margin:0 0 10px}
   .hero .invite{font-size:1.12rem;color:var(--soft);margin:0 0 20px}
   .lp-play{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:12px 30px;border-radius:999px;font-size:1.02rem}
   .lp-play:hover{opacity:.9}
-  .hero-img img{width:100%;height:auto;border-radius:14px;display:block}
+  .hero-img img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;display:block}
   .hero-img img.tall{max-height:560px;object-fit:contain;background:#fff}
   .wordmark{max-width:340px;width:70%;height:auto;display:block;margin-bottom:12px}
   section.block{margin-top:38px;max-width:760px}
@@ -83,18 +73,18 @@
   .store svg{height:18px;width:auto;display:block}</style>
 </head>
 <body>
-<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="../logo-light.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/" aria-current="page">Games</a><a class="rs-start" href="https://realsparks.net/contact.html">Start a project</a></div></div></nav>
+<header class="rs-head"><div class="rs-head-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img src="../logo-light.svg" alt="Real Sparks"></a><nav aria-label="Real Sparks"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/" class="rs-cur" aria-current="page">Games</a><a class="rs-cta" href="https://realsparks.net/contact.html">Start a project</a></nav></div></header>
 <div class="wrap">
   <a class="allgames" href="../index.html">← All games</a>
   <div class="hero">
     <div>
       
-      <h1>Thrink</h1>
+      <h1 class="rs-h1">Thrink</h1>
       <p class="label">Tile puzzle · Daily or free play</p>
       <p class="invite">Several moves make a four. Can you spot the one that makes an eight?</p>
       <a class="lp-play" href="https://games.realsparks.net/thrink/play/">Play Thrink</a>
     </div>
-    <div class="hero-img"><img src="challenge-turn17.jpg" alt="The Thrink opening challenge board: five squares will make a 4, only one makes an 8" class="tall"></div>
+    <div class="hero-img"><img src="card.jpg" alt="The Thrink opening challenge board: five squares will make a 4, only one makes an 8"></div>
   </div>
   <section class="block">
     <h2>How to play</h2>
