@@ -1048,7 +1048,16 @@
     display:inline-flex; align-items:center; justify-content:center;
     width:40px; height:40px; text-decoration:none;
   }</style>
-<style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:92px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
+<style>
+  .ss-topnav{max-width:520px;margin:0 auto;padding:8px 16px 0;display:flex;align-items:center;
+    justify-content:space-between;gap:14px;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:13.5px}
+  .ss-topnav a{color:#55644c;text-decoration:none;white-space:nowrap;padding:8px 2px}
+  .ss-topnav a:hover{color:#b4762a}
+  @media (prefers-color-scheme:dark){
+    .ss-topnav a{color:#aebfa3}
+    .ss-topnav a:hover{color:#e0a34e}
+  }
+</style>
 <style>
       /* Hub candidate only: 360px board compaction. On narrow screens the
          in-play stack (header, mode tabs, stats strip, queue panel, turn
@@ -1092,8 +1101,10 @@
     </style>
   </head>
   <body class="at-entrance">
-<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://games.realsparks.net/logo.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/">Games</a><a href="https://www.linkedin.com/in/matthewhaber/" target="_blank" rel="noopener">LinkedIn</a></div></div></nav>
-<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><a class="rs-all" href="https://games.realsparks.net/">All games</a><a href="https://games.realsparks.net/popeka/">Popeka!</a><span class="rs-cur" aria-current="page">Thrink</span><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a><a href="https://games.realsparks.net/creature-park/">Creature Park</a></div></nav>
+    <nav class="ss-topnav" aria-label="Real Sparks games">
+      <a href="https://games.realsparks.net/">← All Real Sparks games</a>
+      <a href="https://realsparks.net/">realsparks.net</a>
+    </nav>
     <div id="entrance">
       <div class="ent-field" id="entField" aria-hidden="true"></div>
       <div class="ent-main">
