@@ -13,11 +13,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Creature Park" />
     <meta property="og:description" content="Learn, earn Star Coins, and collect creatures in the park." />
-    <meta property="og:url" content="https://mphaber.github.io/creature-park/" />
-    <meta property="og:image" content="https://mphaber.github.io/creature-park/og-image.png" />
+    <meta property="og:url" content="https://games.realsparks.net/creature-park/play/" />
+    <meta property="og:image" content="https://games.realsparks.net/creature-park/play/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Creature Park" />
-    <meta name="twitter:image" content="https://mphaber.github.io/creature-park/og-image.png" />
+    <meta name="twitter:image" content="https://games.realsparks.net/creature-park/play/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -88,7 +88,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+        padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         max-width: 1180px;
         margin: 0 auto;
         width: 100%;
@@ -858,6 +858,27 @@
         font-family: "Baloo 2", "Nunito", sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent);
       }
       .pattern-slot svg { width: 44px; height: 44px; display: block; }
+      /* Hazel's patterns (Dec 17, 2026): longer repeating rows than
+         Hudson's, and growing figures in labelled boxes. */
+      .pattern-row.hz-pattern { gap: 6px; }
+      .hz-pattern .pattern-slot { width: 50px; height: 50px; border-radius: 14px; font-size: 1.6rem; }
+      .hz-pattern .pattern-slot svg { width: 36px; height: 36px; }
+      .fig-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: stretch; }
+      .fig-box {
+        background: var(--bg-soft); border: 2px solid var(--card-border); border-radius: 16px;
+        padding: 10px 12px 8px; min-width: 92px; display: flex; flex-direction: column; gap: 7px; align-items: center;
+      }
+      .fig-shapes { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; align-content: flex-start; max-width: 112px; flex: 1; }
+      .fig-shapes svg { width: 20px; height: 20px; display: block; }
+      .fig-label { font-weight: 800; color: var(--ink-soft); font-size: 0.95rem; }
+      @media (max-width: 620px) {
+        .hz-pattern .pattern-slot { width: 40px; height: 40px; border-radius: 11px; font-size: 1.3rem; }
+        .hz-pattern .pattern-slot svg { width: 29px; height: 29px; }
+        .fig-row { gap: 8px; width: 100%; flex-wrap: nowrap; }
+        .fig-box { flex: 1 1 0; min-width: 0; padding: 8px 6px 6px; }
+        .fig-shapes { max-width: 84px; }
+        .fig-shapes svg { width: 18px; height: 18px; }
+      }
       .answer-btn.pic { min-width: 108px; min-height: 108px; display: inline-flex; align-items: center; justify-content: center; padding: 10px; }
       .answer-btn.pic svg { width: 78px; height: 78px; display: block; }
       .answer-btn.letter { font-size: 3rem; min-width: 108px; min-height: 108px; }
@@ -4955,6 +4976,14 @@ var NARRATION_CLIPS = [
           { name: "purple", hex: "#8b4fc4" }, { name: "orange", hex: "#e2793b" },
           { name: "pink", hex: "#f279a8" }, { name: "brown", hex: "#8a5a33" }, { name: "gray", hex: "#8d99a6" }
         ];
+        /* Dec 4, 2026 (Viard K News): the class learned the names and
+           sounds of lowercase l, h and k. H was already covered; the
+           simple L words (lion, leaf, lemon) and K words (kite, key,
+           kid) below join this base pool, and L and K join HUD_LETTERS,
+           so they turn up inside the existing letter-sound and
+           letter-match kinds only. The recorded letter sounds already
+           cover both (snd-l "lll", snd-k "kuh"), and Hudson's kinds,
+           ranges and Challenge Level cap are unchanged. */
         var HUD_WORDS = [
           ["sun", "S"], ["cat", "C"], ["dog", "D"], ["apple", "A"], ["ball", "B"],
           ["fish", "F"], ["moon", "M"], ["pig", "P"], ["egg", "E"], ["hat", "H"],
@@ -4965,7 +4994,9 @@ var NARRATION_CLIPS = [
           ["octopus", "O"], ["orange", "O"], ["otter", "O"],
           ["umbrella", "U"], ["up", "U"], ["under", "U"],
           ["rat", "R"], ["red", "R"], ["run", "R"],
-          ["jam", "J"], ["jet", "J"], ["jump", "J"]
+          ["jam", "J"], ["jet", "J"], ["jump", "J"],
+          ["lion", "L"], ["leaf", "L"], ["lemon", "L"],
+          ["kite", "K"], ["key", "K"], ["kid", "K"]
         ];
         var HUD_WORDS_HARD = [
           ["giraffe", "G"], ["zebra", "Z"], ["queen", "Q"], ["umbrella", "U"], ["tiger", "T"],
@@ -4973,7 +5004,7 @@ var NARRATION_CLIPS = [
           ["whale", "W"], ["orange", "O"], ["vase", "V"], ["yo-yo", "Y"],
           ["igloo", "I"], ["panda", "P"], ["snake", "S"], ["mango", "M"], ["cactus", "C"], ["donut", "D"], ["eagle", "E"]
         ];
-        var HUD_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "M", "N", "O", "P", "R", "S", "T", "U"];
+        var HUD_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U"];
         var HUD_COUNT_OBJECTS = [
           { name: "star", plural: "stars", svg: STAR_SVG },
           { name: "heart", plural: "hearts", svg: shapeSVG("heart", "#e14b73") },
@@ -5188,9 +5219,15 @@ var NARRATION_CLIPS = [
              Hurricanes: A Force of Nature) and point of view in
              reading; adages and proverbs deepen the figurative
              language bank below.
+             The Dec 4, 2026 school topics join this same school slot:
+             holidays around the world (a shared social-studies bank
+             from Hudson's kindergarten unit on holidays and light,
+             starting with Hanukkah), while prime and composite
+             numbers join the maths variety flex below, alongside
+             multiples.
              Demo grades 2-5 use this same plan; Hudson and demo
              Kindergarten/1st use hudsonPlan and never see these kinds. */
-          plan.push(pickOf(["senses", "opinion", "adjectives", "structures", "maps", "figurative", "tails", "citizenship", "geography", "plants", "hurricanes", "point-of-view"]));
+          plan.push(pickOf(["senses", "opinion", "adjectives", "structures", "maps", "figurative", "tails", "citizenship", "geography", "plants", "hurricanes", "point-of-view", "holidays"]));
           /* Core maths anchor: one of compare / place-value / addition /
              standard form in every round. (The two older anchors now share
              this one slot, so all four still turn up regularly alongside
@@ -5201,16 +5238,24 @@ var NARRATION_CLIPS = [
              flexes - about a third of rounds get a language question
              (vocab, spelling, grammar, reading, story parts,
              figurative language or point of view), the rest get a
-             maths variety question (new types plus core types). */
+             maths variety question (new types plus core types).
+             The Dec 17, 2026 school topic, number and shape patterns
+             ("pattern-rules": repeating and growing shape patterns,
+             the rule, applying a rule, and features the rule does not
+             state, alongside the older next-number "sequence"), joins
+             every maths flex pool below, listed twice while it is the
+             current class topic so it turns up regularly. Demo grades
+             2-5 ride this same plan at their levels; Hudson and demo
+             Kindergarten/1st never see it. */
           var flexRoll = Math.random();
           if (flexRoll < 0.34) {
             plan.push(pickOf(["vocab", "spelling", "grammar", "reading", "story", "figurative", "point-of-view"]));
           } else if (L <= 3) {
-            plan.push(pickOf(["division", "estimation", "addition", "compare", "place-value", "standard-form", "mult", "word", "mult-compare", "money", "missing"]));
+            plan.push(pickOf(["division", "estimation", "addition", "compare", "place-value", "standard-form", "mult", "word", "mult-compare", "money", "missing", "pattern-rules", "pattern-rules"]));
           } else if (L <= 5) {
-            plan.push(pickOf(["division", "estimation", "compare", "place-value", "mult", "word", "mult-compare", "fraction-compare", "fraction-of", "word2", "sequence", "addition", "standard-form", "money", "time", "missing", "multiples", "perimeter", "fraction-add"]));
+            plan.push(pickOf(["division", "estimation", "compare", "place-value", "mult", "word", "mult-compare", "fraction-compare", "fraction-of", "word2", "sequence", "addition", "standard-form", "money", "time", "missing", "multiples", "prime-composite", "perimeter", "fraction-add", "pattern-rules", "pattern-rules"]));
           } else {
-            plan.push(pickOf(["division", "estimation", "mult", "word", "mult-compare", "fraction-compare", "fraction-of", "word2", "sequence", "compare", "place-value", "money", "time", "missing", "multiples", "perimeter", "fraction-add"]));
+            plan.push(pickOf(["division", "estimation", "mult", "word", "mult-compare", "fraction-compare", "fraction-of", "word2", "sequence", "compare", "place-value", "money", "time", "missing", "multiples", "prime-composite", "perimeter", "fraction-add", "pattern-rules", "pattern-rules"]));
           }
           return shuffled(plan.slice(0, 5));
         }
@@ -5781,6 +5826,31 @@ var NARRATION_CLIPS = [
           { q: "Why does it matter where information in a nonfiction text comes from?", a: "Some sources can be trusted more than others, so checking the source helps you know if a fact is true", d: ["It does not matter - every source is always right", "Longer sources are always the true ones"] },
           { q: "Before you share a surprising fact from your reading, what is a smart thing to do?", a: "Check its source - ask who wrote it and whether it can be trusted", d: ["Share it as fast as you can", "Change the words so it sounds more exciting"] }
         ];
+        /* Holidays Around the World, from Megan Viard's K News,
+           Dec 4, 2026 (kindergarten social studies: holidays around
+           the world and the theme of light, starting with Hanukkah).
+           General knowledge only: Hanukkah is a Jewish holiday that
+           lasts eight nights, a menorah holds its candles, a dreidel
+           is a spinning top used in a Hanukkah game, and Hanukkah is
+           sometimes called a festival of lights - and families all
+           around the world celebrate different holidays and
+           traditions. Registered in the shared school bank like the
+           Story Parts and Citizenship banks, and wired into Hazel's
+           school slot in hazelPlan, so Hazel and the demo grades 2-5
+           meet it the same way. Hudson's rounds and demo
+           Kindergarten/1st never include it, and it is not a new
+           activity type for him. */
+        var HOLIDAYS_BANK = [
+          { q: "Hanukkah is a holiday celebrated by people of which faith?", a: "Judaism - Hanukkah is a Jewish holiday", d: ["It is not connected to any faith", "It is a holiday only about winter weather"] },
+          { q: "How long does Hanukkah last?", a: "Eight nights", d: ["One night", "Three nights"] },
+          { q: "During Hanukkah, families light candles each night. What holds the Hanukkah candles?", a: "A menorah", d: ["A dreidel", "A birthday cake"] },
+          { q: "What is a dreidel?", a: "A spinning top used in a game played at Hanukkah", d: ["A candle that burns for eight nights", "A special kind of holiday cake"] },
+          { q: "Hanukkah is sometimes called a festival of what?", a: "Lights - the Festival of Lights", d: ["Snow - the Festival of Snow", "Music - the Festival of Music"] },
+          { q: "Why is light such an important part of Hanukkah?", a: "Families light the menorah's candles, adding one more each night of the holiday", d: ["Because the holiday only happens in summer", "Because nobody is allowed to use lamps"] },
+          { q: "What do the candles on a menorah do over the eight nights of Hanukkah?", a: "One more candle is lit each night, so the light grows and grows", d: ["They all go out on the first night", "They stay exactly the same every night"] },
+          { q: "Families in different countries and cultures celebrate many different holidays. What is true about holidays around the world?", a: "Different families celebrate different holidays and traditions, in their own ways", d: ["Every family in the world celebrates exactly the same holidays", "Only one country has holidays"] },
+          { q: "A classmate celebrates a holiday your family does not. What is a kind and curious thing to do?", a: "Ask about their traditions and learn how they celebrate", d: ["Tell them their holiday is wrong", "Ignore their holiday completely"] }
+        ];
         var SCHOOL_BANKS = {
           story: { bank: STORY_PARTS_BANK, cat: "Story Parts" },
           senses: { bank: SENSES_BANK, cat: "Our Five Senses" },
@@ -5795,7 +5865,8 @@ var NARRATION_CLIPS = [
           geography: { bank: NORTH_AMERICA_BANK, cat: "North America" },
           plants: { bank: PLANT_BANK, cat: "Plant Structures" },
           hurricanes: { bank: HURRICANE_BANK, cat: "Hurricanes" },
-          "point-of-view": { bank: POV_BANK, cat: "Point of View" }
+          "point-of-view": { bank: POV_BANK, cat: "Point of View" },
+          holidays: { bank: HOLIDAYS_BANK, cat: "Holidays Around the World" }
         };
         function makeHazelQuestion(kind, L) {
           L = L || 1;
@@ -6040,6 +6111,96 @@ var NARRATION_CLIPS = [
             var txtMu2 = oddMu ? "Which number is odd?" : "Which number is even?";
             return { kind: "multiples", category: "Multiples", answer: ansMu, text: txtMu2, spoken: txtMu2, options: fmtOpts(ansMu, candMu) };
           }
+          if (kind === "prime-composite") {
+            /* Prime and composite numbers, from Glidden's Friday
+               Email, Dec 4, 2026: the class learned about multiples,
+               factors, prime and composite numbers. Multiples already
+               live in the generator above; this one adds identifying
+               a number as prime or composite, picking the prime (or
+               the composite) out of a set, and finding factors -
+               including listing all of a number's factors and finding
+               a factor two numbers share. Calibrated to fourth grade:
+               every number stays within 100, and the pools shrink at
+               the lowest levels the demo grades reach. Wired into the
+               maths variety flex pools in hazelPlan alongside
+               multiples, so Hazel and the demo grades 2-5 meet it the
+               same way; Hudson and demo Kindergarten/1st never do. */
+            var isPrimePC = function (n) {
+              if (n < 2) return false;
+              for (var dPC = 2; dPC * dPC <= n; dPC++) { if (n % dPC === 0) return false; }
+              return true;
+            };
+            var factorsPC = function (n) {
+              var fs = [];
+              for (var fPC = 1; fPC <= n; fPC++) { if (n % fPC === 0) fs.push(fPC); }
+              return fs;
+            };
+            var maxPC = L <= 2 ? 50 : 100;
+            var primesPC = [], compsPC = [];
+            for (var vPC = 2; vPC <= maxPC; vPC++) { (isPrimePC(vPC) ? primesPC : compsPC).push(vPC); }
+            var modePC = Math.random();
+            if (modePC < 0.30) {
+              /* Identify: is this number prime or composite? The
+                 trickiest fourth-grade cases (51, 57, 87, 91 - odd
+                 numbers that look prime but are not) are in the pool
+                 at the higher levels. */
+              var poolPC = primesPC.concat(compsPC);
+              if (L >= 4) poolPC = poolPC.concat([51, 57, 87, 91].filter(function (x) { return x <= maxPC; }));
+              var nPC = pickOf(poolPC);
+              var ansPC = isPrimePC(nPC) ? "Prime" : "Composite";
+              var txtPC = "Is " + nPC + " a prime number or a composite number?";
+              return { kind: "prime-composite", category: "Prime & Composite", answer: ansPC, text: txtPC, spoken: txtPC,
+                options: strOpts(ansPC, [ansPC === "Prime" ? "Composite" : "Prime"]) };
+            }
+            if (modePC < 0.52) {
+              var pPC = pickOf(primesPC);
+              var txtPC2 = "Which number is prime?";
+              return { kind: "prime-composite", category: "Prime & Composite", answer: pPC, text: txtPC2, spoken: txtPC2, options: fmtOpts(pPC, shuffled(compsPC).slice(0, 6)) };
+            }
+            if (modePC < 0.70) {
+              var cPC = pickOf(compsPC);
+              var txtPC3 = "Which number is composite?";
+              return { kind: "prime-composite", category: "Prime & Composite", answer: cPC, text: txtPC3, spoken: txtPC3, options: fmtOpts(cPC, shuffled(primesPC).slice(0, 6)) };
+            }
+            if (modePC < 0.85) {
+              /* Find a factor: pick a composite, ask for one of its
+                 factors; the wrong answers are nearby numbers that
+                 do not divide it evenly. */
+              var nF = pickOf(compsPC.filter(function (x) { return x >= 12; }));
+              var midF = factorsPC(nF).filter(function (x) { return x > 1 && x < nF; });
+              var fAns = pickOf(midF.length ? midF : factorsPC(nF));
+              var nonF = [];
+              for (var nf = 2; nf <= nF; nf++) { if (nF % nf !== 0) nonF.push(nf); }
+              var txtPC4 = "Which number is a factor of " + nF + "?";
+              return { kind: "prime-composite", category: "Prime & Composite", answer: fAns, text: txtPC4, spoken: txtPC4, options: fmtOpts(fAns, shuffled(nonF).slice(0, 6)) };
+            }
+            if (Math.random() < 0.5) {
+              /* List every factor, in order - the wrong lists each
+                 miss one factor or sneak in a number that is not a
+                 factor at all. */
+              var richPC = compsPC.filter(function (x) { var c = factorsPC(x).length; return c >= 5 && c <= 7; });
+              var nL = pickOf(richPC.length ? richPC : compsPC);
+              var allF = factorsPC(nL);
+              var ansList = allF.join(", ");
+              var midIdx = 1 + Math.floor(Math.random() * (allF.length - 2));
+              var missList = allF.filter(function (x, ix) { return ix !== midIdx; }).join(", ");
+              var extraN = nL + 1;
+              while (allF.indexOf(extraN) !== -1) extraN++;
+              var extraList = allF.concat([extraN]).sort(function (a, b) { return a - b; }).join(", ");
+              var txtPC5 = "Which list shows ALL the factors of " + nL + ", in order?";
+              return { kind: "prime-composite", category: "Prime & Composite", answer: ansList, text: txtPC5, spoken: "Which list shows all the factors of " + nL + ", in order?", options: strOpts(ansList, [missList, extraList]) };
+            }
+            /* Multi-step: a factor that two numbers share. */
+            var gPC = pickOf([2, 3, 4, 5, 6, 8, 9, 10].filter(function (x) { return x * 3 <= maxPC; }));
+            var aPC = gPC * (2 + Math.floor(Math.random() * 4));
+            var bPC = gPC * (2 + Math.floor(Math.random() * 4));
+            if (bPC === aPC) bPC += gPC;
+            if (bPC > maxPC) bPC = gPC * 2;
+            var notShared = [];
+            for (var ns = 2; ns <= 12 && notShared.length < 6; ns++) { if (!(aPC % ns === 0 && bPC % ns === 0)) notShared.push(ns); }
+            var txtPC6 = "Which number is a factor of BOTH " + aPC + " and " + bPC + "?";
+            return { kind: "prime-composite", category: "Prime & Composite", answer: gPC, text: txtPC6, spoken: txtPC6, options: fmtOpts(gPC, shuffled(notShared).slice(0, 6)) };
+          }
           if (kind === "perimeter") {
             if (L >= 5 && Math.random() < 0.4) {
               var laP = 3 + Math.floor(Math.random() * 12), waP = 2 + Math.floor(Math.random() * 10);
@@ -6161,6 +6322,315 @@ var NARRATION_CLIPS = [
             var txtQ = "What is " + (db * qa) + " ÷ " + db + "?";
             return { kind: "math", answer: qa, text: txtQ, spoken: "What is " + (db * qa) + " divided by " + db + "?", options: makeOptions(qa, [1, -1, 2, -2, db, -db]) };
           }
+          if (kind === "pattern-rules") {
+            /* Number and shape patterns, from the Dec 17, 2026 school
+               email: the class is practising number and shape patterns.
+               The older "sequence" kind already asks what number comes
+               next, so this kind covers the rest of the fourth-grade
+               topic and never repeats that question:
+               - repeating shape patterns with a missing shape in the
+                 middle, or a later shape to predict (the 14th shape,
+                 not just the next one);
+               - growing shape patterns, where each figure gains the
+                 same number of shapes and she finds a later figure;
+               - the rule itself, for numbers (add, subtract, multiply,
+                 or an amount added that itself grows) and for growing
+                 figures, plus applying a given rule to reach a later
+                 term, the next two terms, or a later figure;
+               - features the rule does not state: numbers taking turns
+                 odd and even, every number odd, even, a multiple, or
+                 ending in the same digit, and which later number will
+                 actually appear in the pattern.
+               Distractors are built so they are always false (a start
+               that is not a multiple of the step, later numbers that
+               sit between terms, and so on). Numbers and pattern
+               lengths scale with level like the other maths generators.
+               Wired into every maths-variety flex pool in hazelPlan,
+               listed twice while it is the current class topic so it
+               turns up regularly, so Hazel and demo grades 2-5 meet it
+               at their own levels; Hudson and demo Kindergarten/1st
+               keep their own gentle picture patterns and never see it. */
+            var ptItems = [
+              { name: "star", svg: shapeSVG("star", "#f6b73c") },
+              { name: "moon", svg: shapeSVG("moon", "#8b4fc4") },
+              { name: "heart", svg: shapeSVG("heart", "#e14b73") },
+              { name: "circle", svg: shapeSVG("circle", "#3d7dc2") },
+              { name: "square", svg: shapeSVG("square", "#2ea8a0") },
+              { name: "triangle", svg: shapeSVG("triangle", "#e2793b") },
+              { name: "diamond", svg: shapeSVG("diamond", "#57ab61") },
+              { name: "hexagon", svg: shapeSVG("hexagon", "#e23b3b") }
+            ];
+            function ptRand(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+            function ptOrdinal(n) {
+              var sfx = "th";
+              if (n % 100 < 11 || n % 100 > 13) {
+                if (n % 10 === 1) sfx = "st";
+                else if (n % 10 === 2) sfx = "nd";
+                else if (n % 10 === 3) sfx = "rd";
+              }
+              return n + sfx;
+            }
+            function ptTerms(start, step, count) {
+              var out = [];
+              for (var i = 0; i < count; i++) out.push(start + i * step);
+              return out;
+            }
+            function ptUnit() {
+              var templates = L <= 2 ? [[0, 1, 2], [0, 0, 1], [0, 1, 1]]
+                : L <= 5 ? [[0, 1, 2], [0, 0, 1], [0, 1, 1], [0, 1, 1, 2], [0, 1, 2, 2], [0, 1, 0, 2]]
+                : [[0, 1, 2], [0, 1, 1, 2], [0, 1, 2, 2], [0, 1, 0, 2], [0, 0, 1, 2], [0, 1, 2, 3]];
+              var tpl = pickOf(templates);
+              var shapes = shuffled(ptItems);
+              return tpl.map(function (i) { return shapes[i]; });
+            }
+            function ptSeq(unit, len) {
+              var out = [];
+              for (var i = 0; i < len; i++) out.push(unit[i % unit.length]);
+              return out;
+            }
+            function ptRow(seq, missing) {
+              return '<div class="q-visual"><div class="pattern-row hz-pattern">' + seq.map(function (it, ix) {
+                return '<span class="pattern-slot">' + (ix === missing ? "?" : it.svg) + "</span>";
+              }).join("") + "</div></div>";
+            }
+            function ptNames(seq, missing) {
+              return seq.map(function (it, ix) { return ix === missing ? "missing shape" : it.name; }).join(", ");
+            }
+            function ptPicOpts(unit, ans) {
+              /* The wrong shapes come from the pattern itself first, so
+                 the choice is about where each shape belongs. */
+              var pool = [ans];
+              shuffled(unit).concat(shuffled(ptItems)).forEach(function (it) {
+                if (pool.length >= 3 || pool.indexOf(it) !== -1) return;
+                pool.push(it);
+              });
+              return shuffled(pool).map(function (it) {
+                return { v: it.name, label: it.svg, cls: "pic", aria: it.name };
+              });
+            }
+            function ptFigs(item, counts) {
+              return '<div class="q-visual"><div class="fig-row">' + counts.map(function (c, ix) {
+                var sh = "";
+                for (var i = 0; i < c; i++) sh += item.svg;
+                return '<div class="fig-box"><div class="fig-shapes">' + sh + '</div><div class="fig-label">Figure ' + (ix + 1) + "</div></div>";
+              }).join("") + "</div></div>";
+            }
+            function ptFigCounts(item, counts) {
+              return counts.map(function (c, ix) { return "Figure " + (ix + 1) + " has " + c + " " + item.name + "s"; }).join(", ");
+            }
+            function ptGrow() {
+              return {
+                item: pickOf(ptItems),
+                start: ptRand(2, 5),
+                step: L <= 2 ? pickOf([2, 3]) : L <= 5 ? ptRand(2, 4) : ptRand(3, 5)
+              };
+            }
+            var ptKind = pickOf(L <= 2
+              ? ["miss", "later", "grow", "rule", "apply", "feature"]
+              : ["miss", "later", "grow", "shaperule", "rule", "rule", "apply", "apply", "feature", "member"]);
+            if (ptKind === "miss") {
+              var unitM = ptUnit();
+              var lenM = unitM.length * 2 + 2;
+              /* The gap sits in the second repeat, with shapes after it,
+                 so the pattern is established on both sides. */
+              var gapM = ptRand(unitM.length, lenM - 2);
+              var seqM = ptSeq(unitM, lenM);
+              var ansM = seqM[gapM];
+              var txtM = "This shape pattern repeats over and over. Which shape belongs in the ? spot?";
+              return { kind: "pattern-rules", category: "Patterns", answer: ansM.name,
+                sig: "miss:" + unitM.map(function (it) { return it.name; }).join("-") + ":" + lenM + ":" + gapM,
+                text: txtM, spoken: "This shape pattern repeats over and over: " + ptNames(seqM, gapM) + ". Which shape belongs in the missing spot?",
+                visual: ptRow(seqM, gapM), options: ptPicOpts(unitM, ansM) };
+            }
+            if (ptKind === "later") {
+              var unitT = ptUnit();
+              var shownT = unitT.length * 2;
+              var seqT = ptSeq(unitT, shownT);
+              var targetT = shownT + (L <= 2 ? ptRand(3, 5) : L <= 5 ? ptRand(4, 9) : ptRand(7, 13));
+              var ansT = unitT[(targetT - 1) % unitT.length];
+              var txtT = "This shape pattern repeats over and over. The first shape shown is the 1st. If the pattern keeps going, what will the " + ptOrdinal(targetT) + " shape be?";
+              return { kind: "pattern-rules", category: "Patterns", answer: ansT.name,
+                sig: "later:" + unitT.map(function (it) { return it.name; }).join("-") + ":" + shownT + ":" + targetT,
+                text: txtT, spoken: "This shape pattern repeats over and over: " + ptNames(seqT, -1) + ". The first shape is the 1st. If the pattern keeps going, what will the " + ptOrdinal(targetT) + " shape be?",
+                visual: ptRow(seqT, -1), options: ptPicOpts(unitT, ansT) };
+            }
+            if (ptKind === "grow" || ptKind === "shaperule") {
+              var gPT = ptGrow();
+              var countsG = ptTerms(gPT.start, gPT.step, 3);
+              if (ptKind === "shaperule") {
+                var wrongG = gPT.step > 2 && Math.random() < 0.5 ? gPT.step - 1 : gPT.step + 1;
+                var txtG2 = "What is the rule for this shape pattern?";
+                return { kind: "pattern-rules", category: "Patterns",
+                  answer: "Add " + gPT.step + " more " + gPT.item.name + "s each figure",
+                  sig: "shaperule:" + gPT.item.name + ":" + gPT.start + ":" + gPT.step,
+                  text: txtG2, spoken: ptFigCounts(gPT.item, countsG) + ". " + txtG2,
+                  visual: ptFigs(gPT.item, countsG),
+                  options: strOpts("Add " + gPT.step + " more " + gPT.item.name + "s each figure",
+                    ["Add " + wrongG + " more " + gPT.item.name + "s each figure", "Double the number of " + gPT.item.name + "s each figure"]) };
+              }
+              var askG = L <= 2 ? ptRand(4, 5) : L <= 5 ? ptRand(5, 7) : ptRand(7, 10);
+              var ansG = gPT.start + (askG - 1) * gPT.step;
+              var txtG = "These figures grow by the same number of " + gPT.item.name + "s each time. How many " + gPT.item.name + "s will Figure " + askG + " have?";
+              return { kind: "pattern-rules", category: "Patterns", answer: ansG,
+                sig: "grow:" + gPT.item.name + ":" + gPT.start + ":" + gPT.step + ":" + askG,
+                text: txtG, spoken: ptFigCounts(gPT.item, countsG) + ". " + txtG,
+                visual: ptFigs(gPT.item, countsG),
+                options: fmtOpts(ansG, [ansG - gPT.step, ansG + gPT.step, ansG - 1, ansG + 1]) };
+            }
+            if (ptKind === "rule") {
+              var modeR = pickOf(L <= 2 ? ["add", "add", "mul", "sub"] : ["add", "add", "mul", "sub", "inc"]);
+              if (modeR === "mul") {
+                var fR = L >= 4 && Math.random() < 0.4 ? 3 : 2;
+                var stR = fR === 3 ? ptRand(2, 5) : ptRand(2, L >= 6 ? 12 : 8);
+                var termsR = [stR, stR * fR, stR * fR * fR, stR * fR * fR * fR];
+                var txtR = "What is the rule for this number pattern? " + termsR.join(", ") + ", ...";
+                return { kind: "pattern-rules", category: "Patterns", answer: "Multiply by " + fR + " each time",
+                  sig: "rule-mul:" + stR + ":" + fR, text: txtR, spoken: txtR,
+                  options: strOpts("Multiply by " + fR + " each time",
+                    ["Add " + (termsR[1] - termsR[0]) + " each time", "Multiply by " + (fR === 2 ? 3 : 2) + " each time"]) };
+              }
+              if (modeR === "inc") {
+                var firstR = pickOf([2, 3, 4]);
+                var stI = ptRand(2, 12);
+                var termsI = [stI];
+                for (var ii = 0; ii < 4; ii++) termsI.push(termsI[ii] + firstR + ii * 2);
+                var txtI = "What is the rule for this number pattern? " + termsI.join(", ") + ", ...";
+                return { kind: "pattern-rules", category: "Patterns", answer: "The number you add grows by 2 each time",
+                  sig: "rule-inc:" + stI + ":" + firstR, text: txtI, spoken: txtI,
+                  options: strOpts("The number you add grows by 2 each time",
+                    ["Add " + (firstR + 2) + " each time", "Multiply by 2 each time"]) };
+              }
+              var stepR = L <= 2 ? ptRand(3, 6) : L <= 5 ? ptRand(3, 9) : ptRand(6, 15);
+              var wrongR = stepR > 3 && Math.random() < 0.5 ? stepR - 1 : stepR + ptRand(1, 2);
+              if (modeR === "sub") {
+                var stS = ptRand(3, 20) + 3 * stepR;
+                var txtS2 = "What is the rule for this number pattern? " + ptTerms(stS, -stepR, 4).join(", ") + ", ...";
+                return { kind: "pattern-rules", category: "Patterns", answer: "Subtract " + stepR + " each time",
+                  sig: "rule-sub:" + stS + ":" + stepR, text: txtS2, spoken: txtS2,
+                  options: strOpts("Subtract " + stepR + " each time",
+                    ["Subtract " + wrongR + " each time", "Add " + stepR + " each time"]) };
+              }
+              var stA = ptRand(2, L <= 2 ? 9 : 18);
+              var txtA2 = "What is the rule for this number pattern? " + ptTerms(stA, stepR, 4).join(", ") + ", ...";
+              return { kind: "pattern-rules", category: "Patterns", answer: "Add " + stepR + " each time",
+                sig: "rule-add:" + stA + ":" + stepR, text: txtA2, spoken: txtA2,
+                options: strOpts("Add " + stepR + " each time",
+                  ["Add " + wrongR + " each time", "Multiply by 2 each time"]) };
+            }
+            if (ptKind === "apply") {
+              var modesP = ["add", "add", "mul", "pair", "figure", "sub"];
+              if (L >= 6) modesP.push("two");
+              var modeP2 = pickOf(modesP);
+              if (modeP2 === "mul") {
+                var fP = L >= 4 && Math.random() < 0.35 ? 3 : 2;
+                var stP = fP === 3 ? ptRand(2, 4) : ptRand(2, 9);
+                var nP = fP === 3 ? 4 : ptRand(4, 5);
+                var ansP = stP * Math.pow(fP, nP - 1);
+                var txtP3 = "The 1st number in a pattern is " + stP + ". The rule is: multiply by " + fP + " each time. What is the " + ptOrdinal(nP) + " number?";
+                return { kind: "pattern-rules", category: "Patterns", answer: ansP,
+                  sig: "apply-mul:" + stP + ":" + fP + ":" + nP, text: txtP3, spoken: txtP3,
+                  options: fmtOpts(ansP, [ansP / fP, ansP + stP * fP, ansP - stP, ansP + stP]) };
+              }
+              if (modeP2 === "two") {
+                var stW = ptRand(2, 5), addW = ptRand(1, 3), nW = ptRand(3, 4);
+                var ansW = stW;
+                for (var wi = 1; wi < nW; wi++) ansW = ansW * 2 + addW;
+                var txtW = "The 1st number in a pattern is " + stW + ". The rule is: each step, multiply by 2 and then add " + addW + ". What is the " + ptOrdinal(nW) + " number?";
+                return { kind: "pattern-rules", category: "Patterns", answer: ansW,
+                  sig: "apply-two:" + stW + ":" + addW + ":" + nW, text: txtW, spoken: txtW,
+                  options: fmtOpts(ansW, [ansW - addW, ansW + addW, ansW - 2, ansW + 4]) };
+              }
+              if (modeP2 === "figure") {
+                var gP = ptGrow();
+                var askP = L <= 2 ? ptRand(4, 5) : L <= 5 ? ptRand(5, 7) : ptRand(7, 10);
+                var ansF2 = gP.start + (askP - 1) * gP.step;
+                var txtF3 = "Figure 1 of a shape pattern has " + gP.start + " " + gP.item.name + "s. Each new figure adds " + gP.step + " more " + gP.item.name + "s. How many " + gP.item.name + "s does Figure " + askP + " have?";
+                return { kind: "pattern-rules", category: "Patterns", answer: ansF2,
+                  sig: "apply-fig:" + gP.item.name + ":" + gP.start + ":" + gP.step + ":" + askP,
+                  text: txtF3, spoken: txtF3,
+                  options: fmtOpts(ansF2, [ansF2 - gP.step, ansF2 + gP.step, ansF2 - 1, ansF2 + 1]) };
+              }
+              var stepP = L <= 2 ? ptRand(3, 6) : L <= 5 ? ptRand(3, 9) : ptRand(6, 14);
+              if (modeP2 === "pair") {
+                var stQ = ptRand(2, 16);
+                var shownQ = ptTerms(stQ, stepP, 3);
+                var nxQ = shownQ[2] + stepP;
+                var ansQ = nxQ + ", " + (nxQ + stepP);
+                var txtQ = "The rule for this pattern is: add " + stepP + " each time. " + shownQ.join(", ") + ", ___, ___  What are the next two numbers?";
+                return { kind: "pattern-rules", category: "Patterns", answer: ansQ,
+                  sig: "apply-pair:" + stQ + ":" + stepP, text: txtQ,
+                  spoken: "The rule for this pattern is: add " + stepP + " each time. The pattern starts " + shownQ.join(", ") + ". What are the next two numbers?",
+                  options: strOpts(ansQ, [nxQ + ", " + (nxQ + stepP + 1), (nxQ + stepP) + ", " + (nxQ + 2 * stepP)]) };
+              }
+              if (modeP2 === "sub") {
+                var nS = ptRand(4, L <= 5 ? 6 : 8);
+                var stD = ptRand(4, 18) + (nS - 1) * stepP;
+                var ansD = stD - (nS - 1) * stepP;
+                var txtD3 = "The 1st number in a pattern is " + stD + ". The rule is: subtract " + stepP + " each time. What is the " + ptOrdinal(nS) + " number?";
+                return { kind: "pattern-rules", category: "Patterns", answer: ansD,
+                  sig: "apply-sub:" + stD + ":" + stepP + ":" + nS, text: txtD3, spoken: txtD3,
+                  options: fmtOpts(ansD, [ansD + stepP, ansD + 1, ansD + 2 * stepP, ansD + 10]) };
+              }
+              var stN = ptRand(2, L <= 2 ? 9 : 18);
+              var nN = L <= 2 ? ptRand(4, 5) : L <= 5 ? ptRand(5, 7) : ptRand(7, 10);
+              var ansN = stN + (nN - 1) * stepP;
+              var txtN = "The 1st number in a pattern is " + stN + ". The rule is: add " + stepP + " each time. What is the " + ptOrdinal(nN) + " number?";
+              return { kind: "pattern-rules", category: "Patterns", answer: ansN,
+                sig: "apply-add:" + stN + ":" + stepP + ":" + nN, text: txtN, spoken: txtN,
+                options: fmtOpts(ansN, [ansN - stepP, ansN + stepP, ansN - 1, ansN + 1]) };
+            }
+            if (ptKind === "member") {
+              var stepB = L <= 5 ? ptRand(3, 9) : ptRand(6, 12);
+              var stB = ptRand(2, 12);
+              var idxB = ptRand(6, 10);
+              var ansB = stB + idxB * stepB;
+              /* The wrong numbers sit between terms, so only one of the
+                 three can ever appear in the pattern. */
+              var txtB2 = "A pattern starts at " + stB + " and adds " + stepB + " each time: " + ptTerms(stB, stepB, 4).join(", ") + ", ... Which of these numbers will be in the pattern later?";
+              return { kind: "pattern-rules", category: "Patterns", answer: ansB,
+                sig: "member:" + stB + ":" + stepB + ":" + idxB, text: txtB2, spoken: txtB2,
+                options: fmtOpts(ansB, [ansB + ptRand(1, stepB - 1), ansB - ptRand(1, stepB - 1)]) };
+            }
+            /* A feature of the pattern that the rule does not state. */
+            var modeF = pickOf(["alt", "parity", "mult", "ones"]);
+            if (modeF === "mult") {
+              var kF = pickOf(L <= 2 ? [3, 4, 5] : L <= 5 ? [4, 6, 7, 8, 9] : [6, 7, 8, 9, 11, 12]);
+              var stF = kF * pickOf([1, 1, 2]);
+              var txtF4 = "A pattern starts at " + stF + " and adds " + kF + " each time: " + ptTerms(stF, kF, 5).join(", ") + ", ... Which of these is true about the pattern?";
+              return { kind: "pattern-rules", category: "Patterns", answer: "Every number is a multiple of " + kF,
+                sig: "feat-mult:" + stF + ":" + kF, text: txtF4, spoken: txtF4,
+                options: strOpts("Every number is a multiple of " + kF,
+                  ["Every number is a multiple of " + (kF + 1), "Every number is odd"]) };
+            }
+            if (modeF === "ones") {
+              var stepO = L >= 6 && Math.random() < 0.5 ? 20 : 10;
+              var stO = ptRand(2, 9) + (L >= 4 ? pickOf([0, 10, 20]) : 0);
+              var txtO2 = "A pattern starts at " + stO + " and adds " + stepO + " each time: " + ptTerms(stO, stepO, 4).join(", ") + ", ... Which of these is true about the pattern?";
+              return { kind: "pattern-rules", category: "Patterns", answer: "Every number ends in " + (stO % 10),
+                sig: "feat-ones:" + stO + ":" + stepO, text: txtO2, spoken: txtO2,
+                options: strOpts("Every number ends in " + (stO % 10),
+                  ["Every number ends in 0", stO % 2 ? "Every number is even" : "Every number is odd"]) };
+            }
+            if (modeF === "parity") {
+              var stepY = pickOf(L <= 2 ? [2, 4, 6] : [4, 6, 8, 10]);
+              var stY = ptRand(2, 15);
+              if (stY % stepY === 0) stY += 1; /* keep the multiple distractor false */
+              var txtY = "A pattern starts at " + stY + " and adds " + stepY + " each time: " + ptTerms(stY, stepY, 5).join(", ") + ", ... Which of these is true about the pattern?";
+              return { kind: "pattern-rules", category: "Patterns", answer: stY % 2 ? "Every number is odd" : "Every number is even",
+                sig: "feat-parity:" + stY + ":" + stepY, text: txtY, spoken: txtY,
+                options: strOpts(stY % 2 ? "Every number is odd" : "Every number is even",
+                  ["The numbers take turns: odd, even, odd, even", "Every number is a multiple of " + stepY]) };
+            }
+            var stepV = pickOf(L <= 2 ? [3, 5] : [3, 5, 7, 9]);
+            var stV = ptRand(1, L <= 2 ? 6 : 14);
+            if (stV % stepV === 0) stV += 1; /* keep the multiple distractor false */
+            var ansV = stV % 2 ? "The numbers take turns: odd, even, odd, even" : "The numbers take turns: even, odd, even, odd";
+            var txtV2 = "A pattern starts at " + stV + " and adds " + stepV + " each time: " + ptTerms(stV, stepV, 5).join(", ") + ", ... Which of these is true about the pattern?";
+            return { kind: "pattern-rules", category: "Patterns", answer: ansV,
+              sig: "feat-alt:" + stV + ":" + stepV, text: txtV2, spoken: txtV2,
+              options: strOpts(ansV,
+                [stV % 2 ? "Every number is odd" : "Every number is even", "Every number is a multiple of " + stepV]) };
+          }
           if (kind === "sequence") {
             var mode = Math.random(), terms, nextV;
             if (mode < 0.45) {
@@ -6195,17 +6665,18 @@ var NARRATION_CLIPS = [
           "money": "Money", "time": "Time", "missing": "Missing Number", "multiples": "Multiples",
           "perimeter": "Geometry", "fraction-add": "Fractions",
           "place-value": "Place Value", "addition": "Addition", "standard-form": "Standard Form",
-          "fraction-compare": "Fractions", "fraction-of": "Fractions", "sequence": "Patterns",
+          "fraction-compare": "Fractions", "fraction-of": "Fractions", "sequence": "Patterns", "pattern-rules": "Patterns",
           "vocab": "Word Power", "spelling": "Spelling", "grammar": "Grammar",
           "reading": "Reading", "science": "Science", "space": "Space", "nature": "Nature & Animals",
           "senses": "Our Five Senses", "opinion": "Opinion Writing", "adjectives": "Adjectives",
           "structures": "Animal Structures", "maps": "Maps", "fire-safety": "Fire Safety", "story": "Story Parts",
           "figurative": "Figurative Language", "tails": "Animal Tails", "citizenship": "Citizenship",
           "mult-compare": "Times as Many", "geography": "North America", "plants": "Plant Structures",
-          "hurricanes": "Hurricanes", "point-of-view": "Point of View"
+          "hurricanes": "Hurricanes", "point-of-view": "Point of View", "holidays": "Holidays Around the World",
+          "prime-composite": "Prime & Composite"
         };
         window.__hhWonder = { space: SPACE_BANK, science: SCIENCE_BANK, nature: NATURE_BANK, plan: hazelPlan, make: makeHazelQuestion };
-        window.__hhSchool = { senses: SENSES_BANK, opinion: OPINION_BANK, adjectives: ADJECTIVE_BANK, structures: STRUCTURE_BANK, maps: MAP_BANK, fireSafety: FIRE_SAFETY_BANK, story: STORY_PARTS_BANK, figurative: FIGURATIVE_BANK, figurativeLow: FIGURATIVE_LOW, figurativeHigh: FIGURATIVE_HIGH, tails: TAILS_BANK, citizenship: CITIZENSHIP_BANK, geography: NORTH_AMERICA_BANK, plants: PLANT_BANK, hurricanes: HURRICANE_BANK, pointOfView: POV_BANK };
+        window.__hhSchool = { senses: SENSES_BANK, opinion: OPINION_BANK, adjectives: ADJECTIVE_BANK, structures: STRUCTURE_BANK, maps: MAP_BANK, fireSafety: FIRE_SAFETY_BANK, story: STORY_PARTS_BANK, figurative: FIGURATIVE_BANK, figurativeLow: FIGURATIVE_LOW, figurativeHigh: FIGURATIVE_HIGH, tails: TAILS_BANK, citizenship: CITIZENSHIP_BANK, geography: NORTH_AMERICA_BANK, plants: PLANT_BANK, hurricanes: HURRICANE_BANK, pointOfView: POV_BANK, holidays: HOLIDAYS_BANK };
         /* ---------- No-repeat question memory ----------
            Every served question gets a stable signature (its type plus its
            exact content: numbers, word, passage). Signatures are saved per
