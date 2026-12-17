@@ -336,11 +336,20 @@
      is an app shell. Header, journey, your path, and the controls
      stay frozen; only the article body scrolls inside its card.
      On desktop the column widens so the play space uses the
-     screen, and the link list becomes a grid. The hub nav bars
-     above the wrap are site furniture and stay as they are. */
+     screen, and the link list becomes a grid. One slim text
+     return line sits above the wrap (below). */
   html{height:100%;}
   body{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;}
-  .rs-nav, .rs-subnav{flex:0 0 auto;}
+  /* The play-screen return line (the Starlit Pasture pattern,
+     Dec 17, 2026): one slim line in normal flow above the game,
+     no logo band, no games bar. It tracks the wrap column at
+     every width so its links align with the game's own edges. */
+  .ss-topnav{flex:0 0 auto; width:100%; max-width:680px; margin:0 auto; padding:12px 16px 0; display:flex; align-items:center; justify-content:space-between; gap:14px; font-size:13.5px;}
+  .ss-topnav a{color:var(--ink-soft); text-decoration:none; white-space:nowrap;}
+  .ss-topnav a:hover{color:var(--sage);}
+  @media (max-width:430px){ .ss-topnav{padding:10px 12px 0;} }
+  @media (min-width:900px){ .ss-topnav{max-width:min(1180px, 97vw);} }
+  @media (min-width:1500px){ .ss-topnav{max-width:min(1380px, 97vw);} }
   .wrap{
     flex:1 1 auto; min-height:0; width:100%;
     display:flex; flex-direction:column; overflow:hidden; padding-bottom:14px;
@@ -372,12 +381,9 @@
   footer.site{flex:0 0 auto; margin-top:12px; padding-top:9px;}
   @media (max-width:700px){
     /* Phones: the shell only works if the chrome compacts. The
-       hub subnav and the game controls become single scrollable
-       rows, the footer slims down, and the view toggle rides on
-       the article title's row instead of taking its own. */
-    body .rs-subnav .rs-in{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;}
-    .rs-subnav .rs-in::-webkit-scrollbar{display:none;}
-    .rs-subnav a, .rs-subnav .rs-cur{white-space:nowrap;}
+       game controls become a single scrollable row, the footer
+       slims down, and the view toggle rides on the article
+       title's row instead of taking its own. */
     header.top{padding:2px 2px 8px;}
     .tagline{display:none;}
     .mark{width:38px; height:38px;}
@@ -421,11 +427,12 @@
   }
 </style>
   <link rel="canonical" href="https://games.realsparks.net/breadcrumb/play/">
-<style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:30px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
 </head>
 <body>
-<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://games.realsparks.net/logo.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/">Games</a><a href="https://www.linkedin.com/in/matthewhaber/" target="_blank" rel="noopener">LinkedIn</a></div></div></nav>
-<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><a class="rs-all" href="https://games.realsparks.net/">All games</a><a href="https://games.realsparks.net/popeka/">Popeka!</a><a href="https://games.realsparks.net/thrink/">Thrink</a><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/twinnow/">Twinnow</a><span class="rs-cur" aria-current="page">Breadcrumb</span><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/creature-park/">Creature Park</a></div></nav>
+<nav class="ss-topnav" aria-label="Real Sparks games">
+  <a href="https://games.realsparks.net/">← All Real Sparks games</a>
+  <a href="https://realsparks.net/">realsparks.net</a>
+</nav>
 <div class="wrap">
   <header class="top">
     <div class="brand">
