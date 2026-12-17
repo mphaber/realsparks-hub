@@ -5,12 +5,12 @@
    copy the new version into the other repo in the same pass.
 
    Spec (desktop):
-   - Band height 96px, logo height 54px on every page of both sites
+   - Band height 96px, logo height 64px (new logo kit, Dec 17, 2026) on every page of both sites
    - Content edge: max-width 1160px, 40px side padding (22px mobile)
    - Nav: 30px gaps (18px mobile), .95rem, letter-spacing .04em
    - CTA pill: 40px tall, gold fill, 999px radius
    - Current section link: gold, bold (.rs-cur)
-   Mobile (max-width 680px): logo stays 54px, nav wraps under the
+   Mobile (max-width 680px): logo 56px, nav wraps under the
    logo in the same pattern on both sites.
    The page-title standard (.rs-h1) also lives here: Georgia 400,
    40px desktop / 32px mobile, line-height 1.15.
@@ -38,7 +38,7 @@
   flex-wrap:wrap;
 }
 .rs-head .rs-logo{display:flex;align-items:center;line-height:0}
-.rs-head .rs-logo img{height:54px;width:auto;display:block}
+.rs-head .rs-logo img{height:64px;width:auto;display:block}
 .rs-head nav{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
 .rs-head nav a{
   color:var(--rs-cream);
@@ -76,6 +76,7 @@
 @media (max-width:680px){
   .rs-head-in{min-height:0;padding:16px 22px;row-gap:12px}
   .rs-head nav{gap:18px}
+  .rs-head .rs-logo img{height:56px}
   .rs-h1{font-size:32px}
   /* Wins over the hub pages' local .page-head h1 / .hero h1 rules,
      so the mobile title size is the same on both sites. */
