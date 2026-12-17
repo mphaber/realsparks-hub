@@ -289,6 +289,8 @@
   .totals .trow b{font-variant-numeric:tabular-nums;}
   .statline{font-size:14px; color:var(--ink-soft); font-weight:600;}
   .finalbtns{display:flex; flex-direction:column; gap:8px; width:100%; max-width:320px; margin-top:4px;}
+  a.ghostbtn{display:block; text-decoration:none; text-align:center; box-sizing:border-box;}
+  .dailybtn{border-color:#7c5cff; color:#4b2ca3; background:#f1ebff; box-shadow:0 3px 0 #7c5cff;}
   .confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1;}
   .confetti i{position:absolute; top:-14px; width:9px; height:14px; border-radius:2px; opacity:0; animation:cfall linear forwards;}
   @keyframes cfall{0%{opacity:1; transform:translateY(0) rotate(0deg);}100%{opacity:.9; transform:translateY(108vh) rotate(560deg);}}
@@ -528,6 +530,7 @@
           <button class="bigbtn" id="rematchBtn" type="button">Rematch · New word, same rules</button>
           <button class="ghostbtn" id="replayBtn" type="button">Replay this source</button>
           <button class="ghostbtn" id="shareBtn" type="button">Share result</button>
+          <a class="ghostbtn dailybtn" href="https://www.reddit.com/r/Twinnow/" target="_blank" rel="noopener">Play Twinnow Daily on Reddit</a>
           <button class="ghostbtn" id="againBtn" type="button">Change rules</button>
         </div>
         <div class="statline" id="shareMsg"></div>
