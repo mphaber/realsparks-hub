@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "games": [
     {
       "title": "Twinnow",
@@ -71,9 +71,9 @@
       "play_url": "https://games.realsparks.net/scribble-siege/play/",
       "detail_url": "https://games.realsparks.net/scribble-siege/",
       "approved_image": "scribble-siege/card.jpg",
-      "label": "Paper flick game · Three themes",
-      "invitation": "Flick a piece across the notebook and see where it bounces.",
-      "trailer": "https://www.youtube.com/watch?v=NKVIS-Os9gQ",
+      "label": "Paper flick game · 1-2 players",
+      "invitation": "Flick a ship. Drill a tunnel. Hope your friend doesn’t shoot back through it.",
+      "trailer": "https://www.youtube.com/watch?v=zdkbI7-bSvQ",
       "platforms": [
         {
           "name": "itch.io",
