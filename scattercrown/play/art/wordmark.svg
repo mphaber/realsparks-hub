@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 130" fill-rule="evenodd">
+ <title>Scattercrown</title>
+ <defs>
+  <!-- The two initials extend above the cap line. Narrow cuts echo the tips of the crystals. -->
+  <path id="S" d="M66 2 65 35 53 21Q46 15 36 15C19 15 14 33 30 42L54 55C91 75 70 118 35 118Q19 118 10 113L2 120 3 80 16 97C27 110 53 110 53 92Q53 82 40 76L20 65C-10 49-1 4 37 4Q50 4 59 9Z"/>
+  <path id="C" d="M64-2V28L54 15Q49 9 39 9C14 9 12 81 42 81 54 81 61 72 66 62 65 80 54 92 36 92 11 92 1 69 1 46 1 18 16-2 39-2Q49-2 58 3Z"/>
+  <path id="A" d="M0 90 7 80 35-5 38-5 66 80 71 90 41 90 47 82 42 65H23L17 82 23 90ZM26 55H39L33 32Z"/>
+  <path id="T" d="M1 0H60L62 23 51 11 40 10V80L49 90H12L21 80V10L10 11 0 23Z"/>
+  <path id="E" d="M0 0H56L57 23 46 10H26V38H41L49 30V56L41 48H26V80H46L59 65 56 90H0L7 81V9Z"/>
+  <path id="R" d="M0 0H34Q64 0 64 24 64 42 47 48L65 82 74 92Q53 93 46 82L30 53H26V81L34 90H0L7 81V9ZM26 10V43H30C48 43 51 10 32 10Z"/>
+  <path id="O" d="M37-2C84-2 86 92 37 92-12 92-10-2 37-2ZM37 8C17 8 16 82 37 82 58 82 57 8 37 8Z"/>
+  <path id="W" d="M0 0H33L28 8 40 57 51 19 48 8 42 0H74L68 8 80 57 92 8 86 0H109L102 10 78 94H74L56 38 37 94H33L8 10Z"/>
+  <path id="N" d="M0 0H26L55 52V9L47 0H74L66 9V93H60L18 23V81L26 90H0L8 81V10Z"/>
+  <g id="type">
+   <use href="#S" x="1" y="3"/>
+   <use href="#C" x="79" y="21"/>
+   <use href="#A" x="144" y="21"/>
+   <use href="#T" x="208" y="21"/>
+   <use href="#T" x="275" y="21"/>
+   <use href="#E" x="342" y="21"/>
+   <use href="#R" x="407" y="21"/>
+   <use href="#C" transform="translate(481 6) scale(1.18 1.26)"/>
+   <use href="#R" x="565" y="21"/>
+   <use href="#O" x="636" y="21"/>
+   <use href="#W" x="710" y="21"/>
+   <use href="#N" x="823" y="21"/>
+  </g>
+ </defs>
+ <use href="#type" y="4" fill="#b95b32"/>
+ <use href="#type" fill="#ffe2ad"/>
+ <path fill="#ffb54c" d="m673 44 3 17 8 5-8 4-3 18-3-18-8-4 8-5Z"/>
+</svg>

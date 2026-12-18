@@ -1,0 +1,105 @@
+/* The sun badge, bevel and faceted gold piece make the marked pit legible even at phone scale. */
+.pit.solar .well:before,.pit.legal.solar .well:before{
+ box-shadow:0 0 0 max(1.5px,.18cqw) #ffde71,inset 0 0 1.1cqw #ffa825,0 0 1.15cqw #ffb119a8
+}
+.solar .well:after{border-color:#ffe381 transparent;filter:none}
+.sunstone{z-index:1;scale:1.15;transform-origin:0 0;filter:drop-shadow(0 0 .4cqw #ffab00) drop-shadow(0 0 .08cqw #ffffd3)}
+.solar .num{color:#ffedaa;border-color:#ffcb59;background:#3c2718}
+.solar-mark{position:absolute;top:-5%;left:-5%;width:30%;min-width:17px;aspect-ratio:1;display:grid;place-items:center;
+ background:#291c14;border:1.5px solid #fff0ab;color:#ffdd61;border-radius:50%;box-shadow:0 0 0 2px #211626,0 0 1cqw #ffb22da6;z-index:3}
+.solar-mark .ico{width:88%;height:88%;stroke-width:2.2}
+.solar-mark circle{fill:#ffd050}
+.pit:not(.solar) .solar-mark{display:none}
+.base.blue{gap:0;grid-template:100% / 100%;justify-content:stretch}
+.base.blue[data-level]{cursor:help}
+.base.blue[data-level]:is(:hover,:focus-visible,.inspecting){background:#ffeda6}
+.base.blue[data-level]:focus-visible .core{box-shadow:inset 0 0 0 3px #fff}
+.base-level:not([hidden]){display:flex;align-items:center;justify-content:center;color:#99eaff;font:700 clamp(.75rem,1.18cqw,1rem)/1.35 var(--title);letter-spacing:.035em;gap:.34em}
+.base-level .ico{width:1.1em;height:1.1em}
+.sigil{display:grid;place-items:center;position:relative}
+.sigil .crest{display:block}
+.bastion{display:none}
+.base[data-level="2"],.base[data-level="3"]{--alloy:#ffd473}
+.base:is([data-level="2"],[data-level="3"]) .bastion{display:block;position:absolute;width:179%;height:auto;pointer-events:none}
+.base[data-level="2"] .apex{display:none}
+.base:is([data-level="2"],[data-level="3"]) .base-level{color:var(--alloy)}
+.base[data-level="3"] .crest{color:#ffe9ac;filter:drop-shadow(0 0 .6cqw #f7a135a8)}
+.base[data-level="3"] .core:before{border-color:#ffd778;background:linear-gradient(#db972939,transparent 35%,transparent 68%,#db972939)}
+.base[data-level="3"]:not(.arrival,.passing,.landing,:hover,:focus-visible,.inspecting){
+ background:linear-gradient(138deg,#fff2be,#f5ab44 24%,#3ce4ff 44%,#0385bc 58%,#e69b2a 80%,#fff5bd)
+}
+.base[data-level] .preview{top:1.6%;padding:.24em .42em}
+#board .base.blue[data-level] .core>.sigil{margin-block:1.15cqw}
+.forge-summary{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:16px;color:#d0dbf1;font-size:.92rem}
+.forge-summary b,.forge-summary .ico{color:var(--gold)}
+.forge-summary .ico{width:1.12em}
+@media(max-width:850px){
+ .base-level:not([hidden]){gap:.14em;letter-spacing:0}
+ .base[data-level] .core{gap:.35cqw}
+}
+@media(max-width:650px) and (orientation:portrait),(max-width:540px){
+ .base.blue[data-level] .core{gap:2.3cqw;padding-inline:4.5cqw}
+ .base.blue[data-level] .core i{width:12cqw}
+ .base-level:not([hidden]){gap:.28em;font-size:clamp(.75rem,3.5cqw,1rem)}
+ .base.blue[data-level] .sigil{margin-inline:2.1cqw}
+ .base.blue[data-level] .sigil .crest{width:7cqw}
+ .base.blue[data-level] .bastion{width:152%}
+ .base.blue[data-level] .preview{top:50%;transform:translateY(-50%);left:2.1cqw}
+}
+@media(max-width:365px) and (orientation:portrait){
+ .base.blue[data-level] .core{gap:1.7cqw}
+ .base.blue[data-level] .core i{width:9cqw}
+ .base.blue[data-level] .core small{letter-spacing:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.quiet) .sunstone .shard{animation:solar-light 2.8s ease-in-out infinite}
+ @keyframes solar-light{50%{filter:brightness(1.23) drop-shadow(0 0 .25cqw #ffcc4e)}}
+}
+
+/* The blue store tracks this match. Gold tracks the run across matches. */
+#forge-meter[hidden]{display:none}
+#forge-meter{
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ max-width:100%;margin:clamp(9px,1.2cqw,17px) auto 0;min-height:36px;
+ border:1px solid #8e806069;border-radius:10px;padding:6px 14px;
+ background:linear-gradient(100deg,#121d32ec,#080f22e0);color:#f7e6c1;
+ font-size:clamp(.79rem,1.15cqw,.96rem);line-height:1.2;font-weight:700;white-space:nowrap;
+ cursor:help;font-variant-numeric:tabular-nums
+}
+#forge-meter:is(:hover,:focus-visible,.inspecting){border-color:var(--gold);background:#182840}
+#forge-meter strong{display:flex;gap:6px;align-items:center;color:var(--gold)}
+.forge-total{color:#f2f6ff}
+.forge-track{width:clamp(62px,12cqw,158px);height:7px;box-shadow:0 0 0 1px #40516b;background:#243448;border-radius:6px;overflow:hidden;flex-shrink:1}
+.forge-track span{background:linear-gradient(90deg,#df8e2b,#ffec9f);height:100%;display:block;transform-origin:left;transform:scaleX(var(--filled));transition:transform .26s}
+#forge-meter:not([hidden])+.turn-area{margin-top:clamp(10px,1.15cqw,18px)}
+.upgrade-guide{border-top:1px solid #65748e85;margin-top:9px}
+.upgrade-guide>div{display:grid;grid-template-columns:68px 1fr;gap:8px;margin-top:8px;font-size:.86rem;line-height:1.35}
+.upgrade-guide b{color:var(--gold)}
+.upgrade-guide .here b{color:var(--sky)}
+@media(max-width:650px){
+ #forge-meter{gap:8px;padding:6px 9px;min-height:38px}
+ #forge-meter strong{gap:4px}
+ .forge-track{width:15cqw}
+}
+@media(max-height:570px) and (orientation:landscape) and (min-width:541px){
+ #forge-meter{margin-top:5px;min-height:27px;padding:3px 10px;font-size:.76rem}
+ #forge-meter:not([hidden])+.turn-area{margin-top:6px}
+ :root:has(#forge-meter:not([hidden])){--head:max(42px,11svh)}
+ .arena:has(#forge-meter:not([hidden])){width:min(92vw,144svh)}
+ .arena:has(#forge-meter:not([hidden])) .above{margin-bottom:5px}
+ #forge-meter:not([hidden])+.turn-area:has(#relicbar button){block-size:5.25rem}
+ #forge-meter~.turn-area #relicbar button{min-height:26px;padding-block:2px}
+ .warden .threshold{margin-top:0}
+}
+@media(max-height:405px) and (orientation:landscape) and (min-width:541px){
+ .arena:has(#forge-meter:not([hidden])){width:min(92vw,calc(312svh - 681px));min-width:min(78vw,440px)}
+ .arena:has(#forge-meter:not([hidden])) .identity .portrait{width:40px}
+ .arena:has(#forge-meter:not([hidden])) .above{margin-bottom:3px}
+ #forge-meter:not([hidden])+.turn-area{margin-top:4px}
+}
+@media(max-width:365px){
+ #forge-meter{padding-inline:6px;gap:6px;font-size:.75rem}
+ #forge-meter strong .ico{display:none}
+ .forge-track{width:12cqw}
+}
+@media(prefers-reduced-motion:reduce){.forge-track span{transition:none}}

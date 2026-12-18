@@ -1,0 +1,60 @@
+/* The coach uses the normal turn area. Keep the pits still while prompts change. */
+#exitTutorial[hidden],.lesson-end[hidden],.training nav>:not(#exitTutorial,#audio),
+.training .hint,.trained .actions,.trained #hero{display:none}
+#exitTutorial{font-weight:700;color:var(--gold);white-space:nowrap}
+.lesson-link{display:flex;width:100%;justify-content:start;text-align:left;margin-bottom:20px;gap:15px;border-color:#4c839d;background:linear-gradient(110deg,#163d52,#102844)}
+.lesson-link .ico{color:var(--sky);font-size:1.25rem}
+.lesson-link:disabled{opacity:.6}
+.training :is(.identity,.goal,#status,#route){pointer-events:none}
+.training #status{padding-inline:4px}
+.training .below{grid-template-columns:1fr 2.7fr 1fr}
+.training .turn-area{block-size:clamp(7rem,10cqw,9rem)}
+.training .pit:disabled:not(.passing,.taken,.landing,.arrival){filter:brightness(.78)}
+.training .pit.legal,.training #power.teach-power{
+ outline:3px solid #fff4bc;outline-offset:3px;
+ box-shadow:0 0 6px 4px #f2af43ad,0 0 26px #f4a845a3
+}
+.training .pit.legal .num{background:#fff4c4;color:#31190a;border-color:#ffa844}
+.training .pit.taken .well{outline:2px dashed #ffdfa4}
+.training #power.teach-power{background:#46301d}
+.training #power.teach-power :is(small,.ico){color:var(--gold)}
+.training .pit.legal:focus-visible,.training #power.teach-power:focus-visible{outline:4px double white;outline-offset:6px}
+@keyframes invite{to{box-shadow:0 0 0 7px #ffda844a,0 0 38px #ffd379cf}}
+.training:not(.quiet) .pit.legal,.training:not(.quiet) #power.teach-power{animation:invite 1s ease-in-out infinite alternate}
+.trained #status{grid-column:1/-1;min-height:0}
+.trained #live>span{min-height:0}
+.lesson-end{display:flex;justify-content:center;gap:12px;margin:14px auto 0;max-width:420px}
+@media(max-width:920px){
+ .training .below{grid-template-columns:auto 1fr auto}
+ .training #hero{gap:6px}
+ .training #hero strong{font-size:1.25rem}
+}
+@media(max-width:650px) and (orientation:portrait),(max-width:540px){
+ .training .below{grid-template-columns:1fr 1fr}
+ .training .turn-area{block-size:12.8rem}
+ .training .pit.legal{outline-width:2px;outline-offset:1px}
+ .training #status{grid-row:2}
+ .trained #status{grid-row:1}
+ .training #live>span{max-width:410px}
+ .training .actions{min-height:52px}
+ .training #power{min-width:110px}
+}
+@media(max-height:570px) and (orientation:landscape) and (min-width:541px){
+ .training .arena{width:min(92vw,145svh)}
+ .training .turn-area{block-size:5rem;margin-top:2cqw}
+ .training main{padding-bottom:1svh}
+ .training #live>span{font-size:.83rem}
+ .training .lesson-end{margin-top:5px}
+ .training .lesson-end button{min-height:35px;padding:5px 12px}
+ .training #hero .portrait{width:7cqw}
+}
+.try-lesson{margin:0 auto;display:flex;gap:8px;color:var(--sky);font-weight:bold;font-size:.96rem;padding:9px 16px;border:1px solid #53809e;border-radius:24px;background:#0b1935d9}
+.try-lesson[hidden]{display:none}
+.try-lesson small{color:#ccd9f8;font-weight:400;border-left:1px solid #526386;padding-left:10px;margin-left:3px;font-size:.875rem}
+.try-lesson:hover{background:#1c3856;border-color:var(--sky)}
+@media(max-width:650px) and (orientation:portrait),(max-width:540px){
+ .try-lesson{margin-top:5px}
+}
+@media(max-height:570px) and (orientation:landscape) and (min-width:541px){
+ .try-lesson{padding:4px 10px;font-size:.86rem}
+}
