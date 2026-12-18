@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60">
+<defs><linearGradient id="orb" x2=".68" y2=".97"><stop stop-color="#a3f6fc"/><stop offset=".5" stop-color="#64ccff"/><stop offset="1" stop-color="#407aff"/></linearGradient></defs>
+<g transform="rotate(-27 31 31)">
+<ellipse cx="31" cy="31" rx="31" ry="8.2" stroke="#ffbd47" stroke-width="4" fill="none"/>
+<circle cx="31" cy="31" r="20.5" fill="url(#orb)"/>
+<path d="M13 27Q32 36 50 27Q52 31 49 37Q32 45 13 36" fill="#477ff3"/>
+<path d="M0 31C0 42 62 42 62 31" stroke="#ffda66" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+<path d="M20 21q5-6 12-5" fill="none" stroke="#d5fbff" stroke-width="3.4" stroke-linecap="round"/>
+</g>
+<circle cx="14" cy="6" r="3.3" fill="#ffdb73"/><circle cx="56" cy="45" r="2" fill="#8be6ff"/>
+</svg>
