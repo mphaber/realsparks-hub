@@ -1642,6 +1642,27 @@ function mix(ac,prefs,scene={}){
  }
  return {tick,update,cue,setScene}
 }
+/* ---------- Guarded audio session: ambient by default ----------
+   Setting the session to ambient lets soft game sounds mix with
+   other apps instead of pausing them. Applied at startup, on taps,
+   and before any sound starts. Browsers without navigator.audioSession
+   simply skip it. */
+var audioSessionState = { supported: false, type: null };
+function applyAudioSession(){
+  try{
+    if (typeof navigator !== "undefined" && navigator.audioSession){
+      navigator.audioSession.type = "ambient";
+      audioSessionState.supported = true;
+      audioSessionState.type = navigator.audioSession.type;
+    }
+  }catch(e){ /* older browsers: nothing to set */ }
+  return audioSessionState.type;
+}
+applyAudioSession();
+window.__scattercrownAudioSession = { state: audioSessionState, apply: applyAudioSession };
+if (window.addEventListener){
+  window.addEventListener("pointerdown", function(){ applyAudioSession(); }, false);
+}
 function soundtrack(prefs){
  let ac,engine,next=0,index=0,scene={rest:true}
  function plan(){
@@ -1653,6 +1674,7 @@ function soundtrack(prefs){
   }
  }
  function wake(){
+  applyAudioSession()
   if(!prefs.sound||document.hidden)return
   try{
    if(!ac){
