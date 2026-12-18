@@ -13,6 +13,8 @@
 - [Creature Park](https://games.realsparks.net/creature-park/): A learning adventure game for kids: answer questions, earn coins, and collect one-of-a-kind creatures in your own park. Play free: https://games.realsparks.net/creature-park/play/
 - [Starlit Pasture](https://games.realsparks.net/starlit-pasture/): A little star-herding game: tap to send a ripple through the night sky and nudge scattered stars home into their rings, restoring all 88 constellations, each with its ghostly figure and story. The skies are gathered into six chapters, one sky is featured each night, and every restored figure can be sailed again in the Deep Sky, where the rest of its story waits. Play: https://games.realsparks.net/starlit-pasture/play/
 
+- [Scattercrown](https://games.realsparks.net/scattercrown/): A cosmic twist on Mancala. Scatter crystals, land in your base for another turn, capture the crystals opposite an empty pit, collect relics between battles, and battle your way to a second crown. Play: https://games.realsparks.net/scattercrown/play/ Also on itch.io: https://realsparks.itch.io/scattercrown
+
 ## More
 
 - [About Real Sparks](https://realsparks.net/about.html)
@@ -34,6 +36,7 @@ Games by Matthew Haber:
 - Xenofront: https://games.realsparks.net/xenofront/
 - Creature Park: https://games.realsparks.net/creature-park/
 - Starlit Pasture: https://games.realsparks.net/starlit-pasture/
+- Scattercrown: https://games.realsparks.net/scattercrown/
 
 Profiles:
 
