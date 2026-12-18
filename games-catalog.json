@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "games": [
     {
       "title": "Twinnow",
@@ -19,6 +19,23 @@
         {
           "name": "GamePix",
           "url": "https://www.gamepix.com/play/twinnow"
+        }
+      ]
+    },
+    {
+      "title": "Scattercrown",
+      "slug": "scattercrown",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/scattercrown/play/",
+      "detail_url": "https://games.realsparks.net/scattercrown/",
+      "approved_image": "scattercrown/card.jpg",
+      "label": "Mancala · Solo strategy",
+      "invitation": "You have 18 crystals. You need 25. Can you win in one move?",
+      "trailer": "https://youtube.com/shorts/g_nCeZBAqy0",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/scattercrown"
         }
       ]
     },
