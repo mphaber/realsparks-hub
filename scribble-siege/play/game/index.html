@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183f50"><meta name="version" content="SS-Web-2026.12.18"><title>Play Scribble Siege | Real Sparks Games</title>
+<meta name="description" content="Flick ships through a six-page Space campaign, or play Space, Knights and Tanks in Classic. Play solo or share a screen with a friend.">
+<meta property="og:title" content="Scribble Siege | Real Sparks Games">
+<meta property="og:description" content="Drill a tunnel through an asteroid and tape it onto the next page. Just remember who else can use it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://games.realsparks.net/scribble-siege/play/">
+<meta property="og:image" content="https://games.realsparks.net/scribble-siege/space-social.jpg">
+<meta property="og:image:alt" content="The hand-drawn Scribble Siege title over a red ship, two glowing wormholes and a blue base.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="ship.png">
+<link rel="preload" href="fonts/Caveat_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="campaign.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-sound" viewBox="0 0 28 28"><path d="M3 10L8 10 14 5 14 23 8 18 3 18Z M18 10Q22 14 18 18M21 6Q29 14 21 22"/></symbol>
+<symbol id="i-mute" viewBox="0 0 28 28"><path d="M3 10L8 10 14 5 14 23 8 18 3 18Z M19 11L25 17M25 11L19 17"/></symbol>
+<symbol id="i-menu" viewBox="0 0 28 28"><path d="M4 6L24 5.7 M3.3 14L24.5 13.6M4 22L23 21.5"/></symbol>
+<symbol id="i-help" viewBox="0 0 28 28"><path d="M8.7 9Q9 3 15 3.6C21 4 21.8 10.5 17.5 13Q13.1 15.2 13.5 17.5M13.6 22.7L13.7 23.4" stroke-width="3.2"/></symbol>
+<symbol id="i-close" viewBox="0 0 28 28"><path d="M5 5L23 23M5 23L23 5"/></symbol>
+<symbol id="i-replay" viewBox="0 0 28 28"><path d="M4 12C7 -1 27 2 24 17C22 26 9 27 5 20M3 5L4 13L11 11M14 8V14L19 17"/></symbol>
+<symbol id="i-cross" viewBox="0 0 28 28"><circle cx="14" cy="14" r="9"/><path d="M14 1V8M14 20V27M1 14H8M20 14H27"/></symbol>
+<symbol id="i-save" viewBox="0 0 28 28"><path d="M4 21V24H24V21 M14 3V18 M8 13L14 19L20 13"/></symbol>
+</defs></svg>
+<div id="book">
+ <div id="pencil" aria-hidden="true"><div></div></div>
+ <div class="cover"></div>
+ <main id="page" aria-label="Scribble Siege, Space">
+   <span id="unsaved" role="alert" hidden>Storage full or unavailable. This visit only.</span><div class="grain"></div><div id="binding" aria-hidden="true"></div>
+   <header>
+    <button id="home" title="Campaign map" aria-label="Campaign map"><img id="logo" src="title.webp" alt="Scribble Siege" draggable="false"></button>
+    <div id="headnote"><h1>Space campaign</h1>
+      <div class="chapterSub"><div id="mapSub"></div><button id="fleet" title="Choose a fleet"></button><button id="anomalies">Anomalies</button></div>
+    </div>
+    <div id="score" aria-live="polite">
+      <div class="team red"><b id="player0">You</b><div class="dots" id="dots0"><i></i><i></i><i></i></div></div>
+      <div id="goal"><span>Base hits</span><small>First to 3</small></div>
+      <div class="team blue"><b id="player1">CPU</b><div class="dots" id="dots1"><i></i><i></i><i></i></div></div>
+    </div>
+    <nav><button id="sound" class="icon" title="Mute sound" aria-label="Mute sound"><svg><use href="#i-sound"/></svg></button>
+     <button id="help" class="icon" title="How to play" aria-label="How to play"><svg><use href="#i-help"/></svg></button>
+     <button id="menu" class="icon" title="Game menu" aria-label="Game menu"><svg><use href="#i-menu"/></svg></button>
+    </nav>
+   </header>
+   <div id="toolbar" hidden></div>
+   <section id="atlas" aria-label="Notebook map" hidden></section>
+   <section id="underMap" hidden></section>
+   <section id="field" aria-label="Space battlefield">
+    <canvas id="art" aria-label="Game board. Drag from a ship in the direction you want to travel. Use Tab to focus the board and arrow keys to aim. Press Enter to flick, or press H for help." tabindex="0"></canvas>
+   </section>
+   <footer id="hud">
+    <div id="steps"><span class="step live" id="move"><i>1</i> Move</span><span class="step" id="shoot"><i>2</i> Shoot</span></div>
+    <div id="guide" role="status"><strong id="action">Your turn</strong><p id="hint">Drag a red ship forward and release.</p></div>
+    <div id="tools"><button id="build" hidden>+ Build</button><button id="last" title="Last turn" hidden><svg><use href="#i-replay"/></svg> <span>Last turn</span></button><span id="turn">Turn 1 / 30</span></div>
+   </footer>
+   <section id="labBar" hidden>
+     <button id="labMap" class="outlined">Map</button>
+     <div class="mapBlurb" role="status"><b id="labTitle"></b><span id="labDetail"></span></div>
+     <div class="practice"><button id="swap" class="outlined" hidden>Try a shot</button><button id="labTry" class="bigbtn">Try it</button></div>
+   </section>
+   <section id="editBar" hidden></section>
+   <div id="credit">Scribble Siege / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</div>
+ </main>
+</div>
+<dialog id="dialog" aria-labelledby="title"><div class="dialoginner">
+ <button id="close" class="icon" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <h1 id="title"></h1><div id="contents"></div>
+</div></dialog>
+<script type="module" src="main.js"></script>
+</body></html>
