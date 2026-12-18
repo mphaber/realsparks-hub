@@ -159,7 +159,7 @@ body:not(.at-title) #opening,.at-title :is(header,main,#particles,.scenery){disp
 }
 @media(max-height:665px) and (orientation:portrait){
  .try-lesson{display:none}
- main{padding-block:6px 12px}
+ main{padding-block:6px 8px}
  .turn-area{margin-top:12px}
  .below{row-gap:10px}
 }
