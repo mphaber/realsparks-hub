@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#080e24">
+ <title>Scattercrown • A Mancala Adventure</title>
+ <meta name="description" content="Play Scattercrown, a cosmic Mancala adventure. Capture crystals, collect relics and lead your faction through three battles to claim the crown.">
+ <link rel="icon" type="image/svg+xml" href="art/crown.svg">
+ <link rel="preload" as="image" href="art/duel.webp" media="(aspect-ratio > 9/10)" fetchpriority="high">
+ <link rel="preload" as="image" href="art/duel-tall.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
+ <link rel="preload" as="image" href="art/horizon.webp" fetchpriority="low">
+ <link rel="preload" as="font" href="art/display.woff" crossorigin>
+ <link rel="stylesheet" href="game.css">
+ <link rel="stylesheet" href="campaign.css">
+ <link rel="stylesheet" href="records.css">
+ <link rel="stylesheet" href="training.css">
+ <link rel="stylesheet" href="title.css">
+ <link rel="stylesheet" href="forge.css">
+ <link rel="stylesheet" href="collection.css">
+</head>
+<body class="at-title">
+ <section id="opening" aria-label="Scattercrown title screen">
+  <div class="duel" aria-hidden="true"></div>
+  <div class="mast">
+   <img class="insignia" src="art/crown.svg" alt="">
+   <h1><img src="art/wordmark.svg" alt="Scattercrown"></h1>
+   <p>A Mancala Adventure</p>
+  </div>
+  <div class="first-move" aria-hidden="true"></div>
+  <div class="launch">
+   <span id="loading" role="status">Loading…</span>
+   <button id="enter" data-act="enter" disabled><strong>Play as Strix</strong><small hidden></small></button>
+   <button id="learn" data-act="tutorial" disabled><span data-icon="book"></span><span>Play tutorial</span></button>
+  </div>
+  <button class="opening-collection" data-act="library" aria-label="Collection" title="Collection"><span data-icon="cards"></span><span>Collection</span></button>
+  <button class="opening-sound" data-act="audio" aria-label="Mute sound"></button>
+  <footer class="game-credit">
+   <span>Scattercrown</span><span>Created by Matthew Haber</span><span>© 2026 Real Sparks. All rights reserved.</span>
+  </footer>
+ </section>
+ <div class="scenery"></div>
+ <header>
+  <h1 class="brand"><button class="wordmark" data-act="title" aria-label="Scattercrown title screen" title="Title screen"><img src="art/crown.svg" alt=""><img src="art/wordmark.svg" alt="Scattercrown"></button></h1>
+  <nav aria-label="Game controls">
+   <button id="campaign" data-act="route" aria-label="Campaign map" title="Campaign map"><span data-icon="map"></span><b>Campaign</b></button>
+   <button data-act="factions" aria-label="Factions" title="Factions and unlocks"><span data-icon="cards"></span><b>Factions</b></button>
+   <button id="recordButton" data-act="records" data-id="0" aria-label="Player record" title="Player record and achievements"><span data-icon="trophy"></span><b>Records</b></button>
+   <button data-act="guide" aria-label="How to play" title="How to play"><span data-icon="book"></span><b>How to play</b></button>
+   <i></i>
+   <button id="exitTutorial" data-act="leave-training" hidden>Exit tutorial</button>
+   <button id="audio" data-act="audio" aria-label="Mute sound"></button>
+   <button data-act="menu" aria-label="Game menu" title="Game menu"><span data-icon="menu"></span></button>
+  </nav>
+ </header>
+ <main>
+  <section class="arena" aria-label="Scattercrown game">
+   <div class="above">
+    <button id="enemy" class="identity red" data-act="rival"></button>
+    <button id="route" data-act="route" aria-label="Battle map and relics"></button>
+    <button class="goal" data-act="guide" aria-label="First to 25 crystals wins. View rules"><span data-icon="trophy"></span><span>First to <b>25</b></span><span id="goalGem"></span></button>
+   </div>
+   <div class="board" id="board" role="group" aria-label="Mancala board. You play the bottom row toward the right base.">
+    <div id="outer"></div>
+    <div class="row red" id="top"></div><div id="divider"></div><div class="row blue" id="bottom"></div>
+   </div>
+   <button id="forge-meter" type="button" hidden>
+    <strong></strong><span class="forge-track"><span></span></span><span class="forge-total"></span><span class="forge-next"></span>
+   </button>
+   <div class="turn-area">
+    <div class="below">
+     <button id="hero" class="identity blue" data-act="hero"></button>
+     <button id="status" data-act="log" aria-label="See move history"><span id="live" role="status" aria-live="polite"><strong></strong><span></span></span></button>
+     <div class="actions"><button class="hint" aria-label="Show a hint" data-act="hint" title="Show a suggested move"><span data-icon="bulb"></span>Hint</button>
+      <button id="power" class="power" data-act="power"></button></div>
+    </div>
+    <div id="relicbar"></div>
+    <button class="try-lesson" data-act="tutorial" hidden><span data-icon="book"></span>Play tutorial <small>3 moves</small></button>
+    <div class="lesson-end" hidden>
+     <button class="secondary" data-act="tutorial">Replay tutorial</button>
+     <button class="primary" data-act="leave-training">Play as Strix</button>
+    </div>
+   </div>
+  </section>
+ </main>
+ <div id="particles" aria-hidden="true"><canvas></canvas></div><div id="notify" role="status"></div>
+ <dialog id="dialog" aria-labelledby="dtitle"><div id="sheet"></div></dialog>
+ <script src="scattercrown.js"></script>
+</body>
+</html>

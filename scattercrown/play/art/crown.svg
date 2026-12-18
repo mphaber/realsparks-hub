@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 82">
+ <defs>
+  <g id="crystal" stroke-linejoin="round">
+   <path d="M0 0 14 24 0 61-14 24Z" fill="currentColor" stroke="#fff3dc" stroke-width="1.4"/>
+   <path d="m0 0 3 19-17 5z" fill="#fff" opacity=".53"/>
+   <path d="m0 0 14 24-11-5z" fill="#fff" opacity=".17"/>
+   <path d="m3 19 11 5L0 61Z" fill="#260447" opacity=".46"/>
+   <path d="m-14 24 9 11L0 61Z" fill="#160944" opacity=".4"/>
+   <path d="M0 1-5 19l-9 5L3 19l10 5-9-7Z" fill="#fff" opacity=".85"/>
+   <path d="M-13 24-4 34 3 19 0 60-2 37Z" fill="#fff" opacity=".42"/>
+  </g>
+  <linearGradient id="rim" x2="0" y2="1">
+   <stop stop-color="#fff7c0"/><stop offset=".55" stop-color="#ffc656"/><stop offset="1" stop-color="#de6d19"/>
+  </linearGradient>
+ </defs>
+ <use href="#crystal" color="#15e6ff" transform="translate(2 19) rotate(-28) scale(.85 .82)"/>
+ <use href="#crystal" color="#ba61ff" transform="translate(31 3) rotate(-12) scale(1 .92)"/>
+ <use href="#crystal" color="#ffa626" transform="translate(81 3) rotate(12) scale(1 .92)"/>
+ <use href="#crystal" color="#ff405c" transform="translate(110 19) rotate(28) scale(.85 .82)"/>
+ <path d="M6 75Q56 39 106 75Q57 54 6 75Z" fill="url(#rim)"/>
+ <path d="M23 78Q56 60 89 78Q56 70 23 78Z" fill="url(#rim)"/>
+ <path d="M56 48 61 63 56 81 51 63Z" fill="#fff4b3" stroke="#ffba2a" stroke-width="2"/>
+</svg>
