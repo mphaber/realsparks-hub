@@ -2,27 +2,6 @@
   "updated": "2026-12-18",
   "games": [
     {
-      "title": "Twinnow",
-      "slug": "twinnow",
-      "gallery_url": "https://games.realsparks.net/",
-      "play_url": "https://games.realsparks.net/twinnow/play/",
-      "detail_url": "https://games.realsparks.net/twinnow/",
-      "approved_image": "twinnow/card.jpg",
-      "label": "Word game · 1–4 players",
-      "invitation": "Find a word nobody else did. If you both wrote it down, it’s gone.",
-      "trailer": "https://www.youtube.com/watch?v=0nFdVO2tK00",
-      "platforms": [
-        {
-          "name": "itch.io",
-          "url": "https://realsparks.itch.io/twinnow"
-        },
-        {
-          "name": "GamePix",
-          "url": "https://www.gamepix.com/play/twinnow"
-        }
-      ]
-    },
-    {
       "title": "Scattercrown",
       "slug": "scattercrown",
       "gallery_url": "https://games.realsparks.net/",
@@ -44,27 +23,6 @@
       ]
     },
     {
-      "title": "Starlit Pasture",
-      "slug": "starlit-pasture",
-      "gallery_url": "https://games.realsparks.net/",
-      "play_url": "https://games.realsparks.net/starlit-pasture/play/",
-      "detail_url": "https://games.realsparks.net/starlit-pasture/",
-      "approved_image": "starlit-pasture/card.jpg",
-      "label": "Star puzzle · Nightly sky",
-      "invitation": "Can you guide two stars home with a single ripple?",
-      "trailer": "https://www.youtube.com/watch?v=2PYehl5-V_k",
-      "platforms": [
-        {
-          "name": "itch.io",
-          "url": "https://realsparks.itch.io/starlit-pasture"
-        },
-        {
-          "name": "GamePix",
-          "url": "https://www.gamepix.com/play/starlit-pasture"
-        }
-      ]
-    },
-    {
       "title": "Scribble Siege",
       "slug": "scribble-siege",
       "gallery_url": "https://games.realsparks.net/",
@@ -82,6 +40,64 @@
         {
           "name": "GamePix",
           "url": "https://www.gamepix.com/play/scribble-siege"
+        }
+      ]
+    },
+    {
+      "title": "Wonderzoom",
+      "slug": "wonderzoom",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/wonderzoom/play/",
+      "detail_url": "https://games.realsparks.net/wonderzoom/",
+      "approved_image": "wonderzoom/media/wonderzoom-tile.jpg",
+      "label": "Interactive picture book · Family",
+      "invitation": "How many Moons fit across Earth? Make a guess, then line them up and see.",
+      "trailer": null,
+      "platforms": []
+    },
+    {
+      "title": "Twinnow",
+      "slug": "twinnow",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/twinnow/play/",
+      "detail_url": "https://games.realsparks.net/twinnow/",
+      "approved_image": "twinnow/card.jpg",
+      "label": "Word game · 1–4 players",
+      "invitation": "Find a word nobody else did. If you both wrote it down, it’s gone.",
+      "trailer": "https://www.youtube.com/watch?v=0nFdVO2tK00",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/twinnow"
+        },
+        {
+          "name": "GamePix",
+          "url": "https://www.gamepix.com/play/twinnow"
+        },
+        {
+          "name": "Reddit",
+          "url": "https://www.reddit.com/r/Twinnow/"
+        }
+      ]
+    },
+    {
+      "title": "Starlit Pasture",
+      "slug": "starlit-pasture",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/starlit-pasture/play/",
+      "detail_url": "https://games.realsparks.net/starlit-pasture/",
+      "approved_image": "starlit-pasture/card.jpg",
+      "label": "Star puzzle · Nightly sky",
+      "invitation": "Can you guide two stars home with a single ripple?",
+      "trailer": "https://www.youtube.com/watch?v=2PYehl5-V_k",
+      "platforms": [
+        {
+          "name": "itch.io",
+          "url": "https://realsparks.itch.io/starlit-pasture"
+        },
+        {
+          "name": "GamePix",
+          "url": "https://www.gamepix.com/play/starlit-pasture"
         }
       ]
     },
@@ -145,18 +161,6 @@
       ]
     },
     {
-      "title": "Creature Park",
-      "slug": "creature-park",
-      "gallery_url": "https://games.realsparks.net/",
-      "play_url": "https://games.realsparks.net/creature-park/play/",
-      "detail_url": "https://games.realsparks.net/creature-park/",
-      "approved_image": "creature-park/card.jpg",
-      "label": "Learning game · For kids",
-      "invitation": "Answer questions, earn coins and meet the next creature in your park.",
-      "trailer": "trailer.mp4",
-      "platforms": []
-    },
-    {
       "title": "Xenofront",
       "slug": "xenofront",
       "gallery_url": "https://games.realsparks.net/",
@@ -166,6 +170,18 @@
       "label": "Turn-based strategy · Campaign",
       "invitation": "Lead your drone squad across a hex map where every choice of terrain matters.",
       "trailer": null,
+      "platforms": []
+    },
+    {
+      "title": "Creature Park",
+      "slug": "creature-park",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/creature-park/play/",
+      "detail_url": "https://games.realsparks.net/creature-park/",
+      "approved_image": "creature-park/card.jpg",
+      "label": "Learning game · For kids",
+      "invitation": "Answer questions, earn coins and meet the next creature in your park.",
+      "trailer": "trailer.mp4",
       "platforms": []
     }
   ]
