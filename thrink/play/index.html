@@ -1059,6 +1059,35 @@
   }
 </style>
 <style>
+  /* Entrance return line: the entrance is a fixed full-screen overlay
+     (z-index 40), so the in-flow line above would be covered until play
+     starts. While the entrance is up the same single line is pinned to
+     the top of the window above it (z-index 41, still under the help and
+     replay overlays at 50+). Fixed, not just z-raised: returning home
+     from a scrolled page pins the body at top:-scrollY, which would park
+     an in-flow line offscreen. In play the line is back in normal flow,
+     untouched. The entrance reserves the line's 40px plus 8px of air,
+     and short windows trade a little hero size for the room, so nothing
+     is covered or clipped. */
+  body.at-entrance .ss-topnav{position:fixed;top:env(safe-area-inset-top,0px);
+    left:0;right:0;z-index:41}
+  #entrance .ent-main{padding-top:calc(env(safe-area-inset-top,0px) + 48px)}
+  @media (max-height:720px){
+    .ent-tile-wrap{width:clamp(60px,12vh,84px);height:clamp(60px,12vh,84px)}
+    .ent-title{margin-top:10px}
+    .ent-col-left{margin-bottom:14px}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .ent-main{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+    .ent-tile-wrap{width:clamp(52px,19vh,110px);height:clamp(52px,19vh,110px)}
+    .ent-tile{font-size:clamp(28px,9vh,48px)}
+    .ent-title{margin-top:8px}
+    .ent-col-left{margin-bottom:0}
+    .ent-mode{width:min(430px,56vw)}
+    .ent-credit{margin-top:6px}
+  }
+</style>
+<style>
       /* Hub candidate only: 360px board compaction. On narrow screens the
          in-play stack (header, mode tabs, stats strip, queue panel, turn
          line) is tightened and the board is sized by the height left in
