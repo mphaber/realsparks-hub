@@ -1,0 +1,96 @@
+/* Separate notebooks, a single highlighter marking the current chapter. */
+#page[data-view=map] #headnote h1{display:none}
+#worlds{gap:3.4cqw}
+#worlds #lock{width:.44em;height:.55em;stroke-width:2.7}
+#worlds [data-locked=true]{color:#52627a}
+#worlds button[aria-pressed=true]:after{display:none}
+#worlds button{gap:.14em;font-size:4.6cqw}
+#worlds button:hover{color:var(--red)}
+#page[data-world=knights] #anomalies{color:#64318e}
+#page[data-world=knights] #mapSub{color:#8d2d23}
+#page[data-world=knights] #field{background:linear-gradient(90deg, #e4bc4230,transparent 16%,transparent 84%,#4b8fc71c)}
+#page[data-world=knights] #headnote{gap:.42cqw}
+#page[data-world=knights] #steps{min-width:20%}
+#page[data-world=knights] #tools{min-width:20%}
+#page[data-world=knights] #chart{white-space:nowrap}
+#page[data-world=knights] #sky{white-space:nowrap}
+#dialog:has(.knightStory){max-width:min(93vw,710px)}
+#contents .knightStory{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;max-width:640px;margin:8px auto}
+#contents .knightCover{
+ width:100%;aspect-ratio:.71;transform:rotate(-2deg);background:#fcf8ec url('art/book.webp') left center/auto 100% no-repeat;
+ box-shadow:0 2px 4px #17284655,0 0 0 5px #fff;position:relative;
+}
+.knightCover:before,.knightCover:after{position:absolute;content:"";background:#ffeda7ad;width:42%;height:7%;top:-1.4%;left:24%;rotate:5deg}
+.knightCover:after{top:auto;left:38%;bottom:-1.6%;rotate:-6deg}
+@media(max-width:540px){
+ #contents .knightStory{display:block;max-width:380px}
+ #contents .knightStory p{font-size:15px;margin:9px 0}
+ #contents .knightCover{width:min(55%,19dvh);margin:15px auto}
+}
+#contents .chapterPrize{display:flex;gap:12px;margin:8px auto;padding:8px 12px;background:#fff1aa;border:2px solid #162641;border-radius:4px 7px 5px 8px;box-shadow:0 2px #142136}
+#contents .chapterPrize canvas{width:48px;height:48px}
+#contents .chapterPrize span{text-align:left;display:grid;font:700 14px/1.15 var(--body)}
+#contents .chapterPrize b{color:#aa2c24;font:700 27px/1 var(--script)}
+#contents .chapterPrize:hover{background:#ffe367}
+@media(max-aspect-ratio:4/5){
+ #page[data-view=map] #worlds button{font-size:min(9.2cqw,3.95dvh)}
+ #page[data-view=map] #worlds{gap:6.3cqw}
+ #page[data-view=map] #headnote{gap:1.2cqw}
+ #page[data-view=map] .chapterSub{gap:3cqw}
+ #page[data-world=knights] #score{gap:4.5cqw}
+ #page[data-world=knights] #toolbar{font-size:clamp(10px,3.23cqw,18px)}
+ #page[data-world=knights] #sky{padding:0 .28em}
+ #page[data-world=knights] #hud #hint{font-size:min(3.68cqw,1.84dvh)}
+ #page[data-world=knights] #toolbar .editTitle{display:none}
+}
+@media(min-aspect-ratio:801/1000) and (max-height:520px){
+ #page[data-world=knights] #toolbar{font-size:max(11px,1.72cqw)}
+ #worlds button{font-size:4.2cqw}
+}
+
+/* The binding stays put as players flip among their three notebooks. */
+#page[data-view=map] #worlds{gap:1.9cqw}
+#page[data-view=map] #worlds button{font-size:4.05cqw}
+#worlds #tankLock{width:.44em;height:.55em;stroke-width:2.7}
+#worlds #tanksTab{rotate:-2deg}
+#worlds #magicTab{position:absolute;left:101%;width:4.9cqw;height:4.8cqw;background:none}
+#tinyWizard{width:100%;height:auto;rotate:9deg}
+#magicTab:hover #tinyWizard{rotate:-4deg;transform:scale(1.1)}
+#contents .wizStory{display:flex;gap:12px;align-items:center}
+#wizardInk{width:36%;height:auto}
+#contents .ironCover{background-position:right center;rotate:4deg}
+#contents .winnings{display:flex;justify-content:center;gap:10px}
+#contents .winnings .chapterPrize{margin:0;flex:1;padding:8px 6px;gap:5px}
+#contents .winnings .chapterPrize span{font-size:13px}
+#contents .winnings .chapterPrize canvas{width:clamp(32px,9vw,52px);height:auto}
+#page[data-world=tanks] #mapSub{color:#9c3220}
+#page[data-world=tanks] #anomalies{color:#145763}
+#page[data-world=tanks] #steps{min-width:21%}
+#page[data-world=tanks] #tools{min-width:20%}
+#page[data-world=tanks] #field{background:linear-gradient(to right,#db882908,transparent 18%,transparent 82%,#396dd00f)}
+#page[data-world=tanks] #sky{white-space:nowrap;color:#204975}
+#page[data-world=tanks] #chart{white-space:nowrap}
+#page[data-world=tanks] #toolbar{font-size:clamp(12px,1.45cqw,23px)}
+#page[data-world=tanks] #score{gap:3cqw}
+#page[data-world=tanks] #editBar button{white-space:nowrap}
+#page[data-world=tanks].editing #editHint{font-size:clamp(12px,1.36cqw,21px)}
+@media(max-aspect-ratio:4/5){
+ #page[data-view=map] #worlds{gap:4.5cqw}
+ #page[data-view=map] #worlds button{font-size:min(8.15cqw,3.72dvh)}
+ #page #worlds #magicTab{width:7.4cqw;height:8cqw}
+ #page[data-world=tanks] #score{gap:4cqw}
+ #page[data-world=tanks] #toolbar{font-size:clamp(10px,3.1cqw,18px)}
+ #page[data-world=tanks] #toolbar .editTitle{display:none}
+ #page[data-world=tanks] #sky{padding:0 .2em}
+ #page[data-world=tanks] #hud #hint{font-size:min(3.75cqw,1.85dvh)}
+ #page[data-world=tanks].editing #editHint{font-size:min(3.8cqw,1.93dvh)}
+ #page[data-world=tanks].editing #editBar button{padding-left:.55em;padding-right:.55em}
+}
+@media(min-aspect-ratio:801/1000) and (max-height:520px){
+ #page[data-view=map] #worlds button{font-size:3.87cqw}
+ #page[data-world=tanks] #toolbar{font-size:max(11px,1.7cqw)}
+}
+@media(max-width:440px){
+ #contents .winnings .chapterPrize b{font-size:21px}
+ #contents .winnings .chapterPrize span{font-size:11px}
+}

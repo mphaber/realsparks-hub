@@ -1,0 +1,125 @@
+/* The roads to Dragon Keep and the Iron Citadel. Positioning follows the six page centers in map.js. */
+#page:is([data-world=knights],[data-world=tanks]) .roadmap{
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#page:is([data-world=knights],[data-world=tanks]) .world{width:12.8%;height:auto;isolation:isolate}
+#page:is([data-world=knights],[data-world=tanks]) .world.boss{width:19.4%}
+#page:is([data-world=knights],[data-world=tanks]) .world canvas{
+  width:100%;aspect-ratio:1;filter:drop-shadow(1px 2px 0 var(--paper)) drop-shadow(0 2px 1px #29233136)
+}
+#page:is([data-world=knights],[data-world=tanks]) .world.ahead canvas{opacity:.91;filter:saturate(.86) drop-shadow(1px 2px 0 var(--paper)) drop-shadow(0 2px 1px #29233126)}
+#page:is([data-world=knights],[data-world=tanks]) .world.boss canvas{opacity:1;filter:drop-shadow(0 3px 0 var(--paper)) drop-shadow(1px 3px 1.2px #36174745)}
+#page:is([data-world=knights],[data-world=tanks]) .world span{font-size:2.31cqw;top:93%;background:#fffdf5eb;padding:.02em .17em .1em;line-height:1;rotate:-1.3deg}
+#page:is([data-world=knights],[data-world=tanks]) .world:nth-child(3n) span{rotate:5deg}
+#page:is([data-world=knights],[data-world=tanks]) .world.boss span{font-size:2.62cqw;top:93%;color:#772539}
+#page:is([data-world=knights],[data-world=tanks]) .world:is(.chosen,.current):before{
+  inset:-3% -5% -3% -4%;border-radius:46% 52% 48% 51%;border-color:#b12c26;background:#ffe6704a;transform:rotate(-3deg)
+}
+#page:is([data-world=knights],[data-world=tanks]) .world.chosen:after{
+  position:absolute;inset:-4.5% -3% -3% -6%;content:'';border:1.5px solid #b22c268c;border-radius:49% 47% 51% 52%;rotate:9deg;
+}
+#page:is([data-world=knights],[data-world=tanks]) .world.cleared:before{border-color:#157756}
+#page:is([data-world=knights],[data-world=tanks]) .world.chosen span{background:#ffe46d;color:#1c2a43;z-index:2}
+#page:is([data-world=knights],[data-world=tanks]) .world.open:not(.current) span{background:#d6f6d6}
+#page:is([data-world=knights],[data-world=tanks]) .world b{top:-4%;right:-5%;z-index:3}
+#page:is([data-world=knights],[data-world=tanks]) #scout{
+  width:7.2%;rotate:-4deg;filter:drop-shadow(1px 1px 0 #fffbed) drop-shadow(1px 2px 1px #31263347);
+  animation:none;
+}
+#page:is([data-world=knights],[data-world=tanks]) .rewardHint{color:#7f381f;background:linear-gradient(-2deg,transparent 17%,#ffe58c88 20% 78%,transparent 80%);font-family:var(--script);font-size:.8em;font-style:normal;white-space:nowrap}
+#page:is([data-world=knights],[data-world=tanks]) .mapBlurb b{font-size:2.6cqw}
+#page:is([data-world=knights],[data-world=tanks]) .sticker canvas{filter:drop-shadow(0 2px 0 white) drop-shadow(1px 1px 1px #182b5244)}
+#page:is([data-world=knights],[data-world=tanks]) .sticker.locked canvas{filter:grayscale(.85);opacity:.55}
+#page:is([data-world=knights],[data-world=tanks]) .sticker[aria-pressed=true] strong{background:#ffdf77;color:var(--ink)}
+#page:is([data-world=knights],[data-world=tanks]) .sticker[aria-pressed=true] canvas{rotate:4deg}
+#page:is([data-world=knights],[data-world=tanks]) .equip span{max-width:26ch}
+#page:is([data-world=knights],[data-world=tanks]) .gearChoice .equip canvas{filter:drop-shadow(0 .25cqw .13cqw #17284617)}
+@media(max-aspect-ratio:4/5){
+  #page:is([data-world=knights],[data-world=tanks]) .world{width:min(19.6cqw,9.3dvh)}
+  #page:is([data-world=knights],[data-world=tanks]) .world.boss{width:min(24cqw,11.1dvh)}
+  #page:is([data-world=knights],[data-world=tanks]) .world span{font-size:min(5cqw,2.42dvh);top:92%}
+  #page:is([data-world=knights],[data-world=tanks]) .world:is([data-slot=launch],[data-slot=twins],[data-slot=belt],[data-slot=queen]) span{top:31%;left:104%;width:auto;white-space:nowrap}
+  #page:is([data-world=knights],[data-world=tanks]) .world.boss span{font-size:min(5.5cqw,2.67dvh);top:35%}
+  #page:is([data-world=knights],[data-world=tanks]) #scout{width:min(11.8cqw,5.5dvh)}
+  #page:is([data-world=knights],[data-world=tanks]) .mapBlurb b{font-size:min(6.3cqw,3.1dvh)}
+  #page:is([data-world=knights],[data-world=tanks]) .sticker strong{font-size:min(5cqw,2.4dvh)}
+  #page:is([data-world=knights],[data-world=tanks]) #underMap>.gearFoot b{font-size:min(5.8cqw,2.8dvh)}
+}
+@media(min-aspect-ratio:801/1000) and (max-height:650px),(min-aspect-ratio:801/1000) and (max-width:860px){
+  #page:is([data-world=knights],[data-world=tanks]) .mapBlurb b{font-size:2.78cqw}
+  #page:is([data-world=knights],[data-world=tanks]) .world span{font-size:2.58cqw}
+  #page:is([data-world=knights],[data-world=tanks]) .world.boss span{font-size:2.78cqw}
+  #page:is([data-world=knights],[data-world=tanks]) .world:is([data-key=ford],[data-key=marsh]) span{top:90%}
+  #page:is([data-world=knights],[data-world=tanks]) #piece{width:4.7cqw}
+  #page:is([data-world=knights],[data-world=tanks]) .equip{padding:.92cqw}
+  #page:is([data-world=knights],[data-world=tanks]) .gearChoice .equip canvas{width:8.6cqw}
+}
+
+/* Tanks. The same squared paper carries over to the pencil case and decals. */
+#page[data-world=tanks] #atlas:before{
+  --grid:2.55cqw;
+  background:
+    linear-gradient(90deg,#749fbe35 1px,transparent 1px),
+    linear-gradient(#749fbe35 1px,transparent 1px);
+  background-size:var(--grid) var(--grid);
+  border-bottom-color:#749fbe4d
+}
+#page[data-world=tanks] .world{width:12.25%}
+#page[data-world=tanks] .world.boss{width:18.7%}
+#page[data-world=tanks] .world span{top:91%;rotate:.75deg}
+#page[data-world=tanks] .world small{
+  display:block;color:#154b65;font:700 .57em/1.35 var(--body);letter-spacing:-.015em;
+  background:#fffcf3;padding:0 .35em;border-radius:.23em
+}
+#page[data-world=tanks] .world b{
+  background:#164f84;top:-2%;right:-6%;font-size:1.54cqw;rotate:2deg;
+  border-radius:52% 45% 52% 48%;line-height:1.45;border:2px solid var(--paper)
+}
+#page[data-world=tanks] .world.current b{background:#b53325}
+#page[data-world=tanks] .world.cleared b{background:#157756}
+#page[data-world=tanks] .world.boss span{
+  background:linear-gradient(178deg,transparent 18%,#ffe173e6 20% 80%,transparent 82%);
+  color:#172846
+}
+#page[data-world=tanks] .world.boss b{top:3%;right:2%}
+#page[data-world=tanks] .world:is(.chosen,.current):before{
+  border-radius:21% 15% 23% 16%;rotate:1.9deg;inset:0 -3%;
+  background:#ffe76c57
+}
+#page[data-world=tanks] .world.chosen:after{
+  border-radius:16% 20% 13% 18%;rotate:-3.6deg;inset:-2% -3%
+}
+#page[data-world=tanks] .world.chosen span{background:#ffe470}
+#page[data-world=tanks] .world.open:not(.current) span{background:#a8e9dd}
+#page[data-world=tanks] #scout{rotate:7deg}
+#page[data-world=tanks] #atlas:has(.current:is([data-key=dunes],[data-key=crossing])) #scout{rotate:-10deg}
+#page[data-world=tanks] .sticker canvas{
+  filter:drop-shadow(-1px -1px 0 white) drop-shadow(2px 2px 0 white) drop-shadow(0 2px 1.3px #1029496b)
+}
+#page[data-world=tanks] .sticker.locked canvas{opacity:.53;filter:grayscale(.96) contrast(.94)}
+#page[data-world=tanks] .sticker:nth-child(even){rotate:1.6deg}
+#page[data-world=tanks] .sticker strong{background:#fffcf3dd;padding:0 .28em}
+#page[data-world=tanks] .sticker.earned strong{background:#d5edc4}
+#page[data-world=tanks] .sticker[aria-pressed=true] strong{background:#ffdf77}
+#page[data-world=tanks] .sticker.earned:after{right:11%;top:4%;font-size:1.2em}
+#page[data-world=tanks] #atlas .equip:before{
+  content:'';position:absolute;top:-.7cqw;left:31%;height:1.6cqw;width:38%;rotate:2deg;
+  background:repeating-linear-gradient(-45deg,#394b5aac 0 .5cqw,#ffdd5edb .5cqw 1cqw)
+}
+#page[data-world=tanks] .decalPrize strong{background:#ffe166;rotate:-2deg;padding-inline:.22em}
+@media(max-aspect-ratio:4/5){
+  #page[data-world=tanks] #atlas:before{--grid:5.8cqw}
+  #page[data-world=tanks] .world{width:min(18.8cqw,8.55dvh)}
+  #page[data-world=tanks] .world.boss{width:min(22.4cqw,10dvh)}
+  #page[data-world=tanks] .world b{font-size:min(3.32cqw,1.58dvh);top:-9%;right:-7%;border-width:1px}
+  #page[data-world=tanks] .world small{font-size:.64em}
+  #page[data-world=tanks] .world:is([data-key=foundry],[data-key=front]) span{top:48%}
+  #page[data-world=tanks] .world.boss b{top:-3%;right:-3%}
+  #page[data-world=tanks] #atlas:has(.current:is([data-slot=storm],[data-slot=spill])) #scout{scale:-1 1}
+  #page[data-world=tanks] .mapBlurb b{font-size:min(5.96cqw,2.94dvh)}
+  #page[data-world=tanks] #atlas .equip span{max-width:100%}
+  #page[data-world=tanks] #atlas .equip:before{
+    left:7%;top:-1.2cqw;height:2.6cqw;width:17%;rotate:-3deg;
+    background:repeating-linear-gradient(-45deg,#394b5aac 0 1cqw,#ffdd5edb 1cqw 2cqw)
+  }
+}

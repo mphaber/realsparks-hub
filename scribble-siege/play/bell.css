@@ -1,0 +1,143 @@
+/* The notebook trophy opens the same scorecard across all three worlds. */
+#page:not([data-view=map]) #records{display:none}
+#records.bellReady{background-color:#ffed90}
+#records.golden{background:url('art/golden-pencil.webp') center/contain no-repeat;border-color:transparent;scale:1.24}
+#records.golden svg{visibility:hidden}
+#dialog:is([data-kind=bell],[data-kind=progress]){width:min(94vw,570px);overflow:visible}
+#dialog:is([data-kind=bell],[data-kind=progress]) h1{margin:0 0 16px}
+#dialog:is([data-kind=bell],[data-kind=progress]) .dialoginner{background:repeating-linear-gradient(0deg,transparent,transparent 32px,#619fc527 32px,#619fc527 33px)}
+#contents .recordBook{display:grid;gap:10px}
+.stickerCount{position:absolute;right:72px;top:42px;color:#305274;rotate:2deg;font-size:14px}
+.stickerCount strong{font:700 23px/1 var(--script);background:#ffdf56;padding:0 .22em;color:var(--ink)}
+#contents .entryCard{display:grid;align-items:center;grid-template-columns:21% 1fr 34%;gap:1%;padding:6px 10px;background:#fffef9;border:1.8px solid var(--ink);text-align:left;border-radius:8px 5px 11px 6px;box-shadow:1px 2px var(--ink)}
+.entryCard canvas{width:95%;aspect-ratio:1;transform:rotate(-3deg)}
+#contents .entryCard b,.cupRow b{font:700 32px/1.06 var(--script)}
+#contents .entryCard small{display:block;font-size:14px;line-height:1.25;text-align:left;margin:5px 0;color:#355072}
+#contents .entryCard .rowEnd{text-align:right;display:grid;justify-items:end;gap:5px}
+.entryCard strong{font:700 22px/1 var(--script);color:#1d4e8d}
+.entryCard i{display:flex;gap:4px}
+.entryCard u{display:inline-block;height:14px;width:14px;border:1.8px solid var(--ink);border-radius:50% 44%;transform:rotate(-13deg);background:#32986c}
+.entryCard u.empty{background:white}
+#contents .entryCard.won{background:#f4ffee}
+#contents .entryCard.sealed canvas{opacity:.68;filter:grayscale(.72)}
+#contents .entryCard:hover{background:#fff2a3;color:var(--ink)}
+#contents .cupRow{display:flex;justify-content:flex-start;gap:12px;border:2px dashed #824629;padding:6px 12px;margin-top:5px;background:#ffe268;transform:rotate(-.8deg);border-radius:6px}
+#contents .cupRow[disabled]{background:#ece4d9;color:#6e6158;border-color:#74614c;cursor:default}
+.cupRow svg,.cupRow img,.chapterPrize .goldPencil{height:46px;width:46px}
+.cupRow span{margin-left:auto;font-size:14px;max-width:53%;text-align:right}
+.bellSpread{text-align:center}
+.lineup{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 14px;gap:9px;align-items:start}
+.lineup:before{position:absolute;content:"";top:41%;height:0;left:13%;width:72%;border-top:3px dashed #45688b96;transform:rotate(-4deg)}
+.rival{position:relative;display:grid;justify-items:center}
+.rival canvas{width:98%;aspect-ratio:1;filter:drop-shadow(1px 3px 1px #44342338)}
+.rival b{font:700 clamp(17px,4.6vw,25px)/1.1 var(--script);color:#1d2d51;white-space:nowrap;padding:0 .1em .12em;rotate:-2deg}
+.rival:nth-child(2) b{rotate:2deg}
+.rival.now b{background:#ffdf53}
+.rival.beaten b,.rival strong{color:#136748}
+.rival strong{font-size:13px}
+.rival.beaten canvas{filter:saturate(.65)}
+.rushScore{font:700 23px/1.12 var(--script);margin-bottom:15px;color:#a92b29}
+.pencilWin{display:flex;align-items:center;justify-content:center;gap:8%}
+.pencilWin img{width:42%;filter:drop-shadow(1px 3px 1px #7745214d)}
+.pencilWin>div{flex:1;display:grid;gap:10px;font:700 24px/1.2 var(--script)}
+.pencilWin>div>div{display:flex;justify-content:space-between;border-bottom:1px solid #9eb7d3}
+#contents .bellSpread .primary{background:#b6322a}
+#contents .bellSpread .primary:hover{background:#9b211e}
+#contents .bellSpread .line button{flex:auto}
+#contents .resultActions button{padding-inline:7px}
+#contents .resultActions .line:last-child{gap:6px}
+#contents .resultActions .line:last-child button{flex:auto}
+#contents .resultActions .line:last-child button:nth-child(2){flex:.5 1 auto}
+@media(prefers-reduced-motion:no-preference){
+ .rival.now canvas{animation:land .38s cubic-bezier(.24,.81,.36,1.27) both}
+ .pencilWin img{animation:land .66s cubic-bezier(.24,.81,.36,1.32) both}
+ @keyframes land{0%{transform:rotate(-15deg) scale(.17);opacity:.2}100%{transform:none;opacity:1}}
+}
+@media(max-aspect-ratio:4/5){
+ #page[data-view=map] nav{gap:2.65cqw;padding-right:1.5cqw}
+ #page[data-view=map] .icon{width:min(10.1cqw,5.6dvh)}
+}
+@media(max-width:500px),(max-height:630px){
+ #dialog:is([data-kind=bell],[data-kind=progress]) h1{font-size:clamp(26px,7.5vw,34px);margin:0 0 10px}
+ #contents .recordBook{gap:8px}
+ .stickerCount{top:22px;right:54px;font-size:12px}
+ .stickerCount strong{font-size:19px}
+ #contents .entryCard{padding:7px 5px;grid-template-columns:20% 1fr 37%;gap:1.5%}
+ #contents .entryCard b,.cupRow b{font-size:clamp(21px,6.4vw,28px)}
+ #contents .entryCard small,.cupRow span{font-size:12px;margin-block:2px}
+ .entryCard strong{font-size:clamp(15px,4.75vw,21px)}
+ .entryCard u{width:10px;height:10px}
+ .entryCard i{gap:3px}
+ #contents .cupRow{gap:6px;padding:6px}
+ .cupRow span{max-width:45%;margin-left:auto}
+ .cupRow svg,.cupRow img,.chapterPrize .goldPencil{width:32px;height:32px}
+ #contents .bellSpread .line{gap:6px}
+ #contents .bellSpread .line button{padding-inline:6px;font-size:14px}
+ .lineup{gap:0}
+ .rival b{font-size:clamp(15px,4.5vw,21px)}
+ .rushScore,.pencilWin>div{font-size:20px}
+ .rival strong{font-size:11px}
+}
+@media(max-height:510px) and (min-aspect-ratio:4/5){
+ #dialog:is([data-kind=bell],[data-kind=progress]){width:min(92vw,560px)}
+ #contents .entryCard{grid-template-columns:12% 1fr 41%;padding:1px 6px}
+ #contents .entryCard .rowEnd{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:3px 6px}
+ #contents .entryCard .rowEnd small{margin:0}
+ .entryCard canvas{width:auto;height:min(16dvh,57px)}
+ .entryCard strong{font-size:18px}
+ #contents .entryCard b,.cupRow b{font-size:21px}
+ #contents .recordBook{gap:min(1.5dvh,6px)}
+ #contents .cupRow{padding:2px 6px;margin:2px 0}
+ .stickerCount{top:14px}
+ .rival canvas{max-width:min(26dvh,104px)}
+ .pencilWin img{width:min(31dvh,124px)}
+ #contents .lineup,#contents .rushScore{margin-bottom:4px}
+ #contents .bellSpread p{font-size:13px;margin:6px 0}
+ #dialog:is([data-kind=bell],[data-kind=progress]) h1{font-size:27px;margin-bottom:6px}
+ #dialog[data-kind=results]{width:min(95vw,690px)}
+ #dialog[data-kind=results] #contents{display:grid;grid-template-columns:1fr 44%;align-items:center;gap:12px}
+ #contents .resultActions button{font-size:13px;padding-inline:4px}
+ #contents .resultActions .line{gap:4px}
+ #contents .winnings .chapterPrize{padding:3px;gap:3px}
+ #contents .winnings .chapterPrize span{font-size:11px}
+ #contents .winnings .chapterPrize b{font-size:19px}
+ #contents .winnings .chapterPrize canvas{width:28px}
+ #contents .prizeNote{font-size:12px}
+}
+/* Keep the wizard inside the row when the chapter title spans the page. */
+#page[data-view=map] #worlds #magicTab{position:relative;left:auto;flex:none;rotate:0deg}
+#page[data-view=map] nav{gap:.92cqw}
+#dialog #title{margin-right:41px}
+#dialog[data-kind=progress] #title{margin-right:182px}
+#dialog #close{z-index:1}
+#dialog .stickerCount{right:68px}
+@media(max-width:540px){
+ #dialog[data-kind=progress] #title{margin-right:128px;font-size:min(7vw,30px)}
+ #dialog .stickerCount{right:48px;top:20px;font-size:11px}
+ #dialog .stickerCount strong{font-size:16px}
+}
+@media(min-aspect-ratio:801/1000) and (max-height:650px){
+ #dialog:has(.knightStory){width:min(93vw,680px)}
+ #contents .knightStory{grid-template-columns:30% 1fr;gap:4%;margin:6px auto}
+ #contents .knightCover{width:min(37dvh,100%);margin:auto}
+ #contents .knightStory p{font-size:clamp(13px,3.25dvh,15px);margin:6px 0}
+ #page[data-view=map] nav{gap:.75cqw}
+ #page[data-view=map] .icon{width:4.95cqw}
+ #page[data-view=map] .chapterSub{gap:1.5cqw}
+}
+@media(max-height:410px) and (min-aspect-ratio:801/1000){
+ #page[data-view=map] .chapterSub{gap:1.2cqw}
+ #page[data-view=map] #mapSub{letter-spacing:.04em}
+ #page[data-view=map] #anomalies,#page[data-view=map] #fleet{font-size:max(11px,1.8cqw)}
+}
+@media(max-aspect-ratio:4/5){
+ #page[data-view=map] nav{gap:2.35cqw}
+ #page[data-view=map] #worlds:has(#magicTab:not([hidden])){gap:3.3cqw}
+ #page[data-view=map] #worlds:has(#magicTab:not([hidden])) button{font-size:min(7.7cqw,3.5dvh)}
+}
+/* The eraser fits alongside the cover even on a narrow desktop. */
+#pencil{transform:translate(.9cqw) rotate(-86deg)}
+@media(max-width:540px) and (min-height:691px){
+ #dialog .stickerCount{right:67px;top:28px}
+ #dialog[data-kind=progress] #title{margin-right:150px}
+}
