@@ -17,6 +17,9 @@
 
 ## Picture books
 
+The Wonderzoom picture books have their own section at https://realsparks.net/books.html. They are not part of the games gallery; their detail and play pages remain here.
+
+- [Wonderzoom Picture Books](https://realsparks.net/books.html): Interactive picture books for families by Matthew Haber: Wonderzoom and Wonderzoom Tech.
 - [Wonderzoom](https://games.realsparks.net/wonderzoom/): An interactive picture book for families. How many Moons fit across Earth? Make a guess, then line them up and see. Line up Moons across Earth, zoom from a ladybug to an atom and fly past the stars in a narrated picture book with 40 illustrated stops. Companion book: Wonderzoom Tech. Play: https://games.realsparks.net/wonderzoom/play/
 - [Wonderzoom Tech](https://games.realsparks.net/wonderzoom-tech/): An interactive picture book for families. Can you find the tiny computer inside a phone? Slide the screen away and take a look. Open a smartphone and zoom down to a silicon atom or out to data centers and satellites. Explore 33 illustrated stops with narration and two Zoom rides. Companion book: Wonderzoom. Play: https://games.realsparks.net/wonderzoom-tech/play/
 
@@ -45,6 +48,7 @@ Games by Matthew Haber:
 
 Picture books by Matthew Haber:
 
+- Books: https://realsparks.net/books.html
 - Wonderzoom: https://games.realsparks.net/wonderzoom/
 - Wonderzoom Tech: https://games.realsparks.net/wonderzoom-tech/
 
