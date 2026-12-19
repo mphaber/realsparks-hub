@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "games": [
     {
       "title": "Scattercrown",
@@ -50,8 +50,20 @@
       "play_url": "https://games.realsparks.net/wonderzoom/play/",
       "detail_url": "https://games.realsparks.net/wonderzoom/",
       "approved_image": "wonderzoom/media/wonderzoom-tile.jpg",
-      "label": "Interactive picture book · Family",
+      "label": "Picture book · Science & space · 40 stops",
       "invitation": "How many Moons fit across Earth? Make a guess, then line them up and see.",
+      "trailer": null,
+      "platforms": []
+    },
+    {
+      "title": "Wonderzoom Tech",
+      "slug": "wonderzoom-tech",
+      "gallery_url": "https://games.realsparks.net/",
+      "play_url": "https://games.realsparks.net/wonderzoom-tech/play/",
+      "detail_url": "https://games.realsparks.net/wonderzoom-tech/",
+      "approved_image": "wonderzoom-tech/media/wonderzoom-tech-tile.jpg",
+      "label": "Picture book · Technology · 33 stops",
+      "invitation": "Can you find the tiny computer inside a phone? Slide the screen away and take a look.",
       "trailer": null,
       "platforms": []
     },
