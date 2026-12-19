@@ -41,6 +41,13 @@
     background:#202635;
     box-shadow:0 3px 10px rgba(8,10,16,.4); z-index:3;
   }
+  /* Path back to the hub, same quiet top line as the other games */
+  .ss-topnav{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:7px 14px 1px; background:#202635; font-size:12.5px; font-weight:600; z-index:3;
+  }
+  .ss-topnav a{color:#cfc4f5; text-decoration:none; white-space:nowrap;}
+  .ss-topnav a:hover, .ss-topnav a:focus-visible{color:#e9dfc6; text-decoration:underline;}
   body[data-screen="screen-setup"] header{padding:13px 14px 11px;}
   .brand{position:relative; min-width:0;}
   .logo{--tsz:23px; display:flex; gap:3px; align-items:flex-start; line-height:1;}
@@ -344,6 +351,7 @@
      rules included, must fit with no scrolling. Expanded rules and
      word lists still scroll internally with their actions pinned. */
   @media (max-height:500px){
+    .ss-topnav{font-size:11.5px; padding:4px 14px 0;}
     header, body[data-screen="screen-setup"] header{padding:5px 14px;}
     body[data-screen="screen-setup"] header{padding:8px 14px;}
     body[data-screen="screen-setup"] .logo{--tsz:30px; gap:3px;}
@@ -400,6 +408,7 @@
 </head>
 <body data-screen="screen-setup">
 <div id="app">
+  <nav class="ss-topnav" aria-label="Real Sparks games"><a href="https://games.realsparks.net/">← All Real Sparks games</a><a href="https://realsparks.net/">realsparks.net</a></nav>
   <header>
     <div class="brand">
       <div class="logo" role="img" aria-label="Twinnow"><span class="lt p1">T</span><span class="lt hinge wcol">W</span><span class="lt hinge icol">I</span><span class="lt hinge ncol">N</span><span class="lt p5">N</span><span class="lt p6">O</span><span class="lt p7 wcol">W</span></div>
