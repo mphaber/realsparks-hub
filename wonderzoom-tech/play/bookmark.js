@@ -16,7 +16,10 @@ const Bookmark=(()=>{
  function save(ride=null){
    if(pending){pending=null;btn.hidden=true;$('chapter').hidden=false;layout()}
    const other=Scale.active&&Scale.previous?Scale.previous.id:null;
-   const value=JSON.stringify({id:current.id,other,ride});
+   // Old saves have no turn field and still resume at their original pair.
+   const turn=other&&Number.isFinite(Scale.position)?Scale.position:undefined;
+   const frame=turn===undefined?undefined:Scale.turnFrame;
+   const value=JSON.stringify({id:current.id,other,ride,turn,frame});
    if(value===last)return;
    try{localStorage.setItem(key,value);last=value}catch{}
  }
@@ -25,7 +28,10 @@ const Bookmark=(()=>{
    const saved=pending;
    stopSound();Sound.stop();angle=velocity=0;
    current=byID[saved.id];Scale.clear();update();
-   if(saved.other)Scale.start(byID[saved.other],current,null,0);
+   if(saved.other){
+     Scale.start(byID[saved.other],current,null,0);
+     if(Number.isFinite(saved.turn))Scale.seekTo(saved.turn,saved.frame)
+   }
    save(saved.ride);
    if(saved.ride)window.resumeZoomRide(saved.ride.tiny,saved.ride.pos);
    else (Scale.active?$('scaleArt'):$('model')).focus({preventScroll:true})

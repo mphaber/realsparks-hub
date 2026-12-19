@@ -293,7 +293,7 @@ dragOn(topModel,false);dragOn($('closeup'),true);
 topModel.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openDetail()}};
 let wheelTime=-1000,wheelDelta=0;
 $('scene').addEventListener('wheel',e=>{
- if(e.ctrlKey||e.metaKey)return;
+ if(e.ctrlKey||e.metaKey||e.target.id==='turnSeek')return;
  e.preventDefault();
  if(performance.now()-wheelTime<530)return;
  wheelDelta+=e.deltaY||e.deltaX;
@@ -354,7 +354,7 @@ document.addEventListener('fullscreenchange',()=>{
  $('full').setAttribute('aria-label',$('full').title)
 });
 document.addEventListener('keydown',e=>{
- if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.metaKey||e.ctrlKey||e.altKey||e.target.id==='turnSeek')return;
  if(isOpen()){
   if($('detail').open&&['+','=','-'].includes(e.key))setZoom(closeZoom+(e.key==='-'?-.5:.5));
   return

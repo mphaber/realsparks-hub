@@ -489,14 +489,78 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
  #book .actions button{height:31px}
 }
 
-/* Narrow landscape windows: keep the story buttons inside the story column.
-   The short-height rules above shrink these buttons by height only, so a
-   568px-wide window taller than 375px let Compare spill into the diagram.
-   Shrink by width too, and let the row wrap rather than escape. */
-@media(orientation:landscape){
- #book .actions{flex-wrap:wrap}
+
+/* One scale for the full page turn. A separate handle leaves the art free to spin. */
+.scaleActions{container:turnControls / inline-size;gap:clamp(6px,1vw,14px)}
+.scaleActions button{flex:none}
+#turnSeek{
+  appearance:none;-webkit-appearance:none;min-width:48px;width:0;flex:1 1 9em;max-width:220px;
+  padding:0;margin:0 3px;height:38px;background:transparent;border:0;cursor:grab;
+  touch-action:none;accent-color:var(--gold);
+  --track:linear-gradient(to right,var(--gold) var(--played,0%),#5976a0 var(--played,0%))
 }
-@media(orientation:landscape) and (max-width:760px){
- #book .actions{gap:6px}
- #book .actions button{font-size:.82rem;padding:0 9px}
+#turnSeek:active{cursor:grabbing}
+#turnSeek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--track)}
+#turnSeek::-moz-range-track{height:4px;border-radius:4px;background:var(--track)}
+#turnSeek::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;background:#fff7da;border-radius:50%;
+  width:18px;height:18px;margin-top:-7px;border:3px solid var(--gold);
+  box-shadow:0 0 12px #ffc154b3,0 0 0 4px #ffc15420
+}
+#turnSeek::-moz-range-thumb{
+  height:12px;width:12px;border-radius:50%;border:3px solid var(--gold);
+  background:#fff7da;box-shadow:0 0 12px #ffc154b3,0 0 0 4px #ffc15420
+}
+@container turnControls (max-width:395px){
+ #scaleAgain span{display:none}
+ #scaleAgain{width:36px;padding:0}
+ #focusOne{padding:0 7px;gap:5px}
+}
+@container turnControls (max-width:308px){
+ #focusOne i{display:none}
+ #focusOne{font-size:.83rem;padding:0 3px}
+}
+@media(max-height:540px),(max-width:405px){
+ #turnSeek{height:35px}
+ .scaleActions{gap:6px}
+}
+@media(max-width:420px),(max-height:540px) and (max-width:730px){
+ #scaleAgain span{display:none}
+ #scaleAgain{width:36px;padding:0}
+ #focusOne{padding:0 7px;gap:5px}
+}
+
+/* Keep both story controls inside their own column, even with browser bars.
+   The actual column width accounts for insets and text size. */
+#story{container:storyControls / inline-size}
+#book .actions{flex-wrap:wrap}
+@container storyControls (max-width:320px){
+ #book .actions{gap:7px}
+ #book .actions button{padding-inline:min(4cqw,13px);gap:5px}
+}
+@container storyControls (max-width:268px){
+ #book .actions{gap:5px}
+ #book .actions button{font-size:min(.88rem,6cqw);padding-inline:3cqw;gap:4px}
+}
+@container storyControls (max-width:220px){
+ #book #compare i{display:none}
+}
+@media(orientation:landscape) and (max-width:740px){
+ #book .actions{gap:5px}
+ #book .actions button{padding-inline:7px;gap:4px;font-size:.82rem}
+ #sharedScale{left:45%}
+}
+@media(orientation:landscape) and (max-width:570px){
+ #book #compare i{display:none}
+ .bottomPrompt{gap:2px}
+ #gesture,#revealScale{padding-inline:4px;font-size:.8rem}
+}
+@media(orientation:landscape) and (max-height:325px){
+ #book .actions button{height:31px}
+ #book #fact{font-size:.83rem;line-height:1.16}
+ #book .actions{margin-top:4px}
+ #book #name{margin:.01em 0 .04em}
+}
+@media(orientation:landscape) and (max-height:310px){
+ #book #chapter{font-size:.68rem;letter-spacing:.1em}
 }

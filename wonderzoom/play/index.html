@@ -19,6 +19,7 @@
 <link rel="preload" as="image" href="art/earth_daymap.jpg">
 <link rel="preload" as="image" href="art/sky.jpg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="predict.css">
 </head>
 <body>
 <div id="book">
@@ -64,7 +65,8 @@
         <div class="scaleInfo">
           <p id="scaleWords" aria-live="polite" aria-atomic="true"></p>
           <div class="scaleActions">
-            <button id="scaleAgain"><i data-icon="repeat"></i><span>Replay</span></button>
+            <button id="scaleAgain" aria-label="Replay page turn" title="Replay page turn"><i data-icon="repeat"></i><span>Replay</span></button>
+            <input id="turnSeek" type="range" min="0" max="100" step=".25" value="0" aria-label="Rewind or advance this page turn" title="Drag the gold light to rewind or move ahead">
             <button id="focusOne"><i data-icon="zoom"></i><span>Just this one</span></button>
           </div>
         </div>
@@ -131,7 +133,7 @@
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="dialogTop"><h2 id="guideTitle">How to explore</h2><button class="circle glass close" aria-label="Close"><i data-icon="close"></i></button></div>
 <div class="notes">
-  <div id="returnLinks"><a href="../../wonderzoom-tech/play/">Play Wonderzoom Tech</a><a href="../">About this book</a><a href="https://games.realsparks.net/">All games</a><a href="https://realsparks.net/">Real Sparks</a></div>
+  <div id="returnLinks"><a href="../../wonderzoom-books/">Wonderzoom bookshelf</a><a href="../../wonderzoom-tech/play/">Play Wonderzoom Tech</a><a href="../">About this book</a><a href="https://games.realsparks.net/">All games</a><a href="https://realsparks.net/">Real Sparks</a></div>
   <p>Your browser bookmarks your last page or open ride on this device. Choose <strong>Continue</strong> when you return. Private browsing or clearing site data may erase the bookmark.</p>
   <h3>Take a Zoom ride</h3>
   <p>Choose <strong>Into space</strong> or <strong>Go tiny</strong>. Drag the gold light to go as fast or as slowly as you want. The music note controls sound effects. The speaker controls the ride’s voice.</p>
@@ -145,6 +147,7 @@
   <p>For big jumps, each mark stands for a whole group. A dotted circle points to a speck, and a magnifying glass shows it up close. Tap <strong>Replay</strong> to watch again. On Earth, try <strong>Just Earth</strong> to fill the screen with one planet. Tap <strong>See both</strong> to bring the pair back.</p>
   <h3>Get closer</h3>
   <p>Drag a picture to turn it. Tap it to open a close-up, then pinch or use the zoom bar. Choose <strong>Compare</strong> to put two sizes side by side. Tap either name to change it.</p>
+  <p>Drag the gold light beside <strong>Replay</strong> to rewind a page turn or stop partway. Both pictures zoom together. Drag a picture itself to turn it.</p>
   <details><summary>A note on the science</summary>
     <p>Sizes are rounded. Living things and everyday objects are examples. We use the widest part of each planet at the equator, without its rings. In the size view, Saturn’s rings are cropped to the globe. The Moon and Earth share a size scale on the Earth page. The gap between them is much shorter here. When you step between measured objects, the two pictures share a scale. The small inset marked “zoomed in” is enlarged. For irregular shapes, the circles show the distances we measured. Look at the hair end-on to measure its thickness. Other page illustrations and the bottom pictures zoom to fit.</p>
     <p>Compare uses the stated dimension, such as a whale’s length or a tower’s height. For shapes that are hard to measure in a picture, the disks show that distance. A dotted locator helps when the smaller object disappears.</p>
@@ -165,5 +168,7 @@
 <script src="app.js"></script>
 <script src="ride.js"></script>
 <script src="bookmark.js"></script>
+<script src="predict.js"></script>
+<script src="launch.js"></script>
 </body>
 </html>
