@@ -10,7 +10,7 @@
       "approved_image": "scattercrown/card.jpg",
       "label": "Mancala · Solo strategy",
       "invitation": "You have 18 crystals. You need 25. Can you win in one move?",
-      "trailer": "https://youtube.com/shorts/g_nCeZBAqy0",
+      "trailer": "https://www.youtube.com/watch?v=g_nCeZBAqy0",
       "platforms": [
         {
           "name": "itch.io",
@@ -29,7 +29,7 @@
       "play_url": "https://games.realsparks.net/scribble-siege/play/",
       "detail_url": "https://games.realsparks.net/scribble-siege/",
       "approved_image": "scribble-siege/social-card.jpg",
-      "label": "Paper flick game · 1-2 players",
+      "label": "Paper battles · 1–2 players",
       "invitation": "Flick a ship, outsmart a dragon and bank a bomb. Three solo campaigns or a two-player duel on one sheet of notebook paper.",
       "trailer": "https://www.youtube.com/watch?v=Vspa6SCT0oE",
       "platforms": [
@@ -96,7 +96,7 @@
       "play_url": "https://games.realsparks.net/breadcrumb/play/",
       "detail_url": "https://games.realsparks.net/breadcrumb/",
       "approved_image": "breadcrumb/card.jpg",
-      "label": "Daily puzzle · No timer",
+      "label": "Daily Wikipedia puzzle · No timer",
       "invitation": "How would you get from Whale to Mermaid using only Wikipedia links?",
       "trailer": "https://www.youtube.com/watch?v=NUetEyY0Zcg",
       "platforms": [
@@ -155,7 +155,7 @@
       "play_url": "https://games.realsparks.net/xenofront/play/",
       "detail_url": "https://games.realsparks.net/xenofront/",
       "approved_image": "xenofront/card.jpg",
-      "label": "Turn-based strategy · Campaign",
+      "label": "Turn-based tactics · Campaign",
       "invitation": "Lead your drone squad across a hex map where every choice of terrain matters.",
       "trailer": null,
       "platforms": []
@@ -167,9 +167,9 @@
       "play_url": "https://games.realsparks.net/creature-park/play/",
       "detail_url": "https://games.realsparks.net/creature-park/",
       "approved_image": "creature-park/card.jpg",
-      "label": "Learning game · For kids",
+      "label": "Quiz game · For kids",
       "invitation": "Answer questions, earn coins and meet the next creature in your park.",
-      "trailer": "trailer.mp4",
+      "trailer": "https://games.realsparks.net/creature-park/trailer.mp4",
       "platforms": []
     }
   ]

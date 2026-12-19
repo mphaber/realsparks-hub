@@ -5,38 +5,50 @@ Disallow: /meander/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /meander/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /meander/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /meander/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /meander/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /meander/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /meander/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /meander/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /meander/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /meander/
 
 User-agent: Applebot
 Allow: /
+Disallow: /meander/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /meander/
 
 User-agent: CCBot
 Allow: /
+Disallow: /meander/
 
 Sitemap: https://games.realsparks.net/sitemap.xml
