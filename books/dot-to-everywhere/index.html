@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf1d9">
+<title>Dot to Everywhere | Real Sparks</title>
+<meta name="description" content="Every dot is a doorway. Explore three interactive picture books with Dot. Line up Moons, peek inside a phone and measure a T. rex in cats across 108 narrated stops.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://games.realsparks.net/books/dot-to-everywhere/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Real Sparks">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://games.realsparks.net/books/dot-to-everywhere/">
+<meta property="og:title" content="Dot to Everywhere | Real Sparks">
+<meta property="og:description" content="How many Moons fit across Earth? What’s hiding inside a phone? How many cats long is a T. rex? Pick a book and tap Dot.">
+<meta property="og:image" content="https://games.realsparks.net/books/dot-to-everywhere/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dot to Everywhere covers for Size, Tech and Life. Dot visits the Moon, a computer chip and a museum cat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://games.realsparks.net/books/dot-to-everywhere/share.jpg">
+<link rel="icon" href="dot.svg"><link rel="stylesheet" href="traveler.css"><link rel="stylesheet" href="shelf.css">
+<link rel="preload" href="covers.png" as="image">
+</head>
+<body>
+<header><div class="wordmark">Dot <span>to</span> Everywhere</div><button id="grown" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>For grown-ups</button></header>
+<main>
+ <div class="greeting">
+   <div id="shelfDot" aria-hidden="true"><svg viewBox="0 0 170 88" class="dashes"><path d="M0 31C58 2 68 72 35 63S49 14 162 64"/></svg></div>
+   <h1>Where shall we go?</h1>
+ </div>
+ <div class="shelf">
+  <a class="book" href="size/" aria-label="Open Size. How many Moons fit across Earth?"><div class="jacket"></div><div class="caption"><h2>Size</h2><p>How many Moons fit across Earth?</p></div></a>
+  <a class="book" href="tech/" aria-label="Open Tech. What’s hiding inside a phone?"><div class="jacket"></div><div class="caption"><h2>Tech</h2><p>What’s hiding inside a phone?</p></div></a>
+  <a class="book" href="life/" aria-label="Open Life. How many cats long is a T. rex?"><div class="jacket"></div><div class="caption"><h2>Life</h2><p>How many cats long is a <em>T. rex</em>?</p></div></a>
+ </div>
+</main>
+<footer><span>Every dot is a doorway.</span><small><a href="https://realsparks.net/books.html">← All Books</a> &nbsp;·&nbsp; Dot to Everywhere / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</small></footer>
+<dialog id="grownups" aria-labelledby="infoTitle"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="infoTitle">Reading together</h2>
+<p>Open a book and tap the little traveler in the teal scarf. Dot has a different question for every stop. Choose <strong>Hear it</strong> to listen or <strong>Follow Dot</strong> to see the next comparison.</p>
+<p>Try guessing before you count. Start with the Moons in <strong>Size</strong>, peek inside the phone in <strong>Tech</strong>, or measure a dinosaur in cats in <strong>Life</strong>.</p>
+<p>Use the music note for effects. The voice controls work separately. Each book can save your place on this device, and the open book icon brings you back here.</p>
+<p>Dot is an imaginary guide. Use the labels and measuring lines for the real sizes. The help menus link to sources and credits. Cover art was created with OpenAI image tools. The narrator uses Kokoro.</p>
+</dialog>
+<script src="traveler.js"></script>
+<script>
+const sprite=makeDot(document.getElementById('shelfDot')),info=document.getElementById('grownups');
+document.getElementById('grown').onclick=()=>info.showModal();
+info.addEventListener('click',e=>{if(e.target===info){let r=info.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)info.close()}});
+for(let b of document.querySelectorAll('.book')){
+ for(let k of ['pointerenter','focus'])b.addEventListener(k,()=>sprite.style.setProperty('--lean',['61deg','29deg','12deg'][[...b.parentNode.children].indexOf(b)]));
+ for(let k of ['pointerleave','blur'])b.addEventListener(k,()=>sprite.style.removeProperty('--lean'));
+}
+</script></body></html>
