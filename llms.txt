@@ -19,9 +19,10 @@
 
 The Wonderzoom picture books have their own section at https://realsparks.net/books.html. They are not part of the games gallery; their detail and play pages remain here.
 
-- [Wonderzoom Picture Books](https://realsparks.net/books.html): Interactive picture books for families by Matthew Haber: Wonderzoom and Wonderzoom Tech.
-- [Wonderzoom](https://games.realsparks.net/wonderzoom/): An interactive picture book for families. How many Moons fit across Earth? Make a guess, then line them up and see. Line up Moons across Earth, zoom from a ladybug to an atom and fly past the stars in a narrated picture book with 40 illustrated stops. Companion book: Wonderzoom Tech. Play: https://games.realsparks.net/wonderzoom/play/
-- [Wonderzoom Tech](https://games.realsparks.net/wonderzoom-tech/): An interactive picture book for families. Can you find the tiny computer inside a phone? Slide the screen away and take a look. Open a smartphone and zoom down to a silicon atom or out to data centers and satellites. Explore 33 illustrated stops with narration and two Zoom rides. Companion book: Wonderzoom. Play: https://games.realsparks.net/wonderzoom-tech/play/
+- [Wonderzoom Picture Books](https://realsparks.net/books.html): Interactive picture books for families by Matthew Haber: Wonderzoom, Wonderzoom Tech and Wonderzoom Life.
+- [Wonderzoom](https://games.realsparks.net/wonderzoom/): An interactive picture book for families. How many Moons fit across Earth? Make a guess, then line them up and see. Line up Moons across Earth, zoom from a ladybug to an atom and fly past the stars in a narrated picture book with 40 illustrated stops. Companion books: Wonderzoom Tech and Wonderzoom Life. Play: https://games.realsparks.net/wonderzoom/play/
+- [Wonderzoom Tech](https://games.realsparks.net/wonderzoom-tech/): An interactive picture book for families. Can you find the tiny computer inside a phone? Slide the screen away and take a look. Open a smartphone and zoom down to a silicon atom or out to data centers and satellites. Explore 33 illustrated stops with narration and two Zoom rides. Companion books: Wonderzoom and Wonderzoom Life. Play: https://games.realsparks.net/wonderzoom-tech/play/
+- [Wonderzoom Life](https://games.realsparks.net/wonderzoom-life/): An interactive picture book for families. How many cats long is a T. rex? Follow the cat in the gold collar through a museum after dark. Count cats along a T. rex, meet a tiny water bear and find a giant hidden under a forest. Explore 35 illustrated stops and two narrated rides. Measurements and sources: https://games.realsparks.net/wonderzoom-life/sources.html Companion books: Wonderzoom and Wonderzoom Tech. Play: https://games.realsparks.net/wonderzoom-life/play/
 
 ## More
 
@@ -51,6 +52,7 @@ Picture books by Matthew Haber:
 - Books: https://realsparks.net/books.html
 - Wonderzoom: https://games.realsparks.net/wonderzoom/
 - Wonderzoom Tech: https://games.realsparks.net/wonderzoom-tech/
+- Wonderzoom Life: https://games.realsparks.net/wonderzoom-life/
 
 Profiles:
 
