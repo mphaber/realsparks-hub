@@ -112,10 +112,10 @@
       "gallery_url": "https://games.realsparks.net/",
       "play_url": "https://mphaber.github.io/popeka/",
       "detail_url": "https://games.realsparks.net/popeka/",
-      "approved_image": "popeka/card.jpg",
-      "label": "Bubble puzzle · 500 levels",
-      "invitation": "Pop a group of matching bubbles and see what falls into place.",
-      "trailer": "https://www.youtube.com/watch?v=pkRV5AP27ac",
+      "approved_image": "popeka/journey-card.jpg",
+      "label": "Bubble puzzle · 60 levels",
+      "invitation": "There are 21 flowers on the first board. Can you pop them all in one tap?",
+      "trailer": "https://www.youtube.com/watch?v=0o7rizRFXpo",
       "platforms": [
         {
           "name": "itch.io",
