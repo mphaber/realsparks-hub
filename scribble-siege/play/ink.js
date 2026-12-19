@@ -742,7 +742,10 @@ function renderEditing(s,edit,upright){
  if(mode==='cut'||mode==='erase'){
   s.rocks.forEach((r,i)=>{
    if(r.erased)return
-   if(i===index){oval(r.x,r.y,r.r+15,r.r+15,'#ffe3373a','#f2c117',6)}
+   if(i===index){
+    oval(r.x,r.y,r.r+15,r.r+15,'#ffe3373a','#f2c117',6)
+    if(mode==='erase')local(r.x,r.y,upright-.52,.57,pinkEraser)
+   }
    dash(r,i===index?'#ad2f32':ink,2.7)
    local(r.x,r.y-r.r-3,upright,1,()=>{
     dot(0,0,16,i===index?'#cc3d38':ink)
@@ -861,14 +864,17 @@ export function iconPlanet(canvas,key,chapter='space',race='human'){
  })
  if(ring){local(-56,-43,0,.3,()=>stone({r:49,seed:31}));local(53,38,0,.35,()=>stone({r:54,seed:11}))}
 }
-export function iconGear(canvas,id){
- iconCanvas(canvas)
- local(0,0,-.52,1,()=>{
-  if(id==='eraser'){
+function pinkEraser(){
     poly([-64,-28,60,-28,60,20,42,34,-65,34],'#ec878e',ink,4)
     poly([11,-28,60,-28,60,20,43,34,12,34],'#6eade5',ink,3)
     line([-63,19,60,19],ink,3);hatch(-52,20,101,13,6)
     line([-55,-19,-19,-19],paper,5)
+}
+export function iconGear(canvas,id){
+ iconCanvas(canvas)
+ local(0,0,-.52,1,()=>{
+  if(id==='eraser'){
+    pinkEraser()
   }else if(id==='ruler'){
    poly([-70,-25,69,-25,69,25,-70,25],'#ffd367',ink,4)
    for(let j=0;j<19;j++)line([-63+j*7,-24,-63+j*7,j%3?-12:0],ink,2.5)

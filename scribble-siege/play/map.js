@@ -268,6 +268,7 @@ export function showAtlas(book,album,selected,actions){
   if(fork&&!preview)desc='Pick a route. '+desc
  }
  foot.innerHTML='<div class="extras"><button id="classic">Classic</button><button id="album">'+(driving?'Decals':'Stickers')+' <i>'+album.stickers.length+'/8</i></button></div>'+
+  (book.items.length?'<button id="mapSupplies" aria-label="View equipped supplies"></button>':'')+
   '<div class="mapBlurb" role="status"><b>'+title+'</b><span>'+desc+'</span></div>'+
   '<div class="startWrap">'+(book.piece&&['map','paste'].includes(book.stage)&&!preview?'<canvas id="piece" aria-label="Your cutout"></canvas>':'')+
   '<button id="mapsGo" class="bigbtn">'+(preview?'Back to route':labels[book.stage])+'</button></div>'
@@ -288,7 +289,7 @@ export function drawGear(el,fn){
    const label=btn.classList.contains('sticker')?landmarks[node]:'supply-'+id
    illustrate(canvas,label,()=>iconPlanet(canvas,node))
   }else iconGear(canvas,id)
-  btn.onclick=()=>fn(btn.dataset.gear)
+  if(fn)btn.onclick=()=>fn(btn.dataset.gear)
  }
 }
 export function showRewards(book,onPick){
@@ -324,6 +325,7 @@ export function showAlbum(book,album,done){
    $('albumName').textContent=name+' • '+gear[id][0]
    const earned=album.stickers.includes(key)
    if(driving&&key==='fort')$('albumHint').textContent=earned?'Expert unlocked! Your gold treads are a victory decal.':'Defeat the Iron Citadel to unlock Expert and earn this victory decal.'
+   else if(!land&&id==='eraser'&&earned)$('albumHint').textContent=book.items.includes(id)?'Equipped! Tap the eraser before you move.':'Choose the eraser as a starter next campaign.'
    else $('albumHint').textContent=earned?'Unlocked! '+gear[id][1]:how+(land?' '+gear[id][1]:'')
    if(land)for(const el of $('atlas').querySelectorAll('.sticker'))el.setAttribute('aria-pressed',el.dataset.gear===id)
  })
