@@ -196,10 +196,13 @@ function label(c,p,x,y,col,g,side,active){
  const xx=clamp(x,l+margin,u-margin);
  text(c,name,xx,y,size,active?col:'#f8fbff',true,u-l);
 }
+function countTime(r){
+ return r<1.9999?1.2:Math.min(2.45,1.35+Math.log10(r)*.53)
+}
 function meter(c,pair,g,age,img){
  const {r}=pair,{x1,x2,d,unit,sy,close,rowY,group,small}=g;
  const start=x2-d*.5,finish=x2+d*.5;
- const progress=sat((age-.93)/(close?1.2:Math.min(2.45,1.35+Math.log10(r)*.53)));
+ const progress=sat((age-.93)/countTime(r));
  if(age<.76)return;
  c.save();
  c.globalAlpha=ease((age-.76)*3);
@@ -258,32 +261,74 @@ function meter(c,pair,g,age,img){
  }
  c.restore()
 }
+// Page turns share one camera, just like the guided rides. Keep the origin in
+// viewport fractions so a stopped turn survives a resize. Always solve both
+// measuring diameters from one scale, including while the reader scrubs back.
+function camera(g,wasSmall,from,u){
+ const {w,h,sy,x1,x2,d,unit}=g;
+ if(!from||u>=1)return {x1,x2,y:sy,d,unit};
+ const startDiameter=from.d*Math.min(w,h);
+ const scale=Math.pow(startDiameter/(wasSmall?unit:d),1-u);
+ const small=unit*scale,big=d*scale;
+ const x=mix(from.x*w,wasSmall?x1:x2,u);
+ const y=mix(from.y*h,sy,u);
+ const finalGap=x2-x1-(unit+d)/2;
+ const gap=mix(Math.max(finalGap,(wasSmall?(1-from.x):from.x)*w-startDiameter/2),finalGap,u);
+ const offset=(small+big)/2+gap;
+ return {x1:wasSmall?x:x-offset,x2:wasSmall?x+offset:x,y,d:big,unit:small,gap}
+}
 function diagram(c,pair,g,age,options={}){
  const {sm,lg,r}=pair,{w,h,x1,x2,unit,d,sy,small}=g;
- const {from,previous,active,rot=0,oldRot=0,t=0,mini=false}=options;
- const time=ease(age/1.12),alpha=ease((age-.58)/.57);
+ const {from,previous,active,rot=0,oldRot=0,t=0,mini=false,turnTime=1.12}=options;
+ const time=ease(age/turnTime),alpha=from?ease((age-turnTime)/.22):ease((age-.58)/.57);
+ const frame=camera(g,previous===sm,from,time);
  const locs=[];
  const img=picture(sm,sm===previous?oldRot:0,1.25,unit>280?560:296);
  for(let i=0;i<2;i++){
    const p=i===0?sm:lg,td=i===0?unit:d;
-   const target=i===0?x1:x2;
-   let x=target,y=sy,diam=td;
+   const x=i===0?frame.x1:frame.x2,y=frame.y,diam=i===0?frame.unit:frame.d;
    const old=previous===p;
    c.save();
-   if(time<1&&from){
-     if(old){
-       x=mix(from.x,x,time);y=mix(from.y,y,time);
-       diam=mix(from.d,td,time)
-     }else{
-       const s=ease((age-.12)/1);
-       x=mix(i===0?-td*.58:w+td*.58,target,s);
-       diam*=i===0?.25+.75*s:1.54-.54*s;
-       c.globalAlpha=ease(s*4)
+   if(from&&!old)c.globalAlpha=ease(time*5);
+   // When spans differ by many orders of magnitude the new large object is
+   // wholly offstage. Its actual left edge can still be tracked without
+   // passing astronomically large coordinates to the graphics driver.
+   if(diam>4*Math.max(w,h)){
+     const outside=ease(diam/(4*Math.max(w,h))-1);
+     const edge=frame.x1+frame.unit/2+frame.gap;
+     if(edge<w){
+       c.save();c.globalAlpha*=outside;
+       c.fillStyle=ice+'11';c.fillRect(edge,0,w-edge,h);
+       line(c,edge,0,edge,h,ice+'8c',1.6);
+       if(w-edge>70)text(c,p.short,(w+edge)/2,h*.53,small?15:19,ice,true,w-edge-8);
+       c.restore()
      }
+     if(outside===1){
+       c.restore();locs.push({p,x,y,d:diam,outside:true});continue
+     }
+     c.globalAlpha*=1-outside
+   }
+   if(from&&diam<9&&alpha<1){
+     // Keep a speck findable throughout the zoom. Concentric guides follow
+     // camera progress in either direction. Only the center dot is a locator.
+     c.save();c.globalAlpha*=(1-alpha)*ease((9-diam)/4);
+     const radius=Math.min(48,x-2,y-2,w-x-2,h-y-2,(frame.gap||0)-3);
+     if(radius>16&&frame.d>4*w){
+       for(let j=0;j<2;j++){
+         const phase=(2*(1-time)+.5*j)%1;
+         c.save();c.globalAlpha*=.42*Math.sin(Math.PI*phase);
+         circle(c,x,y,mix(10,radius,phase));c.strokeStyle=gold;c.lineWidth=1.1;c.stroke();c.restore()
+       }
+       if(y>35)text(c,p.short,x,y-24,small?15:19,gold,true,Math.min(2*x-2,2*radius))
+     }
+     c.setLineDash([3,3]);
+     circle(c,x,y,10);c.strokeStyle=gold;c.lineWidth=1.6;c.stroke();
+     if(diam<1.2){circle(c,x,y,1.3);c.fillStyle=gold;c.fill()}
+     c.restore()
    }
    if(diam>=.35){
-     if(p===active&&time>=1&&td>7&&!mini){
-       paint(c,p,x,y,diam,rot,t,Math.max(70,Math.min(820,Math.round(td*dpr))))
+     if(p===active&&diam>7&&!mini&&(time>=1||(drag||paused!==null)&&diam<=Math.max(w,h)*1.5)){
+       paint(c,p,x,y,diam,rot,t,Math.max(70,Math.min(820,Math.round(diam*dpr))))
      }else{
        let sprite=i===0?img:picture(p,old?oldRot:0,1.25,Math.min(840,Math.max(410,Math.round(d*dpr))));
        stamp(c,sprite,x,y,diam)
@@ -314,7 +359,7 @@ function diagram(c,pair,g,age,options={}){
    if(!mini)label(c,p,x,Math.max(g.label*.64,ly),tint,g,i,p===active);
    c.restore()
  }
- meter(c,pair,g,age,img);
+ meter(c,pair,g,from?age-turnTime+.76:age,img);
  return locs
 }
 function prepare(c,w,h){
@@ -326,12 +371,26 @@ function prepare(c,w,h){
  return ctx
 }
 let pair=null,active=false,previous=null,oldRot=0,started=0,from=null,locs=[],drag=null;
-let art,holder,readout,again,only,reveal;
+let art,holder,readout,again,only,reveal,seek;
+let paused=null,turnTime=1.12,duration=0;
+function rewind(){
+ paused=null;started=performance.now();dirty=true
+}
+function seekTo(position,frame){
+ if(!active||!Number.isFinite(position))return;
+ // Only a resumed turn can supply an origin. Check saved values before use.
+ if(frame&&[frame.x,frame.y,frame.d].every(Number.isFinite)&&frame.d>0&&frame.d<=1){
+   from={x:sat(frame.x),y:sat(frame.y),d:Math.max(1e-50,frame.d)}
+ }
+ paused=sat(position);dirty=true;
+ const now=performance.now();
+ render(now,reduced.matches?1.2:(now-origin)/1000)
+}
 function init(){
  art=$('scaleArt');holder=$('sharedScale');readout=$('scaleWords');
- again=$('scaleAgain');only=$('focusOne');reveal=$('revealScale');
+ again=$('scaleAgain');only=$('focusOne');reveal=$('revealScale');seek=$('turnSeek');
  function solo(){
-   active=false;holder.hidden=true;$('space').classList.remove('paired');dirty=true;
+   active=false;drag=null;paused=null;holder.hidden=true;$('space').classList.remove('paired');dirty=true;
    reveal.hidden=!pair;
    if(pair)reveal.querySelector('span').textContent='See both'
  }
@@ -344,11 +403,13 @@ function init(){
    Bookmark.save();if(active)only.focus({preventScroll:true})
  };
  again.onclick=()=>{
-   const box=art.getBoundingClientRect();
-   started=performance.now();
-   from={x:box.width*.5,y:box.height*.51,d:Math.min(box.width*.78,box.height*.8)};
-   dirty=true
+   rewind();Bookmark.save()
  };
+ seek.onpointerdown=seek.oninput=()=>{
+   if(touring)stopSound();
+   seekTo(Number(seek.value)/100)
+ };
+ seek.onpointerup=seek.onchange=()=>Bookmark.save();
  art.addEventListener('pointerdown',e=>{
    if(e.button!==0)return;
    drag={x:e.clientX,y:e.clientY,start:angle,moved:false};
@@ -368,7 +429,7 @@ function init(){
    if(!drag)return;
    if(!drag.moved){
      const box=art.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
-     const hits=v=>Math.hypot(x-v.x,y-v.y)<Math.max(27,v.d*.54);
+     const hits=v=>!v.outside&&Math.hypot(x-v.x,y-v.y)<Math.max(27,v.d*.51);
      const target=locs.find(v=>hits(v)||v.lens&&hits(v.lens));
      if(target&&target.p!==current)go(target.p.i);
      else if(target)openDetail();
@@ -386,7 +447,10 @@ function capture(){
    v=locs.find(q=>q.p===current);
    box=art.getBoundingClientRect()
  }
- if(v)return {x:v.x+box.left,y:v.y+box.top,d:v.d};
+ if(v&&!v.outside&&v.x>=0&&v.x<=box.width){
+   const captured=v.d<1&&v.lens?v.lens:v;
+   return {x:captured.x+box.left,y:captured.y+box.top,d:captured.d}
+ }
  box=$('space').getBoundingClientRect();
  return {x:box.left+box.width/2,y:box.top+box.height/2,d:box.width}
 }
@@ -398,8 +462,17 @@ function start(old,next,original,rotation){
  only.querySelector('span').textContent='Just '+next.short;
  art.setAttribute('aria-label','Look closer at '+next.name);
  const box=art.getBoundingClientRect();
- from=original?{...original,x:original.x-box.left,y:original.y-box.top}:null;
- started=performance.now();dirty=true;
+ const side=Math.max(1,Math.min(box.width,box.height));
+ const width=original?Math.min(.94,original.d/side):.79;
+ const marginX=width*side*.5/Math.max(1,box.width),marginY=width*side*.5/Math.max(1,box.height);
+ from={
+   x:original?clamp((original.x-box.left)/Math.max(1,box.width),marginX,1-marginX):.5,
+   y:original?clamp((original.y-box.top)/Math.max(1,box.height),marginY,1-marginY):.5,
+   d:width>0?width:.79
+ };
+ turnTime=1.14+Math.min(1.25,Math.log10(pair.r)*.135);
+ duration=turnTime+.17+countTime(pair.r);
+ drag=null;rewind();
  again.hidden=reduced.matches;
  Worlds.init(old.id).then(()=>dirty=true);
  render(started,1.25)
@@ -409,13 +482,20 @@ function render(ts,t){
  const w=art.clientWidth,h=art.clientHeight;
  if(!w||!h)return;
  const c=prepare(art,w,h),g=geometry(w,h,pair.r);
- const age=reduced.matches?8:Math.max(0,(ts-started)/1000);
- const opts={from,previous,active:current,rot:angle,oldRot,t};
+ const progress=paused??(reduced.matches?1:sat((ts-started)/(1000*duration)));
+ const age=duration*progress;
+ const value=Math.round(progress*400)/4;
+ if(Number(seek.value)!==value||seek.style.getPropertyValue('--played')!==value+'%'){
+   seek.value=value;seek.style.setProperty('--played',value+'%');
+   seek.setAttribute('aria-valuetext',Math.round(value)+'% of page turn')
+ }
+ again.hidden=reduced.matches;
+ const opts={from,previous,active:current,rot:angle,oldRot,t,turnTime};
  locs=diagram(c,pair,g,age,opts)
 }
 function drawStatic(c,a,b){
  const pair=makePair(a,b),w=c.clientWidth,h=c.clientHeight;
  if(w&&h)diagram(prepare(c,w,h),pair,geometry(w,h,pair.r,true),9,{mini:true})
 }
-return {diagram,get active(){return active},get previous(){return previous},capture,start,init,render,drawStatic,makePair,describe,geometry,number};
+return {diagram,get position(){return paused},get turnFrame(){return from},seekTo,get active(){return active},get previous(){return previous},capture,start,init,render,drawStatic,makePair,describe,geometry,number};
 })();

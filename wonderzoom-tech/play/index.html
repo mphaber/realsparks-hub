@@ -17,6 +17,7 @@
 <link rel="icon" href="logo.svg">
 <link rel="preload" as="font" type="font/woff" href="fonts/fredoka.woff" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="predict.css">
 </head>
 <body>
 <div id="book">
@@ -62,7 +63,8 @@
         <div class="scaleInfo">
           <p id="scaleWords" aria-live="polite" aria-atomic="true"></p>
           <div class="scaleActions">
-            <button id="scaleAgain"><i data-icon="repeat"></i><span>Replay</span></button>
+            <button id="scaleAgain" aria-label="Replay page turn" title="Replay page turn"><i data-icon="repeat"></i><span>Replay</span></button>
+            <input id="turnSeek" type="range" min="0" max="100" step=".25" value="0" aria-label="Rewind or advance this page turn" title="Drag the gold light to rewind or move ahead">
             <button id="focusOne"><i data-icon="zoom"></i><span>Just this one</span></button>
           </div>
         </div>
@@ -129,7 +131,7 @@
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="dialogTop"><h2 id="guideTitle">How to explore</h2><button class="circle glass close" aria-label="Close"><i data-icon="close"></i></button></div>
 <div class="notes">
-  <div id="returnLinks"><a href="../../wonderzoom/play/">Play Wonderzoom</a><a href="../">About this book</a><a href="https://games.realsparks.net/">All games</a><a href="https://realsparks.net/">Real Sparks</a></div>
+  <div id="returnLinks"><a href="../../wonderzoom-books/">Wonderzoom bookshelf</a><a href="../../wonderzoom/play/">Play Wonderzoom</a><a href="../">About this book</a><a href="https://games.realsparks.net/">All games</a><a href="https://realsparks.net/">Real Sparks</a></div>
   <h3>Start with your phone</h3>
   <p>Tap <strong>Peek inside</strong> to slide the screen away. Look for the glowing square. Tap that square or <strong>Visit chip</strong> to see how many processors would fit along the phone.</p>
   <h3>Take a Zoom ride</h3>
@@ -142,6 +144,7 @@
   <p>On big jumps, each mark stands for a group. A dotted circle finds a speck, and a magnifying glass enlarges it. Choose <strong>Compare</strong> and tap either name to pick your own pair.</p>
   <h3>Look closer</h3>
   <p>Choose the button that starts with <strong>Just</strong> for one large picture. Tap <strong>See both</strong> to go back. Drag a picture to turn it. Tap it for a second story and pinch or use the slider to zoom. Drag a zoomed picture to explore its edges.</p>
+  <p>Drag the gold light beside <strong>Replay</strong> to rewind a page turn or stop partway. Both pictures zoom together. Drag a picture itself to turn it.</p>
   <details><summary>What are we measuring?</summary>
     <p>These are rounded examples. Phones, chips and data centers come in many sizes. The machines and cutaways show how parts work. The circles compare one length at a time. The pictures inside them are symbols that turn to show different sides.</p>
     <p>A millimeter is a thousandth of a meter. A micrometer is a thousandth of a millimeter. A nanometer is a thousandth of a micrometer. We measure the glowing fin, the middle wire, the round copper plug and the solder ball. The layers around them give context. The crystal shows one repeating cell. For an atom we use the distance between neighboring silicon centers. The colors, electron paths and sounds are imagined.</p>
@@ -163,5 +166,7 @@
 <script src="app.js"></script>
 <script src="ride.js"></script>
 <script src="bookmark.js"></script>
+<script src="predict.js"></script>
+<script src="launch.js"></script>
 </body>
 </html>
