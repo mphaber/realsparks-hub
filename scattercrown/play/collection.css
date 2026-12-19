@@ -1,5 +1,7 @@
 .opening-collection{
- position:absolute;top:max(env(safe-area-inset-top),clamp(12px,3.6svh,42px));left:max(env(safe-area-inset-left),clamp(12px,2.7vw,52px));
+ /* Top right, beside sound. Top left belongs to the All Real Sparks games pill. */
+ position:absolute;z-index:2;top:max(env(safe-area-inset-top),clamp(12px,3.6svh,42px));
+ right:calc(max(env(safe-area-inset-right),clamp(12px,2.7vw,52px)) + 54px);
  height:44px;border-radius:24px;padding:0 16px;gap:8px;color:#fff0cd;border:1px solid #ffd9988c;background:#0c102ac9;
  font:700 .91rem Inter,sans-serif
 }
@@ -12,8 +14,19 @@
 @media(max-width:780px) and (orientation:portrait){
  .opening-collection{font-size:.8rem;padding:0 12px;gap:6px}
 }
+@media(max-aspect-ratio:9/10){
+ .opening-collection{top:max(env(safe-area-inset-top),12px);right:calc(max(env(safe-area-inset-right),12px) + 48px);height:40px}
+}
+@media(max-width:540px) and (orientation:portrait){
+ /* Icon only on narrow phones, as landscape already does, so the return pill fits. */
+ .opening-collection{padding:0;width:40px}
+ .opening-collection span:last-child{display:none}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .opening-collection{top:max(env(safe-area-inset-top),9px);right:calc(max(env(safe-area-inset-right),10px) + 48px);height:38px;width:38px}
+}
 @media(max-height:660px) and (orientation:portrait){
- .opening-collection{top:9px;left:9px;height:38px}
+ .opening-collection{top:max(env(safe-area-inset-top),9px);right:55px;height:38px;width:38px}
 }
 @media(max-height:350px) and (orientation:landscape){
  .first-move{top:43%;width:53dvh}
