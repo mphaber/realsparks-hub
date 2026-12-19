@@ -354,3 +354,22 @@
 #contents .studio a{display:inline-flex;min-height:38px;padding:5px 6px;align-items:center;justify-content:center;font:700 15px/1.1 var(--body);text-underline-offset:3px;color:#174c67}
 #contents .studio a:hover{color:#a52728}
 @media(max-height:480px){#contents .studio{margin:2px auto 0}#contents .studio a{min-height:32px;font-size:14px}}
+
+/* Hub return path: a handwritten note beside the copyright, campaign map only. */
+#creditRow{display:flex;align-items:center;min-height:0;min-width:0}
+#creditRow #credit{flex:1;min-width:0}
+#allGames{display:none}
+#page[data-view=map]{grid-template-rows:22% minmax(0,1fr) 16% max(44px,3.55%)}
+#page[data-view=map] #allGames{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 10px 3px 2px;font:700 clamp(19px,2.2cqw,27px)/1 var(--script);color:#174c67;text-decoration:underline dashed 1.6px;text-underline-offset:4px;white-space:nowrap;rotate:-2deg}
+#page[data-view=map] #allGames:hover{color:#a52728}
+#allGames .arr{font:700 .72em/1 var(--body);margin-right:.28em}
+#allGames:focus-visible{outline:3px dashed #2266ad;outline-offset:1px}
+@media(min-aspect-ratio:801/1000) and (max-height:650px),(min-aspect-ratio:801/1000) and (max-width:860px){
+ #page[data-view=map]{grid-template-rows:20.5% minmax(0,1fr) 18% 44px}
+ #page[data-view=map] #allGames{font-size:20px;padding-right:7px}
+}
+@media(max-aspect-ratio:4/5){
+ #page[data-view=map]{grid-template-rows:18.3% minmax(0,1fr) 19% max(44px,5%)}
+ #page[data-view=map] #allGames{font-size:20px;padding-right:6px}
+ #page[data-view=map] #credit{padding-inline:0}
+}
