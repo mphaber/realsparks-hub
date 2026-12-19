@@ -87,17 +87,20 @@ function makePair(a,b){
 function geometry(w,h,r,mini=false){
  const small=w<510||h<280,close=r<1.9999,margin=Math.min(w*.044,33);
  const label=small?19:Math.min(29,Math.max(22,w*.035));
- const pad=small?8:16,top=mini?6:pad+label*1.3;
+ const pad=small?8:16,top=mini?6:h<145?27:pad+label*1.3;
  const group=r>135?10**Math.ceil(Math.log10(r/75)):1;
- const space=close?pad:Math.max(small?10:19,h*.035);
+ const space=close?pad:Math.max(small?(h<145?6:10):19,h*.035);
  let gap=Math.min(w*(r>10?.133:.079),h*.26);
  let available=w-2*margin;
  if(r>10)available-=Math.min(w*.128,86);
- let bottom=group>1?(small?32:41):close?4:6;
- let d=Math.min(available/(1+1/r)-gap/(1+1/r),(h-top-space-bottom)/(1+(close||group>1?0:1/r)),w*.72);
- d=Math.max(15,d);
+ // Budget for the actual end ticks (±6), a possible group legend, and
+ // the final partial copy before solving for the shared diameter.
+ const bottom=group>1?(small?25:32):close?6:4;
+ const minRow=close?0:12,room=h-top-space-bottom;
+ const d=Math.max(1,Math.min((available-gap)/(1+1/r),room-minRow,
+   room/(1+(close||group>1?0:1/r)),w*.72));
  const unit=d/r;
- const row=close?0:Math.max(group>1?11:4,unit);
+ const row=close?0:Math.max(minRow,unit);
  const sy=(h-top-space-row-d-bottom)*.45+top+d/2;
  const left=(w-(d+gap+unit))/2+(r>10?Math.min(w*.053,40):0);
  const x1=left+unit/2,x2=left+unit+gap+d/2;
@@ -161,7 +164,7 @@ function meter(c,pair,g,age,img){
  c.save();
  c.globalAlpha=ease((age-.76)*3);
  if(close){
-   const u=ease(progress),x=mix(x1,x2,u),y=sy-Math.sin(u*Math.PI)*d*.09;
+   const u=ease(progress),x=mix(x1,x2,u),y=sy-Math.sin(u*Math.PI)*Math.min(d*.09,(d-unit)/2);
    c.save();circle(c,x,y,unit*.5);c.lineWidth=3.8;c.strokeStyle='#090e23aa';c.stroke();
    c.setLineDash([7,5]);c.strokeStyle=gold;c.lineWidth=2.1;c.stroke();c.restore();
    const yy=sy+d*.5+(small?7:12);

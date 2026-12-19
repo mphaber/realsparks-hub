@@ -6,10 +6,13 @@
 <meta name="theme-color" content="#060e23">
 <title>Wonderzoom | An interactive picture book of size | Real Sparks</title>
 <meta name="description" content="Line up moons across Earth, shrink to the size of an atom and fly to the edge of the observable universe in a narrated picture book for curious families.">
-<meta property="og:title" content="Wonderzoom | Real Sparks">
-<meta property="og:description" content="How many Earths fit across the Sun? Count for yourself in an interactive picture book of size.">
+<link rel="canonical" href="https://games.realsparks.net/wonderzoom/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://games.realsparks.net/wonderzoom/">
+<meta property="og:title" content="Wonderzoom · How many Moons fit across Earth?">
+<meta property="og:description" content="Take a ride into space or shrink to the size of a red blood cell. Pick two pictures and see how their sizes compare.">
 <meta property="og:image" content="https://games.realsparks.net/wonderzoom/media/wonderzoom-og.jpg">
-<meta property="og:image:alt" content="Wonderzoom with Earth and the Moon in a blue star field.">
+<meta property="og:image:alt" content="Wonderzoom beside Earth and the Moon in a blue star field.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="preload" as="font" type="font/woff" href="fonts/fredoka.woff" crossorigin>
@@ -57,7 +60,7 @@
         </div>
       </div>
       <div id="sharedScale" hidden>
-        <canvas id="scaleArt" tabindex="0" role="button" aria-describedby="scaleWords"></canvas>
+        <div class="scaleViewport"><canvas id="scaleArt" tabindex="0" role="button" aria-describedby="scaleWords"></canvas></div>
         <div class="scaleInfo">
           <p id="scaleWords" aria-live="polite" aria-atomic="true"></p>
           <div class="scaleActions">
@@ -128,7 +131,7 @@
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="dialogTop"><h2 id="guideTitle">How to explore</h2><button class="circle glass close" aria-label="Close"><i data-icon="close"></i></button></div>
 <div class="notes">
-  <div id="returnLinks"><a href="https://realsparks.net/">Real Sparks</a><a href="https://games.realsparks.net/">All games</a><a href="../">About Wonderzoom</a></div>
+  <div id="returnLinks"><a href="../../wonderzoom-tech/play/">Play Wonderzoom Tech</a><a href="../">About this book</a><a href="https://games.realsparks.net/">All games</a><a href="https://realsparks.net/">Real Sparks</a></div>
   <p>Your browser bookmarks your last page or open ride on this device. Choose <strong>Continue</strong> when you return. Private browsing or clearing site data may erase the bookmark.</p>
   <h3>Take a Zoom ride</h3>
   <p>Choose <strong>Into space</strong> or <strong>Go tiny</strong>. Drag the gold light to go as fast or as slowly as you want. The music note controls sound effects. The speaker controls the ride’s voice.</p>

@@ -126,8 +126,8 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
  nav .glass:before{content:'';position:absolute;display:none}
  main{display:flex;flex-direction:column-reverse;align-items:center;padding:0 0 clamp(12px,2.8vh,40px)}
  #story{position:relative;inset:auto;width:94%;text-align:center;transform:none;flex:none}
- #scene{position:relative;inset:auto;width:100%;flex:1}
- #space{left:46%;top:48%}#space:not(.home){left:50%}
+ #scene{position:relative;inset:auto;width:100%;flex:1;min-height:0}
+ #space{left:46%;top:min(48%,calc(50% - 20px))}#space:not(.home){left:50%}
  #chapter,.actions,.measure{justify-content:center}
  #chapter{font-size:.79rem;gap:.53em}#chapter i{font-size:1.07rem}
  h1{font-size:var(--size,clamp(3.2rem,7.5dvh,5.2rem));margin:.08em 0 .13em;letter-spacing:-.025em}
@@ -188,7 +188,7 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
  #fact{margin-top:2vh;font-size:clamp(.9rem,3.9vh,1.05rem);line-height:1.24}
  .measure{font-size:.92rem}
  .actions{margin-top:2.6vh}.actions button{font-size:.88rem;height:37px;padding:0 11px}
- #space{left:67%;top:46%}#gesture{top:100%;font-size:.8rem;min-height:29px}
+ #space{left:67%;top:min(46%,calc(50% - 20px))}#gesture{top:100%;font-size:.8rem;min-height:29px}
  .step,.tile{gap:6px;font-size:.79rem}
  footer{padding-bottom:1.5vh}
  dialog{padding:15px 24px;border-radius:20px;--ui:36px}
@@ -275,7 +275,7 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
 @media(max-width:455px){.route i{display:none}#ride{--ui:min(10.65vw,42px)}}
 @media(max-width:371px){nav{gap:4px} #ride{--edge:9px} .route button{padding:0 .58em;font-size:.86rem}}
 @media(max-height:510px) and (orientation:landscape){
- #ride{--ui:36px;--edge:14px;padding-top:10px;padding-bottom:9px}
+ #ride{--ui:36px;--edge:14px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(9px,env(safe-area-inset-bottom))}
  .route button{min-height:31px;font-size:.86rem}
  #flyName{font-size:1.68rem}#flyCaption{font-size:.94rem;min-height:0;margin-top:3px}
  .film{margin-top:4px;max-width:78vw}#rideHint{display:none}
@@ -291,7 +291,12 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
 #revealScale:not([hidden])+#gesture>:is(i:first-child,span:first-of-type,b){display:none}
 #space.paired{visibility:hidden;pointer-events:none}
 #space.paired #haze{visibility:visible}
-#sharedScale{position:absolute;inset:1.3% 2.4% 2.4% 40.8%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
+#sharedScale{position:absolute;inset:1.3% 2.4% 2.4% 40.8%;display:flex;flex-direction:column}
+/* Keep the bitmap's intrinsic size and percentage height out of the caption's layout.
+   Only this flex child can grow. Its absolutely positioned canvas has no sizing vote. */
+.scaleViewport{position:relative;flex:1 1 0px;min-width:0;min-height:0}
+.scaleInfo{flex:none}
+#scaleArt,.together canvas,.magnify canvas{position:absolute;inset:0}
 #scaleArt{display:block;width:100%;height:100%;min-width:0;min-height:0;cursor:grab;touch-action:none;user-select:none}
 #scaleArt:active{cursor:grabbing}
 .scaleInfo{padding-top:clamp(9px,2.5vh,30px);width:100%;text-align:center;text-shadow:0 2px 8px #050f2a}
@@ -313,13 +318,13 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
  #sharedScale{inset:0 2% 0}
  .scaleInfo{padding-top:3px}#scaleWords{font-size:1rem}
  .bottomPrompt{top:100%}
- .scaleActions button,#revealScale{min-height:30px;font-size:.87rem}
+ .scaleActions button,#revealScale{min-height:36px;font-size:.87rem}
 }
 @media(max-height:540px) and (orientation:landscape){
  #sharedScale{inset:0 1% 0 44%}.bottomPrompt{top:100%;gap:4px}
  .scaleInfo{padding-top:4px}.scaleActions{margin-top:0}
  #scaleWords{font-size:clamp(.94rem,2.13vw,1.24rem)}
- .scaleActions button,#revealScale{min-height:30px;font-size:.85rem}
+ .scaleActions button,#revealScale{min-height:36px;font-size:.85rem}
 }
 
 /* Real Sparks player */
@@ -374,4 +379,76 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
  #comparison #scaleNote{font-size:.87rem}
  #comparison #ratio{font-size:1.06rem}
  #detail .extra p{font-size:.91rem;line-height:1.3}
+}
+
+/* Size the remaining space after browser bars and safe areas. */
+#book{container-type:size;container-name:page}
+#sharedScale{min-height:0}
+#pair button span{min-width:0}
+#both{min-height:0}
+@media(max-width:1200px) and (min-width:1101px) and (min-aspect-ratio:11/10){
+ #sharedScale{left:42%}
+}
+@media(max-width:365px){
+ #book footer{padding-inline:1vw}
+ #book .step{min-width:46px}
+ #book .tile>span:last-child{padding-inline:0;letter-spacing:-.02em}
+ #comparison #pair{margin-top:9px}
+}
+@container page (orientation:portrait) and (max-height:585px){
+ header{padding-top:5px}
+ main{padding-bottom:4px}
+ #chapter i{font-size:.88rem}
+ #name{font-size:var(--size,7.3dvh);margin:.04em auto .06em}
+ #book #fact{margin-top:4px;line-height:1.21}
+ #book .actions{margin-top:6px}
+ #book .actions button{height:40px}
+ #book #track{padding-top:6px}
+ #book #track:before{top:calc(6px + var(--thumb)/2)}
+ #book .tile,#book .step{gap:5px}
+ #space{top:calc((100% - 38px)/2)}
+}
+@media(max-height:405px) and (orientation:landscape){
+ #book .actions{gap:6px}
+ #book .actions button{padding:0 8px}
+ #space{top:calc((100% - 39px)/2)}
+ #chapter i{font-size:1rem}
+ dialog[open]:not(#ride){animation-name:shortArrival}
+ #comparison{padding:8px 12px;max-height:97dvh}
+ #comparison #pair{margin:4px auto}
+ #comparison #pair button{padding:3px 7px}
+ #comparison .together{min-height:68px;margin-top:3px}
+ #comparison #scaleNote{line-height:1.16}
+}
+@keyframes shortArrival{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@media(max-height:335px) and (orientation:landscape){
+ #comparison #pair>i{display:none}
+ #comparison #pair{gap:6px}
+ #comparison #pair button{gap:6px}
+}
+@container page (orientation:landscape) and (max-height:311px){
+ header{padding-top:4px}
+ #book footer{padding:0 2vw 0;gap:5px}
+ #book .tile,#book .step{flex-direction:row;gap:6px;min-height:40px}
+ #book #track{max-width:381px;padding:2px 0}
+ #book #track:before,#book .tile:before{display:none}
+ #book .tile>span:last-child{padding:0;white-space:normal;text-align:left}
+ #book #story{width:41%;left:2.4%}
+ #chapter{line-height:1.1}
+ #chapter i{font-size:.86rem}
+ #book #fact{margin-top:3px}
+ #book .actions{margin-top:5px}
+ #book #name{margin:.01em 0 .045em}
+}
+
+/* Narrow landscape windows: keep the story buttons inside the story column.
+   The short-height rules above shrink these buttons by height only, so a
+   568px-wide window taller than 375px let Compare spill into the diagram.
+   Shrink by width too, and let the row wrap rather than escape. */
+@media(orientation:landscape){
+ #book .actions{flex-wrap:wrap}
+}
+@media(orientation:landscape) and (max-width:760px){
+ #book .actions{gap:6px}
+ #book .actions button{font-size:.82rem;padding:0 9px}
 }

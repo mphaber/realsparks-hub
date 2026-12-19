@@ -1,0 +1,368 @@
+const chapters=['Tiny circuits','Inside a chip','Everyday tech','Big computers','Signals & space'];
+const pages=[
+ {
+  "id": "silicon",
+  "name": "Silicon atom",
+  "size": 2.35e-10,
+  "measure": "0.235 nanometers across",
+  "short": "Atom",
+  "chapter": 0,
+  "fact": "This is one of the building blocks of a chip. Its fuzzy blue cloud is where electrons can be.",
+  "extra": "An atom has no hard edge. We use the distance from one silicon atom’s center to its nearest neighbor in a crystal.",
+  "i": 0
+ },
+ {
+  "id": "lattice",
+  "name": "Silicon crystal",
+  "size": 5.43e-10,
+  "measure": "0.543 nanometers across",
+  "short": "Crystal",
+  "chapter": 0,
+  "fact": "See the pattern? In a perfect silicon crystal, each atom inside holds hands with four neighbors.",
+  "extra": "Imagine building a tower with this shape over and over. A chip starts with a thin slice of a huge, orderly crystal.",
+  "i": 1
+ },
+ {
+  "id": "fin",
+  "name": "Transistor fin",
+  "size": 8e-09,
+  "measure": "8 nanometers wide",
+  "short": "Fin",
+  "chapter": 0,
+  "fact": "A tiny switch lives here. A gate wraps over a sliver of silicon and controls the flow of electricity.",
+  "extra": "Imagine a drawbridge for electric charge. A voltage at the gate opens or closes the path. We’re measuring just the thin fin.",
+  "i": 2
+ },
+ {
+  "id": "wire",
+  "name": "Chip wire",
+  "size": 4e-08,
+  "measure": "40 nanometers wide",
+  "short": "Wire",
+  "chapter": 0,
+  "fact": "What looks like a busy city is really a stack of tiny copper roads for electrical signals.",
+  "extra": "Chip makers build wires in layers. Some carry power. Others carry messages between the tiny switches underneath.",
+  "i": 3
+ },
+ {
+  "id": "via",
+  "name": "Copper via",
+  "size": 1e-07,
+  "measure": "100 nanometers across",
+  "short": "Via",
+  "chapter": 0,
+  "fact": "How can a signal get to the next floor? It takes this tiny copper shortcut.",
+  "extra": "This little metal plug joins wires on different layers of a chip. An insulating material keeps neighboring wires apart.",
+  "i": 4
+ },
+ {
+  "id": "sensor",
+  "name": "Camera pixel",
+  "size": 1.2e-06,
+  "measure": "1.2 micrometers across",
+  "short": "Sensor",
+  "chapter": 0,
+  "fact": "When you take a photo, a tiny lens helps this light catcher collect a little piece of the picture.",
+  "extra": "Light arriving at a sensor can free electric charges. The camera counts the charge to work out how bright one spot was.",
+  "i": 5
+ },
+ {
+  "id": "pixel",
+  "name": "Screen pixel",
+  "size": 6e-05,
+  "measure": "60 micrometers across",
+  "short": "Pixel",
+  "chapter": 0,
+  "fact": "Look for red, green and blue. Turn these little lights up and down and you can mix new colors.",
+  "extra": "Red and green light together can look yellow. Light all three colors in the right balance and your eyes see white.",
+  "i": 6
+ },
+ {
+  "id": "bump",
+  "name": "Solder bump",
+  "size": 0.0001,
+  "measure": "100 micrometers across",
+  "short": "Bump",
+  "chapter": 1,
+  "fact": "This shiny metal ball is a tiny bridge between a chip and the layer below it.",
+  "extra": "When the solder gets hot it melts. As it cools, it holds two metal pads together so electricity can cross.",
+  "i": 7
+ },
+ {
+  "id": "resistor",
+  "name": "Resistor",
+  "size": 0.0006,
+  "measure": "0.6 millimeters long",
+  "short": "Resistor",
+  "chapter": 1,
+  "fact": "This tiny part helps keep too much electric current from rushing through a circuit.",
+  "extra": "A resistor can protect a little light from getting too much current. Some electrical energy warms the resistor.",
+  "i": 8
+ },
+ {
+  "id": "grainchip",
+  "name": "Sensor chip",
+  "size": 0.002,
+  "measure": "2 millimeters wide",
+  "short": "Sensor chip",
+  "chapter": 1,
+  "fact": "A chip this small can help a phone notice when you step from a dark room into sunshine.",
+  "extra": "A light sensor measures the brightness around you. The phone can use that reading to adjust the screen.",
+  "i": 9
+ },
+ {
+  "id": "die",
+  "name": "Silicon die",
+  "size": 0.008,
+  "measure": "8 millimeters wide",
+  "short": "Die",
+  "chapter": 1,
+  "fact": "See the tiny neighborhoods? Some do math. Others keep the numbers close by.",
+  "extra": "One little rectangle cut from a wafer is called a die. The colored blocks show where groups of circuits do different jobs.",
+  "i": 10
+ },
+ {
+  "id": "sim",
+  "name": "Nano SIM",
+  "size": 0.0123,
+  "measure": "12.3 millimeters long",
+  "short": "SIM",
+  "chapter": 1,
+  "fact": "The gold pads are doorways to a hidden chip. It helps your phone join the right mobile network.",
+  "extra": "The missing corner helps you put the card in the right way. Some phones use a built-in chip instead of a removable card.",
+  "i": 11
+ },
+ {
+  "id": "processor",
+  "name": "Processor",
+  "size": 0.018,
+  "measure": "18 millimeters wide",
+  "short": "Processor",
+  "chapter": 1,
+  "fact": "This little square runs the instructions for your games, videos and messages.",
+  "extra": "The colorful square is the die. The package around it protects the chip and connects its tiny circuits to the board.",
+  "i": 12
+ },
+ {
+  "id": "watch",
+  "name": "Smartwatch",
+  "size": 0.044,
+  "measure": "44 millimeters tall",
+  "short": "Watch",
+  "chapter": 2,
+  "fact": "A whole computer rides on your wrist. Swing your arm and a tiny motion sensor feels it move.",
+  "extra": "The watch looks for a repeating pattern to guess when you take a step. We measure the case without its strap.",
+  "i": 13
+ },
+ {
+  "id": "board",
+  "name": "Circuit board",
+  "size": 0.08,
+  "measure": "8 centimeters long",
+  "short": "Board",
+  "chapter": 1,
+  "fact": "Can you spot a chip on this little city map? Thin metal paths connect its parts.",
+  "extra": "The board inside a phone holds chips, connectors and tiny parts. More copper paths hide in layers under the surface.",
+  "i": 14
+ },
+ {
+  "id": "cube",
+  "name": "CubeSat",
+  "size": 0.1,
+  "measure": "10 centimeters wide",
+  "short": "CubeSat",
+  "chapter": 4,
+  "fact": "This little box can fly around Earth! Solar cells collect sunlight to power its computer.",
+  "extra": "Some students build these satellites to take pictures or test inventions in space. Larger ones combine several little boxes.",
+  "i": 15
+ },
+ {
+  "id": "phone",
+  "name": "Smartphone",
+  "size": 0.15,
+  "measure": "15 centimeters tall",
+  "short": "Phone",
+  "chapter": 2,
+  "fact": "There’s a whole computer in your hand. Peek inside and see if you can find its tiny brain.",
+  "extra": "Touch the glass and a grid senses your fingertip. The processor works out what you tapped and tells the screen what to draw next.",
+  "i": 16
+ },
+ {
+  "id": "wafer",
+  "name": "Silicon wafer",
+  "size": 0.3,
+  "measure": "30 centimeters across",
+  "short": "Wafer",
+  "chapter": 1,
+  "fact": "How many little squares can you spot? A factory makes lots of chips on one shiny circle.",
+  "extra": "Machines use patterns of light to build circuits in layers. Then a cutter separates the wafer into individual chips.",
+  "i": 17
+ },
+ {
+  "id": "laptop",
+  "name": "Laptop",
+  "size": 0.33,
+  "measure": "33 centimeters wide",
+  "short": "Laptop",
+  "chapter": 2,
+  "fact": "Press a key and a tiny switch changes. Before you blink, a letter appears on the screen.",
+  "extra": "A laptop has a processor, memory, a screen and a battery, just like a phone. It has more room to spread them out.",
+  "i": 18
+ },
+ {
+  "id": "server",
+  "name": "Server",
+  "size": 0.4826,
+  "measure": "48.26 centimeters wide",
+  "short": "Server",
+  "chapter": 3,
+  "fact": "When you ask for a video, a computer like this can send it to you in little pieces.",
+  "extra": "Your device puts the pieces back together. It can start playing the first part while the rest is still on its way.",
+  "i": 19
+ },
+ {
+  "id": "rack",
+  "name": "Server rack",
+  "size": 2,
+  "measure": "2 meters tall",
+  "short": "Rack",
+  "chapter": 3,
+  "fact": "Stack computers like books on a shelf and you get a server rack. See the lights blink?",
+  "extra": "Some lights blink when data moves. Fans pull cool air through the computers and push warm air out the back.",
+  "i": 20
+ },
+ {
+  "id": "super",
+  "name": "Supercomputer",
+  "size": 10,
+  "measure": "10 meters along a row",
+  "short": "Super",
+  "chapter": 3,
+  "fact": "What if thousands of computers worked on one puzzle together? They could help predict a storm.",
+  "extra": "Each part can work on a small patch of the sky. The computers share their answers with neighboring patches again and again.",
+  "i": 21
+ },
+ {
+  "id": "gps",
+  "name": "Galileo satellite",
+  "size": 13,
+  "measure": "13 meters tip to tip",
+  "short": "Galileo",
+  "chapter": 4,
+  "fact": "This satellite sends out the time. Your phone listens to several satellites to find where you are.",
+  "extra": "The signals take a little time to reach you. Your phone compares their arrival times to work out your position.",
+  "i": 22
+ },
+ {
+  "id": "webb",
+  "name": "Webb telescope",
+  "size": 21,
+  "measure": "21 meters long",
+  "short": "Webb",
+  "chapter": 4,
+  "fact": "Count the gold mirrors. Eighteen pieces work together to catch light from distant galaxies.",
+  "extra": "The silvery sunshield unfolds to about the size of a tennis court. It keeps the telescope cold enough to sense faint heat.",
+  "i": 23
+ },
+ {
+  "id": "dish",
+  "name": "Deep space dish",
+  "size": 70,
+  "measure": "70 meters across",
+  "short": "Dish",
+  "chapter": 4,
+  "fact": "This giant ear listens for faint radio messages from spacecraft billions of kilometers away.",
+  "extra": "The curved dish gathers radio waves and brings them together. Computers turn the signal into pictures and measurements.",
+  "i": 24
+ },
+ {
+  "id": "station",
+  "name": "Space station",
+  "size": 109,
+  "measure": "109 meters across",
+  "short": "Station",
+  "chapter": 4,
+  "fact": "Imagine living in a lab as wide as a football field is long, with Earth rushing past below you.",
+  "extra": "The solar panels stretch out like wings. They make electricity for the computers, lights and machines that help astronauts breathe.",
+  "i": 25
+ },
+ {
+  "id": "center",
+  "name": "Data center",
+  "size": 250,
+  "measure": "250 meters long",
+  "short": "Data center",
+  "chapter": 3,
+  "fact": "The cloud has a home on the ground. Inside this building, rows of computers store and send data.",
+  "extra": "The computers make heat while they work. Pipes and fans carry it away so the machines can keep running.",
+  "i": 26
+ },
+ {
+  "id": "fast",
+  "name": "FAST telescope",
+  "size": 500,
+  "measure": "500 meters across",
+  "short": "FAST",
+  "chapter": 4,
+  "fact": "This giant bowl fills a valley in China. It can pick up radio pulses from spinning stars.",
+  "extra": "Thousands of panels form the dish. Cables move parts of its surface to help focus radio waves from different directions.",
+  "i": 27
+ },
+ {
+  "id": "campus",
+  "name": "Data campus",
+  "size": 1200,
+  "measure": "1.2 kilometers across",
+  "short": "Campus",
+  "chapter": 3,
+  "fact": "One building isn’t always enough. A big group of data centers can fill a whole neighborhood.",
+  "extra": "Fast connections link the buildings. Backup power helps keep the computers running if the electricity supply stops.",
+  "i": 28
+ },
+ {
+  "id": "array",
+  "name": "Very Large Array",
+  "size": 36000,
+  "measure": "36 kilometers across",
+  "short": "Array",
+  "chapter": 4,
+  "fact": "These dishes form a giant letter Y. Computers combine what all twenty-seven hear from space.",
+  "extra": "The dishes can move along tracks in New Mexico. Spread them far apart and together they can pick out finer details in the sky.",
+  "i": 29
+ },
+ {
+  "id": "cable",
+  "name": "Ocean cable",
+  "size": 9000000.0,
+  "measure": "9,000 kilometers long",
+  "short": "Cable",
+  "chapter": 4,
+  "fact": "A message can cross the Pacific Ocean as flashes of light inside a cable on the seabed.",
+  "extra": "This cable is called FASTER. Glass fibers carry the light between Japan and the United States. Devices along the way boost the signal.",
+  "i": 30
+ },
+ {
+  "id": "lunar",
+  "name": "Moon link",
+  "size": 384400000,
+  "measure": "384,400 kilometers",
+  "short": "Moon link",
+  "chapter": 4,
+  "fact": "Imagine sending a photo with a flashlight. A spacecraft near the Moon has sent data to Earth by laser.",
+  "extra": "Light takes about one and a quarter seconds to travel from Earth to the Moon. We’re measuring the average distance between their centers.",
+  "i": 31
+ },
+ {
+  "id": "voyager",
+  "name": "Voyager 1 signal",
+  "size": 25900000000000.0,
+  "measure": "25.9 billion kilometers",
+  "short": "Voyager",
+  "chapter": 4,
+  "fact": "Send a hello today. At this distance, your radio signal would reach Voyager tomorrow!",
+  "extra": "In November 2026, Voyager reached one light-day from Earth. A reply sent right away would take another whole day to come back.",
+  "i": 32
+ }
+];
+window.pages=pages;
+const Worlds={has:()=>true,init:()=>Promise.resolve(),ready:()=>true};
