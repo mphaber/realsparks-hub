@@ -14,12 +14,20 @@
   gtag('config', 'G-4EZLX43MP8');
 </script>
 <title>Creature Park | Real Sparks Games</title>
-<meta name="description" content="Answer questions, earn coins and meet the next creature in your park.">
+<meta name="description" content="Answer questions about animals, space and more. Spend the coins you earn on a creature for your park.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://games.realsparks.net/creature-park/">
 <meta property="og:title" content="Creature Park | Real Sparks Games">
-<meta property="og:description" content="Answer questions, earn coins and meet the next creature in your park.">
+<meta property="og:description" content="Answer questions about animals, space and more. Spend the coins you earn on a creature for your park.">
 <meta property="og:image" content="https://games.realsparks.net/creature-park/card.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Creatures playing in the park in Creature Park">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creature Park | Real Sparks Games">
+<meta name="twitter:description" content="Answer questions about animals, space and more. Spend the coins you earn on a creature for your park.">
+<meta name="twitter:image" content="https://games.realsparks.net/creature-park/card.jpg">
+<meta name="twitter:image:alt" content="Creatures playing in the park in Creature Park">
 <link rel="canonical" href="https://games.realsparks.net/creature-park/">
 <link rel="stylesheet" href="../rs-header.css">
 <style>
@@ -73,7 +81,9 @@
   .stores .lbl{font-size:.82rem;color:#5a6a7a;font-weight:600}
   .store{display:inline-flex;align-items:center;border:1px solid #E0DCD2;border-radius:9px;padding:5px 9px;background:#fff;line-height:0}
   .store:hover{border-color:#C9C2B4}
-  .store svg{height:18px;width:auto;display:block}</style>
+  .store svg{height:18px;width:auto;display:block}  .rs-follow{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:4px}
+  .rs-follow a{display:inline-block;padding:7px 2px}
+</style>
 </head>
 <body>
 <header class="rs-head"><div class="rs-head-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img src="../Real-Sparks-for-Dark-Pages.svg" alt="Real Sparks"></a><nav aria-label="Real Sparks"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://realsparks.net/books.html">Books</a><a href="https://games.realsparks.net/" class="rs-cur" aria-current="page">Games</a><a class="rs-cta" href="https://realsparks.net/contact.html">Start a project</a></nav></div></header>
@@ -83,11 +93,11 @@
     <div>
       
       <h1 class="rs-h1">Creature Park</h1>
-      <p class="label">Learning game · For kids</p>
+      <p class="label">Quiz game · For kids</p>
       <p class="invite">Answer questions, earn coins and meet the next creature in your park.</p>
       <a class="lp-play" href="https://games.realsparks.net/creature-park/play/">Play Creature Park</a>
     </div>
-    <div class="hero-img"><img src="card.jpg" alt="Creatures playing in the park in Creature Park"></div>
+    <div class="hero-img"><img src="../covers/2026-12-19/creature-park.webp" alt="Creature Park lettering in a sunny park with a pink sprout creature, a gray rock creature and a gold coin." width="1000" height="500"></div>
   </div>
   <section class="block">
     <h2>How to play</h2>
@@ -98,6 +108,7 @@
 
 <section class="block" style="max-width:1160px"><h2>Media</h2><div class="video-wrap"><video controls preload="metadata" poster="shot-1.jpg" src="trailer.mp4"></video></div><div class="shots"><img src="shot-1.jpg" alt="Choosing a player in Creature Park" loading="lazy"><img src="shot-2.jpg" alt="Answering a question in Creature Park" loading="lazy"><img src="shot-3.jpg" alt="Creatures in the park in Creature Park" loading="lazy"></div></section>
 
+  <section class="block"><h2>Share</h2><p><button type="button" id="copy-link" class="lp-play" style="border:0;cursor:pointer;font:inherit">Copy link</button> <span id="copy-note" role="status"></span></p></section>
   <section class="block related">
     <h2>Try next: <a href="../popeka/index.html">Popeka!</a></h2>
     <p>Gentle popping next: match a group of bubbles, clear the board, and see what falls into place. No timers.</p>
@@ -105,9 +116,25 @@
 </div>
 <footer>
   Real Sparks / Games by Matthew Haber / &copy; 2026 Real Sparks. All rights reserved.<br>
-  <a href="https://realsparks.net/about.html">About Real Sparks</a> &middot; <a href="https://games.realsparks.net/sitemap.html">Sitemap</a><br>
-  <a href="https://realsparks.itch.io" target="_blank" rel="noopener">itch.io</a> &middot; <a href="https://www.youtube.com/@Realsparksgames" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://www.linkedin.com/company/realsparks/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://bsky.app/profile/realsparksgames.bsky.social" target="_blank" rel="noopener">Bluesky</a> &middot; <a href="https://www.reddit.com/user/realsparksgames/" target="_blank" rel="noopener">Reddit</a> &middot; <a href="https://www.facebook.com/realsparksgames/" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://realsparks.net/about.html">About Real Sparks</a> &middot; <a href="https://games.realsparks.net/sitemap.html">Sitemap</a>
+  <nav class="rs-follow" aria-label="Real Sparks elsewhere"><a href="https://realsparks.itch.io" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on itch.io">itch.io</a><a href="https://www.youtube.com/@Realsparksgames" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on YouTube">YouTube</a><a href="https://www.linkedin.com/company/realsparks/" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on LinkedIn">LinkedIn</a><a href="https://bsky.app/profile/realsparksgames.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on Bluesky">Bluesky</a><a href="https://www.reddit.com/user/realsparksgames/" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on Reddit">Reddit</a><a href="https://www.facebook.com/realsparksgames/" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on Facebook">Facebook</a></nav>
 </footer>
 
+<script>
+document.getElementById('copy-link').addEventListener('click', function(){
+  var url = 'https://games.realsparks.net/creature-park/';
+  var note = document.getElementById('copy-note');
+  function fallback(){
+    note.textContent = '';
+    var i = document.createElement('input');
+    i.type = 'text'; i.readOnly = true; i.value = url; i.setAttribute('aria-label','Page link');
+    i.style.cssText = 'font:inherit;width:min(100%,340px);padding:8px 10px;border:1px solid #D9D2C0;border-radius:8px';
+    note.appendChild(i); i.focus(); i.select();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function(){ note.textContent = 'Link copied.'; }, fallback);
+  } else { fallback(); }
+});
+</script>
 </body>
 </html>
