@@ -190,3 +190,28 @@ body:not(.at-title) #opening,.at-title :is(header,main,#particles,.scenery){disp
  .game-credit{padding-top:6px;line-height:1.3}
  .launch{top:min(73%,calc(100% - 104px - env(safe-area-inset-bottom)))}
 }
+/* Path back to the hub. Quiet pill, same glass as Collection and sound,
+   which share the top-right corner so this never sits on the duel. */
+.all-games{
+ position:absolute;z-index:2;top:max(env(safe-area-inset-top),clamp(12px,3.6svh,42px));left:max(env(safe-area-inset-left),clamp(12px,2.7vw,52px));
+ display:inline-flex;align-items:center;height:44px;padding:0 15px;border-radius:24px;white-space:nowrap;
+ color:#fff0cd;border:1px solid #ffd9988c;background:#0c102ac9;
+ font:700 .86rem Inter,Arial,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent
+}
+.all-games:hover{border-color:#fff2c3;background:#202344}
+.all-games:focus-visible{outline:3px solid #ffe698;outline-offset:4px}
+@media(max-aspect-ratio:9/10){
+ /* Lift the whole top row clear of the crown. */
+ .all-games,.opening-sound{top:max(env(safe-area-inset-top),12px)}
+ .all-games{left:max(env(safe-area-inset-left),12px);height:40px;padding:0 12px;font-size:.8rem}
+ .opening-sound{right:max(env(safe-area-inset-right),12px);width:40px;height:40px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .all-games,.opening-sound{top:max(env(safe-area-inset-top),9px)}
+ .all-games{left:max(env(safe-area-inset-left),10px);height:38px;padding:0 11px;font-size:.78rem}
+ .opening-sound{right:max(env(safe-area-inset-right),10px);width:38px;height:38px}
+}
+@media(max-height:660px) and (orientation:portrait){
+ .all-games{top:max(env(safe-area-inset-top),9px);left:9px;height:38px;padding:0 11px;font-size:.78rem}
+ .opening-sound{top:max(env(safe-area-inset-top),9px);right:9px;width:38px;height:38px}
+}
