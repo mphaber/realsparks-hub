@@ -144,6 +144,8 @@ button:active{transform:scale(.97);}
 .buildmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
 .buildmenu button.inspected{outline:2px solid var(--gold);outline-offset:-2px;}
 .buildmenu button.cantafford{opacity:.45;}
+.hubback{display:inline-block;margin:0 0 8px;padding:6px 2px;color:var(--dim);font-size:14px;text-decoration:none;}
+.hubback:hover{color:#3fe0c5;}
 .hidden{display:none !important;}
 .overlay{position:fixed;inset:0;background:rgba(4,8,20,.78);display:flex;align-items:center;justify-content:center;
   padding:18px;z-index:40;overflow-y:auto;}
@@ -191,6 +193,7 @@ button:active{transform:scale(.97);}
 
 <!-- TITLE SCREEN -->
 <div id="screen-title" class="wrap">
+  <a class="hubback" href="https://games.realsparks.net/">&larr; All Real Sparks games</a>
   <div class="hero">
     <div class="glyph" id="hero-icon"></div>
     <h1 class="title">XENO<span>FRONT</span></h1>
@@ -229,6 +232,7 @@ button:active{transform:scale(.97);}
 
 <!-- MAP SELECT -->
 <div id="screen-maps" class="wrap hidden">
+  <a class="hubback" href="https://games.realsparks.net/">&larr; All Real Sparks games</a>
   <div class="row">
     <button id="btn-maps-back" style="flex:0 0 auto;">&#8592; Back</button>
     <div style="align-self:center;font-size:20px;font-weight:700;">Campaign</div>
