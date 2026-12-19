@@ -415,7 +415,7 @@
     <!-- SETUP -->
     <section class="screen on" id="screen-setup">
       <div class="scrollcol" id="setupScroll">
-        <p class="hint" style="margin-bottom:2px">Build words from the source letters. If anyone else has your word, it is a twin, and twins cancel each other out. Only unique words score, and long words pay extra.</p>
+        <p class="hint" style="margin-bottom:2px">Build words from the source letters. If anyone else has your word, it is a twin, and twins cancel each other out. Only unique words score, and long words pay extra: an 8-letter word is worth 34.</p>
         <div class="exstrip" aria-hidden="true">
           <span><span class="xw struck">ONE</span> <span class="xw struck">ONE</span> <span class="xtag">Twin!</span></span>
           <span class="xnote">both cancel</span>
@@ -606,9 +606,12 @@
 "use strict";
 
 /* ============ Twinnow ============
-   Scoring curve (tunable, house proposal, locked direction: steep bonus past 5):
-   score(len) = len + max(0, (len-4)*(len-3)/2)
-   3=3, 4=4, 5=6, 6=9, 7=13, 8=18, 9=24, 10=31
+   Length scoring, steepened Dec 19, 2026 (Matthew: longer words score
+   more; short-word volume was beating elegant long lists). 3 and 4
+   unchanged, so the ONE/TONE examples stay true:
+   3=3, 4=4, 5=8, 6=14, 7=22, 8=34, 9=50, 10=70, 11=94, 12=122, 13=154
+   Beyond 13 the step to the next letter keeps growing by 4 (32 into
+   13, 36 into 14, 40 into 15...). Same table as the Reddit daily.
    Visual pass v2: presentation only. Rules, scoring, wordlists, settings and
    the save key/format are unchanged from v1.
 */
@@ -623,7 +626,14 @@ var SOURCES = [
   "HAUNTED HOUSE","SECRET GARDEN","MIDNIGHT SNACK","TREASURE HUNT","ELECTRIC GUITAR",
   "CAMPFIRE STORIES","MYSTERY TRAIN","BREAKFAST CLUB","PINEAPPLE","KALEIDOSCOPE"
 ];
-function scoreFor(len){ return len + Math.max(0, ((len-4)*(len-3))/2); }
+var SCORE_TABLE = {3:3, 4:4, 5:8, 6:14, 7:22, 8:34, 9:50, 10:70, 11:94, 12:122, 13:154};
+function scoreFor(len){
+  if (len <= 4) return len;
+  if (SCORE_TABLE[len]) return SCORE_TABLE[len];
+  var score = SCORE_TABLE[13], step = 32;
+  for (var n = 14; n <= len; n++){ step += 4; score += step; }
+  return score;
+}
 
 /* ---------- palette / player colors ---------- */
 var TILE_COLORS = ["#ff5d5d","#f5a623","#12b5a5","#7c5cff","#3e9be9","#ff8fab","#5cb531","#ff7847"];
@@ -1128,7 +1138,7 @@ function openPick(){
   $("wordsTitle").textContent = "Secret pick: star one word";
   var box = $("wordsList"); box.innerHTML = "";
   var note = document.createElement("div"); note.className = "wempty";
-  note.textContent = "Pick one of your words. If it scores as uniquely yours, it earns +5. If it twins or is not a word, no bonus. Nobody else sees your pick.";
+  note.textContent = "Pick one of your words. If it scores as uniquely yours, it earns +10. If it twins or is not a word, no bonus. Nobody else sees your pick.";
   box.appendChild(note);
   if (!M.cur.length){
     var e = document.createElement("div"); e.className = "wempty"; e.textContent = "Add some words first."; e.style.marginTop = "8px";
@@ -1244,7 +1254,7 @@ function computeReveal(){
       results[i].entries.forEach(function(e){ if (e.w === pick) entry = e; });
       if (!entry) return;
       entry.pick = true;
-      if (entry.status === "ok"){ entry.bonus = 5; results[i].roundScore += 5; p.total += 5; }
+      if (entry.status === "ok"){ entry.bonus = 10; results[i].roundScore += 10; p.total += 10; }
     });
   }
   // Record the round's raw lists so each player can view their complete
@@ -1417,7 +1427,7 @@ function renderReveal(instant){
       if (e.status === "ok"){
         var pts = document.createElement("span"); pts.className = "pts"; pts.textContent = "+" + e.pts;
         row.appendChild(pts);
-        if (e.pick && e.bonus){ var bt = document.createElement("span"); bt.className = "btag"; bt.textContent = "Secret pick +5"; row.appendChild(bt); }
+        if (e.pick && e.bonus){ var bt = document.createElement("span"); bt.className = "btag"; bt.textContent = "Secret pick +10"; row.appendChild(bt); }
         if (bestOk && e === bestOk){ row.classList.add("best"); var gt = document.createElement("span"); gt.className = "btag gold"; gt.textContent = "Best find"; row.appendChild(gt); }
         row.title = disp(e.w) + ": " + e.w.length + " letters, " + e.pts + " points";
         map.ok.push(row);
@@ -1466,10 +1476,10 @@ function renderReveal(instant){
         if (!e.pick) return;
         var txt = M.players[i].name + "'s secret pick " + disp(e.w);
         if (e.bonus){
-          txt += " landed, +5";
+          txt += " landed, +10";
           if (M.players.length === 2){
             var other = M.results[1 - i].roundScore;
-            if (res.roundScore - 5 < other && other <= res.roundScore) txt += ", and it changed the winner";
+            if (res.roundScore - e.bonus < other && other <= res.roundScore) txt += ", and it changed the winner";
           }
           txt += ".";
         } else txt += " missed.";
