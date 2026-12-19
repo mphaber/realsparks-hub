@@ -1,19 +1,18 @@
 # Real Sparks Games
 
-> Real Sparks makes small, calm games. Fun, simple, low pressure. Just games that respect your evening. Every game is free and plays in a web browser: no downloads, no accounts, no ads.
+> Real Sparks makes small, low pressure browser games by Matthew Haber. Fun, simple games that respect your evening. Every game is free and plays in a web browser; on games.realsparks.net there are no downloads, no accounts and no ads.
 
 ## Games
 
-- [Popeka!](https://games.realsparks.net/popeka/): Pop matching bubbles at your own pace. Explore 60 levels in five worlds, meet 15 friends, try Daily Pop or relax with endless Unwind. Play free: https://mphaber.github.io/popeka/ Also on itch.io: https://realsparks.itch.io/popeka The GamePix edition is still the original version for now.
-- [Thrink](https://games.realsparks.net/thrink/): A quick, brain-teasing tile puzzle for grown-ups: place tiles, link matching groups of three, and chase chain reactions. Play free: https://games.realsparks.net/thrink/play/ Also on itch.io: https://realsparks.itch.io/thrink
+- [Scattercrown](https://games.realsparks.net/scattercrown/): Mancala with boss battles, a cosmic twist on Mancala. Scatter crystals, land in your base for another turn, capture the crystals opposite an empty pit, collect relics between battles, and battle your way to a second crown. Play: https://games.realsparks.net/scattercrown/play/ Also on itch.io: https://realsparks.itch.io/scattercrown and GamePix: https://www.gamepix.com/play/scattercrown
 - [Scribble Siege](https://games.realsparks.net/scribble-siege/): A notebook-paper flick game with three solo campaigns. Flick a ship to move and again to fire, beat Space to unlock Knights and Tanks, then finish all three to take on Final Bell, a three-boss challenge with one retry. Classic lets you play any world immediately against the computer or a friend on the same screen. No online multiplayer. Play: https://games.realsparks.net/scribble-siege/play/ Also on itch.io: https://realsparks.itch.io/scribble-siege and GamePix: https://www.gamepix.com/play/scribble-siege
-- [Twinnow](https://games.realsparks.net/twinnow/): The word game where duplicates die. Build words from a source word's letters against the clock: any word another player also found cancels, only unique words score, and long words pay extra. Play with 2 to 4 players passing one device, or go solo against the computer. Play free: https://games.realsparks.net/twinnow/play/ Play Twinnow Daily on Reddit: https://www.reddit.com/r/Twinnow/
-- [Breadcrumb](https://games.realsparks.net/breadcrumb/): A calm daily link game: start from one article, follow the breadcrumb trail of links to reach the target in as few hops as you can. No timer, ever. Play free: https://games.realsparks.net/breadcrumb/play/
-- [Xenofront](https://games.realsparks.net/xenofront/): A turn-based strategy game of hex warfare: command miniature armies, capture territory, and outsmart the enemy across alien worlds. Play free: https://games.realsparks.net/xenofront/play/
-- [Creature Park](https://games.realsparks.net/creature-park/): A learning adventure game for kids: answer questions, earn coins, and collect one-of-a-kind creatures in your own park. Play free: https://games.realsparks.net/creature-park/play/
+- [Popeka!](https://games.realsparks.net/popeka/): Pop matching bubbles at your own pace. Explore 60 levels in five worlds, meet 15 friends, try Daily Pop or relax with endless Unwind. Play free: https://mphaber.github.io/popeka/ Also on itch.io: https://realsparks.itch.io/popeka The GamePix edition is still the original version for now.
+- [Breadcrumb](https://games.realsparks.net/breadcrumb/): A daily Wikipedia link puzzle: start from one Wikipedia article, follow the breadcrumb trail of links to reach the target in as few hops as you can. No timer, ever. Play free: https://games.realsparks.net/breadcrumb/play/
+- [Twinnow](https://games.realsparks.net/twinnow/): The word game where duplicates die. Build words from a source word's letters against the clock: any word another player also found cancels, only unique words score, and long words pay extra. Play with 2 to 4 players passing one device, or go solo against the computer. Play free: https://games.realsparks.net/twinnow/play/ Play Twinnow Daily on Reddit: https://www.reddit.com/r/Twinnow/ Twinnow Daily is one word a day on Reddit, where longer words score steeply more and duplicates cancel.
 - [Starlit Pasture](https://games.realsparks.net/starlit-pasture/): A little star-herding game: tap to send a ripple through the night sky and nudge scattered stars home into their rings, restoring all 88 constellations, each with its ghostly figure and story. The skies are gathered into six chapters, one sky is featured each night, and every restored figure can be sailed again in the Deep Sky, where the rest of its story waits. Play: https://games.realsparks.net/starlit-pasture/play/
-
-- [Scattercrown](https://games.realsparks.net/scattercrown/): A cosmic twist on Mancala. Scatter crystals, land in your base for another turn, capture the crystals opposite an empty pit, collect relics between battles, and battle your way to a second crown. Play: https://games.realsparks.net/scattercrown/play/ Also on itch.io: https://realsparks.itch.io/scattercrown
+- [Thrink](https://games.realsparks.net/thrink/): A quick, brain-teasing tile puzzle for grown-ups: place tiles, link matching groups of three, and chase chain reactions. Play free: https://games.realsparks.net/thrink/play/ Also on itch.io: https://realsparks.itch.io/thrink
+- [Xenofront](https://games.realsparks.net/xenofront/): A turn-based strategy game of hex warfare: command miniature armies, capture territory, and outsmart the enemy across alien worlds. Ten small maps, quick turns, no luck. Play free: https://games.realsparks.net/xenofront/play/
+- [Creature Park](https://games.realsparks.net/creature-park/): A learning adventure game for kids: answer questions, earn coins, and collect one-of-a-kind creatures in your own park. Play free: https://games.realsparks.net/creature-park/play/
 
 ## Picture books
 
@@ -26,6 +25,7 @@ The Wonderzoom picture books have their own section at https://realsparks.net/bo
 
 ## More
 
+- [Games catalog (JSON)](https://games.realsparks.net/games-catalog.json)
 - [About Real Sparks](https://realsparks.net/about.html)
 - [Real Sparks on itch.io](https://realsparks.itch.io)
 - [Real Sparks on YouTube](https://www.youtube.com/@Realsparksgames)
@@ -33,7 +33,7 @@ The Wonderzoom picture books have their own section at https://realsparks.net/bo
 
 ## Matthew Haber
 
-Matthew Haber is the owner of Real Sparks, an independent studio based in Norwell, Massachusetts. He has worked in website design and marketing for 30 years, and he designs and develops the small, calm browser games published by Real Sparks.
+Matthew Haber is the owner of Real Sparks, an independent studio based in Norwell, Massachusetts. He has worked in website design and marketing since 1999, and he designs and develops the small, low pressure browser games published by Real Sparks.
 
 Games by Matthew Haber:
 
