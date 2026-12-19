@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060e23">
+<title>Dot to Everywhere · Size | An interactive picture book of size | Real Sparks</title>
+<meta name="description" content="Line up moons across Earth, shrink to the size of an atom and fly to the edge of the observable universe in a narrated picture book for curious families.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dot to Everywhere · Size · How many Moons fit across Earth?">
+<meta property="og:description" content="Take a ride into space or shrink to the size of a red blood cell. Pick two pictures and see how their sizes compare.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://games.realsparks.net/books/dot-to-everywhere/size/about/">
+<meta property="og:url" content="https://games.realsparks.net/books/dot-to-everywhere/size/">
+<meta property="og:image" content="https://games.realsparks.net/books/dot-to-everywhere/size/about/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dot flies between Earth and the Moon, trailing a teal scarf.">
+<meta name="twitter:image" content="https://games.realsparks.net/books/dot-to-everywhere/size/about/media/og.jpg">
+<link rel="icon" href="../dot.svg">
+<link rel="preload" as="font" type="font/woff" href="/wonderzoom/play/fonts/fredoka.woff" crossorigin>
+<link rel="preload" as="image" href="/wonderzoom/play/art/earth_daymap.jpg">
+<link rel="preload" as="image" href="/wonderzoom/play/art/sky.jpg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="predict.css">
+<link rel="stylesheet" href="../traveler.css"><link rel="stylesheet" href="../reader.css">
+</head>
+<body data-volume="size">
+<div id="book">
+  <div id="sky"></div><canvas id="stars" aria-hidden="true"></canvas>
+  <header>
+    <div class="mast">
+    <a class="toShelf" href="../" title="All three books" aria-label="Dot to Everywhere bookshelf">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M5 9l4 .5m6 0 4-.5"/></svg>
+    <strong>Dot <em>to</em> Everywhere</strong></a>
+    <button id="home" title="Back to Earth" aria-label="Back to Earth">Size</button><a id="rsReturn" href="https://realsparks.net/books.html" aria-label="Back to all books on Real Sparks"><span aria-hidden="true">←</span><span><span class="rsAll">All </span>Books</span></a></div>
+    <nav aria-label="Picture book tools">
+      <button class="gold" id="launch" aria-label="Zoom ride" title="Zoom ride"><i data-icon="rocket"></i><span>Zoom ride</span></button>
+      <button class="glass" id="browse" title="Explore all objects"><i data-icon="grid"></i><span>Explore all</span></button>
+      <button class="glass" id="tour"><i data-icon="play"></i><span>Play tour</span></button>
+      <button class="glass circle fxToggle" id="fxToggle" aria-label="Sound effects"><i data-icon="music"></i></button>
+      <button class="glass circle" id="full" title="Full screen" aria-label="Full screen"><i data-icon="expand"></i></button>
+      <button class="glass circle" id="help" title="How to explore" aria-label="How to explore"><i data-icon="help"></i></button>
+    </nav>
+  </header>
+  <main>
+    <section id="story">
+      <div id="copy" aria-live="polite" aria-atomic="true">
+        <button id="resumeBook" hidden><i data-icon="play"></i><span>Continue</span></button>
+        <div id="chapter"><i data-icon="planet"></i><span>The solar system</span></div>
+        <h1 id="name">Earth</h1>
+        <div class="measure"><i data-icon="ruler"></i><span id="measure">12,756 km across</span></div>
+        <p id="fact">Our blue planet is almost four times as wide as the Moon. Can you spot the oceans?</p>
+      </div>
+      <div class="actions">
+        <button class="gold" id="listen"><i data-icon="sound"></i><span>Read to me</span></button>
+        <button class="glass" id="compare"><i data-icon="compare"></i>Compare</button>
+      </div>
+    </section>
+    <section id="scene" aria-label="Interactive illustration">
+      <div id="space">
+        <svg id="path" viewBox="-100 -100 200 200" aria-hidden="true"><ellipse cx="0" cy="0" rx="150" ry="61" transform="rotate(-23)" fill="none" stroke="currentColor" stroke-width=".55" stroke-dasharray="2 2.35"/></svg>
+        <div id="haze"></div>
+        <canvas id="model" tabindex="0" role="button" aria-label="Look closer at Earth"></canvas>
+        <button id="moon" aria-label="Visit the Moon"><canvas width="320" height="320"></canvas><span>Moon</span></button>
+        <div class="bottomPrompt">
+          <button id="revealScale" hidden><i data-icon="ruler"></i><span>See both</span></button>
+          <button id="gesture" title="Take a closer look"><i data-icon="spin"></i><span>Drag to spin</span><b></b><i data-icon="zoom"></i><span>Look closer</span></button>
+        </div>
+      </div>
+      <div id="sharedScale" hidden>
+        <div class="scaleViewport"><canvas id="scaleArt" tabindex="0" role="button" aria-describedby="scaleWords"></canvas></div>
+        <div class="scaleInfo">
+          <p id="scaleWords" aria-live="polite" aria-atomic="true"></p>
+          <div class="scaleActions">
+            <button id="scaleAgain" aria-label="Replay page turn" title="Replay page turn"><i data-icon="repeat"></i><span>Replay</span></button>
+            <input id="turnSeek" type="range" min="0" max="100" step=".25" value="0" aria-label="Rewind or advance this page turn" title="Drag Dot to rewind or move ahead">
+            <button id="focusOne"><i data-icon="zoom"></i><span>Just this one</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <button class="step" id="smaller" aria-label="Go smaller"><i data-icon="minus"></i>Smaller</button>
+    <div id="track"><div id="rail"></div></div>
+    <button class="step" id="bigger" aria-label="Go bigger"><i data-icon="plus"></i>Bigger</button>
+  </footer>
+  <div id="rsCredit">Dot to Everywhere · Size / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</div>
+  <div id="status" role="status"></div>
+</div>
+<dialog id="ride" aria-label="Zoom ride">
+  <div id="flightsky"></div><canvas id="flightArt" role="img" aria-label="Zoom through the universe"></canvas>
+  <div class="flight-head">
+    <div class="flight-brand"><i data-icon="rocket"></i>Zoom ride</div>
+    <div class="route" role="group" aria-label="Choose a journey">
+      <button id="farRoute" aria-pressed="true"><i data-icon="planet"></i>Into space</button>
+      <button id="nearRoute" aria-pressed="false"><i data-icon="atom"></i>Go tiny</button>
+    </div>
+    <div class="flight-sound">
+      <button class="circle glass fxToggle" id="rideEffects" aria-label="Sound effects"><i data-icon="music"></i></button>
+      <button class="circle glass" id="rideVoice" aria-label="Narration"><i data-icon="sound"></i></button>
+      <button class="circle glass close" id="exitRide" aria-label="Close ride" title="Back to the book"><i data-icon="close"></i></button>
+    </div>
+  </div>
+  <div id="flightStage" aria-hidden="true"></div>
+  <div class="flight-info">
+    <div id="flyCopy" aria-live="polite" aria-atomic="true">
+      <h2 id="flyName"></h2>
+      <p id="flyCaption"></p>
+    </div>
+    <div class="film">
+      <button class="circle gold" id="ridePlay" aria-label="Pause"><i data-icon="pause"></i></button>
+      <div id="timeline">
+        <div id="scrubline"><span></span></div>
+        <div id="stops"></div>
+        <input type="range" id="scrub" step=".001" min="0" max="7" value="0" aria-label="Zoom between objects">
+      </div>
+      <button class="circle glass" id="replay" title="Start again" aria-label="Replay ride"><i data-icon="repeat"></i></button>
+    </div>
+    <div id="rideHint">Drag the light to control the zoom</div>
+  </div>
+</dialog>
+<dialog id="explore" aria-labelledby="exploreTitle">
+  <div class="dialogTop"><h2 id="exploreTitle">Explore all</h2><button class="circle glass close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="filters" id="filters"></div><div id="collection"></div>
+</dialog>
+<dialog id="detail" aria-labelledby="zoomName">
+  <div class="dialogTop"><h2 id="zoomName"></h2><button class="circle glass close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="magnify"><canvas id="closeup"></canvas></div>
+  <div class="zoomControls"><button class="glass circle" id="less" aria-label="Zoom out"><i data-icon="minus"></i></button><input type="range" id="zoom" aria-label="Magnification" min="1" max="4" step=".05" value="1"><button class="glass circle" id="more" aria-label="Zoom in"><i data-icon="plus"></i></button></div>
+  <div class="extra"><p id="detailFact"></p><button class="gold circle" id="detailListen" aria-label="Read the fact to me"><i data-icon="sound"></i></button></div>
+</dialog>
+<dialog id="comparison" aria-labelledby="compTitle">
+  <div class="dialogTop"><h2 id="compTitle">Compare sizes</h2><button class="circle glass close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="pair"><button id="pickA"></button><i data-icon="compare"></i><button id="pickB"></button></div>
+  <div class="together"><canvas id="both" role="img"></canvas></div>
+  <div id="ratio" aria-live="polite"></div>
+  <p id="scaleNote"></p>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="dialogTop"><h2 id="guideTitle">How to explore</h2><button class="circle glass close" aria-label="Close"><i data-icon="close"></i></button></div>
+<div class="notes"><p>Tap Dot for a question. Choose <strong>Hear it</strong> to listen. <strong>Follow Dot</strong> takes you to a new stop. Tap Dot again to return to the fact. Dot rides the slider on each comparison. Use the book icon to switch books.</p>
+  <div id="returnLinks"><a href="../">Bookshelf</a><a href="../tech/">Tech</a><a href="../life/">Life</a><a href="about/">About this book</a><a href="https://realsparks.net/books.html">All Books</a></div>
+  <p>Your browser bookmarks your last page or open ride on this device. Choose <strong>Continue</strong> when you return. Private browsing or clearing site data may erase the bookmark.</p>
+  <h3>Take a Zoom ride</h3>
+  <p>Choose <strong>Into space</strong> or <strong>Go tiny</strong>. Drag Dot to go as fast or as slowly as you want. The music note controls sound effects. The speaker controls the ride’s voice.</p>
+  <p>Between stops, the two objects share a scale. Pause there to count the little pictures, or drag Dot back to watch again. A dotted circle marks something too tiny to see. The moving stars and sounds are imagined.</p>
+  <h3>Pick a place to start</h3>
+  <p>Tap a picture below or choose <strong>Explore all</strong>. Try starting with a ladybug, Earth or the Sun.</p>
+  <h3>Travel through size</h3>
+  <p>Use <strong>Smaller</strong> and <strong>Bigger</strong>, swipe along the pictures, scroll on the scene or press the left and right keys. <strong>Play tour</strong> reads each page from here toward bigger things. It wraps at the end and stops after one trip.</p>
+  <h3>How many fit?</h3>
+  <p>Turn a page and the last two objects stay together. Watch copies of the smaller one line up under the larger one. A partial picture shows how much of the last copy fits. When two sizes are close, the gold outline brings the smaller one over for a match.</p>
+  <p>For big jumps, each mark stands for a whole group. A dotted circle points to a speck, and a magnifying glass shows it up close. Tap <strong>Replay</strong> to watch again. On Earth, try <strong>Just Earth</strong> to fill the screen with one planet. Tap <strong>See both</strong> to bring the pair back.</p>
+  <h3>Get closer</h3>
+  <p>Drag a picture to turn it. Tap it to open a close-up, then pinch or use the zoom bar. Choose <strong>Compare</strong> to put two sizes side by side. Tap either name to change it.</p>
+  <p>Drag Dot beside <strong>Replay</strong> to rewind a page turn or stop partway. Both pictures zoom together. Drag a picture itself to turn it.</p>
+  <details><summary>A note on the science</summary>
+    <p>Sizes are rounded. Living things and everyday objects are examples. We use the widest part of each planet at the equator, without its rings. In the size view, Saturn’s rings are cropped to the globe. The Moon and Earth share a size scale on the Earth page. The gap between them is much shorter here. When you step between measured objects, the two pictures share a scale. The small inset marked “zoomed in” is enlarged. For irregular shapes, the circles show the distances we measured. Look at the hair end-on to measure its thickness. Other page illustrations and the bottom pictures zoom to fit.</p>
+    <p>Compare uses the stated dimension, such as a whale’s length or a tower’s height. For shapes that are hard to measure in a picture, the disks show that distance. A dotted locator helps when the smaller object disappears.</p>
+    <p>The pictures use imagined colors and cutaways, especially for atoms and smaller particles. The proton size is twice its measured root-mean-square charge radius. An electron has no measured width. Stars can change size, and galaxies have fuzzy edges. The solar system page measures Neptune’s orbit. The planetary spacing is compressed.</p>
+  </details>
+  <details><summary>Sources and credits</summary><div id="sources"></div>
+  <p>Maps of the planets, Moon, Sun and Earth’s clouds and night lights from <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Projected, lit and color adjusted here. Fonts are Fredoka, Nunito and Caveat under the SIL Open Font License. Narration generated with <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro-82M</a>.</p></details>
+  <p class="credit">Dot to Everywhere · Size / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</p>
+</div>
+</dialog>
+<script src="pages.js"></script>
+<script src="worlds.js"></script>
+<script src="micro.js"></script>
+<script src="familiar.js"></script>
+<script src="cosmos.js"></script>
+<script src="sound.js"></script>
+<script src="scale.js"></script>
+<script src="app.js"></script>
+<script src="ride.js"></script>
+<script src="bookmark.js"></script>
+<script src="predict.js"></script>
+<script src="launch.js"></script>
+<script src="../traveler.js"></script>
+<script src="questions.js"></script>
+<script src="../reader.js"></script>
+</body>
+</html>
