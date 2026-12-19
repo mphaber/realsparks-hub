@@ -9,7 +9,7 @@ import {worlds,fleets,suppliesFor,awardsFor,isKnight,isTank,isLand,raceOf,setFle
 import {pages,routeFor,awards as prizes,gear as tools,createBoard,tape,findSpot,legal,cut,newBook,profiles,starters,unlock,forecast,phenomena} from './campaign.js'
 import {useWorld,showAtlas,showRewards,showAlbum,drawGear,gearCard} from './map.js'
 import {fresh,W,H,rangeCap,bases,simulate,apply,advance,addShip,cpuAction,canBuild,d,fleet,pos,clamp,maxTurns,name} from './physics.js'
-import {render,helpSketch,iconPlanet,outcomeEffects,tankEffects} from './ink.js'
+import {render,helpSketch,iconGear,iconPlanet,outcomeEffects,tankEffects} from './ink.js'
 
 const $=id=>document.getElementById(id)
 const canvas=$('art'), dialog=$('dialog')
@@ -197,6 +197,9 @@ function sync(){
  const gravity=forecast(s)
  if(gravity?.kind==='gravity'&&hum&&!lack&&!notice){
   hint=gravity.warn?'Safe for now. Leave the center before it opens.':'Ride the rim for a boost. Avoid the black center.'
+ }
+ if(s.node&&s.turn===1&&hum&&!lack&&!ui.preview&&ui.selected===null&&!s.guns&&!gravity&&!eraserBlock()){
+   hint='Tap the pink eraser or drag a red ship to move.'
  }
  if(ui.review){
    const recorded=s.events.filter(e=>e.turn===ui.review)
@@ -541,7 +544,7 @@ window.addEventListener('keydown',e=>{
  }
  if(view!=='battle'){if(e.key==='Escape'&&view==='album')leaveAlbum();return}
  if(ui.finale){if(e.key==='Escape'||e.key.toLowerCase()==='r')finishBlast();return}
- if(ui.edit){if(!e.target.closest('button'))editKeys(e);return}
+ if(ui.edit){if(e.key==='Escape'||!e.target.closest('button'))editKeys(e);return}
  if(e.key==='Escape'){if(ui.review){review();return}if(ui.selected!==null||drag||key){cancelAim();sync()}else menu();return}
  if(e.key.toLowerCase()==='h'){help();return}
  if(e.key.toLowerCase()==='b'&&canBuild(s)&&active()){confirmBuild();return}
@@ -787,6 +790,13 @@ function refreshMap(){
  $('fleet').textContent='Fleet · '+fleets[book.race][0]+' ▾'
  $('fleet').onclick=fleetPicker
  showAtlas(book,album,selectedNode,{mapAction,select:chooseRoute,classic:classicMenu,collection:collection})
+ if(book.items.length){
+  const tab=$('mapSupplies')
+  tab.innerHTML='<span>Supplies</span>'+book.items.map(id=>supplyIcon(id,book.board?.used.includes(id))).join('')
+  tab.setAttribute('aria-label','Supplies. '+book.items.map(id=>gear[id][0]+(book.board?.used.includes(id)?', used':'')).join('. '))
+  drawGear(tab)
+  tab.onclick=()=>supplies()
+ }
 }
 function fleetPicker(){
  const locked=['paste','play','lost'].includes(book.stage)
@@ -858,7 +868,7 @@ function bellCard(){
  const clear=phase==='victory',lost=phase==='out',end=clear||lost
  const next=phase==='next'?r.index+1:r.index
  const title=clear?'The Golden Pencil!':lost?'Class dismissed!':phase==='retry'?'One more try?':phase==='next'?bosses[r.index].title+' down!':'Final Bell'
- let caption=phase==='ready'?'Three bosses. One eraser for a retry. You get a full aiming guide for every battle.':phase==='retry'?'Use the eraser to replay this boss. Your earlier wins stay on the page.':lost?'Out of retries. Your three campaigns are safe.':clear?(r.record?'New best! ':'')+'All three bosses down in '+r.spent+' turns. The Golden Pencil is yours.':bosses[next].hint
+ let caption=phase==='ready'?'Three bosses. One eraser to retry a lost fight. Get a full aiming guide in every battle.':phase==='retry'?'Use the eraser to replay this boss. Your earlier wins stay on the page.':lost?'Out of retries. Your three campaigns are safe.':clear?(r.record?'New best! ':'')+'All three bosses down in '+r.spent+' turns. The Golden Pencil is yours.':bosses[next].hint
  const cta=phase==='ready'?'Start boss rush':phase==='playing'?'Continue':phase==='retry'?'Use eraser':end?'Play again':'Face '+bosses[next].title
  const turns=n=>n+(n===1?' turn':' turns')
  const used=r.spent+(phase==='playing'?Math.floor(r.board.turn/2):0)
@@ -897,7 +907,7 @@ function leaveBell(){
 function bellMenu(){
  if(ui.finale)return finishBlast()
  if(s.winner!==null)return bellCard()
- open('Final Bell','<p><b>'+mode.boss+' · '+(tour.index+1)+' of 3</b></p><p>'+bosses[tour.index].hint+'</p><p>'+(tour.used?'No retries left.':'One retry left.')+' Return through My notebook to continue.</p>'+go('resume','Resume')+row(choice('learn','How to play'),choice('homeBtn','Campaign map')),{resume:close,learn:()=>help(),homeBtn:showMap})
+ open('Final Bell','<p><b>'+mode.boss+' · '+(tour.index+1)+' of 3</b></p><p>'+bosses[tour.index].hint+'</p><p>'+(tour.used?'Eraser used. No retries left.':'Lose a boss fight and choose <b>Use eraser</b> to retry it once per run.')+' Return through My notebook to continue.</p>'+go('resume','Resume')+row(choice('learn','How to play'),choice('homeBtn','Campaign map')),{resume:close,learn:()=>help(),homeBtn:showMap})
 }
 $('records').onclick=recordBook
 function wizardNote(){
@@ -1053,17 +1063,28 @@ function toolbar(){
  }
  if(s.flame)note=f?.turns===1?'Fire this turn':'Dragon aiming'
  if(s.winner!==null)note=s.winner===0?'Page cleared':'Battle over'
- bar.innerHTML='<button id="chart">P.'+s.page+' <span>'+title+'</span></button>'+
- (edit?'<b class="editTitle">'+(isKnight(s)?(edit.mode==='paste'?'Pick a spot':'Keep the flag'):edit.mode==='paste'?(isTank(s)?'Angle your bank':'Tunnels turn with the rock'):edit.mode==='cut'?'Keep one '+mode.cover:'Remove one '+mode.cover)+'</b>':'<button id="sky" class="'+(f?f.warn?'warning':'live':'')+'">'+note+'</button>')+
- '<button id="kit">Supplies '+s.kit.length+'/3</button>'
- $('chart').onclick=showMap
- $('kit').onclick=supplies
- if($('sky'))$('sky').onclick=()=>weather(f)
- if(tour){
-   $('chart').textContent='Final Bell · '+(tour.index+1)+'/3'
-   $('kit').textContent=tour.used?'No retries':'1 retry left'
-   $('kit').onclick=bellMenu
+ const erasing=edit?.mode==='erase'
+ const text=tour?'Final Bell · '+(tour.index+1)+'/3':'P.'+s.page+' <span>'+title+'</span>'
+ const prompt=erasing?'Pick an asteroid':isKnight(s)?(edit?.mode==='paste'?'Pick a spot':'Keep the flag'):edit?.mode==='paste'?(isTank(s)?'Angle your bank':'Tunnels turn with the rock'):edit?.mode==='cut'?'Keep one '+mode.cover:''
+ const sky=edit?'<b class="editTitle">'+prompt+'</b>':'<button id="sky" class="'+(f?f.warn?'warning':'live':'')+'">'+note+'</button>'
+ const html='<button id="chart">'+text+'</button>'+sky+supplyTray()
+ // Keep focus and reuse the hand-drawn canvases while a player aims.
+ if(!$('kit')||bar.dataset.world!==chapter||bar.dataset.display!==html){
+   bar.dataset.world=chapter;bar.dataset.display=html;bar.innerHTML=html
+   $('chart').onclick=showMap
+   if(tour){iconGear($('retryInk'),'eraser');$('kit').onclick=bellMenu}
+   else{
+     $('kit').onclick=()=>supplies()
+     if(s.kit.length&&s.kit.length<3)$('emptySupply').onclick=()=>supplies()
+     drawGear(bar,id=>{
+       if(id==='eraser'&&!eraserBlock())eraseScreen()
+       else if(id==='eraser'&&ui.edit?.mode==='erase')exitEdit()
+       else supplies(id)
+     })
+   }
  }
+ if(!edit)$('sky').onclick=()=>weather(f)
+ canvas.setAttribute('aria-label',erasing?'Pick an asteroid. Use arrow keys to switch, Enter to erase or Escape to cancel.':'Drag from a '+mode.unit+' to aim. Use arrow keys to aim and Enter to flick. Press H for help.')
  if(edit)editControls()
 }
 function weather(f){
@@ -1075,12 +1096,57 @@ function weather(f){
  const extra=!f&&kinds.length?'<p>'+kinds.map(k=>phenomena[k][0]+'. '+phenomena[k][1]).join('<br>')+'</p>':''
  open(f?f.title:pages[s.node].title,'<p>'+hint+'</p>'+extra+go('ok','Back to battle'),{ok:close})
 }
-function supplies(){
- const list=s.kit.map(id=>'<div class="kitItem">'+gearCard(id,false,false)+'<div>'+gear[id][1]+(s.used.includes(id)?' Used on this page.':'')+'</div></div>').join('')
- const erase=s.rocks.some(r=>!r.erased)&&s.kit.includes('eraser')&&!s.used.includes('eraser')&&s.team===0&&s.stage==='move'&&!ui.edit&&!ui.fly&&!delay&&!ui.review&&s.winner===null
- open('Pencil case',(list||'<p>Win a page to pick a supply. Carry up to three for the rest of this campaign.</p>')+(erase?go('erase','Use pink eraser'):'')+row(choice('ok','Close')),{ok:close,erase:eraseScreen})
- drawGear($('contents'),()=>{})
- for(const b of $('contents').querySelectorAll('.equip'))b.disabled=true
+// A modal pauses the game, so active() is false inside the pencil case.
+// Use the same phase rules for the toolbar, case and final confirmation.
+function eraserBlock(confirming=false){
+ if(view!=='battle'||chapter!=='space'||!s.node||tour||!s.kit.includes('eraser'))return 'Equip a pink eraser in Space first.'
+ if(s.used.includes('eraser'))return 'Used this battle. Refills next battle.'
+ if(s.winner!==null||ui.finale)return 'Use it in your next battle.'
+ if(ui.edit?.mode==='paste')return 'Tape your cutout down first.'
+ if(ui.edit?.mode==='erase'&&!confirming)return 'Pick an asteroid, then tap Erase or Cancel.'
+ if(ui.review)return 'Leave the replay to use your eraser.'
+ if(s.team!==0)return 'Wait for your turn, then tap before moving.'
+ if(!s.rocks.some(r=>!r.erased))return 'There are no asteroids to erase.'
+ if(s.stage!=='move'||ui.fly)return 'Finish your shot. Tap before your next move.'
+ if(delay)return 'Wait for the turn to finish.'
+ return ''
+}
+function supplyIcon(id,spent){
+ return '<span class="supply-art'+(spent?' spent':'')+'" data-gear="'+id+'"><canvas aria-hidden="true"></canvas></span>'
+}
+function supplyTray(){
+ if(tour)return '<button id="kit" class="retry-case"><span class="supply-art'+(tour.used?' spent':'')+'"><canvas id="retryInk" aria-hidden="true"></canvas></span>'+(tour.used?'Retry used':'1 retry left')+'</button>'
+ const free=3-s.kit.length
+ const blanks='<i class="empty-slot" aria-hidden="true"></i>'.repeat(Math.max(0,free))
+ const header='<button id="kit" aria-label="Supplies, '+s.kit.length+' of 3 equipped. Open pencil case"><span>Supplies</span>'+(!s.kit.length?blanks:'')+'</button>'
+ const filler=free&&s.kit.length?'<button id="emptySupply" class="free-slots" aria-label="Empty supply slots. View pencil case">'+blanks+'</button>':''
+ const icons=s.kit.map(id=>{
+   const spent=s.used.includes(id),manual=chapter==='space'&&id==='eraser'
+   const ready=manual&&!eraserBlock(),editing=manual&&ui.edit?.mode==='erase'
+   const hint=spent?'Used. Refills next battle.':editing?'Cancel erasing':ready?'Tap to erase an asteroid':manual?eraserBlock():'Automatic. '+gear[id][1]
+   const label=gear[id][0]+'. '+hint
+   return '<button class="supply-slot'+(spent?' spent':ready?' ready':editing?' selected':'')+'" data-gear="'+id+'" aria-label="'+label+'" title="'+label+'"><canvas aria-hidden="true"></canvas>'+(ready?'<b>Use</b>':'')+'</button>'
+ }).join('')
+ return '<div class="supply-tray" role="group" aria-label="Pencil case">'+header+icons+filler+'</div>'
+}
+function supplies(focus){
+ const onMap=view==='map',board=onMap?book.board:s
+ const items=onMap?book.items:s.kit
+ const usedNotes={eraser:'Erased an asteroid.',whiteout:'Repaired your '+mode.base+'.',ruler:chapter==='knights'?'Boosted your first charge.':'Boosted your first scout move.',band:'Saved your banner.'}
+ const rows=items.map(id=>{
+  const spent=board?.used.includes(id),manual=chapter==='space'&&id==='eraser'
+  const block=manual?(onMap?gear[id][1]:eraserBlock()):''
+  const ready=manual&&!spent&&!block
+  const tag=ready?'button':'div'
+  const status=spent?'Used':ready?'Use eraser':manual?(ui.edit?.mode==='erase'?'Selected':onMap?'Equipped':'On hold'):'Auto'
+  const info=spent?(usedNotes[id]||'Used this battle.')+' Refills next battle.':block||gear[id][1]
+  return '<'+tag+(ready?' id="erase"':'')+' class="supply-row'+(spent?' used':ready?' actionable':focus===id?' focused':'')+'">'+supplyIcon(id,spent)+
+    '<span class="supply-copy"><strong>'+gear[id][0]+'</strong><b>'+status+'</b><span>'+info+'</span></span></'+tag+'>'
+ }).join('')
+ const empty='<p>Win a battle, then pick a supply. You can carry three at a time. '+(chapter==='tanks'?'Decals':'Stickers')+' unlock starting supplies for future campaigns.</p>'
+ open('Pencil case',rows+(!items.length?empty:'')+row(choice('ok',onMap?'Back to map':'Back to battle')),{ok:close,erase:eraseScreen})
+ dialog.dataset.kind='supplies'
+ drawGear($('contents'))
 }
 function campaignHelp(){
  if(chapter==='knights')return open('Road to Dragon Keep',
@@ -1089,7 +1155,7 @@ function campaignHelp(){
  if(chapter==='tanks')return open('Road to the Iron Citadel',
   '<div class="knightStory">'+ironArt+'<div><p><b>Drive, then fire.</b> Flick a tank twice. Score three bunker hits to win.</p><p><b>Bank the bomb.</b> Shoot its edge to send it around cover. Anyone inside the blast circle takes a hit, even your own tank.</p><p><b>Salvage.</b> Tape a steel plate onto the next page. Either side can use it for a bank shot.</p></div></div>'+
   row(choice('practice','Try it'),choice('rules','Battle rules'),choice('ok','Got it','primary')),{practice:()=>openLab(),rules:()=>help('book','tanks'),ok:close})
- open('Space campaign','<p><b>Clear six pages.</b> Flick a red ship to move, then flick it again to shoot. Hit the blue base three times. Try again as often as you like.</p><p><b>Cut & paste.</b> After a win, choose a rock, rotate it and tape it onto the next page. Both fleets can shoot through its tunnels.</p><p><b>Look ahead.</b> Tap the forecast above the board. Choose your route at the forks. Stickers unlock supplies for your next campaign.</p>'+go('ok','Got it'),{ok:close})
+ open('Space campaign','<p><b>Clear six pages.</b> Flick a red ship to move, then flick it again to shoot. Hit the blue base three times. Try again as often as you like.</p><p><b>Cut & paste.</b> After a win, choose a rock, rotate it and tape it onto the next page. Both fleets can shoot through its tunnels.</p><p><b>Look ahead.</b> Tap the forecast for tips. Stickers unlock future starting supplies.</p><p><b>Supplies.</b> Tap the pink eraser before moving. Pick an asteroid, then tap Erase. Gray items refill next battle.</p>'+go('ok','Got it'),{ok:close})
 }
 function menu(){
  if(tour)return bellMenu()
@@ -1134,7 +1200,9 @@ function pasteScreen(){
  persist();sync()
 }
 function eraseScreen(){
- close();cancelAim();notice=null
+ if(eraserBlock())return
+ if(dialog.open)close()
+ cancelAim();notice=null
  ui.edit={mode:'erase',index:s.rocks.findIndex(r=>!r.erased)}
  sync()
 }
@@ -1144,7 +1212,7 @@ function editControls(){
  '<div class="sideRow">'+choice('cancelEdit',erase?'Cancel':paste?'Back':'Skip','outlined')+
  (isLand(s)&&!paste?'':choice('rotate',isKnight(s)?'Switch spot':isTank(s)?'Rotate 15°':paste?'Rotate 45°':'Next '+mode.cover,'outlined'))+'</div>'+
  '<div id="editHint" role="status"></div>'+
- choice('applyEdit',paste?'Tape & play':erase?'Erase '+mode.cover:isTank(s)?'Salvage plate':'Cut it out','bigbtn')
+ choice('applyEdit',paste?'Tape & play':erase?'Erase':isTank(s)?'Salvage plate':'Cut it out','bigbtn')
  $('applyEdit').onclick=applyEdit
  $('cancelEdit').onclick=exitEdit
  if($('rotate'))$('rotate').onclick=rotatePiece
@@ -1158,6 +1226,9 @@ function editHint(){
   book.place=e.p
   note=isKnight(s)?'Tap either marker. Both sides can claim it.':isTank(s)?e.ok?'Drag to place. Rotate to change the bounce.':'Find a clear spot for the plate.':e.ok?'Drag or tap to position it.':'Overlap. Choose an open spot.'
   $('applyEdit').disabled=!e.ok
+ }else if(e.mode==='erase'){
+   note='Tap an asteroid, then tap Erase.'
+   $('applyEdit').textContent='Erase #'+(e.index+1)
  }else{
    note=isKnight(s)?'Move the flag on your next battlefield.':isTank(s)?'Take a plate for a bank shot on the next page.':'Tap a rock • '+(s.cuts.some(k=>k.rock===e.index)?'Tunnel inside':'Solid rock')
    if(e.mode==='cut')book.pick=e.index
@@ -1203,9 +1274,12 @@ function applyEdit(){
    scratch(.24,1120,.54);ding(197,80,.1,'triangle',.18)
    book.stats.pastes++;unlock(book,album,'pasted')
    launch()
- }else{
-   s.rocks[e.index].erased=true;s.used.push('eraser');ui.edit=null
-   scratch(.22,960,.54);save();message('Erased!','Take your move.',0,1350)
+ }else if(e.mode==='erase'&&!eraserBlock(true)){
+   const rock=s.rocks[e.index]
+   if(!rock||rock.erased)return
+   rock.erased=true;s.used.push('eraser');ui.edit=null
+   if(!ui.reduced)ui.fx.push({x:rock.x,y:rock.y,time:performance.now(),type:'stone',team:0})
+   scratch(.22,960,.54);save();message('Asteroid erased!','You can still move. Eraser refills next battle.',0,2400)
  }
 }
 function editPoint(ev,down=false){
@@ -1232,7 +1306,7 @@ function editPoint(ev,down=false){
 }
 function editKeys(ev){
  if(ev.key==='Escape')return exitEdit()
- if(ev.key==='Enter')return applyEdit()
+ if(ev.key==='Enter'){ev.preventDefault();if(!ev.repeat)applyEdit();return}
  if(ev.key.toLowerCase()==='r')return rotatePiece()
  if(ev.key.indexOf('Arrow')!==0)return
  ev.preventDefault()

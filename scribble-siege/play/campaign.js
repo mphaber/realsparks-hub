@@ -17,7 +17,7 @@ export const pages={
 export const gear={
  pencil:['Mechanical pencil','Drill through rock with 70% less range loss.'],
  protractor:['Protractor','See the full path of your shot before you fire.'],
- eraser:['Pink eraser','Erase one asteroid per battle before moving.'],
+ eraser:['Pink eraser','Tap the eraser before you move. Remove one asteroid per battle.'],
  ruler:['Ruler','Move up to 40% farther on a long flick.'],
  marker:['Highlighter','Reveal a bonus armor star near your fleet.'],
  whiteout:['White-out','Automatically repair your second base hit once per battle.'],
