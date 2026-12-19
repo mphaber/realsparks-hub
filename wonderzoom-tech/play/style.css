@@ -564,3 +564,23 @@ a{color:var(--ice);text-underline-offset:3px}#sources{display:flex;flex-wrap:wra
 @media(orientation:landscape) and (max-height:310px){
  #book #chapter{font-size:.68rem;letter-spacing:.1em}
 }
+
+/* Real Sparks return link, Dec 19, 2026: always visible, Help links were not discoverable */
+header{gap:12px}
+header nav{margin-left:auto}
+#rsReturn{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;min-height:38px;padding:0 15px;border:1px solid #ffffff3d;border-radius:999px;background:#0814268c;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff7e6;text-decoration:none;white-space:nowrap;font:800 14px/1 Nunito,sans-serif;letter-spacing:.01em;box-shadow:0 3px 16px #02081326}
+#rsReturn:hover{border-color:#ffd058;color:#ffe3a0}
+#rsReturn:focus-visible{outline:3px solid #ffd058;outline-offset:2px}
+@media(max-width:860px){#rsReturn .rsAll{display:none}#rsReturn{min-height:35px;padding:0 12px;font-size:13px}}
+@media(orientation:landscape) and (max-width:700px){
+ #launch span,#rides span{display:none}
+ header #launch,header #rides{width:var(--ui,var(--btn,40px));padding:0;justify-content:center}
+}
+@media(max-width:540px) and (orientation:portrait){
+ header{display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:space-between;align-items:center;row-gap:7px;column-gap:10px}
+ #home{grid-area:1/1}
+ #rsReturn{grid-area:1/2;justify-self:end;min-height:36px;padding:0 14px;font-size:13.5px}
+ #rsReturn .rsAll{display:inline}
+ header nav{grid-area:2/1/2/3;justify-self:end;margin-left:0}
+}
+@media(max-width:370px) and (orientation:portrait){#rsReturn .rsAll{display:none}#rsReturn{padding:0 12px}}
