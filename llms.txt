@@ -15,9 +15,10 @@
 
 - [Scattercrown](https://games.realsparks.net/scattercrown/): A cosmic twist on Mancala. Scatter crystals, land in your base for another turn, capture the crystals opposite an empty pit, collect relics between battles, and battle your way to a second crown. Play: https://games.realsparks.net/scattercrown/play/ Also on itch.io: https://realsparks.itch.io/scattercrown
 
-## Picture book
+## Picture books
 
-- [Wonderzoom](https://games.realsparks.net/wonderzoom/): An interactive picture book for families. How many Moons fit across Earth? Make a guess, then line them up and see. Line up Moons across Earth, zoom from a ladybug to an atom and fly past the stars in a narrated picture book with 40 illustrated stops. Play: https://games.realsparks.net/wonderzoom/play/
+- [Wonderzoom](https://games.realsparks.net/wonderzoom/): An interactive picture book for families. How many Moons fit across Earth? Make a guess, then line them up and see. Line up Moons across Earth, zoom from a ladybug to an atom and fly past the stars in a narrated picture book with 40 illustrated stops. Companion book: Wonderzoom Tech. Play: https://games.realsparks.net/wonderzoom/play/
+- [Wonderzoom Tech](https://games.realsparks.net/wonderzoom-tech/): An interactive picture book for families. Can you find the tiny computer inside a phone? Slide the screen away and take a look. Open a smartphone and zoom down to a silicon atom or out to data centers and satellites. Explore 33 illustrated stops with narration and two Zoom rides. Companion book: Wonderzoom. Play: https://games.realsparks.net/wonderzoom-tech/play/
 
 ## More
 
@@ -42,9 +43,10 @@ Games by Matthew Haber:
 - Starlit Pasture: https://games.realsparks.net/starlit-pasture/
 - Scattercrown: https://games.realsparks.net/scattercrown/
 
-Picture book by Matthew Haber:
+Picture books by Matthew Haber:
 
 - Wonderzoom: https://games.realsparks.net/wonderzoom/
+- Wonderzoom Tech: https://games.realsparks.net/wonderzoom-tech/
 
 Profiles:
 
