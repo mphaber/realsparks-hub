@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062522">
+<title>Wonderzoom Life | An illustrated book of living things | Real Sparks</title>
+<meta name="description" content="How many cats long is a T. rex? Explore 35 living things, past and present, with read-aloud stories, hands-on measuring and two narrated rides.">
+<link rel="canonical" href="https://games.realsparks.net/wonderzoom-life/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://games.realsparks.net/wonderzoom-life/">
+<meta property="og:image" content="https://games.realsparks.net/wonderzoom-life/media/wonderzoom-life-og.jpg">
+<meta property="og:title" content="Wonderzoom Life | How many cats long is a T. rex?">
+<link rel="icon" href="logo.svg"><link rel="preload" as="image" href="art/cat.webp">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/fredoka.woff">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="predict.css">
+</head>
+<body>
+<div id="book" class="cover">
+<div id="room"></div><div id="painting"></div><div id="shade"></div><canvas id="dust" aria-hidden="true"></canvas>
+<header>
+<button id="home" title="Back to cat" aria-label="Wonderzoom Life, back to cat"><img src="logo.svg" alt="">Wonder<span>zoom</span><b>Life</b></button>
+<nav aria-label="Book tools">
+<button class="gold" id="rides" aria-label="Zoom ride" title="Zoom ride"><i data-i="ride"></i><span>Zoom ride</span></button>
+<button id="all" aria-label="All 35 stops" title="All 35 stops"><i data-i="grid"></i><span>All 35</span></button>
+<button id="effects" class="round" aria-label="Sound effects" title="Sound effects"><i data-i="music"></i></button>
+<button id="full" class="round" aria-label="Full screen" title="Full screen"><i data-i="expand"></i></button>
+<button id="help" class="round" aria-label="Help" title="Help"><i data-i="help"></i></button>
+</nav></header>
+<main>
+<section id="story">
+<button id="resume" hidden><i data-i="play"></i><span>Continue</span></button>
+<div id="chapter">The museum at dusk</div>
+<h1 id="name">House cat</h1>
+<div id="measure"><i data-i="ruler"></i><span id="amount">30 in</span><span id="kind">nose to tail</span></div>
+<p id="fact" aria-live="polite"></p>
+<div class="actions"><button class="gold" id="listen"><i data-i="sound"></i><span>Read to me</span></button><button id="compare"><i data-i="compare"></i>Compare</button></div>
+</section>
+<section id="scene" aria-label="Museum illustration">
+<div class="viewport" id="view"><canvas id="art" role="button" tabindex="0" aria-label="Look closer at the house cat"></canvas></div>
+<div id="sceneTools"><button id="predict" class="cream"><i data-i="paw"></i><span>How many cats?</span></button><button id="look" aria-label="Look closer"><i data-i="lens"></i><span>Look closer</span></button></div>
+<div id="pairTools" hidden><p id="ratio" aria-live="polite"></p><div class="turnControls"><button id="replay" aria-label="Replay comparison"><i data-i="replay"></i><span>Replay</span></button><input type="range" min="0" max="1000" value="0" aria-label="Rewind or advance comparison" id="turn"><button id="solo"><i data-i="lens"></i><span>Just one</span></button></div></div>
+</section>
+</main>
+<footer><button id="prev" aria-label="Go smaller"><i data-i="left"></i><span>Smaller</span></button><div id="rail" aria-label="Nearby stops"></div><button id="next" aria-label="Go bigger"><span>Bigger</span><i data-i="right"></i></button></footer>
+<div id="rsCredit">Wonderzoom Life / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</div>
+</div>
+<dialog id="gallery">
+<div class="bar"><h2 id="galleryTitle">All 35 stops</h2><button class="round close" aria-label="Close"><i data-i="close"></i></button></div>
+<div class="picks" id="picks" hidden><button id="pickA"></button><i data-i="compare"></i><button id="pickB"></button></div>
+<div id="grid"></div>
+<div class="pages"><button id="backGrid" aria-label="Previous group"><i data-i="left"></i></button><span id="gridNum"></span><button id="nextGrid" aria-label="Next group"><i data-i="right"></i></button><button class="gold" id="showPair" hidden>Compare</button></div>
+</dialog>
+<dialog id="detail">
+<div class="bar"><h2 id="extraTitle"></h2><button class="round close" aria-label="Close"><i data-i="close"></i></button></div>
+<div class="viewport" id="zoomBox"><canvas id="detailCanvas" tabindex="0" aria-label="Drag to move, tap or pinch to zoom"></canvas></div>
+<div id="moreRow"><button id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><input type="range" min="100" max="500" step="1" value="100" aria-label="Magnification" id="zoom"><button id="plus" aria-label="Zoom in"><i data-i="plus"></i></button></div>
+<div class="extra"><p id="extra"></p><button id="extraListen" class="gold round" aria-label="Read second story"><i data-i="sound"></i></button></div>
+</dialog>
+<dialog id="ride">
+<div class="bar"><div class="routes"><button id="tiny">Go tinier</button><button id="wild">Go wilder</button></div><button class="round close" aria-label="Close ride"><i data-i="close"></i></button></div>
+<div class="viewport"><canvas id="travel" aria-label="Zoom ride" role="img"></canvas></div>
+<div class="rideInfo"><h2 id="stopName"></h2><p id="narration"></p></div>
+<div id="rideButtons"><button id="play" class="gold round" aria-label="Play or pause"><i data-i="play"></i></button><input type="range" value="0" min="0" max="10000" id="scrub" aria-label="Move through this ride"><button class="round" id="talk" aria-label="Narration"><i data-i="sound"></i></button><button id="visit">Visit</button></div>
+</dialog>
+<dialog id="info">
+<div class="bar"><h2>Wonderzoom Life</h2><button class="round close" aria-label="Close"><i data-i="close"></i></button></div>
+<div id="guide"></div><div id="links"><a href="../../wonderzoom-books/">Bookshelf</a><a href="../">About</a><a href="../sources.html">Sources</a><a href="https://games.realsparks.net/">All games</a><a href="https://realsparks.net/">Real Sparks</a></div>
+<div class="pages"><button id="gPrev" aria-label="Previous tip"><i data-i="left"></i></button><span id="gNum"></span><button id="gNext" aria-label="Next tip"><i data-i="right"></i></button><button id="guideHome" class="gold">Back to cat</button></div>
+</dialog>
+<script src="stories.js"></script><script src="pages.js"></script><script src="sound.js"></script>
+<script src="drawing.js"></script><script src="predict.js"></script><script src="app.js"></script>
+</body></html>
