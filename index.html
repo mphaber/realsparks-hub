@@ -30,54 +30,58 @@
   body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
     background:var(--bg);color:var(--ink);line-height:1.55}
   a{color:var(--link)}
-  a:focus-visible,.play:focus-visible,button:focus-visible{outline:3px solid #775900;outline-offset:2px}
+  a:focus-visible{outline:3px solid #775900;outline-offset:2px}
   footer{max-width:1160px;margin:56px auto 0;padding:20px 40px 34px;border-top:1px solid var(--line);color:#5a6a7a;font-size:.88rem;line-height:1.7}
-  footer a{color:var(--link)}
   @media (max-width:680px){footer{padding:20px 22px 34px}}
-
   .page-head{max-width:1160px;margin:0 auto;padding:44px 40px 4px}
   .page-head h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.5rem;line-height:1.15;margin:0 0 10px}
-  .page-head h1 .spark{color:#B8930F}
-  .page-head p{color:var(--soft);font-size:1.12rem;max-width:620px;margin:0}
+  .page-head h1 .spark{color:#8A6D00}
+  .page-head p{color:var(--soft);font-size:1.12rem;max-width:680px;margin:0}
   .page-head p a{font-weight:600}
-  main{max-width:1160px;margin:0 auto;padding:28px 40px 8px;display:grid;grid-template-columns:1fr;gap:22px}
-  @media(min-width:720px){main{grid-template-columns:1fr 1fr}}
+  main{max-width:1160px;margin:0 auto;padding:28px 40px 8px}
+  .grid{display:grid;grid-template-columns:1fr;gap:24px}
+  @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.grid.books{grid-template-columns:1fr 1fr 1fr}}
   @media (max-width:680px){.page-head{padding:32px 22px 4px} main{padding:22px 22px 8px}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
   .card-img{display:block;line-height:0}
   .card-img img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block}
   .card-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .card h2{font-size:1.35rem;margin:0}
+  .card h2{font-size:1.35rem;margin:0;line-height:1.25}
   .card h2 a{color:var(--ink);text-decoration:none}
   .card h2 a:hover{text-decoration:underline}
   .label{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--link)}
-  .invite{margin:0;color:var(--soft);flex:1}
-  .actions{display:flex;align-items:center;gap:18px;margin-top:12px}
-  .play{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:10px 26px;border-radius:999px}
-  .play:hover{opacity:.9}
-  .details{font-weight:600}
-  .daily{margin:10px 0 0;font-size:.95rem}
+  .invite{margin:0;color:var(--soft)}
+  .daily{margin:6px 0 0;font-size:.95rem}
   .daily a{font-weight:700}
-  .note{max-width:1160px;margin:0 auto;padding:26px 40px 0}
-  .note blockquote{margin:0;max-width:680px;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.65;color:var(--ink)}
+  .actions{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+  .play{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:10px 26px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .play:hover{opacity:.9}
+  .details{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+  .note{padding:26px 0 0}
+  .note blockquote{margin:0;max-width:680px;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.65}
   .note .sig{font-family:Georgia,serif;font-style:italic;margin-top:12px;color:var(--soft)}
   .note .closing{margin-top:26px;color:var(--soft);font-size:.95rem}
-  @media (max-width:680px){.note{padding:22px 22px 0}}
+  .grownups{padding:30px 0 0;max-width:680px}
+  .grownups h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.55rem;margin:0 0 12px}
+  .grownups p{color:#4A4F59;margin:0 0 14px}
+  .explore{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
-<header class="rs-head"><div class="rs-head-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img src="Real-Sparks-for-Dark-Pages.svg" alt="Real Sparks"></a><nav aria-label="Real Sparks"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://realsparks.net/books.html">Books</a><a href="https://games.realsparks.net/" class="rs-cur" aria-current="page">Games</a><a class="rs-cta" href="https://realsparks.net/contact.html">Start a project</a></nav></div></header>
+<header class="rs-head"><div class="rs-head-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img src="Real-Sparks-for-Dark-Pages.svg" alt="Real Sparks"></a><nav aria-label="Real Sparks"><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/work.html">Work</a><a href="https://realsparks.net/about.html">About</a><a href="https://realsparks.net/books.html">Books</a><a href="https://games.realsparks.net/" class="rs-cur" aria-current="page">Games</a><a href="https://realsparks.net/contact.html" class="rs-cta">Start a project</a></nav></div></header>
 <div class="page-head">
   <h1 class="rs-h1">Real Sparks <span class="spark">Games</span></h1>
-  <p>Browser games by <a href="https://realsparks.net/about.html">Matthew Haber</a>. Play on your own, pass the phone or get happily sidetracked.</p>
+  <p>Free browser games by <a href="https://realsparks.net/about.html">Matthew Haber</a>. Play solo, pass the phone or get happily sidetracked.</p>
 </div>
 <main>
+<div class="grid ">
   <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/scattercrown/" aria-label="Scattercrown details"><img src="scattercrown/card.jpg" alt="Strix and Corali face each other across a board of blue and red crystals beneath the Scattercrown title." width="1000" height="500" loading="lazy"></a>
+    <a class="card-img" href="https://games.realsparks.net/scattercrown/play/" aria-label="Play Scattercrown"><img src="scattercrown/card.jpg" alt="Strix and Corali face each other across a board of blue and red crystals beneath the Scattercrown title." width="1280" height="720" loading="eager"></a>
     <div class="card-body">
       <h2><a href="https://games.realsparks.net/scattercrown/">Scattercrown</a></h2>
       <p class="label">Mancala · Solo strategy</p>
-      <p class="invite">You have 18 crystals. You need 25. Can you win in one move?</p>
+      <p class="invite">Win three battles to earn a crown. Are your relics good enough to go for a second?</p>
       <div class="actions">
         <a class="play" href="https://games.realsparks.net/scattercrown/play/" aria-label="Play Scattercrown">Play</a>
         <a class="details" href="https://games.realsparks.net/scattercrown/" aria-label="Scattercrown details">Details</a>
@@ -85,32 +89,56 @@
     </div>
   </section>
   <section class="card">
-    <a class="card-img" href="/scribble-siege/" aria-label="Scribble Siege details"><img src="scribble-siege/social-card.jpg" alt="A red jet and a knight face a blue tank and a dragon around the Scribble Siege logo on ruled notebook paper." width="1200" height="630" loading="lazy"></a>
+    <a class="card-img" href="https://games.realsparks.net/scribble-siege/play/" aria-label="Play Scribble Siege"><img src="scribble-siege/social-card.jpg" alt="A red jet and a knight face a blue tank and a dragon around the Scribble Siege logo on ruled notebook paper." width="1200" height="630" loading="eager"></a>
     <div class="card-body">
-      <h2><a href="/scribble-siege/">Scribble Siege</a></h2>
-      <p class="label">Paper flick game · 1-2 players</p>
-      <p class="invite">Flick a ship, outsmart a dragon and bank a bomb. Three solo campaigns or a two-player duel on one sheet of notebook paper.</p>
+      <h2><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a></h2>
+      <p class="label">Paper battles · 1–2 players</p>
+      <p class="invite">Flick a ship, fool a dragon or bank a bomb. Three solo campaigns on one sheet of notebook paper.</p>
       <div class="actions">
-        <a class="play" href="/scribble-siege/play/" aria-label="Play Scribble Siege">Play</a>
-        <a class="details" href="/scribble-siege/" aria-label="Scribble Siege details">Details</a>
+        <a class="play" href="https://games.realsparks.net/scribble-siege/play/" aria-label="Play Scribble Siege">Play</a>
+        <a class="details" href="https://games.realsparks.net/scribble-siege/" aria-label="Scribble Siege details">Details</a>
       </div>
     </div>
   </section>
   <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/twinnow/" aria-label="Twinnow details"><img src="twinnow/card.jpg" alt="Twinnow reveal screen showing two players’ word lists side by side" width="1000" height="500" loading="lazy"></a>
+    <a class="card-img" href="https://mphaber.github.io/popeka/" aria-label="Play Popeka!"><img src="covers/2026-12-19/popeka.webp" alt="Popeka! lettering under water with an octopus, a seahorse and five colorful bubbles." width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/popeka/">Popeka!</a></h2>
+      <p class="label">Bubble puzzle · No timer</p>
+      <p class="invite">Pop a small group now or clear a path to bring two groups together?</p>
+      <div class="actions">
+        <a class="play" href="https://mphaber.github.io/popeka/" aria-label="Play Popeka!">Play</a>
+        <a class="details" href="https://games.realsparks.net/popeka/" aria-label="Popeka! details">Details</a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/breadcrumb/play/" aria-label="Play Breadcrumb"><img src="covers/2026-12-19/breadcrumb.webp" alt="Breadcrumb lettering on an old map, with a dotted route from a whale to a mermaid." width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a></h2>
+      <p class="label">Daily puzzle · No timer</p>
+      <p class="invite">Can you get from Whale to Mermaid using only Wikipedia links?</p>
+      <div class="actions">
+        <a class="play" href="https://games.realsparks.net/breadcrumb/play/" aria-label="Play Breadcrumb">Play</a>
+        <a class="details" href="https://games.realsparks.net/breadcrumb/" aria-label="Breadcrumb details">Details</a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <a class="card-img" href="https://games.realsparks.net/twinnow/play/" aria-label="Play Twinnow"><img src="twinnow/card.jpg" alt="Twinnow reveal screen showing two players’ word lists side by side" width="1000" height="500" loading="lazy"></a>
     <div class="card-body">
       <h2><a href="https://games.realsparks.net/twinnow/">Twinnow</a></h2>
       <p class="label">Word game · 1–4 players</p>
       <p class="invite">Find a word nobody else did. If you both wrote it down, it’s gone.</p>
+      <p class="daily"><a href="https://www.reddit.com/r/Twinnow/" target="_blank" rel="noopener">Play Twinnow Daily on Reddit</a> · one word a day, how original are you?</p>
       <div class="actions">
         <a class="play" href="https://games.realsparks.net/twinnow/play/" aria-label="Play Twinnow">Play</a>
         <a class="details" href="https://games.realsparks.net/twinnow/" aria-label="Twinnow details">Details</a>
       </div>
-      <p class="daily"><a href="https://www.reddit.com/r/Twinnow/" target="_blank" rel="noopener">Play Twinnow Daily on Reddit</a> · one word a day, how original are you?</p>
     </div>
   </section>
   <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/starlit-pasture/" aria-label="Starlit Pasture details"><img src="starlit-pasture/card.jpg" alt="Starlit Pasture night sky with glowing stars and their target rings" width="1000" height="500" loading="lazy"></a>
+    <a class="card-img" href="https://games.realsparks.net/starlit-pasture/play/" aria-label="Play Starlit Pasture"><img src="starlit-pasture/card.jpg" alt="Starlit Pasture night sky with glowing stars and their target rings" width="1000" height="500" loading="lazy"></a>
     <div class="card-body">
       <h2><a href="https://games.realsparks.net/starlit-pasture/">Starlit Pasture</a></h2>
       <p class="label">Star puzzle · Nightly sky</p>
@@ -122,31 +150,7 @@
     </div>
   </section>
   <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/breadcrumb/" aria-label="Breadcrumb details"><img src="breadcrumb/card.jpg" alt="A Breadcrumb daily puzzle showing a start article and a target article" width="1000" height="500" loading="lazy"></a>
-    <div class="card-body">
-      <h2><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a></h2>
-      <p class="label">Daily puzzle · No timer</p>
-      <p class="invite">How would you get from Whale to Mermaid using only Wikipedia links?</p>
-      <div class="actions">
-        <a class="play" href="https://games.realsparks.net/breadcrumb/play/" aria-label="Play Breadcrumb">Play</a>
-        <a class="details" href="https://games.realsparks.net/breadcrumb/" aria-label="Breadcrumb details">Details</a>
-      </div>
-    </div>
-  </section>
-  <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/popeka/" aria-label="Popeka! details"><img src="popeka/card.jpg" alt="A Popeka! board full of colorful bubbles just before a move" width="1000" height="500" loading="lazy"></a>
-    <div class="card-body">
-      <h2><a href="https://games.realsparks.net/popeka/">Popeka!</a></h2>
-      <p class="label">Bubble puzzle · 500 levels</p>
-      <p class="invite">Pop a group of matching bubbles and see what falls into place.</p>
-      <div class="actions">
-        <a class="play" href="https://mphaber.github.io/popeka/" aria-label="Play Popeka!">Play</a>
-        <a class="details" href="https://games.realsparks.net/popeka/" aria-label="Popeka! details">Details</a>
-      </div>
-    </div>
-  </section>
-  <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/thrink/" aria-label="Thrink details"><img src="thrink/card.jpg" alt="The Thrink opening challenge board: five squares will make a 4, only one makes an 8" width="1000" height="500" loading="lazy"></a>
+    <a class="card-img" href="https://games.realsparks.net/thrink/play/" aria-label="Play Thrink"><img src="thrink/card.jpg" alt="The Thrink opening challenge board: five squares will make a 4, only one makes an 8" width="1000" height="500" loading="lazy"></a>
     <div class="card-body">
       <h2><a href="https://games.realsparks.net/thrink/">Thrink</a></h2>
       <p class="label">Tile puzzle · Daily or free play</p>
@@ -158,11 +162,11 @@
     </div>
   </section>
   <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/xenofront/" aria-label="Xenofront details"><img src="xenofront/card.jpg" alt="A Xenofront hex map at the start of a turn" width="1000" height="500" loading="lazy"></a>
+    <a class="card-img" href="https://games.realsparks.net/xenofront/play/" aria-label="Play Xenofront"><img src="covers/2026-12-19/xenofront.webp" alt="Xenofront lettering over a hex map, with a drone, rocky ground and a red planet." width="1000" height="500" loading="lazy"></a>
     <div class="card-body">
       <h2><a href="https://games.realsparks.net/xenofront/">Xenofront</a></h2>
-      <p class="label">Turn-based strategy · Campaign</p>
-      <p class="invite">Lead your drone squad across a hex map where every choice of terrain matters.</p>
+      <p class="label">Turn-based tactics · Campaign</p>
+      <p class="invite">Take the high ground to protect your drones, or slip past the enemy and capture their HQ.</p>
       <div class="actions">
         <a class="play" href="https://games.realsparks.net/xenofront/play/" aria-label="Play Xenofront">Play</a>
         <a class="details" href="https://games.realsparks.net/xenofront/" aria-label="Xenofront details">Details</a>
@@ -170,25 +174,35 @@
     </div>
   </section>
   <section class="card">
-    <a class="card-img" href="https://games.realsparks.net/creature-park/" aria-label="Creature Park details"><img src="creature-park/card.jpg" alt="Creatures playing in the park in Creature Park" width="1000" height="500" loading="lazy"></a>
+    <a class="card-img" href="https://games.realsparks.net/creature-park/play/" aria-label="Play Creature Park"><img src="covers/2026-12-19/creature-park.webp" alt="Creature Park lettering in a sunny park with a pink sprout creature, a gray rock creature and a gold coin." width="1000" height="500" loading="lazy"></a>
     <div class="card-body">
       <h2><a href="https://games.realsparks.net/creature-park/">Creature Park</a></h2>
-      <p class="label">Learning game · For kids</p>
-      <p class="invite">Answer questions, earn coins and meet the next creature in your park.</p>
+      <p class="label">Quiz game · For kids</p>
+      <p class="invite">Answer questions about animals, space and more. Spend your coins on a creature only you have.</p>
       <div class="actions">
         <a class="play" href="https://games.realsparks.net/creature-park/play/" aria-label="Play Creature Park">Play</a>
         <a class="details" href="https://games.realsparks.net/creature-park/" aria-label="Creature Park details">Details</a>
       </div>
     </div>
   </section>
-</main>
+  <section class="card">
+    <a class="card-img" href="https://realsparks.net/books.html" aria-label="Browse Wonderzoom Books"><img src="covers/2026-12-19/wonderzoom.webp" alt="Wonderzoom lettering over an open glowing book, with Earth, the Moon and a phone." width="1000" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <h2><a href="https://realsparks.net/books.html">Wonderzoom Books</a></h2>
+      <p class="label">Picture books · Read or listen</p>
+      <p class="invite">How many Moons fit across Earth? Make a guess, then line them up and see.</p>
+      <div class="actions">
+        <a class="play" href="https://realsparks.net/books.html" aria-label="Browse Wonderzoom Books">Browse books</a>
+      </div>
+    </div>
+  </section>
+</div>
 <section class="note" aria-label="A note from Matthew Haber">
-  <blockquote>
-    <p>I gave Twinnow a timer. I left it out of Breadcrumb. Ten seconds left to find a word nobody else thought of? That’s fun. Ten seconds left to finish reading about dugongs on your way to mermaids? That seems a little rude.</p>
-  </blockquote>
+  <blockquote><p>I gave Twinnow a timer. I left it out of Breadcrumb. Ten seconds left to find a word nobody else thought of? That’s fun. Ten seconds left to finish reading about dugongs on your way to mermaids? That seems a little rude.</p></blockquote>
   <p class="sig">Matthew Haber</p>
   <p class="closing">Games that respect your evening.</p>
 </section>
+</main>
 <footer>
   Real Sparks / Games by Matthew Haber / &copy; 2026 Real Sparks. All rights reserved.<br>
   <a href="https://realsparks.net/about.html">About Real Sparks</a> &middot; <a href="https://games.realsparks.net/sitemap.html">Sitemap</a><br>
