@@ -1,0 +1,95 @@
+/* A full-bleed view, shared by the two narrated rides. */
+#ride:empty{display:none}
+body.riding #book #paint img{
+  width:100%;height:100%;inset:0;object-fit:cover;
+  mask-image:none;-webkit-mask-image:none;
+}
+body.riding #book #shade{
+  background:linear-gradient(180deg,#00151fd9,transparent max(22%,82px)),
+    linear-gradient(0deg,#001721 0%,#001823e8 12%,#00182291 28%,transparent 55%),
+    radial-gradient(ellipse at 10% 88%,#00182490,transparent 56%)
+}
+body.riding #book footer{color:#e0f1e9cc;position:absolute;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);text-wrap:balance}
+#ride {
+  --rd-pad:clamp(16px,5vw,100px);
+  --rd-btn:clamp(44px,min(4.55vw,6.8dvh),72px);
+  --rd-gap:clamp(8px,1.22vw,24px);
+  --rd-bottom:clamp(36px,5.9dvh,76px);
+  position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(clamp(12px,3.2dvh,40px) + env(safe-area-inset-top,0px))
+    max(var(--rd-pad),env(safe-area-inset-right,0px))
+    calc(var(--rd-bottom) + env(safe-area-inset-bottom,0px))
+    max(var(--rd-pad),env(safe-area-inset-left,0px));
+  font:800 clamp(16px,min(1.6vw,2.4dvh),25px)/1.25 Nunito,sans-serif;
+  color:var(--cream);text-shadow:0 2px 8px #00121da8;
+  -webkit-user-select:none;user-select:none;
+}
+#ride .rdTop,#ride .rdLabel,#ride .rdControls,#ride .rdMeasure{display:flex;align-items:center;gap:var(--rd-gap)}
+#ride button{height:var(--rd-btn);min-height:0;flex:none;font-size:.93em}
+#ride button:is(#rdClose,#rdPlay,#rdRewind){width:var(--rd-btn);padding:0}
+#ride button:is(#rdClose,#rdPlay,#rdRewind) svg{width:47%;height:47%}
+#ride .rdLabel{margin-right:auto;white-space:nowrap}
+#ride .rdLabel i{color:var(--gold);font-size:1.16em}
+#ride .rdLabel strong{font:600 clamp(23px,min(3.3vw,4.4dvh),48px)/1.1 Fredoka,sans-serif;letter-spacing:-.02em}
+#rdStep{color:var(--mint);font-weight:900;border-left:1px solid #d5f8ec78;padding-left:var(--rd-gap);font-variant-numeric:tabular-nums;line-height:1.1}
+#ride .rdCaption{max-width:min(47em,100%);text-shadow:0 1px 6px #001721,0 3px 32px #001721}
+#ride .rdMeasure{font-weight:900;letter-spacing:.015em;font-variant-numeric:tabular-nums;line-height:1.12}
+#rdDepth{color:var(--mint)}
+#rdPools{color:var(--gold);padding-left:var(--rd-gap);border-left:1px solid #d5f8ec78}
+#ride #rdStop{font:600 clamp(39px,min(7.2vw,8.9dvh),100px)/1.04 Fredoka,sans-serif;letter-spacing:-.023em;margin:.13em 0}
+#rdText{font-size:1.2em;line-height:1.28;font-weight:700;margin:0;text-wrap:pretty}
+#ride .rdControls{margin-top:clamp(20px,3.7dvh,65px)}
+#rdRail{position:relative;min-width:45px;flex:1;display:flex;align-items:center;margin:0 .48em;--thumb:clamp(22px,2.3vw,32px);--fill:0%}
+#rdRail .rdLine{position:absolute;inset:auto calc(var(--thumb)*.5);border-radius:10px;height:6px;pointer-events:none;background:linear-gradient(to right,var(--gold) var(--fill),#a6cbc972 var(--fill));box-shadow:0 1px 5px #001a25}
+#rdRail i{position:absolute;top:50%;transform:translate(-50%,-50%);width:3px;height:10px;background:#fffae1bd;border-radius:4px}
+#ride #rdTrack{width:100%;min-width:0;display:block;position:relative;appearance:none;-webkit-appearance:none;touch-action:none;cursor:pointer;border:0;background:transparent;padding:0;margin:0;height:var(--rd-btn);border-radius:20px}
+#rdTrack::-webkit-slider-runnable-track{background:transparent;height:var(--thumb);border:none}
+#rdTrack::-moz-range-track{background:transparent;height:var(--thumb);border:none}
+#rdTrack::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:var(--thumb);height:var(--thumb);border-radius:50%;border:3px solid var(--cream);background:var(--gold);box-shadow:0 0 0 3px #113943ba,0 0 14px #ffdf8477}
+#rdTrack::-moz-range-thumb{width:calc(var(--thumb) - 6px);height:calc(var(--thumb) - 6px);border-radius:50%;border:3px solid var(--cream);background:var(--gold);box-shadow:0 0 0 3px #113943ba,0 0 14px #ffdf8477}
+#rdTrack:active{cursor:grabbing}
+@media(max-width:680px){
+  #ride{--rd-gap:9px;--rd-pad:4.2vw;--rd-bottom:clamp(49px,7dvh,78px)}
+  #ride #rdVoice{width:var(--rd-btn);padding:0}
+  #rdVoice span{display:none}
+  #ride #rdVisit{font-size:15px;padding:0 .88em;gap:6px}
+  #ride .rdMeasure{font-size:clamp(13px,3.95vw,17px)}
+  #rdText{font-size:clamp(17px,4.75vw,23px);min-height:2.56em;text-wrap:balance}
+  #ride #rdStop{font-size:clamp(33px,10.5vw,56px)}
+  #rdRail{margin:0 2px;--thumb:21px}
+  #rdRail i{width:1.5px;height:8px}
+  #rdStep{font-size:14px}
+  body.riding #book #shade{background:linear-gradient(180deg,#00141ee6,transparent 23%),linear-gradient(0deg,#001721 0%,#001823ed 19%,#001822a6 36%,transparent 58%)}
+}
+@media(max-width:420px){
+  #ride .rdLabel i,#rdVisit svg{display:none}
+  #ride .rdControls{margin-top:15px}
+}
+@media(max-width:355px){
+  #ride{--rd-gap:6px}
+  #rdStep{font-size:12px}
+  #ride .rdLabel strong{font-size:20px}
+  #rdRail i:nth-child(even){display:none}
+}
+@media(max-height:500px){
+  #ride{--rd-gap:9px;--rd-pad:3.5vw;--rd-bottom:29px;--rd-btn:42px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
+  #ride .rdControls{margin-top:9px}
+  #rdRail{margin:0 3px}
+  #rdText{font-size:16px;min-height:0;line-height:1.15}
+  #ride #rdStop{font-size:clamp(24px,7.8dvh,39px)}
+  #ride .rdMeasure{font-size:14px}
+  #ride .rdLabel strong{font-size:22px}
+  #rdStep{font-size:14px}
+  body.riding #book #shade{background:linear-gradient(180deg,#00141ed9,transparent 28%),linear-gradient(0deg,#001721 0%,#001823eb 15%,#00182280 38%,transparent 69%)}
+}
+@media(max-height:345px) and (min-width:530px) {
+  #ride .rdCaption{display:flex;align-items:center;flex-wrap:wrap;column-gap:13px;row-gap:2px}
+  #ride #rdStop{order:-1;margin:0;font-size:clamp(20px,3.85vw,28px)}
+  #ride #rdText{flex:0 0 100%;font-size:15px;line-height:1.13}
+  #ride .rdMeasure{font-size:13px}
+  #ride .rdControls{margin-top:5px}
+  #ride{--rd-btn:40px;--rd-bottom:24px}
+}
+
+#riderDot{display:block;position:absolute;top:50%;left:var(--fill);transform:translate(-70%,-50%);width:calc(var(--thumb)*1.8);z-index:3;pointer-events:none;filter:drop-shadow(0 0 4px #071e28)}
+#rdTrack::-webkit-slider-thumb{border-color:#fff3b4;background:#ffdb76}
