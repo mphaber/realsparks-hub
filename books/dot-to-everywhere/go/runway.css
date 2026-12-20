@@ -1,0 +1,116 @@
+/* At the runway. Container units follow the available play area, including in a split view. */
+#go-runway {
+  position:relative;width:100%;height:100%;min-width:0;min-height:0;isolation:isolate;
+  container:airfield / size;
+  background:radial-gradient(ellipse at 20% 5%,#115368 0,transparent 63%),#052938;
+  color:var(--cream,#fff9e8);font:800 17px/1.15 Nunito,sans-serif;user-select:none;
+  -webkit-user-select:none;-webkit-tap-highlight-color:transparent
+}
+#go-runway *{box-sizing:border-box}
+#go-runway [hidden]{display:none!important}
+#go-runway .rw-inner {
+  height:100%;max-width:1620px;margin:auto;display:grid;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  padding:clamp(8px,2.5cqmin,24px);gap:clamp(6px,2cqmin,20px)
+}
+#go-runway .rw-bar,#go-runway .rw-fleet,#go-runway .rw-controls {
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6cqmin,18px)
+}
+#go-runway .rw-bar h2{
+  min-width:0;flex:1;margin:0;text-align:left;padding:0;font:600 clamp(20px,4.9cqmin,37px)/1.06 Fredoka,Nunito,sans-serif;
+  letter-spacing:-.018em;color:inherit
+}
+#go-runway button {
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;
+  min-width:0;min-height:44px;white-space:nowrap;margin:0;padding:.5em 1em;
+  border-radius:100px;background:#0a3b49;border:1px solid #d1fff657;color:var(--cream,#fff9e8);
+  font:900 clamp(14px,2.3cqmin,19px)/1.12 Nunito,sans-serif;touch-action:manipulation;
+  box-shadow:none
+}
+#go-runway button:focus-visible{outline:3px solid #fff9cc;outline-offset:3px}
+#go-runway .rw-stage button:focus-visible{outline:3px solid #14394c;outline-offset:3px}
+#go-runway .rw-ic{display:block;width:1.24em;height:1.24em;flex:none}
+#go-runway .rw-close{padding:0;width:44px;height:44px;flex:none;font-size:19px}
+#go-runway .rw-fleet button {min-width:0;flex:1;max-width:clamp(185px,33cqmin,330px);padding:.55em .65em}
+#go-runway .rw-fleet svg{display:block;width:clamp(59px,10cqmin,94px);height:clamp(27px,5cqmin,43px)}
+#go-runway .rw-fleet button[aria-pressed=true]{
+  background:var(--gold,#ffdc74);border-color:#fff4b2;color:#092f37
+}
+#go-runway .rw-stage {
+  min-width:0;min-height:0;position:relative;isolation:isolate;overflow:hidden;
+  container:strip / size;background:#83c9d6;border:1px solid #b6eee73b;
+  border-radius:clamp(14px,3cqmin,28px)
+}
+#go-runway .rw-scenery{
+  position:absolute;inset:0 auto 0 0;display:flex;width:max(100%,220cqh);
+  transform-origin:top left;pointer-events:none;margin-left:min(0px,18cqw - 39.6cqh)
+}
+#go-runway .rw-land{flex:none;width:100%;height:100%;background:url(art/airfield.webp) 50% 50% / 100% 100% no-repeat}
+#go-runway .rw-land+.rw-land{transform:scaleX(-1);margin-left:-1px}
+#go-runway .rw-rig{position:absolute;bottom:11.9%;left:50%;translate:-50% 0;width:min(76cqw,123cqh)}
+#go-runway .rw-stage[data-id="25"] .rw-rig{width:min(81cqw,140cqh)}
+#go-runway .rw-stage[data-id="17"] .rw-rig{width:min(86cqw,134cqh)}
+#go-runway .rw-shadow{
+  position:absolute;left:0;right:0;bottom:-3%;height:6%;
+  background:radial-gradient(ellipse at 54% 50%,#4a372a,transparent 68%);opacity:.62
+}
+#go-runway .rw-jet,#go-runway .rw-case{
+  display:block;width:100%;min-height:0;position:relative;border:0;padding:0;
+  border-radius:12px;background:transparent;color:inherit;opacity:1;transition:none;box-shadow:none
+}
+#go-runway .rw-jet{transform-origin:44% 100%;transform:none}
+#go-runway .rw-jet svg,#go-runway .rw-case svg{display:block;width:100%;height:auto;pointer-events:none}
+#go-runway .rw-jet .spin{transform-box:fill-box;transform-origin:50% 50%}
+#go-runway .rw-jet .gear{transform-box:fill-box;transform-origin:50% 0;transition:transform .48s ease-in,opacity .1s linear .43s}
+#go-runway .rw-jet.rw-up .gear{transform:scaleY(.02);opacity:0}
+#go-runway .rw-stair,#go-runway .rw-tunnel{
+  position:absolute;bottom:0;left:69%;width:19%;pointer-events:none;transform-origin:bottom;
+  transition:transform .62s ease-in,opacity .25s ease-in .28s
+}
+#go-runway .rw-tunnel{left:76.6%;width:34%}
+#go-runway .rw-stair.rw-away{transform:translateX(110%) scale(.95);opacity:0}
+#go-runway .rw-tunnel.rw-away{transform:translateX(105%);opacity:0}
+#go-runway .rw-controls{
+  position:absolute;left:0;right:0;top:clamp(7px,4cqh,36px);pointer-events:none;gap:clamp(8px,3cqw,32px)
+}
+#go-runway .rw-controls button{pointer-events:auto}
+#go-runway .rw-controls .rw-case{
+  width:clamp(48px,15cqmin,96px);height:clamp(48px,15cqmin,96px);
+  filter:drop-shadow(0 2px 0 #fff4c2) drop-shadow(0 4px 6px #03253633)
+}
+#go-runway .rw-controls .rw-case:disabled{cursor:default;pointer-events:none}
+#go-runway .rw-action{
+  padding:.62em 1.18em;font:900 clamp(16px,3.35cqmin,25px)/1.1 Nunito,sans-serif;
+  color:#092f37;background:var(--gold,#ffdc74);border:1.4px solid #fff4b2;
+  box-shadow:0 3px #c78732,0 6px 17px #00141938
+}
+#go-runway .rw-controls button[aria-disabled=true],#go-runway .rw-jet[aria-disabled=true]{cursor:default}
+@media (hover:hover) {
+  #go-runway .rw-bar button:hover,#go-runway .rw-fleet button:hover{border-color:var(--mint,#a7eddd)}
+  #go-runway .rw-action[aria-disabled]:hover{cursor:default}
+  #go-runway .rw-action:not([aria-disabled]):hover{background:#ffe89d}
+  #go-runway .rw-case:not(:disabled):hover{scale:1.08}
+}
+@container airfield (max-width:590px) {
+  #go-runway .rw-bar .rw-page{padding:.44em .7em}
+  #go-runway .rw-fleet button{flex-direction:column;gap:3px;padding:.45em .1em;border-radius:19px}
+  #go-runway .rw-fleet svg{height:27px;width:66px}
+}
+@container airfield (max-width:355px) {
+  #go-runway .rw-bar .rw-page .rw-ic{display:none}
+  #go-runway .rw-bar h2{font-size:18px}
+  #go-runway .rw-fleet button{font-size:13px}
+}
+@container airfield (max-height:450px) and (min-width:591px) {
+  #go-runway .rw-inner{gap:5px;padding:6px 9px}
+  #go-runway .rw-fleet button{padding:.23em .5em}
+  #go-runway .rw-stage{border-radius:14px}
+}
+@container strip (max-height:270px) {
+  #go-runway .rw-controls{top:6px}
+  #go-runway .rw-action{min-height:40px;font-size:15px;padding:.4em .96em}
+  #go-runway .rw-controls .rw-case{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #go-runway *,#go-runway button{animation:none!important;transition:none!important}
+}

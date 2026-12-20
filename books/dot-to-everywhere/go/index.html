@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#042c3b">
+<title>Dot to Everywhere · Go | Real Sparks</title>
+<meta name="description" content="How many tricycles fit along a bus? Follow a little red car through 25 narrated stops, fly three jets and find the last car of a freight train.">
+<link rel="canonical" href="https://games.realsparks.net/books/dot-to-everywhere/go/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Real Sparks">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://games.realsparks.net/books/dot-to-everywhere/go/">
+<meta property="og:title" content="Dot to Everywhere · Go | How many tricycles fit along a bus?">
+<meta property="og:description" content="How many tricycles fit along a bus? Follow a little red car through 25 narrated stops, fly three jets and find the last car of a freight train.">
+<meta property="og:image" content="https://games.realsparks.net/books/dot-to-everywhere/go/media/share.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dot flies above a child on a red tricycle. A twin-tail jet passes a lighthouse.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dot to Everywhere · Go | How many tricycles fit along a bus?">
+<meta name="twitter:description" content="How many tricycles fit along a bus? Follow a little red car through 25 narrated stops, fly three jets and find the last car of a freight train.">
+<meta name="twitter:image" content="https://games.realsparks.net/books/dot-to-everywhere/go/media/share.webp">
+<meta name="twitter:image:alt" content="Dot flies above a child on a red tricycle. A twin-tail jet passes a lighthouse.">
+<link rel="preload" as="image" href="art/3.webp">
+<link rel="icon" href="dot.svg">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/fredoka.woff">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/nunito-bold.woff">
+<link rel="stylesheet" href="traveler.css">
+<link rel="stylesheet" href="series.css">
+<link rel="stylesheet" href="lineup.css">
+<link rel="stylesheet" href="ride.css">
+<link rel="stylesheet" href="runway.css"><link rel="stylesheet" href="train.css">
+<link rel="stylesheet" href="go.css">
+</head>
+<body>
+<main id="book">
+<div id="scene" aria-hidden="true">
+<div id="paint"></div><div id="shade"></div>
+</div>
+<header id="bar">
+ <a href="https://games.realsparks.net/books/dot-to-everywhere/" id="series" title="All five books" aria-label="Dot to Everywhere bookshelf"><i data-i="book"></i><span>Dot <em>to</em> Everywhere</span></a>
+ <button id="cover" aria-label="Go. Return to the tricycle" title="Return to the tricycle">Go</button>
+ <a class="pill" href="https://realsparks.net/books.html" id="all" title="All Books on Real Sparks" aria-label="Back to all books on Real Sparks"><i data-i="back"></i>All Books</a>
+ <div class="tools">
+  <button id="tour" class="gold" aria-label="Zoom rides"><i data-i="rocket"></i><span>Zoom rides</span></button>
+  <button class="circle" id="map" aria-label="All 25 stops" title="All 25 stops"><i data-i="grid"></i></button>
+  <button class="circle" id="fx" aria-label="Sound effects"></button>
+  <button class="circle" id="full" aria-label="Full screen" title="Full screen"><i data-i="full"></i></button>
+  <button class="circle" id="help" aria-label="Help and sources" title="Help and sources"><i data-i="help"></i></button>
+ </div>
+</header>
+<section id="leaf" aria-label="Picture book">
+ <article id="caption">
+  <div class="kicker"><span id="wayfinder"><i id="sectionIcon"></i></span><span id="where"></span></div>
+  <h1 id="title"></h1>
+  <div id="measure"><i data-i="ruler"></i><strong id="height"></strong><span id="dimension">long</span></div>
+  <p id="story"></p>
+  <div class="actions">
+   <button class="gold" id="read"><i data-i="speaker"></i>Read to me</button>
+   <button id="compare"><i data-i="compare"></i>Compare</button>
+  </div>
+ </article>
+ <div id="picture">
+  <button id="peek" aria-label="Look closer"></button>
+  <button id="dot" title="Tap Dot" aria-haspopup="dialog" aria-controls="drawer" aria-label="Tap Dot for a question"><span id="tap" aria-hidden="true">Tap Dot<svg viewBox="0 0 66 31"><path d="M3 5Q12 28 60 16m-9-6 10 6-8 10"/></svg></span><span id="friend"></span></button>
+  <button id="gauge" aria-label="Compare lengths" title="See both lengths"><span class="tape"><span class="ticks"></span><span id="now"></span><span id="then"></span></span></button>
+  <div id="pictureTools">
+   <button id="closer" class="circle" title="Look closer" aria-label="Look closer and hear another story"><i data-i="zoom"></i></button>
+   <button id="jets"><i data-i="jet"></i><span>Jets</span></button>
+   <button id="stack"><i data-i="stack"></i><span>Count trikes</span></button>
+  </div>
+ </div>
+</section>
+<nav id="turn" aria-label="All 25 stops in order of length">
+ <button id="prev" aria-label="Shorter"><i data-i="back"></i><span>Shorter</span></button>
+ <div id="ports"></div>
+ <button id="next" aria-label="Longer"><span>Longer</span><i data-i="arrow"></i></button>
+</nav>
+<footer>Dot to Everywhere · Go / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</footer>
+</main>
+<div id="ride"></div>
+<dialog id="drawer" aria-label="Explore Go"><button id="close" class="circle" aria-label="Close"><i data-i="close"></i></button><div id="inside"></div></dialog>
+<div id="announce" role="status" class="sr"></div>
+<div id="panel" role="dialog" aria-modal="true" aria-label="Activities" hidden></div>
+<script src="data.js"></script>
+<script src="traveler.js"></script>
+<script src="road.js"></script>
+<script src="sky.js"></script>
+<script src="flight.js"></script>
+<script src="sound.js"></script>
+<script src="lineup.js"></script>
+<script src="runway.js"></script><script src="train.js"></script>
+<script src="ride.js"></script>
+<script src="book.js"></script>
+</body></html>

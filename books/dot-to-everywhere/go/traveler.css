@@ -1,0 +1,13 @@
+.paper-dot,.traveler{display:block;width:100%;height:auto;line-height:0;pointer-events:none;overflow:visible}
+.traveler{filter:drop-shadow(0 2px 1px #081b2e26)}
+.d-float,.d-tilt{transform-origin:101px 51px}
+.d-float{animation:bobDot 5.8s ease-in-out infinite}
+.d-tilt{transform:rotate(var(--lean,0deg));transition:transform .8s cubic-bezier(.2,.66,.34,1)}
+.d-look{transform:translate(var(--eyes,1px),var(--gaze,0));transition:transform .45s ease}
+.d-eyes{transform-origin:110px 47px;animation:eyesDot 6.4s infinite}
+.d-ends{transform-origin:82px 78px;animation:windDot 4.5s ease-in-out infinite}
+.d-oh,.d-shy,.wondering .d-smile,.quiet .d-smile{display:none}.wondering .d-oh,.quiet .d-shy{display:block}
+@keyframes windDot{0%,100%{transform:rotate(-4deg) skewY(-2deg)}50%{transform:rotate(4deg) skewY(2deg)}}
+@keyframes bobDot{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-2.8px) rotate(1deg)}}
+@keyframes eyesDot{0%,42%,45%,91%,94%,100%{transform:scaleY(1)}44%,93%{transform:scaleY(.05)}}
+@media(prefers-reduced-motion:reduce){.traveler *{animation:none;transition:none}}
