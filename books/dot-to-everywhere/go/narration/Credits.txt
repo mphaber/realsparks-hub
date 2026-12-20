@@ -1,0 +1,16 @@
+Dot to Everywhere · Go
+Narration
+
+The story, Dot questions, counting, and spoken play cues use a synthetic US English voice. The recorded clips were generated locally with Kokoro-82M v1.0, voice af_heart, through kokoro-onnx. Clips are prerecorded and play offline. No microphone or speech service is needed.
+
+Kokoro-82M by hexgrad
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+The model card identifies the weights as Apache 2.0 and lists training credits.
+https://www.apache.org/licenses/LICENSE-2.0
+
+kokoro-onnx by thewh1teagle, MIT
+https://github.com/thewh1teagle/kokoro-onnx
+https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+
+Only the recorded MP3 output is in the reader. The model, voice weights and generation tools are separate production resources.
