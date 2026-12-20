@@ -1,0 +1,36 @@
+name: dot-go-unpack
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".go-unpack/trigger.txt"
+permissions:
+  contents: write
+concurrency: dot-go-unpack
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode and publish approved Go binaries to gh-pages and main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          EXPECTED=$(tr -d ' \n\r' < .go-unpack/trigger.txt)
+          cat .go-unpack/chunk-*.b64 | base64 -d > /tmp/go-pack.zip
+          echo "$EXPECTED  /tmp/go-pack.zip" | sha256sum -c -
+          python3 -c "import zipfile,pathlib; z=zipfile.ZipFile('/tmp/go-pack.zip'); [(_ for _ in ()).throw(AssertionError(n)) for n in z.namelist() if pathlib.PurePosixPath(n).is_absolute() or '..' in pathlib.PurePosixPath(n).parts or '.github' in pathlib.PurePosixPath(n).parts]; print(len(z.namelist()),'files')"
+          for BR in gh-pages main; do
+            git fetch origin "$BR"
+            git checkout -B "$BR" "origin/$BR"
+            python3 -c "import zipfile; zipfile.ZipFile('/tmp/go-pack.zip').extractall('.')"
+            rm -rf .go-unpack
+            git add -A
+            if git diff --cached --quiet; then echo "$BR nothing"; continue; fi
+            git commit -m "Dot to Everywhere Go: binaries (Actions unpack, temp chunks removed)"
+            git pull --rebase origin "$BR"
+            git push origin "HEAD:$BR"
+          done
