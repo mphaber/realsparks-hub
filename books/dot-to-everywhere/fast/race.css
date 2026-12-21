@@ -1,0 +1,215 @@
+.stadium,.chooser,.boom{height:100%;display:flex;flex-direction:column;align-items:stretch;padding:max(env(safe-area-inset-top),2.4dvh) max(4vw,env(safe-area-inset-right)) max(env(safe-area-inset-bottom),2.2dvh) max(4vw,env(safe-area-inset-left));text-align:center;gap:1.9dvh;--rack:clamp(15px,min(1.45vw,2.5dvh),24px);font-size:var(--rack);background:radial-gradient(ellipse at 80% 16%,#135367,#032834 70%)}
+#panel button,#panel select{min-height:var(--btn);font-size:.96em}
+#panel .circle{min-height:0}
+.rHeader,.rButtons,#pred,.chooserButtons,.rValues,.scrubRow,.rPair,.suggestions{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1vw,20px)}
+.rHeader h2{display:flex;align-items:center;gap:.43em;font-size:1.65em;margin-right:auto}
+.rHeader h2 svg{color:var(--gold);height:1.1em}
+.rHeader,.rSay,.rDash{flex:none}
+.rHeader{width:100%}
+#panel .rSelect{position:relative;display:inline-flex}
+#panel select{appearance:none;padding-right:2.6em;width:100%;border-radius:1.6em}
+#panel option{background:#043244}
+.rSelect:after{content:"";width:.46em;height:.46em;position:absolute;right:1.1em;top:42%;transform:translateY(-50%) rotate(45deg);border-bottom:2px solid;border-right:2px solid;color:var(--gold);pointer-events:none}
+.rSay{height:calc(3.05em + var(--btn));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em}
+#rTitle{font-size:clamp(24px,min(3.2vw,4.8dvh),64px)}
+#verdict{font-size:1.16em;color:var(--mint);font-weight:800;text-wrap:balance}
+#panel .rChoice{padding:.26em 1em .26em .62em}
+.rChoice img{width:2.28em;height:1.85em;object-fit:contain;filter:drop-shadow(0 2px 1px #0116)}
+#panel button[aria-pressed=true]{background:#155154;box-shadow:inset 0 0 0 2px var(--gold);border-color:var(--gold);color:var(--gold)}
+.raceField{position:relative;isolation:isolate;flex:1;min-height:0;overflow:hidden;background:#fbe2a0;border-radius:clamp(16px,2vw,38px);border:1.5px solid #fffc;box-shadow:0 6px 25px #0116213b}
+.ground,.rain:before{position:absolute;inset:0;background:url(art/track.webp) 50% 56% / 100% 100% no-repeat;z-index:-1}
+.ground:after{content:'';position:absolute;inset:28% 0 0;background:linear-gradient(transparent,#ffe69866 22%,#fee6aa96 80%,transparent)}
+.raceLanes,.tapes,#panel #setMark{position:absolute;inset:14% 11% 7% 11%}
+.tapes{border-right:clamp(3px,.43vw,9px) solid #d64133;border-left:clamp(2px,.3vw,7px) dashed #fffdeb;inset-block:23% 6%;filter:drop-shadow(1px 2px 1px #74321055)}
+.tapes:before,.tapes:after{position:absolute;content:'';width:1.15em;height:1.3em;right:-1em;top:-1%;background:#ea4b37;clip-path:polygon(0 0,100% 8%,72% 46%,95% 94%,0 78%)}
+.tapes:after{top:auto;bottom:0;transform:scaleY(-1)}
+.rLane{position:relative;height:50%;--stripe:#075d68}
+.lane1{--stripe:#913956}
+.rLine{position:absolute;inset:0 0 8%;border-bottom:2px dashed #62481f88}
+.rWalk{position:absolute;bottom:-3px;left:0;width:0;height:5px;border-radius:10px;background:var(--stripe)}
+.rRacer{position:absolute;height:100%;width:25%;bottom:0;left:0;transform:translateX(-50%);display:flex;justify-content:center;align-items:end;filter:drop-shadow(0px 3px 2px #4f2b1266)}
+.rRacer img{width:100%;height:96%;object-fit:contain;object-position:50% 100%;margin-bottom:5px}
+.rRacer b{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;background:var(--stripe);border:2px solid white;border-radius:50%}
+.rRacer.tiny b:after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px dotted var(--stripe);background:#fff2}
+.rMarker{position:absolute;bottom:0;height:75%;border-left:3px dashed #542776;color:var(--cream);z-index:2}
+.rMarker:after{content:'';position:absolute;width:13px;height:13px;bottom:-6px;left:-8px;background:#632182;transform:rotate(45deg);border:2px solid white}
+.rMarker span{position:absolute;top:0;left:0;transform:translate(-50%,-10%);padding:.3em .65em;border-radius:3em;background:#542776;font-size:.91em;white-space:nowrap}
+#panel #setMark{opacity:0;touch-action:none;cursor:crosshair;min-height:0;display:block;border-radius:0;min-width:0;background:transparent;width:78%;padding:0;z-index:3}
+.rDash{display:flex;align-items:center;flex-direction:column;gap:1dvh;width:min(100%,1120px);align-self:center}
+.rValues,.scrubRow{width:100%;justify-content:space-between}
+.rValues{color:var(--mint);font-variant-numeric:tabular-nums}
+.rValues div{flex:1;text-align:left}
+.rValues div:last-child{text-align:right}
+.rValues b{color:var(--cream);margin-right:.6em}
+.rValues strong{color:var(--gold);font-size:1.15em}
+.scrubRow{font-size:.94em;font-weight:900}
+.scrubRow:has(input:disabled){display:none}
+.scrubRow span{white-space:nowrap}
+#moveClock{flex:1;min-width:0;cursor:ew-resize;height:clamp(27px,4.7dvh,44px);accent-color:var(--gold);touch-action:none;margin:0}
+.rNote{font-size:.9em;color:#c0dadc;font-weight:700;margin-top:.3em;text-wrap:balance}
+.rButtons button{min-width:7em}
+#panel .rButtons .gold{font-size:1.13em;min-width:8.5em}
+.rExplain{width:min(470px,92vw);border:1px solid #bdf5eb9e;background:#073549;color:var(--cream);border-radius:24px;padding:26px;max-height:89dvh;text-align:left}
+.rExplain::backdrop{background:#01151ee0}
+.rExplain h3{font-size:1.4em;color:var(--gold)}
+.rExplain p{margin:.9em 0}
+.chooser{min-height:100%;height:auto;gap:clamp(13px,3.6dvh,36px)}
+.chooser .rPair{gap:3vw;margin-top:auto}
+.pickLane{border-radius:1.35em;display:flex;flex-direction:column;gap:.65em;width:min(38vw,370px);padding:1.15em;background:linear-gradient(155deg,#256267,#0b3b45);border:1px solid #beedd580}
+.pickLane:last-child{background:linear-gradient(155deg,#734458,#343351)}
+.pickLane label,.rPair strong{font:600 1.4em/1.1 Fredoka,sans-serif}
+.rPair strong{color:var(--gold)}
+.pickLane img{height:clamp(75px,20dvh,260px);width:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #01162150)}
+#panel .pickLane select{font-size:1.13em;text-align:center;background-color:#042635bc}
+.chooser h3{font-size:1.43em;margin-top:1dvh}
+.suggestions{flex-wrap:wrap;margin-bottom:auto}
+.suggestions button span{display:flex}
+.suggestions button img{width:2em;height:2em;border-radius:100%;border:1px solid white}
+.suggestions button img+img{margin-left:-.6em}
+#panel .suggestions button{padding:.46em 1em .46em .65em}
+.rain{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:.5em;padding-bottom:4dvh;border-radius:1em;overflow:hidden}
+.rain:before{content:'';background:linear-gradient(0deg,#011722f9,transparent 68%),url(art/20.webp) center/cover;filter:brightness(.69)}
+.rain.lit:before{filter:none}
+.rain h2{font-size:clamp(42px,min(8vw,10dvh),102px);color:var(--gold);text-shadow:0 2px 20px #021b26}
+.rain p{font-size:1.2em;width:95%;text-shadow:0 1px 8px #021b26}
+.boom .rButtons button.circle{min-width:0}
+@media(max-width:820px){
+ .stadium,.chooser,.boom{padding-inline:3vw;--rack:clamp(13px,2.35vw,17px)}
+ .rButtons,.rHeader,#pred,.rValues,.scrubRow{gap:.48em}
+ #panel .rButtons button,#panel .rHeader button:not(.circle){min-width:0;padding-inline:.9em}
+ #panel .rButtons .gold{min-width:auto}
+ .rMarker span{font-size:12px}
+}
+@media(orientation:portrait) and (max-width:700px){
+ .stadium,.boom{padding-block:max(env(safe-area-inset-top),1.8dvh) max(env(safe-area-inset-bottom),2.1dvh);gap:1.55dvh;--rack:clamp(13px,3.8vw,17px)}
+ .rHeader h2{font-size:1.36em}
+ .stadium .rHeader h2{display:none}
+ .stadium #change{margin-right:auto}
+ #panel .rHeader select{padding-inline:.72em 1.85em}
+ .rHeader .rSelect:after{right:.76em}
+ #rTitle{font-size:clamp(21px,5.75vw,34px);text-wrap:balance}
+ .rSay{height:calc(4.35em + var(--btn));gap:.65em}
+ #verdict{font-size:1em}
+ #panel .rChoice{padding-inline:.44em .63em;font-size:.91em;gap:.22em}
+ .rChoice img{width:1.7em}
+ .rButtons{flex-wrap:wrap}
+ #panel .rButtons button{padding-inline:.75em;gap:.38em}
+ #panel .rButtons button svg{width:1em}
+ .rValues{gap:3px;font-size:.92em}
+ .rValues b{display:block;margin:0}
+ .rDash{gap:.8dvh}
+ .ground{background-size:auto 100%}
+ .rLane{height:44%;margin-top:4%}
+ .rRacer{width:30%}
+ .rLine{bottom:5%}
+ .rNote{font-size:.87em;margin:0}
+ .rMarker{height:78%}
+ .rMarker span{font-size:.78em}
+ .rHeader h2{font-size:1.49em}
+ .chooser .rPair{gap:.42em}
+ .pickLane{width:43%;padding:.64em .35em}
+ .pickLane img{height:15dvh}
+ #panel .pickLane select{font-size:.98em;padding-inline:.5em 1.62em}
+ .pickLane .rSelect:after{right:.6em}
+ .chooser .suggestions{display:grid;grid-template-columns:repeat(2,1fr)}
+ .chooser .suggestions button{flex-direction:column;gap:.29em}
+ .chooser .suggestions button img{width:2.4em;height:2.4em}
+ .chooser h3{margin-top:0}
+ .chooser{gap:2.4dvh}
+ .rHeader .rSelect{min-width:0}
+ .scrubRow{font-size:.88em}
+}
+@media(max-width:380px){#panel .rButtons button{font-size:.94em;padding-inline:.59em}#panel .rButtons .gold{font-size:1em}#panel .stadium .rButtons button svg,#panel #change svg{display:none}.rHeader h2{font-size:1.38em}.rChoice img{display:none}#panel .rHeader select{font-size:.93em}}
+@media(orientation:landscape) and (max-height:560px){
+ .stadium,.boom{--rack:clamp(12px,3.3dvh,15px);gap:1.25dvh;padding-block:1.7dvh 1dvh}
+ #rTitle{font-size:clamp(17px,5dvh,24px)}
+ .rSay{height:auto;gap:3px}
+ .rSay:has(#pred:not([hidden])){flex-direction:row;gap:1em}
+ .rSay #verdict{font-size:1em}
+ #panel .rChoice{padding-block:0}
+ .rRacer img{margin-bottom:2px}
+ .rDash{gap:.38dvh}
+ .rValues{font-size:.95em}
+ .rNote{margin:0;line-height:1.1}
+ .rMarker span{font-size:10px}
+ #moveClock{height:20px}
+ .rHeader h2{font-size:1.45em}
+ .rRacer b{width:10px;height:10px;bottom:-5px}
+ .rLane .rLine{bottom:6%}
+ .rMarker{height:100%}
+ .chooser{gap:8px}
+ .chooser .rPair{margin-top:0}
+ .pickLane{display:grid;grid-template-columns:1fr 2fr;padding:.38em;align-items:center;column-gap:.3em}
+ .pickLane img{width:100%;grid-column:1;grid-row:1/3;height:18dvh;min-height:52px}
+ .pickLane .rSelect{min-width:0}
+ #panel .pickLane select{font-size:.96em;padding-block:.3em}
+ .pickLane label{font-size:1.1em}
+ .chooser h3{display:none}
+ #panel .suggestions button{font-size:.9em;padding:.34em .6em}
+ .suggestions img{display:none}
+ .suggestions{gap:4px}
+}
+@media(orientation:landscape) and (max-height:340px){
+ .stadium,.boom{--btn:30px;padding-block:1.2dvh}
+ .rSay:has(#pred[hidden]){flex-direction:row;gap:.8em}
+ .rSay #rTitle{font-size:1.26em}
+ .rSay #verdict{font-size:.95em}
+ .rDash{display:grid;grid-template-columns:1fr 1.14fr;gap:.38em 1em}
+ .rDash .rValues{grid-column:1}
+ .rDash .scrubRow{grid-column:2}
+ .rButtons,.rNote{grid-column:1/-1}
+ .rValues b{margin-right:2px}
+ .rValues{gap:.45em;line-height:1.12}
+ .rLine{bottom:6%}
+ .rMarker span{padding:.12em .42em}
+ .rHeader h2{font-size:1.24em}
+ .rHeader button{padding-block:0}
+}
+/* Keep both dots on one scale, even when comparing a plate with a beam of light. */
+.rRacer img{height:90%;width:98%;margin-bottom:7px;filter:drop-shadow(0 1.5px 1px #fff7)}
+.rRacer:before{content:'';width:48%;height:5%;bottom:2%;position:absolute;border-radius:100%;background:#774c273d;filter:blur(3px)}
+.rRacer b{z-index:2}
+.rRacer{width:24%}
+.lunar .ground{background:linear-gradient(#06162f66,#03112c59),url(art/26.webp) center / cover}
+.lunar .ground:after{background:linear-gradient(transparent,#0a233c99)}
+.lunar .rLine{border-color:#fffa}
+.lunar .lane0{--stripe:#45d3b3}
+.lunar .lane1{--stripe:#ffb352}
+.lunar .rRacer img{filter:drop-shadow(0 0 4px #fff8)}
+.rMarker{pointer-events:none}
+@media(orientation:portrait) and (max-width:700px){
+ #panel .rDash .rButtons{flex-wrap:nowrap;gap:5px;width:100%}
+ #panel .rDash .rButtons button{font-size:max(12px, .89em);padding-inline:.65em}
+ #panel .rDash .rButtons button svg{display:none}
+ .rRacer{width:27%}
+ .rLane{height:45%;margin-top:0}
+ .raceLanes{top:21%}
+ .rNote{min-height:2.35em}
+ .rValues{font-size:.93em}
+ .rSay{gap:.45em}
+ .rPair select{max-width:100%}
+}
+@media(orientation:portrait) and (max-width:375px){
+ #panel .rDash .rButtons button{padding-inline:.5em}
+ #panel .rDash .rButtons{gap:4px}
+}
+@media(orientation:landscape) and (max-height:410px){.rRacer img{margin-bottom:4px}}
+.rLane .rRacer img{object-position:center bottom}
+@media(orientation:portrait) and (max-width:700px){
+ .rLane .rRacer{width:25.5%}
+ .rSay:has(#pred[hidden]) #rTitle{font-size:clamp(19px,5.2vw,31px)}
+ .rSay:has(#pred[hidden]) #verdict{font-size:max(12px,.93em)}
+ .rSay:has(#pred[hidden]){gap:.19em}
+}
+@media(orientation:landscape) and (max-height:330px){
+ .rSay:has(#pred[hidden]) #verdict{max-width:55%;text-wrap:balance}
+}
+/* Show the whole lightning channel on tall screens. */
+@media(orientation:portrait){
+ .rain:before{background-position:31% center}
+}
+/* Keep the clock controls from changing the finish line while replaying. */
+@media(orientation:portrait) and (max-width:700px){
+ .rDash .rButtons{min-height:calc(var(--btn) + 3px)}
+ .rValues{min-height:2.8em;line-height:1.26}
+}
