@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbf1d9">
 <title>Dot to Everywhere | Real Sparks</title>
-<meta name="description" content="Every dot is a doorway. Explore five interactive picture books with Dot. Line up Moons, peek inside a phone, measure a T. rex in cats, count swimming pools to the ocean floor and park tricycles along a bus.">
+<meta name="description" content="Every dot is a doorway. Explore six interactive picture books with Dot. Line up Moons, peek inside a phone, measure a T. rex in cats, count swimming pools to the ocean floor, park tricycles along a bus and race a cheetah.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://games.realsparks.net/books/dot-to-everywhere/">
 <meta property="og:type" content="website">
@@ -13,17 +13,18 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://games.realsparks.net/books/dot-to-everywhere/">
 <meta property="og:title" content="Dot to Everywhere | Real Sparks">
-<meta property="og:description" content="How many Moons fit across Earth? What’s hiding inside a phone? How many cats long is a T. rex? How many swimming pools deep is the ocean? How many tricycles fit along a bus? Pick a book and tap Dot.">
-<meta property="og:image" content="https://realsparks.net/books-share-dot-five-2026-12-20.jpg">
+<meta property="og:description" content="How many Moons fit across Earth? What’s hiding inside a phone? How many cats long is a T. rex? How many swimming pools deep is the ocean? How many tricycles fit along a bus? Can you outrun a cheetah? Pick a book and tap Dot.">
+<meta property="og:image" content="https://realsparks.net/books-share-dot-six-2026-12-21.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The covers of Size, Tech, Life, Deep and Go.">
+<meta property="og:image:alt" content="The covers of Size, Tech, Life, Deep, Go and Fast.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://realsparks.net/books-share-dot-five-2026-12-20.jpg">
-<link rel="icon" href="dot.svg"><link rel="stylesheet" href="traveler.css"><link rel="stylesheet" href="shelf.css?v=20261220">
+<meta name="twitter:image" content="https://realsparks.net/books-share-dot-six-2026-12-21.jpg">
+<link rel="icon" href="dot.svg"><link rel="stylesheet" href="traveler.css"><link rel="stylesheet" href="shelf.css?v=20261221">
 <link rel="preload" href="covers.png" as="image">
 <link rel="preload" href="deep/media/cover.webp" as="image">
 <link rel="preload" href="go/media/cover.webp" as="image">
+<link rel="preload" href="fast/media/cover.webp" as="image">
 </head>
 <body>
 <header><div class="wordmark">Dot <span>to</span> Everywhere</div><button id="grown" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>For grown-ups</button></header>
@@ -38,13 +39,14 @@
   <a class="book" href="life/" aria-label="Open Life. How many cats long is a T. rex?"><div class="jacket"></div><div class="caption"><h2>Life</h2><p>How many cats long is a <em>T. rex</em>?</p></div></a>
   <a class="book deep-book" href="deep/" aria-label="Open Deep. How many swimming pools deep is the ocean?"><div class="jacket" aria-hidden="true"></div><div class="caption"><h2>Deep</h2><p>How many swimming pools deep is the ocean?</p></div></a>
   <a class="book go-book" href="go/" aria-label="Open Go. How many tricycles fit along a bus?"><div class="jacket" aria-hidden="true"></div><div class="caption"><h2>Go</h2><p>How many tricycles fit along a bus?</p></div></a>
+  <a class="book fast-book" href="fast/" aria-label="Open Fast. Can you outrun a cheetah?"><div class="jacket" aria-hidden="true"></div><div class="caption"><h2>Fast</h2><p>Can you outrun a cheetah?</p></div></a>
  </div>
 </main>
 <footer><span>Every dot is a doorway.</span><small><a href="https://realsparks.net/books.html">← All Books</a> &nbsp;·&nbsp; Dot to Everywhere / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</small></footer>
 <dialog id="grownups" aria-labelledby="infoTitle"><form method="dialog"><button aria-label="Close">×</button></form>
 <h2 id="infoTitle">Reading together</h2>
 <p>Open a book and tap the little traveler in the teal scarf. Dot has a different question for every stop. Choose <strong>Hear it</strong> to listen or <strong>Follow Dot</strong> to see the next comparison.</p>
-<p>Try guessing before you count. Start with the Moons in <strong>Size</strong>, peek inside the phone in <strong>Tech</strong>, measure a dinosaur in cats in <strong>Life</strong>, stack swimming pools in <strong>Deep</strong>, or park tricycles beside a school bus in <strong>Go</strong>, then take the bus to the runway.</p>
+<p>Try guessing before you count. Start with the Moons in <strong>Size</strong>, peek inside the phone in <strong>Tech</strong>, measure a dinosaur in cats in <strong>Life</strong>, stack swimming pools in <strong>Deep</strong>, park tricycles beside a school bus in <strong>Go</strong>, then take the bus to the runway, or race a cheetah in <strong>Fast</strong> and mark where the other racer will be.</p>
 <p>Use the music note for effects. The voice controls work separately. Each book can save your place on this device, and the open book icon brings you back here.</p>
 <p>Dot is an imaginary guide. Use the labels and measuring lines for the real sizes. The help menus link to sources and credits. Cover art was created with OpenAI image tools. The narrator uses Kokoro.</p>
 </dialog>
@@ -54,7 +56,7 @@ const sprite=makeDot(document.getElementById('shelfDot')),info=document.getEleme
 document.getElementById('grown').onclick=()=>info.showModal();
 info.addEventListener('click',e=>{if(e.target===info){let r=info.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)info.close()}});
 for(let b of document.querySelectorAll('.book')){
- for(let k of ['pointerenter','focus'])b.addEventListener(k,()=>sprite.style.setProperty('--lean',['61deg','35deg','12deg','-8deg','-24deg'][[...b.parentNode.children].indexOf(b)]));
+ for(let k of ['pointerenter','focus'])b.addEventListener(k,()=>sprite.style.setProperty('--lean',['61deg','42deg','24deg','6deg','-12deg','-28deg'][[...b.parentNode.children].indexOf(b)]));
  for(let k of ['pointerleave','blur'])b.addEventListener(k,()=>sprite.style.removeProperty('--lean'));
 }
 </script></body></html>
