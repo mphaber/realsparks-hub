@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#042c3b">
+<title>Dot to Everywhere · Fast | Real Sparks</title>
+<meta name="description" content="Can you outrun a cheetah? Read, listen and race with Dot, from a garden snail all the way to light. An interactive picture book by Matthew Haber.">
+<link rel="canonical" href="https://games.realsparks.net/books/dot-to-everywhere/fast/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Real Sparks">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://games.realsparks.net/books/dot-to-everywhere/fast/">
+<meta property="og:title" content="Dot to Everywhere · Fast | Can you outrun a cheetah?">
+<meta property="og:description" content="Can you outrun a cheetah? Read, listen and race with Dot, from a garden snail all the way to light. An interactive picture book by Matthew Haber.">
+<meta property="og:image" content="https://games.realsparks.net/books/dot-to-everywhere/fast/media/share.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dot flies above a girl in yellow sneakers and a cheetah racing toward a red ribbon.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dot to Everywhere · Fast | Can you outrun a cheetah?">
+<meta name="twitter:description" content="Can you outrun a cheetah? Read, listen and race with Dot, from a garden snail all the way to light. An interactive picture book by Matthew Haber.">
+<meta name="twitter:image" content="https://games.realsparks.net/books/dot-to-everywhere/fast/media/share.webp">
+<meta name="twitter:image:alt" content="Dot flies above a girl in yellow sneakers and a cheetah racing toward a red ribbon.">
+<link rel="preload" as="image" href="art/8.webp">
+<link rel="prefetch" as="image" href="art/track.webp">
+<link rel="prefetch" as="image" href="actors/8.webp">
+<link rel="prefetch" as="image" href="actors/14.webp">
+<link rel="icon" href="dot.svg">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/fredoka.woff">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/nunito-bold.woff">
+<link rel="stylesheet" href="traveler.css">
+<link rel="stylesheet" href="series.css">
+<link rel="stylesheet" href="ride.css">
+<link rel="stylesheet" href="fast.css">
+<link rel="stylesheet" href="race.css">
+</head>
+<body>
+<main id="book">
+<div id="scene" aria-hidden="true">
+<div id="paint"></div><div id="shade"></div>
+</div>
+<header id="bar">
+ <a href="https://games.realsparks.net/books/dot-to-everywhere/" id="series" title="All six books" aria-label="Dot to Everywhere bookshelf"><i data-i="book"></i><span>Dot <em>to</em> Everywhere</span></a>
+ <button id="cover" aria-label="Fast. Return to the starting line" title="Return to the starting line">Fast</button>
+ <a class="pill" href="https://realsparks.net/books.html" id="all" title="All Books on Real Sparks" aria-label="Back to all books on Real Sparks"><i data-i="back"></i>All Books</a>
+ <div class="tools">
+  <button id="tour" class="gold" aria-label="Zoom rides"><i data-i="rocket"></i><span>Zoom rides</span></button>
+  <button class="circle" id="map" aria-label="All 26 stops" title="All 26 stops"><i data-i="grid"></i></button>
+  <button class="circle" id="fx" aria-label="Sound effects"></button>
+  <button class="circle" id="full" aria-label="Full screen" title="Full screen"><i data-i="full"></i></button>
+  <button class="circle" id="help" aria-label="Help and sources" title="Help and sources"><i data-i="help"></i></button>
+ </div>
+</header>
+<section id="leaf" aria-label="Picture book">
+ <article id="caption">
+  <div class="kicker"><span id="wayfinder"><i id="sectionIcon"></i></span><span id="where"></span></div>
+  <h1 id="title"></h1>
+  <div id="measure"><i data-i="speed"></i><strong id="height"></strong><span id="dimension"></span></div>
+  <p id="story"></p>
+  <div class="actions">
+   <button class="gold" id="read"><i data-i="speaker"></i>Read to me</button>
+   <button id="compare"><i data-i="compare"></i>Compare</button>
+  </div>
+ </article>
+ <div id="picture">
+  <button id="peek" aria-label="Look closer"></button>
+  <button id="dot" title="Tap Dot" aria-haspopup="dialog" aria-controls="drawer" aria-label="Tap Dot for a question"><span id="tap" aria-hidden="true">Tap Dot<svg viewBox="0 0 66 31"><path d="M3 5Q12 28 60 16m-9-6 10 6-8 10"/></svg></span><span id="friend"></span></button>
+  <div id="pictureTools">
+   <button id="closer" class="circle" title="Look closer" aria-label="Look closer and hear another story"><i data-i="zoom"></i></button>
+   <button id="extra" hidden></button>
+   <button class="gold" id="stack"><i data-i="race"></i><span>Race!</span></button>
+  </div>
+ </div>
+</section>
+<nav id="turn" aria-label="All 26 stops in order of speed">
+ <button id="prev" aria-label="Slower"><i data-i="back"></i><span>Slower</span></button>
+ <div id="ports"></div>
+ <button id="next" aria-label="Faster"><span>Faster</span><i data-i="arrow"></i></button>
+</nav>
+<footer>Dot to Everywhere · Fast / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</footer>
+</main>
+<div id="ride"></div>
+<dialog id="drawer" aria-label="Explore Fast"><button id="close" class="circle" aria-label="Close"><i data-i="close"></i></button><div id="inside"></div></dialog>
+<div id="announce" role="status" class="sr"></div>
+<div id="panel" role="dialog" aria-modal="true" aria-label="Activities" hidden></div>
+<script src="data.js"></script>
+<script src="traveler.js"></script>
+<script src="times.js"></script>
+<script src="sound.js"></script>
+<script src="race.js"></script>
+<script src="ride.js"></script>
+<script src="book.js"></script>
+</body></html>

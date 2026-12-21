@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103048">
+<title>How fast is it? | Dot to Everywhere · Fast</title>
+<meta name="description" content="Explore the speeds behind every stop in Fast, from the drifting plates in Iceland to light on its way to the Moon.">
+<link rel="canonical" href="https://games.realsparks.net/books/dot-to-everywhere/fast/sources.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Real Sparks">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://games.realsparks.net/books/dot-to-everywhere/fast/sources.html">
+<meta property="og:title" content="How fast is it? | Dot to Everywhere · Fast">
+<meta property="og:description" content="Explore the speeds behind every stop in Fast, from the drifting plates in Iceland to light on its way to the Moon.">
+<meta property="og:image" content="https://games.realsparks.net/books/dot-to-everywhere/fast/media/share.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dot to Everywhere · Fast. Can you outrun a cheetah?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How fast is it? | Dot to Everywhere · Fast">
+<meta name="twitter:description" content="Explore the speeds behind every stop in Fast, from the drifting plates in Iceland to light on its way to the Moon.">
+<meta name="twitter:image" content="https://games.realsparks.net/books/dot-to-everywhere/fast/media/share.webp">
+<meta name="twitter:image:alt" content="Dot to Everywhere · Fast. Can you outrun a cheetah?">
+<link rel="icon" href="dot.svg">
+<style>
+@font-face{font-family:Fredoka;src:url("fonts/fredoka.woff") format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:Nunito;src:url("fonts/nunito.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url("fonts/nunito-bold.woff") format("woff");font-weight:700;font-display:swap}
+:root{--ink:#183651;--navy:#103048;--teal:#056b70;--coral:#ee583e;--sun:#ffcb48;--paper:#fffaed;--rule:#c6d2c2;scroll-padding-top:1rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.56 Nunito,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.brand,.tab,.eyebrow,.measure,.order{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+h1,h2,h3,p,ol{margin:0}
+h1{font-size:clamp(2.7rem,6vw,4.8rem);letter-spacing:-.025em}
+h2{font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.02em}
+h3{font-size:1.4rem}
+a{color:var(--teal);text-decoration-thickness:.1em;text-underline-offset:.17em;font-weight:700}
+a:hover{color:var(--navy);text-decoration-thickness:.16em}
+a:focus-visible{outline:4px solid var(--coral);outline-offset:4px;border-radius:6px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.4rem}
+.wrap{width:min(67rem,calc(100% - 3.5rem));margin-inline:auto}
+.skip{position:absolute;top:0;left:-100%;padding:1rem;background:white;z-index:2}
+.skip:focus{left:1rem}
+header,footer,.hero{background:var(--navy);color:var(--paper)}
+header nav{justify-content:space-between;gap:.6rem;padding-block:1.1rem;border-bottom:1px solid #ffffff32}
+header a,footer a,.hero a{color:var(--paper)}
+header a:hover,footer a:hover,.hero a:hover,.brand b{color:var(--sun)}
+.brand{text-decoration:none;font-size:clamp(1.2rem,2.6vw,1.75rem);white-space:nowrap}
+.brand b{font-weight:500}
+.tab{border:1px solid #ffffff85;border-radius:2rem;padding:.75rem 1rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:1.04rem;text-align:center}
+.hero{background:linear-gradient(108deg,var(--navy) 0%,#10435a 98%)}
+.hero:after{content:"";display:block;height:10px;background:repeating-linear-gradient(to right,var(--sun) 0 4px,transparent 4px 22px)}
+.hero .wrap{padding-block:clamp(2rem,5vw,3.2rem)}
+.eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;color:var(--teal);margin-bottom:1.05rem}
+.hero .eyebrow{color:var(--sun)}
+.lead{font-size:1.28rem;max-width:53ch;margin:1.25rem 0 1.8rem}
+.hero nav{gap:.6rem}
+.hero .cta{min-height:48px;font-size:1.14rem;color:var(--navy);background:var(--sun);padding:.75rem 1.3rem;box-shadow:0 3px #cb7c19}
+.hero .cta:hover{background:#ffe699;color:var(--navy)}
+section{padding-block:clamp(2.2rem,5vw,3.7rem)}
+section+section{border-top:2px dashed var(--rule)}
+section>p:not(.eyebrow){max-width:72ch;margin-top:.9em}
+.stops{padding:0;list-style:none;margin-top:1.5rem}
+.stops li{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,2.1fr);gap:1.25rem;align-items:start;padding:1.5rem 0}
+.stops li+li{border-top:1px solid var(--rule)}
+.stops li:target{background:#fff1ba;box-shadow:0 0 0 .65rem #fff1ba;border-radius:4px}
+.stops h3 a{display:flex;align-items:center;gap:1.1rem;text-decoration:none;font-weight:600;color:var(--navy)}
+.stops h3 a:hover{text-decoration:underline}
+.portrait{display:block;position:relative;flex:none}
+.portrait img{display:block;border-radius:50%;width:4.1rem;height:4.1rem;object-fit:cover;background:#dcf2eb}
+.order{position:absolute;bottom:-.2rem;right:-.4rem;font-size:.95rem;background:var(--teal);color:white;border-radius:50%;display:grid;place-items:center;width:2rem;height:2rem;border:2px solid var(--paper)}
+.stops h3 small,.measure small{display:block;font:400 1rem/1.35 Nunito,system-ui,sans-serif;margin-top:.32rem;color:#395970}
+.stops h3 small{color:var(--teal);font-weight:700;text-decoration:underline}
+.measure{font-size:1.23rem;line-height:1.22}
+.measure span{overflow-wrap:anywhere}
+.note{font-size:1.05rem}
+.note a{display:block;width:fit-content;margin-top:.48rem;font-size:1rem}
+.totop{display:block;width:fit-content;margin-top:.75rem;font-size:1rem}
+footer{padding:2.1rem 0 2.35rem}
+footer nav{font-size:1rem}
+footer p{font-size:.96rem;margin-top:1.5rem;color:#d4e6e4}
+@media(max-width:58rem){
+ .stops li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem 1.3rem}
+ .note{grid-column:1/-1}
+ .lead{font-size:1.18rem}
+}
+@media(max-width:43rem){
+ body{font-size:1.05rem}
+ .wrap{width:calc(100% - 2.5rem)}
+ header nav{padding-block:.72rem}
+ .lead{margin-block:1rem 1.5rem}
+ .hero nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero .tab{padding-inline:.5rem;font-size:1rem}
+ .stops li{grid-template-columns:1fr;gap:.8rem}
+ .measure{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .8rem}
+ .measure small{margin:0}
+ .portrait img{width:3.65rem;height:3.65rem}
+ .stops h3{font-size:1.3rem}
+ .stops h3 small{font-size:.95rem}
+}
+@media(max-width:23rem){
+ .wrap{width:calc(100% - 2rem)}
+ .brand{font-size:1.09rem}
+ header .tab{padding:.6rem .8rem;font-size:.95rem}
+ .hero nav{grid-template-columns:1fr}
+}
+@media print{
+ body{background:white;color:black;font-size:10.5pt}
+ header,nav,.hero nav,footer nav,.totop,.stops h3 small{display:none}
+ .hero,footer,footer p,.hero .eyebrow{color:black;background:none}
+ .wrap{width:100%}
+ .hero .wrap,section{padding:1rem 0}
+ .stops li{break-inside:avoid;grid-template-columns:1.3fr 1fr 2fr}
+ .note{grid-column:3}
+ .order{color:black;background:white}
+ .note,.note a{font-size:9pt}
+ .note a:after{content:" (" attr(href) ")";font-size:8pt}
+ h2{break-after:avoid}
+}
+</style>
+<link rel="stylesheet" href="/rs-header.css">
+<style>
+/* Shared Real Sparks header, scoped so the book styles stay as designed. */
+.rs-head{display:block;padding:0;border:0}
+.rs-head nav{justify-content:flex-start;padding:0;border:0;margin:0;width:auto}
+.rs-head nav a{font-weight:400;min-height:0}
+.rs-head nav a.rs-cur,.rs-head nav a.rs-cta{font-weight:700}
+.rs-head .rs-logo{min-height:0}
+.rs-head .rs-logo img{border-radius:0}
+footer .rs-follow{margin-top:.5rem}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to field notes</a>
+<header class="rs-head"><div class="rs-head-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img src="/Real-Sparks-for-Dark-Pages.svg" alt="Real Sparks"></a><nav aria-label="Real Sparks"><a href="https://realsparks.net/work.html">Work</a><a href="https://games.realsparks.net/">Games</a><a href="https://realsparks.net/books.html" class="rs-cur" aria-current="true">Books</a><a href="https://realsparks.net/writing.html">Writing</a><a href="https://realsparks.net/about.html">About</a><a class="rs-cta" href="https://realsparks.net/contact.html">Start a project</a></nav></div></header>
+<header><nav class="wrap" aria-label="Book navigation">
+<a class="brand" href="https://games.realsparks.net/books/dot-to-everywhere/" aria-label="Dot to Everywhere bookshelf">Dot <b>to</b> Everywhere</a>
+<a class="tab" href="https://realsparks.net/books.html">All Books</a>
+</nav></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Fast · Field notes</p>
+<h1>How fast is it?</h1>
+<p class="lead">Give a snail and a cheetah one second each. The snail moves a millimeter. The cheetah can cover 25 meters. How far would you get?</p>
+<nav aria-label="Jump to a section">
+<a class="tab" href="#slow">01–07 · Small steps</a>
+<a class="tab" href="#race">08–14 · Racing</a>
+<a class="tab" href="#air">15–22 · Road &amp; sky</a>
+<a class="tab" href="#space">23–26 · Space</a>
+<a class="tab" href="#clock">How races work</a>
+<a class="tab cta" href="index.html">Open Fast</a>
+</nav>
+</div></div>
+<div class="wrap">
+<section>
+<h2>One speed for each stop</h2>
+<p>Think about your trip to the park. You might walk, stop to watch a bee, then run all the way to the swings. Which speed should we write down? For each stop, we picked one moment or one average. The notes tell you which.</p>
+<p><strong>mph</strong> means miles per hour. <strong>km/h</strong> means kilometers per hour. <strong>m/s</strong> means meters per second. The sign <strong>≈</strong> means “about.” For a very slow trip, try reading the smaller units under the speed.</p>
+<p>Choose a picture to visit its page in Fast. The links below each note open outside sources in a new tab.</p>
+</section>
+<section id="slow"><p class="eyebrow">Stops 01–07</p><h2>From moving plates to buzzing wings</h2>
+<ol class="stops" start="1" role="list">
+<li id="stop-1">
+<h3><a href="index.html#stop-1" aria-label="Visit stop 1, Moving plates"><span class="portrait"><img src="thumbs/1.webp" alt="" width="68" height="68" loading="lazy"><span class="order">01</span></span><span>Moving plates<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 0.0000000014</span> mph<small>2 cm per year</small></div>
+<div class="note"><p>Across Iceland, the North American and Eurasian plates drift apart. In a year, their separation grows by about two centimeters on average. One crack can stay still for years and then open all at once.</p><a href="https://www.visitreykjanes.is/en/travel-info/blogg/why-is-reykjanes-a-hotspot-for-earthquakes-and-eruptions" target="_blank" rel="noopener noreferrer">Visit Reykjanes · Iceland’s moving plates</a></div></li>
+<li id="stop-2">
+<h3><a href="index.html#stop-2" aria-label="Visit stop 2, Glacier"><span class="portrait"><img src="thumbs/2.webp" alt="" width="68" height="68" loading="lazy"><span class="order">02</span></span><span>Glacier<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 0.00000789</span> mph<small>1 ft per day · 30.48 cm per day</small></div>
+<div class="note"><p>Alaska’s Exit Glacier flows downhill about a foot a day. Even when the ice at the end melts away faster than new ice arrives, the ice behind it keeps moving.</p><a href="https://www.nps.gov/kefj/learn/education/upload/teachers_guide_web3-508.pdf#page=9" target="_blank" rel="noopener noreferrer">National Park Service · Exit Glacier, p. 9 (PDF)</a></div></li>
+<li id="stop-3">
+<h3><a href="index.html#stop-3" aria-label="Visit stop 3, Garden snail"><span class="portrait"><img src="thumbs/3.webp" alt="" width="68" height="68" loading="lazy"><span class="order">03</span></span><span>Garden snail<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 0.00224</span> mph<small>0.001 m/s · 1 mm per second</small></div>
+<div class="note"><p>Look at the tiniest marks on a metric ruler. This snail takes a whole second to crawl from one millimeter mark to the next. Researchers measured a range of speeds as garden snails crawled.</p><a href="https://wou.edu/wp/baltzlem/files/2024/12/Cornu_crawling_HemmertBaltzley_2016.pdf#page=4" target="_blank" rel="noopener noreferrer">Hemmert and Baltzley · How snails crawl, figure 2 (PDF)</a></div></li>
+<li id="stop-4">
+<h3><a href="index.html#stop-4" aria-label="Visit stop 4, Tortoise"><span class="portrait"><img src="thumbs/4.webp" alt="" width="68" height="68" loading="lazy"><span class="order">04</span></span><span>Tortoise<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 0.18</span> mph<small>0.08 m/s · 8 cm per second</small></div>
+<div class="note"><p>A Galápagos giant tortoise taking steady steps travels about 0.3 km/h. At the pace we picked, it covers 80 times as much ground as the snail in one second.</p><a href="https://cdn.aucklandunlimited.com/zoo/assets/media/azoo-myzoo-activity-booklet-rhino.pdf#page=6" target="_blank" rel="noopener noreferrer">Auckland Zoo · Giant tortoise, p. 6 (PDF)</a><a href="https://animals.sandiegozoo.org/animals/galapagos-giant-tortoise" target="_blank" rel="noopener noreferrer">San Diego Zoo · Galápagos giant tortoise</a></div></li>
+<li id="stop-5">
+<h3><a href="index.html#stop-5" aria-label="Visit stop 5, House cat"><span class="portrait"><img src="thumbs/5.webp" alt="" width="68" height="68" loading="lazy"><span class="order">05</span></span><span>House cat<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 2.24</span> mph<small>1 m/s · 3.6 km/h</small></div>
+<div class="note"><p>This cat walks a meter each second. That’s near the fast end of the walks researchers measured in five cats. Watch how the pace changes when a cat spots a toy.</p><a href="https://pubmed.ncbi.nlm.nih.gov/8374802/" target="_blank" rel="noopener noreferrer">Górska and colleagues · How cats walk</a></div></li>
+<li id="stop-6">
+<h3><a href="index.html#stop-6" aria-label="Visit stop 6, Walking"><span class="portrait"><img src="thumbs/6.webp" alt="" width="68" height="68" loading="lazy"><span class="order">06</span></span><span>Walking<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>3</span> mph<small>≈ 4.83 km/h</small></div>
+<div class="note"><p>Imagine you’re hurrying to catch up with a friend. At this brisk walking pace, you would cover one mile in 20 minutes.</p><a href="https://www.cdc.gov/physicalactivity/basics/measuring/index.html" target="_blank" rel="noopener noreferrer">CDC · Examples of walking speeds</a></div></li>
+<li id="stop-7">
+<h3><a href="index.html#stop-7" aria-label="Visit stop 7, Honeybee"><span class="portrait"><img src="thumbs/7.webp" alt="" width="68" height="68" loading="lazy"><span class="order">07</span></span><span>Honeybee<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 6.71</span> mph<small>3 m/s · 10.8 km/h</small></div>
+<div class="note"><p>A honeybee can zip across a patch of flowers, then slow down to land. Our example uses one speed in still air. A tailwind would carry the bee farther over the ground.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4902562/" target="_blank" rel="noopener noreferrer">eLife · Honeybee flight speeds</a></div></li>
+</ol><a class="totop" href="#top">Back to top</a></section>
+<section id="race"><p class="eyebrow">Stops 08–14</p><h2>On your marks</h2>
+<ol class="stops" start="8" role="list">
+<li id="stop-8">
+<h3><a href="index.html#stop-8" aria-label="Visit stop 8, You running"><span class="portrait"><img src="thumbs/8.webp" alt="" width="68" height="68" loading="lazy"><span class="order">08</span></span><span>You running<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>10</span> mph<small>≈ 16.09 km/h</small></div>
+<div class="note"><p>One child sprinting at this pace would cover 20 meters in about 4½ seconds. In a study in Italy, ten-year-olds averaged just under five seconds. How long might you take?</p><a href="https://www.mdpi.com/2411-5142/3/1/14" target="_blank" rel="noopener noreferrer">Schoolchildren’s sprint study · Table 2</a></div></li>
+<li id="stop-9">
+<h3><a href="index.html#stop-9" aria-label="Visit stop 9, Bicycle"><span class="portrait"><img src="thumbs/9.webp" alt="" width="68" height="68" loading="lazy"><span class="order">09</span></span><span>Bicycle<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>12</span> mph<small>≈ 19.31 km/h</small></div>
+<div class="note"><p>A rider pedaling at this pace covers a mile in five minutes. A hill can change that time, even if the rider pedals just as hard.</p><a href="https://pacompendium.com/bicycling/" target="_blank" rel="noopener noreferrer">Compendium of Physical Activities · Bicycling, code 01030</a></div></li>
+<li id="stop-10">
+<h3><a href="index.html#stop-10" aria-label="Visit stop 10, Sailboat"><span class="portrait"><img src="thumbs/10.webp" alt="" width="68" height="68" loading="lazy"><span class="order">10</span></span><span>Sailboat<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>16</span> mph<small>≈ 25.75 km/h · about 14 knots</small></div>
+<div class="note"><p>A small racing sailboat can skim along at this speed in a good wind. Sailors in the RS Aero class shared GPS readings from their own boats. A knot is one nautical mile per hour.</p><a href="https://www.rsaerosailing.org/index.asp?fid=1&amp;p=forum&amp;tid=7070" target="_blank" rel="noopener noreferrer">RS Aero Class Association · Sailors’ GPS readings</a></div></li>
+<li id="stop-11">
+<h3><a href="index.html#stop-11" aria-label="Visit stop 11, Rabbit"><span class="portrait"><img src="thumbs/11.webp" alt="" width="68" height="68" loading="lazy"><span class="order">11</span></span><span>Rabbit<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 17.9</span> mph<small>8 m/s · 28.8 km/h</small></div>
+<div class="note"><p>An eastern cottontail can dash away from danger at about 18 mph. Picture a short burst, with a sharp turn just ahead.</p><a href="https://www.nps.gov/home/eastern-cottontail-rabbit-fun-facts.htm" target="_blank" rel="noopener noreferrer">National Park Service · Eastern cottontail</a></div></li>
+<li id="stop-12">
+<h3><a href="index.html#stop-12" aria-label="Visit stop 12, Border collie"><span class="portrait"><img src="thumbs/12.webp" alt="" width="68" height="68" loading="lazy"><span class="order">12</span></span><span>Border collie<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 26.84</span> mph<small>12 m/s · 43.2 km/h</small></div>
+<div class="note"><p>Picture a dog chasing a lure on a straight course. At one American Kennel Club event, a border collie ran faster than 28 mph. Our dog runs a little slower.</p><a href="https://www.akc.org/wp-content/uploads/2022/11/PURE-SPEED-TOP-10.pdf" target="_blank" rel="noopener noreferrer">American Kennel Club · Fast CAT results (PDF)</a></div></li>
+<li id="stop-13">
+<h3><a href="index.html#stop-13" aria-label="Visit stop 13, Horse"><span class="portrait"><img src="thumbs/13.webp" alt="" width="68" height="68" loading="lazy"><span class="order">13</span></span><span>Horse<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 35.79</span> mph<small>16 m/s · 57.6 km/h</small></div>
+<div class="note"><p>A galloping Thoroughbred can cover 16 meters in one second. Researchers used GPS to study how often twelve racehorses took a stride.</p><a href="https://www.sciencedirect.com/science/article/pii/S0021929022004055" target="_blank" rel="noopener noreferrer">Pfau and colleagues · Galloping Thoroughbreds</a></div></li>
+<li id="stop-14">
+<h3><a href="index.html#stop-14" aria-label="Visit stop 14, Cheetah"><span class="portrait"><img src="thumbs/14.webp" alt="" width="68" height="68" loading="lazy"><span class="order">14</span></span><span>Cheetah<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 55.92</span> mph<small>25 m/s · 90 km/h</small></div>
+<div class="note"><p>That long stride is for a short burst. Scientists tracked wild cheetahs and recorded one at 25.9 meters per second. Most chases were slower. Our cheetah runs just below that peak.</p><a href="https://pubmed.ncbi.nlm.nih.gov/23765495/" target="_blank" rel="noopener noreferrer">Wilson and colleagues · Wild cheetah hunts</a></div></li>
+</ol><a class="totop" href="#top">Back to top</a></section>
+<section id="air"><p class="eyebrow">Stops 15–22</p><h2>From the highway to the sky</h2>
+<ol class="stops" start="15" role="list">
+<li id="stop-15">
+<h3><a href="index.html#stop-15" aria-label="Visit stop 15, Highway car"><span class="portrait"><img src="thumbs/15.webp" alt="" width="68" height="68" loading="lazy"><span class="order">15</span></span><span>Highway car<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>65</span> mph<small>≈ 104.61 km/h</small></div>
+<div class="note"><p>Look for a speed limit sign on your next ride. Some Massachusetts highways have a 65 mph limit. Drivers may need to slow down for rain, snow or traffic.</p><a href="https://www.mass.gov/doc/english-drivers-manual/download#page=87" target="_blank" rel="noopener noreferrer">Massachusetts Registry of Motor Vehicles · Driver’s manual (PDF)</a></div></li>
+<li id="stop-16">
+<h3><a href="index.html#stop-16" aria-label="Visit stop 16, Tennis ball"><span class="portrait"><img src="thumbs/16.webp" alt="" width="68" height="68" loading="lazy"><span class="order">16</span></span><span>Tennis ball<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>100</span> mph<small>≈ 160.93 km/h</small></div>
+<div class="note"><p>This is the speed of a tennis ball just after it leaves the racket on a professional first serve. Air slows the ball on its way to the other side of the net.</p><a href="https://www.wtatennis.com/news/3124266/how-jessica-pegula-can-bring-her-game-to-the-next-level" target="_blank" rel="noopener noreferrer">Women’s Tennis Association · Jessica Pegula’s serve</a></div></li>
+<li id="stop-17">
+<h3><a href="index.html#stop-17" aria-label="Visit stop 17, Fast train"><span class="portrait"><img src="thumbs/17.webp" alt="" width="68" height="68" loading="lazy"><span class="order">17</span></span><span>Fast train<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 178.95</span> mph<small>80 m/s · 288 km/h</small></div>
+<div class="note"><p>Our train has picked up speed on a high-speed line. A Eurostar e320 can reach 320 km/h. The train slows down as it comes into a station.</p><a href="https://www.mobility.siemens.com/global/en/portfolio/references/velaro-eurostar-e320.html" target="_blank" rel="noopener noreferrer">Siemens Mobility · Eurostar e320</a></div></li>
+<li id="stop-18">
+<h3><a href="index.html#stop-18" aria-label="Visit stop 18, Peregrine"><span class="portrait"><img src="thumbs/18.webp" alt="" width="68" height="68" loading="lazy"><span class="order">18</span></span><span>Peregrine<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 201.32</span> mph<small>90 m/s · 324 km/h</small></div>
+<div class="note"><p>A peregrine falcon folds its wings and dives steeply. For a few moments it can top 200 mph. It flies much more slowly when it levels out.</p><a href="https://www.nps.gov/asis/learn/nature/resource-management-brief-peregrine-falcon.htm" target="_blank" rel="noopener noreferrer">National Park Service · Peregrine falcon</a></div></li>
+<li id="stop-19">
+<h3><a href="index.html#stop-19" aria-label="Visit stop 19, Airliner"><span class="portrait"><img src="thumbs/19.webp" alt="" width="68" height="68" loading="lazy"><span class="order">19</span></span><span>Airliner<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>550</span> mph<small>≈ 885.14 km/h</small></div>
+<div class="note"><p>This passenger jet is cruising high above the clouds. We measure how fast it flies through the air. Wind can change how quickly the plane passes the towns below.</p><a href="https://calaero.edu/learn-to-fly/aeronautics/aircraft-performance/speeds-of-different-airplanes/" target="_blank" rel="noopener noreferrer">California Aeronautical University · Airplane speeds</a></div></li>
+<li id="stop-20">
+<h3><a href="index.html#stop-20" aria-label="Visit stop 20, Sound"><span class="portrait"><img src="thumbs/20.webp" alt="" width="68" height="68" loading="lazy"><span class="order">20</span></span><span>Sound<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 767.27</span> mph<small>343 m/s · 1,234.8 km/h</small></div>
+<div class="note"><p>Clap your hands and a wave travels out through the air. We use dry air at 68 °F (20 °C). Sound travels more slowly in colder air. It can’t cross empty space.</p><a href="https://pages.physics.ua.edu/staff/fabi/ph101/classnotes/13Sound101.pdf#page=1" target="_blank" rel="noopener noreferrer">University of Alabama · Sound, p. 1 (PDF)</a></div></li>
+<li id="stop-21">
+<h3><a href="index.html#stop-21" aria-label="Visit stop 21, Earth’s spin"><span class="portrait"><img src="thumbs/21.webp" alt="" width="68" height="68" loading="lazy"><span class="order">21</span></span><span>Earth’s spin<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>1,037</span> mph<small>≈ 1,668.89 km/h</small></div>
+<div class="note"><p>Stand on the equator as Earth turns. Your feet trace a huge circle around Earth’s axis each day. Near a pole the circle is much smaller, so you travel more slowly.</p><a href="https://www.nasa.gov/wp-content/uploads/2019/08/nosl-grc-ps-01960-rockets-rock-module.pdf#page=15" target="_blank" rel="noopener noreferrer">NASA · Rockets Rock, p. 15 (PDF)</a></div></li>
+<li id="stop-22">
+<h3><a href="index.html#stop-22" aria-label="Visit stop 22, Military jet"><span class="portrait"><img src="thumbs/22.webp" alt="" width="68" height="68" loading="lazy"><span class="order">22</span></span><span>Military jet<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 1,118.47</span> mph<small>500 m/s · 1,800 km/h</small></div>
+<div class="note"><p>A fighter jet like the F-15 can fly faster than sound high in the sky. We picked one speed through the air. A pilot compares it with the speed of sound in the air around the plane.</p><a href="https://ntrs.nasa.gov/api/citations/19950026589/downloads/19950026589.pdf#page=4" target="_blank" rel="noopener noreferrer">NASA · F-15 research airplane, p. 4 (PDF)</a></div></li>
+</ol><a class="totop" href="#top">Back to top</a></section>
+<section id="space"><p class="eyebrow">Stops 23–26</p><h2>Around Earth and beyond</h2>
+<ol class="stops" start="23" role="list">
+<li id="stop-23">
+<h3><a href="index.html#stop-23" aria-label="Visit stop 23, Space station"><span class="portrait"><img src="thumbs/23.webp" alt="" width="68" height="68" loading="lazy"><span class="order">23</span></span><span>Space station<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 17,135</span> mph<small>7,660 m/s · 27,576 km/h</small></div>
+<div class="note"><p>The International Space Station circles Earth. This is its speed along an orbit about 400 kilometers above us. Its path curves even though we draw a straight track for the race.</p><a href="https://ntrs.nasa.gov/api/citations/20160012062/downloads/20160012062.pdf#page=2" target="_blank" rel="noopener noreferrer">NASA · International Space Station, p. 2 (PDF)</a></div></li>
+<li id="stop-24">
+<h3><a href="index.html#stop-24" aria-label="Visit stop 24, Earth’s orbit"><span class="portrait"><img src="thumbs/24.webp" alt="" width="68" height="68" loading="lazy"><span class="order">24</span></span><span>Earth’s orbit<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 66,616</span> mph<small>29,780 m/s · 107,208 km/h</small></div>
+<div class="note"><p>Sit still in your chair. You’re riding around the Sun with Earth! This is Earth’s average speed on that trip. Earth travels a little faster during some parts of the year.</p><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener noreferrer">NASA · Earth fact sheet</a></div></li>
+<li id="stop-25">
+<h3><a href="index.html#stop-25" aria-label="Visit stop 25, Solar probe"><span class="portrait"><img src="thumbs/25.webp" alt="" width="68" height="68" loading="lazy"><span class="order">25</span></span><span>Solar probe<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>430,000</span> mph<small>≈ 692,018 km/h</small></div>
+<div class="note"><p>NASA’s Parker Solar Probe reached this speed as it swept close to the Sun. We’re measuring its motion relative to the Sun. It slows again as it travels farther away.</p><a href="https://science.nasa.gov/blogs/parker-solar-probe/2026/09/10/after-latest-swing-past-sun-nasas-parker-solar-probe-checks-in/" target="_blank" rel="noopener noreferrer">NASA · Parker Solar Probe’s close approach</a></div></li>
+<li id="stop-26">
+<h3><a href="index.html#stop-26" aria-label="Visit stop 26, Light"><span class="portrait"><img src="thumbs/26.webp" alt="" width="68" height="68" loading="lazy"><span class="order">26</span></span><span>Light<small>Visit stop</small></span></a></h3>
+<div class="measure"><span>≈ 670,616,629</span> mph<small>299,792,458 m/s in a vacuum</small></div>
+<div class="note"><p>In empty space, light travels exactly 299,792,458 meters each second. It takes about 1.28 seconds to cross the average distance between Earth and the Moon. Light travels more slowly in water or glass.</p><a href="https://physics.nist.gov/cuu/Constants/Value/c.html" target="_blank" rel="noopener noreferrer">NIST · Speed of light in a vacuum</a><a href="https://science.nasa.gov/moon/by-the-numbers/" target="_blank" rel="noopener noreferrer">NASA · Earth and Moon by the numbers</a></div></li>
+</ol><a class="totop" href="#top">Back to top</a></section>
+
+<section id="clock">
+<h2>One clock, two racers</h2>
+<p><strong>Freeze a race.</strong> Both racers have had the same amount of time. Look at the distance each has covered on the two straight tracks. The pictures make each racer easy to spot, so their bodies can be different sizes from real life.</p>
+<p><strong>Try a one-second race.</strong> At 25 meters per second the cheetah travels 25 meters. At 10 mph the runner travels about 4½ meters. Double the time and both distances double.</p>
+<p><strong>How can we race a cheetah against light?</strong> Imagine unrolling each path into a straight line. Each racer is already moving when the clock starts. We hold each speed steady, even when a real animal would tire or a ball would slow down. The animation can speed up or slow down both lanes together so we can see what happens.</p>
+<p><strong>What if one racer looks stuck?</strong> A snail moves only a millimeter while light travels nearly 300,000 kilometers. On a track that long, a millimeter is much smaller than one dot on your screen. Check the distance label to see how far the snail went.</p>
+</section>
+<section id="units">
+<h2>How to check the math</h2>
+<p><strong>Distance = speed × time.</strong> Multiply meters per second by seconds to get meters. To find the time a trip takes, divide distance by speed. For example, Earth and the Moon are about 384,400 kilometers apart on average, measured from center to center. Divide that by 299,792.458 kilometers per second to get about 1.28 seconds of travel time for light.</p>
+<p><strong>Changing units.</strong> One mile is 1,609.344 meters. One hour has 3,600 seconds. Multiply mph by 0.44704 to get meters per second. Then multiply meters per second by 3.6 to get kilometers per hour.</p>
+<p><strong>Small steps.</strong> One foot is 0.3048 meters. One centimeter is 0.01 meters. One millimeter is 0.001 meters. We use 86,400 seconds per day and 365.25 days per year for these comparisons.</p>
+<p><strong>Why so many zeros?</strong> Plate motion is tiny in miles per hour. Rounding to a whole mile would make it look like zero. The race uses the chosen speed before we round the label. Extra digits in a conversion help show the difference between close speeds.</p>
+</section>
+<section id="credits">
+<h2>Behind Fast</h2>
+<p>Matthew Haber created <strong>Dot to Everywhere · Fast</strong> for Real Sparks. The original illustrations, art direction and programming were developed with AI assistance. The references above document the speeds.</p>
+<p>The recorded narration uses the synthetic US English voice af_heart. We generated the audio locally with <a href="https://huggingface.co/hexgrad/Kokoro-82M" rel="noopener noreferrer" target="_blank">Kokoro-82M</a> and <a href="https://github.com/thewh1teagle/kokoro-onnx" rel="noopener noreferrer" target="_blank">kokoro-onnx</a>. You can listen without a microphone.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="More with Dot"><a href="index.html">Open Fast</a><a href="https://games.realsparks.net/books/dot-to-everywhere/">Bookshelf</a><a href="https://realsparks.net/books.html">All Books</a><a href="https://realsparks.net/">Real Sparks</a><a href="#top">Back to top</a></nav>
+<p>Dot to Everywhere · Fast / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.</p>
+<p><a href="https://realsparks.net/about.html">About Real Sparks</a> &middot; <a href="https://games.realsparks.net/sitemap.html">Sitemap</a></p>
+<nav class="rs-follow" aria-label="Real Sparks elsewhere"><a href="https://realsparks.itch.io" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on itch.io">itch.io</a><a href="https://www.youtube.com/@Realsparksgames" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on YouTube">YouTube</a><a href="https://www.linkedin.com/company/realsparks/" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on LinkedIn">LinkedIn</a><a href="https://bsky.app/profile/realsparksgames.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on Bluesky">Bluesky</a><a href="https://www.reddit.com/user/realsparksgames/" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on Reddit">Reddit</a><a href="https://www.facebook.com/realsparksgames/" target="_blank" rel="noopener noreferrer" aria-label="Real Sparks on Facebook">Facebook</a></nav>
+</div></footer>
+</body></html>
